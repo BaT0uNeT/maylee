@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réutiliser une tâche</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F6F4FF; color: #1B1535; font-family: 'Figtree', system-ui, sans-serif; box-sizing: border-box">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 0 20px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; color: #5D5878">Samedi 3 octobre 2026</span>
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Aujourd'hui</h1>
+</div>
+<div style="height: 88px; border-radius: 24px; background: #5B3FE8"></div>
+<div style="height: 68px; border-radius: 20px; background: #E7E0FF"></div>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(27, 21, 53, 0.55)"></div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 24px 20px; display: flex; flex-direction: column; gap: 10px">
+
+<div style="width: 40px; height: 4px; border-radius: 2px; background: #D3CEEA; align-self: center"></div>
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -0.01em">Réutiliser une tâche</h2>
+<button aria-label="Fermer" style="width: 44px; height: 44px; margin-right: -10px; border: none; background: transparent; color: #1B1535; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; box-sizing: border-box; border: 1px solid #8F89AD; border-radius: 14px; color: #5D5878">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+<input type="text" aria-label="Rechercher parmi les tâches passées" placeholder="Rechercher une tâche passée" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 15px; color: #1B1535">
+</div>
+
+<span style="font-size: 13px; line-height: 16px; font-weight: 700">Récentes</span>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+
+<button aria-pressed="true" style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 2px solid #5B3FE8; background: #CFF5E1; text-align: left; color: #1B1535; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; line-height: 20px; font-weight: 700">Courir 2 km</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #FFFFFF; color: #0E6B45; font-size: 12px; font-weight: 700">Santé</span></span>
+</span>
+<span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: #5B3FE8; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span>
+</button>
+
+<button aria-pressed="false" style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 2px solid transparent; background: #FFE0C7; text-align: left; color: #1B1535; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; line-height: 20px; font-weight: 700">Méditer</span>
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #FFFFFF; color: #8F3F00; font-size: 12px; font-weight: 700">Perso</span>
+<span style="display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #4A4568">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3M20 6H9a5 5 0 00-5 5M7 21l-3-3 3-3M4 18h11a5 5 0 005-5"/></svg>
+Chaque semaine
+</span>
+</span>
+</span>
+<span style="width: 26px; height: 26px; flex: none; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 2px solid #5D5878"></span>
+</button>
+
+<button aria-pressed="false" style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 2px solid transparent; background: #E7E0FF; text-align: left; color: #1B1535; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; line-height: 20px; font-weight: 700">Réviser les maths</span>
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #FFFFFF; color: #4A2FC4; font-size: 12px; font-weight: 700">Éducation</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A4568">09:35 – 10:15</span>
+</span>
+</span>
+<span style="width: 26px; height: 26px; flex: none; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 2px solid #5D5878"></span>
+</button>
+
+<button aria-pressed="false" style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 2px solid transparent; background: #FFD9E6; text-align: left; color: #1B1535; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; line-height: 20px; font-weight: 700">Préparer le dîner</span>
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #FFFFFF; color: #9C1F4F; font-size: 12px; font-weight: 700">Famille</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A4568">18:30 – 19:30</span>
+</span>
+</span>
+<span style="width: 26px; height: 26px; flex: none; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 2px solid #5D5878"></span>
+</button>
+
+<button aria-pressed="false" style="display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 10px 14px; border-radius: 18px; border: 2px solid transparent; background: #D3E8FF; text-align: left; color: #1B1535; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; line-height: 20px; font-weight: 700">Réunion d'équipe</span>
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: #FFFFFF; color: #0F4C9A; font-size: 12px; font-weight: 700">Travail</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A4568">12:00 – 14:00</span>
+</span>
+</span>
+<span style="width: 26px; height: 26px; flex: none; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 2px solid #5D5878"></span>
+</button>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 700">Pour quel jour ?</span>
+<div style="display: flex; gap: 8px">
+<button aria-pressed="true" style="flex: 1; height: 44px; border: 1px solid #5B3FE8; border-radius: 14px; background: #5B3FE8; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">Aujourd'hui</button>
+<button aria-pressed="false" style="flex: 1; height: 44px; border: 1px solid #8F89AD; border-radius: 14px; background: #FFFFFF; color: #1B1535; font-size: 14px; font-weight: 700; cursor: pointer">Demain</button>
+<button aria-pressed="false" style="flex: 1; height: 44px; border: 1px solid #8F89AD; border-radius: 14px; background: #FFFFFF; color: #1B1535; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+Autre
+</button>
+</div>
+</div>
+
+<button style="height: 52px; border: none; border-radius: 16px; background: #5B3FE8; color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer">Continuer</button>
+
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

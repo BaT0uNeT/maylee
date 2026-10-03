@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Choisir un jour</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F6F4FF; color: #1B1535; font-family: 'Figtree', system-ui, sans-serif; box-sizing: border-box">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 0 20px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; color: #5D5878">Samedi 3 octobre 2026</span>
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Aujourd'hui</h1>
+</div>
+<div style="height: 88px; border-radius: 24px; background: #5B3FE8"></div>
+<div style="height: 68px; border-radius: 20px; background: #E7E0FF"></div>
+<div style="height: 68px; border-radius: 20px; background: #CFF5E1"></div>
+<div style="height: 68px; border-radius: 20px; background: #D3E8FF"></div>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(27, 21, 53, 0.55)"></div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 28px 20px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="width: 40px; height: 4px; border-radius: 2px; background: #D3CEEA; align-self: center"></div>
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -0.01em">Choisir un jour</h2>
+<button aria-label="Fermer" style="width: 44px; height: 44px; margin-right: -10px; border: none; background: transparent; color: #1B1535; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button aria-label="Mois précédent" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #E9E4FF; color: #4A2FC4; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>
+</button>
+<span style="font-size: 17px; line-height: 22px; font-weight: 800">Octobre 2026</span>
+<button aria-label="Mois suivant" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #E9E4FF; color: #4A2FC4; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>
+</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<span style="text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #5D5878">L</span>
+<span style="text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #5D5878">M</span>
+<span style="text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #5D5878">M</span>
+<span style="text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #5D5878">J</span>
+<span style="text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #5D5878">V</span>
+<span style="text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #5D5878">S</span>
+<span style="text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; color: #5D5878">D</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{cells}}" as="cell" hint-placeholder-count="35">
+<button aria-label="{{cell.label}}" style="{{cell.cellStyle}}">
+<span style="{{cell.numStyle}}">{{cell.num}}</span>
+<span style="{{cell.dotStyle}}"></span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: #5D5878">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #FF6B4A"></span>
+Jour avec des tâches
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 800">Vendredi 9 octobre</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; padding: 0 14px; height: 48px; border-radius: 16px; background: #D3E8FF">
+<span style="font-size: 15px; font-weight: 700">Réunion d'équipe</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A4568">12:00 – 14:00</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; padding: 0 14px; height: 48px; border-radius: 16px; background: #FFD9E6">
+<span style="font-size: 15px; font-weight: 700">Préparer le dîner</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A4568">18:30 – 19:30</span>
+</div>
+</div>
+
+<div style="display: flex; gap: 10px">
+<button style="flex: 1; height: 52px; border: 1.5px solid #8F89AD; border-radius: 16px; background: #FFFFFF; color: #1B1535; font-size: 15px; font-weight: 700; cursor: pointer">Aujourd'hui</button>
+<button style="flex: 2; height: 52px; border: none; border-radius: 16px; background: #5B3FE8; color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer">Voir ce jour</button>
+</div>
+
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const today = 3;
+const selected = 9;
+const dots = [1, 3, 5, 9, 12, 15, 20, 27];
+const list = [];
+[28, 29, 30].forEach((d) => list.push({ d, month: 'septembre', kind: 'other' }));
+for (let d = 1; d <= 31; d++) list.push({ d, month: 'octobre', kind: d === selected ? 'sel' : d === today ? 'today' : 'cur' });
+list.push({ d: 1, month: 'novembre', kind: 'other' });
+const cells = list.map((c) => {
+const hasDot = c.kind !== 'other' && dots.indexOf(c.d) >= 0;
+let bg = 'transparent';
+let color = '#1B1535';
+let shadow = 'none';
+if (c.kind === 'sel') { bg = '#5B3FE8'; color = '#FFFFFF'; }
+if (c.kind === 'today') { color = '#4A2FC4'; shadow = 'inset 0 0 0 2px #5B3FE8'; }
+if (c.kind === 'other') { color = '#6F6A8C'; }
+const strong = c.kind === 'sel' || c.kind === 'today';
+let label = c.d + ' ' + c.month;
+if (c.kind === 'today') label += ', aujourd\'hui';
+if (c.kind === 'sel') label += ', sélectionné';
+return {
+num: c.d,
+label,
+cellStyle: 'height:48px;width:100%;border:none;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;cursor:pointer;background:' + bg + ';color:' + color + ';box-shadow:' + shadow,
+numStyle: 'font-size:15px;line-height:20px;font-weight:' + (strong ? 800 : 600),
+dotStyle: 'width:5px;height:5px;border-radius:50%;background:' + (hasDot ? (c.kind === 'sel' ? '#FFD24A' : '#FF6B4A') : 'transparent')
+};
+});
+return { cells };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aujourd'hui</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button,input,textarea{font-family:inherit}
+button:disabled{opacity:.35;cursor:default}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F6F4FF; color: #1B1535; font-family: 'Figtree', system-ui, sans-serif; box-sizing: border-box">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 0 20px; box-sizing: border-box">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; color: #5D5878">Samedi 3 octobre 2026</span>
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Aujourd'hui</h1>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button aria-label="Ouvrir le calendrier" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #5B3FE8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+</button>
+<button aria-label="Profil" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFD24A; color: #1B1535; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">L</button>
+</div>
+</div>
+
+<div style="display: flex; justify-content: space-between">
+<button aria-label="Lundi 28 septembre" style="flex: 1; min-width: 44px; height: 72px; border: none; border-radius: 20px; background: transparent; color: #1B1535; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span style="font-size: 11px; line-height: 14px; font-weight: 700; color: #5D5878; letter-spacing: 0.04em">LUN</span>
+<span style="font-size: 18px; line-height: 22px; font-weight: 700">28</span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: #FF6B4A"></span>
+</button>
+<button aria-label="Mardi 29 septembre" style="flex: 1; min-width: 44px; height: 72px; border: none; border-radius: 20px; background: transparent; color: #1B1535; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span style="font-size: 11px; line-height: 14px; font-weight: 700; color: #5D5878; letter-spacing: 0.04em">MAR</span>
+<span style="font-size: 18px; line-height: 22px; font-weight: 700">29</span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</button>
+<button aria-label="Mercredi 30 septembre" style="flex: 1; min-width: 44px; height: 72px; border: none; border-radius: 20px; background: transparent; color: #1B1535; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span style="font-size: 11px; line-height: 14px; font-weight: 700; color: #5D5878; letter-spacing: 0.04em">MER</span>
+<span style="font-size: 18px; line-height: 22px; font-weight: 700">30</span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: #FF6B4A"></span>
+</button>
+<button aria-label="Jeudi 1er octobre" style="flex: 1; min-width: 44px; height: 72px; border: none; border-radius: 20px; background: transparent; color: #1B1535; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span style="font-size: 11px; line-height: 14px; font-weight: 700; color: #5D5878; letter-spacing: 0.04em">JEU</span>
+<span style="font-size: 18px; line-height: 22px; font-weight: 700">1</span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</button>
+<button aria-label="Vendredi 2 octobre" style="flex: 1; min-width: 44px; height: 72px; border: none; border-radius: 20px; background: transparent; color: #1B1535; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span style="font-size: 11px; line-height: 14px; font-weight: 700; color: #5D5878; letter-spacing: 0.04em">VEN</span>
+<span style="font-size: 18px; line-height: 22px; font-weight: 700">2</span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: transparent"></span>
+</button>
+<button aria-label="Samedi 3 octobre, aujourd'hui" style="flex: 1; min-width: 44px; height: 72px; border: none; border-radius: 20px; background: #5B3FE8; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span style="font-size: 11px; line-height: 14px; font-weight: 700; color: #E4DEFF; letter-spacing: 0.04em">SAM</span>
+<span style="font-size: 18px; line-height: 22px; font-weight: 800">3</span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: #FFD24A"></span>
+</button>
+<button aria-label="Dimanche 4 octobre" style="flex: 1; min-width: 44px; height: 72px; border: none; border-radius: 20px; background: transparent; color: #1B1535; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span style="font-size: 11px; line-height: 14px; font-weight: 700; color: #5D5878; letter-spacing: 0.04em">DIM</span>
+<span style="font-size: 18px; line-height: 22px; font-weight: 700">4</span>
+<span style="width: 5px; height: 5px; border-radius: 50%; background: #FF6B4A"></span>
+</button>
+</div>
+
+<div style="position: relative; overflow: hidden; height: 88px; box-sizing: border-box; padding: 16px 20px; border-radius: 24px; background: #5B3FE8; display: flex; align-items: center; justify-content: space-between">
+<div style="position: absolute; right: -26px; top: -34px; width: 120px; height: 120px; border-radius: 50%; background: #7058F0"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; line-height: 26px; font-weight: 800; color: #FFFFFF">{{summary}}</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #E4DEFF">{{subSummary}}</span>
+</div>
+<svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="{{ringLabel}}" style="position: relative; flex: none">
+<circle cx="28" cy="28" r="24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="6"/>
+<circle cx="28" cy="28" r="24" fill="none" stroke="#FFD24A" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{ringDash}}" stroke-dashoffset="{{ringOffset}}" transform="rotate(-90 28 28)"/>
+<text x="28" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" font-family="Figtree, system-ui, sans-serif">{{pctLabel}}</text>
+</svg>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: 2px">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 800">Mes tâches</h2>
+<div style="display: flex; align-items: center; gap: 8px">
+<button aria-label="Rechercher" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E4DFF5; background: #FFFFFF; color: #1B1535; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+</button>
+<button aria-label="Filtrer" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E4DFF5; background: #FFFFFF; color: #1B1535; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+</button>
+<sc-if value="{{notReorder}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{toggleReorder}}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #E4DFF5; background: #FFFFFF; color: #1B1535; font-size: 14px; font-weight: 700; cursor: pointer">Réorganiser</button>
+</sc-if>
+<sc-if value="{{reorder}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{toggleReorder}}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: none; background: #1B1535; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">Terminé</button>
+</sc-if>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: -8px">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="5">
+<div style="{{item.cardStyle}}">
+<button onClick="{{item.toggle}}" aria-label="{{item.checkLabel}}" style="width: 44px; height: 44px; flex: none; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{item.done}}" hint-placeholder-val="{{ false }}">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: #5B3FE8; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</span>
+</sc-if>
+<sc-if value="{{item.notDone}}" hint-placeholder-val="{{ true }}">
+<span style="{{item.ringStyle}}"></span>
+</sc-if>
+</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div>
+<sc-if value="{{item.notDone}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 16px; line-height: 20px; font-weight: 700; color: #1B1535">{{item.title}}</span>
+</sc-if>
+<sc-if value="{{item.done}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 16px; line-height: 20px; font-weight: 700; color: #6B6785; text-decoration: line-through">{{item.title}}</span>
+</sc-if>
+</div>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px">
+<span style="{{item.pillStyle}}">{{item.cat}}</span>
+<sc-if value="{{item.hasTime}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #4A4568">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+{{item.time}}
+</span>
+</sc-if>
+<sc-if value="{{item.repeat}}" hint-placeholder-val="{{ false }}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Se répète chaque semaine"><path d="M17 3l3 3-3 3M20 6H9a5 5 0 00-5 5M7 21l-3-3 3-3M4 18h11a5 5 0 005-5"/></svg>
+</sc-if>
+<sc-if value="{{item.reminder}}" hint-placeholder-val="{{ false }}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Rappel activé"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{notReorder}}" hint-placeholder-val="{{ true }}">
+<svg width="24" height="22" viewBox="0 0 24 22" role="img" aria-label="{{item.prioLabel}}" style="flex: none">
+<rect x="2" y="12" width="5" height="8" rx="1.5" fill="{{item.b1}}"/>
+<rect x="9.5" y="7" width="5" height="13" rx="1.5" fill="{{item.b2}}"/>
+<rect x="17" y="2" width="5" height="18" rx="1.5" fill="{{item.b3}}"/>
+</svg>
+</sc-if>
+<sc-if value="{{reorder}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 4px; flex: none">
+<button onClick="{{item.up}}" disabled="{{item.upDisabled}}" aria-label="{{item.upLabel}}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; color: #1B1535; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5l6-6 6 6"/></svg>
+</button>
+<button onClick="{{item.down}}" disabled="{{item.downDisabled}}" aria-label="{{item.downLabel}}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; color: #1B1535; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+</div>
+
+<button aria-label="Ajouter une tâche" style="position: absolute; right: 20px; bottom: 100px; width: 60px; height: 60px; border-radius: 30px; border: none; background: #FF6B4A; color: #1B1535; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 10px 22px rgba(255, 107, 74, 0.42)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; box-sizing: border-box; padding: 8px 16px 24px 16px; background: #FFFFFF; border-top: 1px solid #E4DFF5; display: flex; justify-content: space-around; align-items: flex-start">
+<button style="min-width: 72px; height: 52px; border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #4A2FC4; cursor: pointer">
+<span style="width: 56px; height: 30px; border-radius: 15px; background: #E9E4FF; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"/><circle cx="5" cy="6" r="0.6"/><circle cx="5" cy="12" r="0.6"/><circle cx="5" cy="18" r="0.6"/></svg>
+</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 800">Aujourd'hui</span>
+</button>
+<button style="min-width: 72px; height: 52px; border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #5D5878; cursor: pointer">
+<span style="width: 56px; height: 30px; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Terminées</span>
+</button>
+<button style="min-width: 72px; height: 52px; border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #5D5878; cursor: pointer">
+<span style="width: 56px; height: 30px; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>
+</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600">Profil</span>
+</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const order = this.state.order || ['math', 'run', 'team', 'med', 'dinner'];
+const done = this.state.done || { run: true };
+const reorder = !!this.state.reorder;
+const cats = {
+edu: { label: 'Éducation', bg: '#E7E0FF', fg: '#4A2FC4' },
+health: { label: 'Santé', bg: '#CFF5E1', fg: '#0E6B45' },
+work: { label: 'Travail', bg: '#D3E8FF', fg: '#0F4C9A' },
+me: { label: 'Perso', bg: '#FFE0C7', fg: '#8F3F00' },
+family: { label: 'Famille', bg: '#FFD9E6', fg: '#9C1F4F' }
+};
+const prios = {
+high: { n: 3, label: 'Priorité haute' },
+mid: { n: 2, label: 'Priorité moyenne' },
+low: { n: 1, label: 'Priorité basse' }
+};
+const defs = {
+math: { title: 'Réviser les maths', cat: 'edu', prio: 'high', time: '09:35 – 10:15', reminder: true, repeat: false },
+run: { title: 'Courir 2 km', cat: 'health', prio: 'mid', time: '', reminder: false, repeat: false },
+team: { title: "Réunion d'équipe", cat: 'work', prio: 'high', time: '12:00 – 14:00', reminder: true, repeat: false },
+med: { title: 'Méditer', cat: 'me', prio: 'low', time: '', reminder: false, repeat: true },
+dinner: { title: 'Préparer le dîner', cat: 'family', prio: 'mid', time: '18:30 – 19:30', reminder: false, repeat: false }
+};
+const move = (idx, dir) => {
+const o = [...(this.state.order || order)];
+const j = idx + dir;
+if (j < 0 || j >= o.length) return;
+const tmp = o[idx];
+o[idx] = o[j];
+o[j] = tmp;
+this.setState({ order: o });
+};
+const items = order.map((id, i) => {
+const t = defs[id];
+const isDone = !!done[id];
+const c = cats[t.cat];
+const p = prios[t.prio];
+const on = isDone ? '#8F8AA8' : '#1B1535';
+const off = 'rgba(27, 21, 53, 0.18)';
+return {
+title: t.title,
+cat: c.label,
+time: t.time,
+hasTime: t.time !== '',
+reminder: t.reminder,
+repeat: t.repeat,
+done: isDone,
+notDone: !isDone,
+prioLabel: p.label,
+checkLabel: isDone ? 'Marquer « ' + t.title + ' » comme à faire' : 'Marquer « ' + t.title + ' » comme terminée',
+cardStyle: 'display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:10px 14px 10px 8px;border-radius:20px;background:' + (isDone ? '#ECEAF4' : c.bg),
+pillStyle: 'display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;background:#FFFFFF;color:' + (isDone ? '#6B6785' : c.fg),
+ringStyle: 'width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:2px solid ' + c.fg,
+b1: p.n >= 1 ? on : off,
+b2: p.n >= 2 ? on : off,
+b3: p.n >= 3 ? on : off,
+upLabel: 'Monter « ' + t.title + ' »',
+downLabel: 'Descendre « ' + t.title + ' »',
+upDisabled: i === 0,
+downDisabled: i === order.length - 1,
+up: () => move(i, -1),
+down: () => move(i, 1),
+toggle: () => {
+const cur = this.state.done || { run: true };
+this.setState({ done: { ...cur, [id]: !cur[id] } });
+}
+};
+});
+const total = order.length;
+const doneCount = order.filter((id) => done[id]).length;
+const remaining = total - doneCount;
+const ratio = doneCount / total;
+const C = 2 * Math.PI * 24;
+return {
+items,
+reorder,
+notReorder: !reorder,
+toggleReorder: () => this.setState({ reorder: !this.state.reorder }),
+summary: doneCount + ' sur ' + total + (doneCount > 1 ? ' terminées' : ' terminée'),
+subSummary: remaining === 0 ? 'Journée terminée, bravo !' : 'Plus que ' + remaining + (remaining > 1 ? ' tâches' : ' tâche') + ' à faire',
+ringDash: C.toFixed(1),
+ringOffset: (C * (1 - ratio)).toFixed(1),
+pctLabel: Math.round(ratio * 100) + '%',
+ringLabel: 'Progression de la journée : ' + Math.round(ratio * 100) + ' %'
+};
+}
+}
+</script>
+</body>
+</html>

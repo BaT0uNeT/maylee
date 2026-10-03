@@ -1,0 +1,114 @@
+# Todolist — Ionic + Angular (PWA)
+
+## Résumé en 30 secondes
+
+Application mobile de **todolist individuelle**, développée en **Ionic + Angular**, livrée d'abord comme **PWA** (installable depuis un lien, sans store), avec des données **stockées localement** dans un premier temps. Un back-end **Spring Boot** viendra dans une seconde phase (synchronisation, authentification, rappels par notification push).
+
+Particularités du produit :
+
+- liste de tâches **par jour**, avec un bandeau de la semaine et un **mini calendrier** pour choisir un jour précis ;
+- **date et horaire facultatifs** ;
+- **réorganisation** manuelle de l'ordre des tâches d'une journée ;
+- **réutiliser** une tâche existante (la recréer rapidement sur un autre jour) ;
+- **tâches hebdomadaires** (répétition par jours de la semaine), modifiables **occurrence par occurrence uniquement** ;
+- catégories colorées, trois niveaux de priorité, rappel (activable mais inactif en phase 1) ;
+- design **vif et dynamique** (violet / corail / jaune), pas de mode sombre pour l'instant.
+
+L'application est conçue pour **évoluer** : d'autres modules (courses, chat) pourront s'y ajouter plus tard, dans un **monolithe modulaire** (un front, un back). Mais **seule la todolist est dans le périmètre actuel**.
+
+La maquette (5 écrans) est exportée dans [design/](design/) ; la maquette d'origine est un canvas « Maquette Todolist » dans Claude (lien privé : https://claude.ai/artifact/64RnHpmQWpZaxr1Dxkqprb).
+
+---
+
+## Qui et pourquoi
+
+### Le développeur
+
+- **Liam**, développeur full-stack. Il connaît bien **Angular** (TypeScript, formulaires réactifs, signals, Angular Material, composants standalone) et **Java / Spring Boot**.
+- Il connaît **peu Ionic** : c'est une des raisons d'être du projet.
+
+### Objectifs
+
+1. Construire une appli utile, que Liam utilisera et partagera avec quelques personnes (usage individuel, **pas grand public**).
+2. **Apprendre Ionic** (et les bonnes pratiques PWA) au fil du projet. Le projet doit être **formatif**.
+3. Poser des fondations propres pour une évolution future (autres modules, back-end).
+
+---
+
+## Périmètre : ce qui est dedans, ce qui est dehors
+
+### Dans le périmètre (phase 1)
+
+- Écran **Aujourd'hui** : bandeau de semaine, carte de progression, liste des tâches du jour, cocher / décocher, mode réorganisation, bouton d'ajout.
+- **Calendrier** (feuille du bas) pour choisir un jour précis.
+- **Création** d'une tâche (feuille du bas) : titre, description, date, horaire facultatif, catégorie, priorité, répétition hebdomadaire, rappel.
+- **Réutiliser une tâche** (feuille du bas) : choisir une tâche passée et le jour cible.
+- **Modification d'une occurrence** (page) : y compris pour une tâche répétée, avec **portée « cette occurrence seulement »**.
+- **Duplication** d'une tâche depuis l'écran de modification.
+- **Suppression** (d'une tâche ou d'une occurrence).
+- Stockage **local** (IndexedDB), fonctionnement hors-ligne, **PWA installable**.
+
+### Hors périmètre (explicitement écarté, ne pas implémenter)
+
+| Élément | Statut |
+|---|---|
+| **Écran de sélection de modules** (Courses, Chat…) | Écarté pour l'instant. **À ne pas oublier pour la suite** : prévoir que la coquille de l'appli puisse l'accueillir (en-tête, routes par module). |
+| **Onglet « Terminées »** | Écarté. Les tâches cochées restent dans la liste du jour, grisées et barrées. |
+| **Mode sombre** | Pas pour l'instant. Utiliser des variables CSS pour que ce soit faisable plus tard. |
+| **Modification de toute la série** d'une tâche répétée | Écarté : on modifie **une occurrence à la fois**. |
+| **Répétitions quotidienne / mensuelle** | Écarté : **hebdomadaire uniquement** (le modèle peut rester extensible). |
+| **Back-end, authentification, synchronisation** | Phase 2 (voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
+| **Rappels / notifications effectifs** | Phase 2 (nécessitent un serveur, voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
+| **Autres modules (courses, chat)** | Plus tard. Un projet voisin (MayMeal, Angular + NestJS) existe séparément : **ne pas le mélanger à ce dépôt**. |
+
+---
+
+## Stack technique
+
+### Choix retenus
+
+| Domaine | Choix | Remarque |
+|---|---|---|
+| Framework UI | **Ionic** (dernière version stable au démarrage) | Vérifier avec `ionic info`. |
+| Framework applicatif | **Angular**, **composants standalone**, **signals** | Pas de NgModules. |
+| Langage | **TypeScript strict** | `strict: true`. |
+| Styles | **SCSS** + variables CSS Ionic | Thème dans `src/theme/variables.scss`. |
+| Police | **Figtree** (400, 500, 600, 700, 800) | Hébergée localement (hors-ligne), voir [design/README.md](design/README.md). |
+| PWA | `@angular/pwa` (service worker, manifeste) | Déjà ajouté via `ng add @angular/pwa`. |
+| Natif | **Capacitor** (installé par défaut par le CLI) | **Non utilisé** pour l'instant. Pourrait servir plus tard pour de vraies notifications locales. |
+| Stockage local | **IndexedDB** | Proposition : bibliothèque **Dexie** (à confirmer avec Liam avant installation). |
+| Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
+
+### Environnement
+
+- Plateforme de dev de Liam : Windows (Node LTS installé). Application dans `front/`, créée avec `ionic start todolist blank --type=angular`, puis `npx ng add @angular/pwa`. L'appli démarre (`ionic serve`).
+- Fuseau horaire des utilisateurs : **Europe/Paris**. **Langue de l'interface : français uniquement.** Semaine commençant le **lundi**.
+
+---
+
+## Commandes utiles
+
+```bash
+cd front
+
+# Lancer en développement
+ionic serve                    # ou : npx ng serve
+
+# Versions installées
+ionic info
+npx ng version
+
+# Build de production (nécessaire pour tester le service worker)
+npx ng build
+```
+
+---
+
+## Documentation
+
+| Fichier | Contenu |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Décisions, architecture, modèle de données, règles métier, conventions, PWA, phase 2 |
+| [TODO.md](TODO.md) | Jalons et questions ouvertes |
+| [design/](design/) | Maquette : tokens, écrans, spécifications ([SPECS.md](design/SPECS.md)) |
+| [CLAUDE.md](CLAUDE.md) | Règles de travail pour Claude Code |

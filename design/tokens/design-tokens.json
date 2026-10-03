@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "name": "Todolist — maquette v2",
+    "date": "2026-10-03",
+    "viewport": { "width": 390, "height": 844 },
+    "darkMode": false,
+    "font": { "family": "Figtree", "weights": [400, 500, 600, 700, 800] }
+  },
+  "color": {
+    "background": "#F6F4FF",
+    "surface": "#FFFFFF",
+    "text": "#1B1535",
+    "textSecondary": "#5D5878",
+    "textOnTint": "#4A4568",
+    "borderSoft": "#E4DFF5",
+    "borderField": "#8F89AD",
+    "primary": "#5B3FE8",
+    "primaryDark": "#4A2FC4",
+    "primaryTint": "#E9E4FF",
+    "primaryDecor": "#7058F0",
+    "coral": "#FF6B4A",
+    "yellow": "#FFD24A",
+    "danger": "#B42318",
+    "switchOff": "#B8B2D3",
+    "sheetHandle": "#D3CDEA",
+    "overlay": "rgba(27,21,53,0.55)",
+    "done": { "background": "#ECEAF4", "text": "#6B6785", "bars": "#8F8AA8" },
+    "priorityBar": { "on": "#1B1535", "off": "rgba(27,21,53,0.18)" }
+  },
+  "category": {
+    "education": { "label": "Éducation", "background": "#E7E0FF", "accent": "#4A2FC4" },
+    "health": { "label": "Santé", "background": "#CFF5E1", "accent": "#0E6B45" },
+    "work": { "label": "Travail", "background": "#D3E8FF", "accent": "#0F4C9A" },
+    "personal": { "label": "Perso", "background": "#FFE0C7", "accent": "#8F3F00" },
+    "family": { "label": "Famille", "background": "#FFD9E6", "accent": "#9C1F4F" }
+  },
+  "priority": {
+    "high": { "label": "Haute", "bars": 3, "a11yLabel": "Priorité haute" },
+    "medium": { "label": "Moyenne", "bars": 2, "a11yLabel": "Priorité moyenne" },
+    "low": { "label": "Basse", "bars": 1, "a11yLabel": "Priorité basse" }
+  },
+  "radius": { "card": 20, "hero": 24, "control": 14, "button": 16, "pill": 999, "sheet": 28, "day": 20 },
+  "spacing": { "screen": 20, "xs": 8, "s": 10, "m": 12, "l": 16 },
+  "size": { "touchTarget": 44, "fab": 60, "tabbar": 84, "hero": 88, "checkbox": 26, "progressRing": 56 },
+  "shadow": { "fab": "0 10px 22px rgba(255,107,74,0.42)" },
+  "typography": {
+    "screenTitle": { "size": 30, "lineHeight": 36, "weight": 800, "letterSpacing": "-0.02em" },
+    "sheetTitle": { "size": 20, "lineHeight": 26, "weight": 800 },
+    "sectionTitle": { "size": 18, "lineHeight": 24, "weight": 800 },
+    "heroText": { "size": 20, "lineHeight": 26, "weight": 800 },
+    "taskTitle": { "size": 16, "lineHeight": 20, "weight": 700 },
+    "body": { "size": 15, "weight": 500 },
+    "fieldLabel": { "size": 13, "lineHeight": 16, "weight": 700 },
+    "meta": { "size": 12, "lineHeight": 16, "weight": 600 },
+    "weekday": { "size": 11, "lineHeight": 14, "weight": 700, "uppercase": true, "letterSpacing": "0.04em" },
+    "dayNumber": { "size": 18, "lineHeight": 22, "weight": 700, "weightSelected": 800 }
+  }
+}
