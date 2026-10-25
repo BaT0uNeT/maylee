@@ -76,7 +76,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Police | **Figtree** (400, 500, 600, 700, 800) | `@fontsource/figtree` (sous-ensemble latin), hébergée localement pour le hors-ligne. |
 | PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10. |
 | Natif | **Capacitor** (installé par défaut par le CLI) | **Non utilisé** pour l'instant. Pourrait servir plus tard pour de vraies notifications locales. |
-| Stockage local | **IndexedDB** | Proposition : bibliothèque **Dexie** (à confirmer avec Liam avant installation). |
+| Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
 
 ### Environnement

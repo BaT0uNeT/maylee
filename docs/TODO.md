@@ -10,9 +10,9 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
   `ionic start todolist blank --type=angular`, l'appli démarre.
 - [x] **M1 — Thème et coquille**
   Variables du design system ([design/tokens](../design/tokens)) dans `variables.scss` ; police Figtree (idéalement **hébergée localement** pour fonctionner hors-ligne) ; fond d'écran, couleurs Ionic principales ; routes lazy-loadées vers `features/tasks`. *Apprentissage : système de thème d'Ionic, variables CSS.*
-- [ ] **M2 — Écran « Aujourd'hui » avec données en mémoire**
+- [x] **M2 — Écran « Aujourd'hui » avec données en mémoire**
   Bandeau de semaine, carte de progression (anneau SVG), liste de cartes, cocher/décocher, FAB (sans action). Données **en dur** (les mêmes que la maquette). *Apprentissage : `ion-content`, `ion-list`, signals pour l'état.*
-- [ ] **M3 — Modèle, repository et store**
+- [x] **M3 — Modèle, repository et store**
   Types ([ARCHITECTURE.md](ARCHITECTURE.md), modèle de données), interface `TaskRepository`, **implémentation IndexedDB** (confirmer Dexie avec Liam), `TaskStore` à signaux ; remplacer les données en dur. *Apprentissage : IndexedDB, injection d'une interface via un jeton.*
 - [ ] **M4 — Création et édition (tâches ponctuelles)**
   Feuille « Nouvelle tâche » (sans répétition) ; page « Modifier la tâche » ; suppression avec confirmation. *Apprentissage : `ion-modal` à breakpoints, formulaires réactifs dans Ionic, `ion-datetime` pour l'horaire.*
@@ -45,7 +45,7 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 | ~~Q7~~ | ~~Langue des commentaires et des commits~~ → **français** pour les deux | Tranché |
 | Q8 | **Export / import JSON** des données comme filet de sécurité ? | M10 |
 | Q9 | Un **déplacement d'occurrence** vers un autre jour est-il autorisé ? | M7 |
-| Q10 | **Dexie** et **date-fns** : acceptés comme dépendances ? | M3 |
+| Q10 | ~~Dexie~~ → **accepté** (M3). **date-fns** : à décider quand le besoin se présente | M3 |
 | Q11 | **Hébergement** de la PWA | M10 |
 
 ## Décisions prises en cours de route
