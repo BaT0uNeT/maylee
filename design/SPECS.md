@@ -1,6 +1,6 @@
 # Spécifications de design — Todolist
 
-Valeurs exactes : [tokens/](tokens/) et [screens/](screens/) font foi (voir [README.md](README.md)). Questions Qn : voir [TODO.md](../TODO.md).
+Valeurs exactes : [tokens/](tokens/) et [screens/](screens/) font foi (voir [README.md](README.md)). Questions Qn : voir [TODO.md](../docs/TODO.md).
 
 ## Design system (extrait de la maquette)
 
@@ -163,7 +163,7 @@ Champs, dans l'ordre :
 4. **Catégorie** — 5 pastilles sur une ligne (Éducation, Santé, Travail, Perso, Famille). Une sélection obligatoire (valeur par défaut à définir, Q5).
 5. **Priorité** — 3 boutons : Haute / Moyenne / Basse (valeur par défaut : Moyenne).
 6. **Répéter** — 2 boutons : **Jamais** / **Chaque semaine**. Si « Chaque semaine » est choisi, une rangée de **7 pastilles rondes** (L M M J V S D, 44 px) apparaît ; **au moins un jour** doit être sélectionné ; par défaut, le jour de la semaine de la date choisie est présélectionné.
-7. **Me le rappeler** — interrupteur (`role="switch"`). Stocké mais **sans effet en phase 1** (voir PWA dans [ARCHITECTURE.md](../ARCHITECTURE.md)). *(À décider : le griser ou l'afficher avec une mention, Q6.)*
+7. **Me le rappeler** — interrupteur (`role="switch"`). Stocké mais **sans effet en phase 1** (voir PWA dans [ARCHITECTURE.md](../docs/ARCHITECTURE.md)). *(À décider : le griser ou l'afficher avec une mention, Q6.)*
 8. Bouton principal **« Créer la tâche »** (violet, 52 px).
 
 Validation : le titre est obligatoire ; la description ≤ 200 caractères ; si un horaire de fin existe, il est postérieur à l'horaire de début ; au moins un jour si répétition.
@@ -184,7 +184,7 @@ Validation : le titre est obligatoire ; la description ≤ 200 caractères ; si 
 - Si la tâche est **répétée** : **bandeau d'information** violet clair en haut : « **Tâche répétée : lun., mer. et sam.** » et « **Seule cette occurrence est modifiée.** ». **Aucun contrôle de répétition** dans cet écran.
 - Champs : Titre, Description (compteur), Date, Horaire (facultatif), Catégorie (2 lignes possibles), Priorité, Rappel.
 - Boutons : **« Enregistrer »** (violet) et **« Supprimer cette occurrence »** (texte rouge `#B42318`, sans fond). Pour une tâche non répétée, le libellé est « Supprimer la tâche ». **Demander confirmation** avant suppression.
-- Modifier l'**horaire, la date, le titre…** d'une occurrence crée/met à jour un `OccurrenceOverride` (voir [ARCHITECTURE.md](../ARCHITECTURE.md)). Déplacer l'occurrence à une autre date est **à valider** (jalon M7).
+- Modifier l'**horaire, la date, le titre…** d'une occurrence crée/met à jour un `OccurrenceOverride` (voir [ARCHITECTURE.md](../docs/ARCHITECTURE.md)). Déplacer l'occurrence à une autre date est **à valider** (jalon M7).
 
 ---
 

@@ -1,0 +1,26 @@
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { calendarOutline } from 'ionicons/icons';
+
+import { addDays, parseIsoDate, toIsoDate } from '../../../../core/utils/date.utils';
+
+@Component({
+  selector: 'app-day-header',
+  templateUrl: 'day-header.component.html',
+  imports: [DatePipe, IonIcon],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DayHeaderComponent {
+  readonly day = input.required<string>();
+
+  protected readonly today = toIsoDate(new Date());
+  protected readonly yesterday = addDays(this.today, -1);
+  protected readonly tomorrow = addDays(this.today, 1);
+  protected readonly date = computed(() => parseIsoDate(this.day()));
+
+  constructor() {
+    addIcons({ calendarOutline });
+  }
+}

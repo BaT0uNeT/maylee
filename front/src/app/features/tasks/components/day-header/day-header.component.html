@@ -1,0 +1,29 @@
+<header class="flex items-center justify-between gap-3">
+  <div class="flex flex-col gap-0.5">
+    <span class="text-label font-semibold text-muted first-letter:uppercase">{{ date() | date: 'EEEE d MMMM y' }}</span>
+    <h1 class="m-0 text-screen font-extrabold first-letter:uppercase">
+      @switch (day()) {
+        @case (yesterday) { Hier }
+        @case (today) { Aujourd'hui }
+        @case (tomorrow) { Demain }
+        @default { {{ date() | date: 'EEEE d MMMM' }} }
+      }
+    </h1>
+  </div>
+  <div class="flex items-center gap-2">
+    <button
+      type="button"
+      aria-label="Ouvrir le calendrier"
+      class="flex size-touch items-center justify-center rounded-full bg-primary text-on-primary"
+    >
+      <ion-icon name="calendar-outline" aria-hidden="true" class="text-xl"></ion-icon>
+    </button>
+    <button
+      type="button"
+      aria-label="Profil"
+      class="flex size-touch items-center justify-center rounded-full bg-sun text-base font-extrabold text-ink"
+    >
+      L
+    </button>
+  </div>
+</header>

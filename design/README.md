@@ -67,6 +67,6 @@ Les icônes de la maquette sont des tracés fins aux extrémités arrondies ; la
 - Jamais de **texte blanc sur le corail** (`#FF6B4A`) : utiliser le texte sombre `#1B1535`.
 - **Zones tactiles ≥ 44 px** ; **libellé accessible** sur tout bouton icône seule.
 - **Priorité** : barres **et** libellé ; **catégorie** : pastille avec texte (jamais la couleur seule).
-- La **barre d'onglets** affichée dans l'écran « Aujourd'hui » de la maquette **n'est pas finale** : l'onglet « Terminées » est supprimé (voir question ouverte Q1 dans [TODO.md](../TODO.md)).
+- La **barre d'onglets** affichée dans l'écran « Aujourd'hui » de la maquette **n'est pas finale** : l'onglet « Terminées » est supprimé (voir question ouverte Q1 dans [TODO.md](../docs/TODO.md)).
 - **Pas de mode sombre** pour l'instant ; utiliser les variables CSS pour que ce soit faisable plus tard.
 - **L'écran de sélection de modules** (Courses, Chat…) est volontairement absent de la maquette ; il est à prévoir plus tard dans l'en-tête de la coquille.

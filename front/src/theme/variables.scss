@@ -1,0 +1,153 @@
+// Thème Todolist (source : design/tokens/variables.scss). Pas de mode sombre pour l'instant.
+
+:root {
+  /* ---------- Couleurs Ionic ---------- */
+
+  /* primary : violet */
+  --ion-color-primary: #5b3fe8;
+  --ion-color-primary-rgb: 91, 63, 232;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #5037cc;
+  --ion-color-primary-tint: #6b52ea;
+
+  /* secondary : corail (texte sombre dessus, jamais blanc) */
+  --ion-color-secondary: #ff6b4a;
+  --ion-color-secondary-rgb: 255, 107, 74;
+  --ion-color-secondary-contrast: #1b1535;
+  --ion-color-secondary-contrast-rgb: 27, 21, 53;
+  --ion-color-secondary-shade: #e05e41;
+  --ion-color-secondary-tint: #ff7a5c;
+
+  /* tertiary : jaune (texte sombre dessus) */
+  --ion-color-tertiary: #ffd24a;
+  --ion-color-tertiary-rgb: 255, 210, 74;
+  --ion-color-tertiary-contrast: #1b1535;
+  --ion-color-tertiary-contrast-rgb: 27, 21, 53;
+  --ion-color-tertiary-shade: #e0b941;
+  --ion-color-tertiary-tint: #ffd65c;
+
+  /* success : vert (catégorie Santé) */
+  --ion-color-success: #0e6b45;
+  --ion-color-success-rgb: 14, 107, 69;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0c5e3d;
+  --ion-color-success-tint: #267a58;
+
+  /* warning : jaune */
+  --ion-color-warning: #ffd24a;
+  --ion-color-warning-rgb: 255, 210, 74;
+  --ion-color-warning-contrast: #1b1535;
+  --ion-color-warning-contrast-rgb: 27, 21, 53;
+  --ion-color-warning-shade: #e0b941;
+  --ion-color-warning-tint: #ffd65c;
+
+  /* danger : rouge (suppression) */
+  --ion-color-danger: #b42318;
+  --ion-color-danger-rgb: 180, 35, 24;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e1f15;
+  --ion-color-danger-tint: #bc392f;
+
+  /* medium : gris-violet (texte secondaire) */
+  --ion-color-medium: #5d5878;
+  --ion-color-medium-rgb: 93, 88, 120;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #524d6a;
+  --ion-color-medium-tint: #6d6986;
+
+  /* light : fond lavande */
+  --ion-color-light: #f6f4ff;
+  --ion-color-light-rgb: 246, 244, 255;
+  --ion-color-light-contrast: #1b1535;
+  --ion-color-light-contrast-rgb: 27, 21, 53;
+  --ion-color-light-shade: #d8d7e0;
+  --ion-color-light-tint: #f7f5ff;
+
+  /* dark : encre */
+  --ion-color-dark: #1b1535;
+  --ion-color-dark-rgb: 27, 21, 53;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #18122f;
+  --ion-color-dark-tint: #322c49;
+
+  /* ---------- Variables globales d'Ionic ---------- */
+  --ion-font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ion-background-color: #f6f4ff;
+  --ion-background-color-rgb: 246, 244, 255;
+  --ion-text-color: #1b1535;
+  --ion-text-color-rgb: 27, 21, 53;
+  --ion-border-color: #e4dff5;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: #f6f4ff;
+  --ion-tab-bar-background: #ffffff;
+  --ion-tab-bar-color: #5d5878;
+  --ion-tab-bar-color-selected: #4a2fc4;
+
+  /* ---------- Variables propres au projet (--td-*) ---------- */
+
+  /* Surfaces et textes */
+  --td-surface: #ffffff;
+  --td-text-secondary: #5d5878;
+  --td-text-on-tint: #4a4568;            /* méta-infos sur cartes teintées */
+  --td-border-soft: #e4dff5;
+  --td-border-field: #8f89ad;            /* contour des champs et boutons de choix (≥ 3:1) */
+  --td-primary-dark: #4a2fc4;            /* texte / icônes violet sur fond clair */
+  --td-primary-tint: #e9e4ff;            /* boutons secondaires, onglet actif */
+  --td-primary-decor: #7058f0;
+  --td-on-primary-soft: #e4deff;          /* texte secondaire sur fond violet */           /* cercle décoratif de la carte de progression */
+  --td-switch-off: #b8b2d3;
+  --td-sheet-handle: #d3cdea;
+  --td-overlay: rgba(27, 21, 53, 0.55);
+
+  /* Tâche terminée */
+  --td-done-bg: #eceaf4;
+  --td-done-text: #6b6785;
+  --td-done-bars: #8f8aa8;
+
+  /* Priorité (barres) */
+  --td-priority-on: #1b1535;
+  --td-priority-off: rgba(27, 21, 53, 0.18);
+
+  /* Palette des catégories (1 à 5) : fond teinté / accent (texte, contour, sélection) */
+  --td-cat-1-bg: #e7e0ff;
+  --td-cat-1-fg: #4a2fc4;
+  --td-cat-2-bg: #cff5e1;
+  --td-cat-2-fg: #0e6b45;
+  --td-cat-3-bg: #d3e8ff;
+  --td-cat-3-fg: #0f4c9a;
+  --td-cat-4-bg: #ffe0c7;
+  --td-cat-4-fg: #8f3f00;
+  --td-cat-5-bg: #ffd9e6;
+  --td-cat-5-fg: #9c1f4f;
+
+  /* Rayons */
+  --td-radius-card: 20px;
+  --td-radius-hero: 24px;
+  --td-radius-control: 14px;             /* champs, boutons de choix (14–16) */
+  --td-radius-button: 16px;              /* boutons principaux */
+  --td-radius-pill: 999px;
+  --td-radius-sheet: 28px;               /* coins hauts des feuilles */
+  --td-radius-day: 20px;                 /* jour sélectionné du bandeau */
+
+  /* Espacements */
+  --td-screen-padding: 20px;
+  --td-gap-xs: 8px;
+  --td-gap-s: 10px;
+  --td-gap-m: 12px;
+  --td-gap-l: 16px;
+
+  /* Tailles */
+  --td-touch-target: 44px;               /* zone tactile minimale */
+  --td-fab-size: 60px;
+  --td-tabbar-height: 84px;
+  --td-hero-height: 88px;
+  --td-checkbox-size: 26px;
+
+  /* Ombres */
+  --td-fab-shadow: 0 10px 22px rgba(255, 107, 74, 0.42);
+}

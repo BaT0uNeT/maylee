@@ -106,7 +106,12 @@ export type IsoDate = string;
 /** Heure locale 'HH:mm'. */
 export type Time = string;
 
-export type Category = 'education' | 'health' | 'work' | 'personal' | 'family';
+/** Catégorie : à terme créée par l'utilisateur ; sa couleur est un emplacement de la palette (1 à 5). */
+export interface Category {
+  id: string;
+  label: string;
+  color: 1 | 2 | 3 | 4 | 5;
+}
 export type Priority = 'high' | 'medium' | 'low';
 
 /** Tâche ponctuelle (non répétée). */
@@ -117,7 +122,7 @@ export interface Task {
   date: IsoDate;                 // obligatoire (par défaut : le jour affiché)
   startTime?: Time;              // facultatif
   endTime?: Time;                // facultatif (n'existe pas sans startTime)
-  category: Category;
+  categoryId: string;
   priority: Priority;
   reminder: boolean;             // stocké, mais inactif en phase 1
   done: boolean;
@@ -134,7 +139,7 @@ export interface RecurringTemplate {
   weekdays: number[];            // 1 = lundi … 7 = dimanche, au moins un
   startTime?: Time;
   endTime?: Time;
-  category: Category;
+  categoryId: string;
   priority: Priority;
   reminder: boolean;
   createdAt: string;
@@ -152,7 +157,7 @@ export interface OccurrenceOverride {
   description?: string;
   startTime?: Time | null;       // null = « retirer l'horaire » pour cette occurrence
   endTime?: Time | null;
-  category?: Category;
+  categoryId?: string;
   priority?: Priority;
   reminder?: boolean;
   movedToDate?: IsoDate;         // si l'occurrence est déplacée à un autre jour (à valider au jalon M7)
@@ -166,7 +171,7 @@ export interface DayItem {
   date: IsoDate;
   startTime?: Time;
   endTime?: Time;
-  category: Category;
+  categoryId: string;
   priority: Priority;
   reminder: boolean;
   repeats: boolean;              // true si issu d'un modèle (icône « boucle »)
@@ -207,25 +212,29 @@ Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (cl
 
 ```
 todo-list/
-├─ README.md
-├─ ARCHITECTURE.md                ← ce document
-├─ TODO.md                        ← jalons et questions ouvertes
+├─ CLAUDE.md                      ← règles de travail pour Claude Code
+├─ docs/
+│  ├─ README.md
+│  ├─ ARCHITECTURE.md             ← ce document
+│  └─ TODO.md                     ← jalons et questions ouvertes
 ├─ design/                        ← maquette (tokens, écrans, specs)
 └─ front/                         ← application Ionic + Angular
    └─ src/
       ├─ theme/
       │  └─ variables.scss           ← couleurs, rayons, typo (design/tokens) en variables CSS
-      ├─ global.scss
+      ├─ global.css                ← Ionic + Tailwind (couches CSS, @theme)
       ├─ app/
       │  ├─ app.component.ts         ← coquille : <ion-app>, <ion-router-outlet>
       │  ├─ app.routes.ts            ← routes racine, lazy-loading par module
       │  ├─ core/                    ← services transverses
+      │  │  ├─ constants/            ← constantes transverses
       │  │  └─ data/                 ← jetons d'injection, configuration du stockage
       │  ├─ shared/                  ← composants UI réutilisables (pastille, anneau, feuille…)
       │  └─ features/
       │     └─ tasks/
       │        ├─ tasks.routes.ts
       │        ├─ model/             ← types : Task, RecurringTemplate, DayItem…
+      │        ├─ constants/         ← constantes (*.constants.ts) : catégories, priorités…
       │        ├─ data/              ← TaskRepository (interface) + LocalTaskRepository
       │        ├─ state/             ← TaskStore (signals)
       │        ├─ pages/             ← today, edit-occurrence
@@ -244,7 +253,7 @@ Les noms de dossiers sous `front/src/app` sont une **proposition** ; l'important
 - **Formulaires** : formulaires **réactifs typés** (`FormBuilder`/`FormGroup` typés), comme Liam en a l'habitude.
 - **TypeScript** : `strict`, pas de `any`, types explicites sur les frontières (repository, store).
 - **Langue** : identifiants de code (classes, variables, fichiers) **en anglais** ; **textes de l'interface en français** ; commentaires **en français**, courts.
-- **Styles** : variables CSS pour toutes les couleurs ; pas de valeurs de couleur codées en dur dans les composants.
+- **Styles** : **classes Tailwind** dans les templates en priorité ; SCSS de composant possible mais avec parcimonie. Couleurs, rayons et typo via les tokens du `@theme` (`bg-primary`, `rounded-card`, `text-screen`…), jamais de valeur codée en dur.
 - **Nommage des fichiers** : conventions Angular (`task-card.component.ts`, `task.store.ts`…).
 - **Pas de logique métier dans les composants** : elle va dans le store ou dans des fonctions pures testables (ex. calcul des occurrences d'un jour).
 - **Commits** : petits et fréquents, un jalon = plusieurs commits. Messages **en français**.

@@ -1,9 +1,11 @@
 # Todolist — CLAUDE.md
 
 Sources de vérité :
-- [README.md](README.md) : présentation, périmètre, stack, commandes.
-- [ARCHITECTURE.md](ARCHITECTURE.md) : décisions, architecture, modèle de données, règles métier, conventions.
-- [TODO.md](TODO.md) : jalons et questions ouvertes.
+- [docs/README.md](docs/README.md) : présentation, périmètre, stack, commandes.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : décisions, architecture, modèle de données, règles métier, conventions.
+- [docs/TODO.md](docs/TODO.md) : jalons et questions ouvertes.
+- [docs/front/ETAPES.md](docs/front/ETAPES.md) : **état d'avancement du front**, étape par étape. **À lire en premier** pour savoir où on en est.
+- [docs/front/SPEC.md](docs/front/SPEC.md) : comment le front est construit (couches, flux, dossiers, roadmap).
 - [design/](design/) : **la maquette à suivre**.
 
 Ce fichier fixe les règles de travail ; en cas de conflit, **ce fichier prime**.
@@ -22,8 +24,22 @@ Droits de lecture et d'écriture sur tout le projet. Pas besoin de demander avan
 ## Tests
 Ne pas écrire de tests.
 
+## Git
+**Aucune commande Git qui modifie le dépôt** : pas de `git add`, `commit`, `push`, `reset`, `rebase`… C'est Liam qui gère Git. Lecture seule autorisée (`status`, `diff`, `log`).
+
 ## Build & exécution
-Ne pas lancer de build, de serveur ni de tests (`ng build`, `ionic serve`, `ng test`…) après une modification. Liam s'en charge.
+- Après une série de modifications, lancer un **build rapide** pour vérifier que ça compile : `npx ng build --configuration development` (dans `front/`). Corriger les erreurs avant de rendre la main.
+- Ne pas lancer de serveur (`ionic serve`, `ng serve`) ni de tests : Liam s'en charge.
+
+## Styles : Tailwind d'abord, SCSS avec parcimonie
+- **Tailwind en priorité** : classes dans les templates.
+- SCSS de composant autorisé quand Tailwind devient illisible ou ne sait pas faire (sélecteurs complexes, `::part`, animations…), **sans en abuser** : quelques règles courtes, pas de duplication de ce que Tailwind fait déjà.
+- Pas de `[style]` sauf valeur calculée (ex. anneau SVG).
+- Utiliser les tokens du `@theme` de `src/global.css` (`bg-primary`, `text-ink`, `bg-cat-3-bg`, `rounded-card`, `text-screen`, `px-screen`…), pas de valeurs arbitraires (`bg-[#…]`, `text-[17px]`) quand un token existe.
+- Token manquant : l'ajouter dans `src/theme/variables.scss` + `@theme`, plutôt qu'en dur.
+- Classes dynamiques écrites en entier (pas de `'bg-cat-' + cat`), sinon Tailwind ne les détecte pas.
+- Variables internes des composants Ionic : propriétés arbitraires Tailwind (`[--background:var(--color-primary)]`) ou SCSS du composant si c'est plus lisible.
+- `src/global.css` reste en CSS pur (Tailwind 4 ne passe pas par Sass) : n'y ajouter que du global.
 
 ## Langue
 - Identifiants (classes, variables, méthodes, fichiers) : **anglais**.
@@ -35,25 +51,31 @@ Ne pas lancer de build, de serveur ni de tests (`ng build`, `ionic serve`, `ng t
 Quand une factorisation est possible (helper, utilitaire, composant partagé…), **la proposer d'abord** et attendre l'accord avant de la faire.
 
 ## Dépendances et README
-- Demander avant d'ajouter une dépendance (Dexie, date-fns… sont encore à valider, cf. Q10 dans TODO.md).
-- Mettre à jour le README quand une technologie ou une librairie est ajoutée.
+- Demander avant d'ajouter une dépendance (Dexie, date-fns… sont encore à valider, cf. Q10 dans docs/TODO.md).
+- Mettre à jour `docs/README.md` quand une technologie ou une librairie est ajoutée.
 
 ## Façon de travailler
-- Avancer **jalon par jalon** ([TODO.md](TODO.md)), cocher le jalon, résumer et proposer le suivant.
-- Demander avant de changer la structure ou de trancher une question ouverte (TODO.md). Une fois tranchée, la reporter dans TODO.md.
+- Avancer **jalon par jalon** ([docs/TODO.md](docs/TODO.md)), et **étape par étape** à l'intérieur d'un jalon ([docs/front/ETAPES.md](docs/front/ETAPES.md)) :
+  - au début d'un jalon, écrire son découpage dans ETAPES.md et le faire valider ;
+  - **une seule étape à la fois**, puis s'arrêter : résumer, dire quoi vérifier, attendre le feu vert ;
+  - après chaque étape : mettre à jour ETAPES.md (statut, « État actuel ») pour que les autres conversations sachent où on en est ;
+  - en fin de jalon, cocher le jalon et proposer le suivant.
+- Demander avant de changer la structure ou de trancher une question ouverte (docs/TODO.md). Une fois tranchée, la reporter dans docs/TODO.md.
 - Rester simple : pas de NgRx, pas d'abstraction sans besoin réel (seule couture voulue : `TaskRepository`).
+- **Code le plus simple possible** : le minimum qui répond à l'étape, sans anticiper ni gérer de cas que personne n'a demandés. Préférer ce qu'Angular/Ionic fournit déjà (pipes `date`, `@switch` dans le template…) à du code maison ; pas de constante ni de fichier utilitaire pour une valeur utilisée une seule fois.
 - Vérifier les versions installées (`package.json`, `ionic info`) et se fier à la doc de **ces** versions.
 
 ## Maquette ([design/](design/))
 - Suivre la maquette. Si un point est ambigu ou absent, poser la question plutôt qu'improviser.
 - Valeurs exactes : `design/tokens/` et `design/screens/*.dc.html` font foi, puis [design/SPECS.md](design/SPECS.md).
 - `screens/*.dc.html` = référence de lecture (styles inline, `aria-label`), **pas du code à copier** ; ignorer `<x-dc>`, `<helmet>`, `<sc-for>`/`<sc-if>`.
-- Thème : partir de `design/tokens/variables.scss` ; catégories/priorités : `design/tokens/category.ts`.
+- `design/tokens/` = export d'origine de la maquette (valeurs de référence). Le thème vivant est `front/src/theme/variables.scss` (palette de catégories générique `--td-cat-1…5`) : c'est lui qu'on modifie.
 - Icônes : Ionicons outline (table dans [design/README.md](design/README.md)), pas d'emoji.
 
 ## Repères
 - L'application Ionic/Angular est dans [front/](front/).
 - Angular : standalone, `OnPush`, signals, `inject()`, `@if` / `@for`, formulaires réactifs typés, TypeScript strict sans `any`.
-- Couleurs uniquement via variables CSS (`src/theme/variables.scss`), jamais en dur dans les composants.
 - Logique métier hors des composants (store ou fonctions pures).
+- **Suffixes de fichiers** : `*.model.ts` (types, dans `model/`), `*.constants.ts` (dans `constants/`), `*.utils.ts` (fonctions pures, dans `utils/`), plus les suffixes Angular (`.component`, `.page`, `.store`, `.routes`…).
+- **Constantes** dans un dossier `constants/`, un fichier `<sujet>.constants.ts` par sujet : `features/<module>/constants/` pour un module, `core/constants/` si transverse. Jamais dans `model/` ni dans les composants (même une constante locale).
 - Dates : toujours des dates calendaires locales `YYYY-MM-DD`, jamais d'instant UTC pour une tâche.

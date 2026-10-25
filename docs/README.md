@@ -16,7 +16,7 @@ Particularités du produit :
 
 L'application est conçue pour **évoluer** : d'autres modules (courses, chat) pourront s'y ajouter plus tard, dans un **monolithe modulaire** (un front, un back). Mais **seule la todolist est dans le périmètre actuel**.
 
-La maquette (5 écrans) est exportée dans [design/](design/) ; la maquette d'origine est un canvas « Maquette Todolist » dans Claude (lien privé : https://claude.ai/artifact/64RnHpmQWpZaxr1Dxkqprb).
+La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d'origine est un canvas « Maquette Todolist » dans Claude (lien privé : https://claude.ai/artifact/64RnHpmQWpZaxr1Dxkqprb).
 
 ---
 
@@ -69,12 +69,12 @@ La maquette (5 écrans) est exportée dans [design/](design/) ; la maquette d'or
 
 | Domaine | Choix | Remarque |
 |---|---|---|
-| Framework UI | **Ionic** (dernière version stable au démarrage) | Vérifier avec `ionic info`. |
+| Framework UI | **Ionic 9** | Angular 22, Capacitor 8. |
 | Framework applicatif | **Angular**, **composants standalone**, **signals** | Pas de NgModules. |
 | Langage | **TypeScript strict** | `strict: true`. |
-| Styles | **SCSS** + variables CSS Ionic | Thème dans `src/theme/variables.scss`. |
-| Police | **Figtree** (400, 500, 600, 700, 800) | Hébergée localement (hors-ligne), voir [design/README.md](design/README.md). |
-| PWA | `@angular/pwa` (service worker, manifeste) | Déjà ajouté via `ng add @angular/pwa`. |
+| Styles | **Tailwind CSS 4** (sans preflight) + variables CSS Ionic | Valeurs dans `src/theme/variables.scss`, exposées à Tailwind dans `src/global.css` (`@theme`). |
+| Police | **Figtree** (400, 500, 600, 700, 800) | `@fontsource/figtree` (sous-ensemble latin), hébergée localement pour le hors-ligne. |
+| PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10. |
 | Natif | **Capacitor** (installé par défaut par le CLI) | **Non utilisé** pour l'instant. Pourrait servir plus tard pour de vraies notifications locales. |
 | Stockage local | **IndexedDB** | Proposition : bibliothèque **Dexie** (à confirmer avec Liam avant installation). |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
@@ -110,5 +110,7 @@ npx ng build
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Décisions, architecture, modèle de données, règles métier, conventions, PWA, phase 2 |
 | [TODO.md](TODO.md) | Jalons et questions ouvertes |
-| [design/](design/) | Maquette : tokens, écrans, spécifications ([SPECS.md](design/SPECS.md)) |
-| [CLAUDE.md](CLAUDE.md) | Règles de travail pour Claude Code |
+| [front/ETAPES.md](front/ETAPES.md) | État d'avancement du front, étape par étape |
+| [front/SPEC.md](front/SPEC.md) | Comment le front est construit : couches, flux, dossiers, roadmap |
+| [design/](../design/) | Maquette : tokens, écrans, spécifications ([SPECS.md](../design/SPECS.md)) |
+| [CLAUDE.md](../CLAUDE.md) | Règles de travail pour Claude Code |
