@@ -24,8 +24,8 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 - [x] **M8 — Réorganisation**
   Poignée à gauche de chaque carte avec `ion-reorder-group` (sans mode) ; persistance de l'ordre du jour. *Apprentissage : API de réorganisation d'Ionic.*
 - [ ] **M9 — Recherche et filtre** *(Mis de côté par Liam, code retiré ; boutons loupe et filtre retirés de l'écran. Découpage et choix de Q3 gardés dans ETAPES.md pour plus tard.)*
-- [ ] **M10 — PWA : finitions et déploiement**
-  `ng add @angular/pwa`, manifeste (nom, icônes, couleur de thème `#5B3FE8`), service worker, **message « nouvelle version disponible »** avec rechargement, test d'installation sur Android et iPhone, hébergement HTTPS (hébergement statique ; Liam utilise déjà Railway + nginx pour un autre projet). *Apprentissage : cycle de vie d'un service worker.*
+- [ ] **M10 — APK Android** (Q13) : plateforme Android Capacitor, intégration native (barre d'état, retour, clavier), icône, APK signé, mises à jour.
+- [ ] **M10 bis — PWA** (reportée) : `@angular/pwa`, manifeste, service worker, message « nouvelle version disponible », hébergement HTTPS.
 - [ ] **M11 — Phase 2 : back-end** ([ARCHITECTURE.md](ARCHITECTURE.md)).
 
 ---
@@ -48,7 +48,7 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 | Q10 | ~~Dexie~~ → **accepté** (M3). **date-fns** : à décider quand le besoin se présente | M3 |
 | Q11 | **Hébergement** de la PWA | M10 |
 | ~~Q12~~ | ~~Jour affiché dans l'URL~~ → **paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) | Tranché |
-| Q13 | **APK (Capacitor) au lieu de la PWA ?** Revient sur D3. Un APK ne se met pas à jour seul : réinstallation manuelle, vérification d'un `version.json` au démarrage avec lien de téléchargement, mises à jour à distance de la partie web (Capgo, Appflow) ou Play Store en test interne. Avis actuel : rester en PWA, sauf besoin natif (notifications fiables) | Plus tard |
+| ~~Q13~~ | ~~APK au lieu de la PWA ?~~ → **APK Android d'abord** (Capacitor), PWA plus tard. Découpage dans ETAPES.md (M10) | Tranché |
 | ~~Q14~~ | ~~Défilement de l'écran principal~~ → **bandeau de la semaine collant** en haut ; en-tête, progression et tâches défilent | Tranché |
 
 ## Décisions prises en cours de route

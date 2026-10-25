@@ -8,7 +8,7 @@ Toutes ces décisions ont été prises par Liam ou validées par lui le 3 octobr
 |---|---|---|
 | D1 | Techno : **Ionic + Angular** | Choix de Liam : techno en vogue, il connaît Angular, il veut apprendre Ionic. |
 | D2 | Appli **individuelle**, partagée avec quelques personnes | Pas de grand public : pas de store nécessaire. |
-| D3 | Diffusion **PWA** d'abord (pas de store) | Mises à jour instantanées au redéploiement, aucune validation de store. |
+| D3 | Diffusion **APK Android** d'abord (Capacitor, sans store), PWA ensuite *(révisé, Q13)* | Choix de Liam. Au départ : PWA d'abord, pour des mises à jour instantanées. |
 | D4 | **Pas de back-end en phase 1** | Données locales ; le back vient ensuite. La conséquence assumée : pas de rappels quand l'appli est fermée, pas de synchro. |
 | D5 | **Monolithe modulaire** (un front, un back) à terme | Ni applis séparées à fusionner, ni microservices (disproportionné pour un développeur seul avec peu d'utilisateurs). |
 | D6 | Back futur : **Spring Boot** (probable) | Stack maîtrisée par Liam. À confirmer au moment de la phase 2. |
