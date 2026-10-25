@@ -1,0 +1,44 @@
+<ion-content>
+  <div class="flex flex-col gap-4 overflow-x-clip px-screen pt-safe-5 pb-28">
+    <app-day-header [day]="store.selectedDay()" (openCalendar)="openCalendar()" />
+    <app-week-strip
+      class="sticky top-safe-0 z-10 -mx-screen -my-2 bg-bg px-screen py-2"
+      [selectedDay]="store.selectedDay()"
+      [markedDays]="store.daysWithItems()"
+      (daySelect)="goToDay($event)"
+    />
+
+    <div appDaySwipe class="flex flex-col gap-4" (daySwipe)="swipeDay($event)">
+      @if (hasItems()) {
+        <app-progress-card [progress]="store.progress()" />
+      }
+
+      <h2 class="m-0 mt-0.5 text-section font-extrabold">Mes tâches</h2>
+
+      @if (hasItems()) {
+        <ion-reorder-group role="list" class="-mt-2 block" [disabled]="false" (ionReorderEnd)="reorder($event)">
+          @for (item of store.dayItems(); track item.id) {
+            <div role="listitem" class="pb-2">
+              <app-task-card [item]="item" (toggleDone)="toggle(item.id)" (open)="openTask(item.id)" />
+            </div>
+          }
+        </ion-reorder-group>
+      } @else if (!store.dayLoading()) {
+        <div class="flex flex-col items-center gap-1 py-10 text-center">
+          <p class="m-0 text-section font-extrabold">Rien de prévu ce jour-là</p>
+          <p class="m-0 text-body text-muted">Appuie sur + pour ajouter une tâche</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <button
+    slot="fixed"
+    type="button"
+    aria-label="Ajouter une tâche"
+    class="right-screen bottom-safe-5 flex size-fab items-center justify-center rounded-full bg-coral text-ink shadow-fab"
+    (click)="openNewTask()"
+  >
+    <ion-icon name="add" aria-hidden="true" class="text-fab"></ion-icon>
+  </button>
+</ion-content>

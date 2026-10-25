@@ -2,8 +2,12 @@ import { Routes } from '@angular/router';
 
 export const TASKS_ROUTES: Routes = [
   {
-    path: 'today',
-    loadComponent: () => import('./pages/today/today.page').then((m) => m.TodayPage),
+    path: 'day',
+    loadComponent: () => import('./pages/day/day.page').then((m) => m.DayPage),
   },
-  { path: '', redirectTo: 'today', pathMatch: 'full' },
+  {
+    path: 'edit/:id',
+    loadComponent: () => import('./pages/edit-task/edit-task.page').then((m) => m.EditTaskPage),
+  },
+  { path: '', redirectTo: 'day', pathMatch: 'full' },
 ];

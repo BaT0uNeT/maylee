@@ -1,0 +1,17 @@
+ion-picker {
+  --highlight-background: var(--td-primary-tint);
+  --highlight-border-radius: var(--td-radius-control);
+  // Valeur invalide : supprime le dégradé d'Ionic (trop marqué), remplacé par le masque plus doux
+  --fade-background-rgb: transparent;
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+}
+
+ion-picker-column-option {
+  font-size: 24px;
+  font-weight: 800;
+
+  // Classe posée par Ionic pendant le défilement : couleur sans attendre l'arrêt de la roue
+  &.option-active {
+    color: var(--td-primary-dark);
+  }
+}

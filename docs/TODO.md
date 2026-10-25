@@ -14,16 +14,16 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
   Bandeau de semaine, carte de progression (anneau SVG), liste de cartes, cocher/décocher, FAB (sans action). Données **en dur** (les mêmes que la maquette). *Apprentissage : `ion-content`, `ion-list`, signals pour l'état.*
 - [x] **M3 — Modèle, repository et store**
   Types ([ARCHITECTURE.md](ARCHITECTURE.md), modèle de données), interface `TaskRepository`, **implémentation IndexedDB** (confirmer Dexie avec Liam), `TaskStore` à signaux ; remplacer les données en dur. *Apprentissage : IndexedDB, injection d'une interface via un jeton.*
-- [ ] **M4 — Création et édition (tâches ponctuelles)**
-  Feuille « Nouvelle tâche » (sans répétition) ; page « Modifier la tâche » ; suppression avec confirmation. *Apprentissage : `ion-modal` à breakpoints, formulaires réactifs dans Ionic, `ion-datetime` pour l'horaire.*
-- [ ] **M5 — Calendrier**
-  Feuille « Choisir un jour » ; jours surlignés ; liaison avec le bandeau et l'en-tête ; choix de date dans les formulaires. *Apprentissage : `ion-datetime` et `highlightedDates`.*
-- [ ] **M6 — Réutiliser une tâche** + **dupliquer** depuis l'écran de modification.
+- [x] **M4 — Création et édition (tâches ponctuelles)**
+  Feuille « Nouvelle tâche » (sans répétition) ; page « Modifier la tâche » ; suppression avec confirmation. *Apprentissage : `ion-modal` à breakpoints, formulaires réactifs dans Ionic, `ion-picker` pour l'horaire.*
+- [x] **M5 — Calendrier**
+  Feuille « Choisir un jour » ; jours surlignés ; liaison avec le bandeau et l'en-tête ; choix de date dans les formulaires. Grille maison (pas d'`ion-datetime`).
+- [ ] **M6 — Réutiliser une tâche** + **dupliquer** depuis l'écran de modification. *(Mis de côté ; découpage proposé dans ETAPES.md.)*
 - [ ] **M7 — Tâches hebdomadaires**
   Répétition à la création (7 pastilles) ; calcul des occurrences ; overrides (coché, modifié, supprimé) ; icône « boucle » ; bandeau d'information dans l'écran de modification. *Décisions à valider au passage : déplacer une occurrence, ordre par défaut.*
-- [ ] **M8 — Réorganisation**
-  Mode « Réorganiser » avec `ion-reorder-group` ; persistance de l'ordre du jour ; alternative accessible (↑ ↓). *Apprentissage : API de réorganisation d'Ionic.*
-- [ ] **M9 — Recherche et filtre** (après avoir tranché Q3).
+- [x] **M8 — Réorganisation**
+  Poignée à gauche de chaque carte avec `ion-reorder-group` (sans mode) ; persistance de l'ordre du jour. *Apprentissage : API de réorganisation d'Ionic.*
+- [ ] **M9 — Recherche et filtre** *(Mis de côté par Liam, code retiré ; boutons loupe et filtre retirés de l'écran. Découpage et choix de Q3 gardés dans ETAPES.md pour plus tard.)*
 - [ ] **M10 — PWA : finitions et déploiement**
   `ng add @angular/pwa`, manifeste (nom, icônes, couleur de thème `#5B3FE8`), service worker, **message « nouvelle version disponible »** avec rechargement, test d'installation sur Android et iPhone, hébergement HTTPS (hébergement statique ; Liam utilise déjà Railway + nginx pour un autre projet). *Apprentissage : cycle de vie d'un service worker.*
 - [ ] **M11 — Phase 2 : back-end** ([ARCHITECTURE.md](ARCHITECTURE.md)).
@@ -38,19 +38,26 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 |---|---|---|
 | Q1 | **Contenu final de la barre d'onglets** — *M1 : pas de barre tant qu'il n'y a qu'un écran.* (l'onglet « Terminées » est supprimé ; « Profil » n'est pas conçu). Peut-être pas de barre d'onglets tant qu'il n'y a qu'un module ? | Navigation (M1/M2) |
 | Q2 | Comment **arrêter une série** de tâches hebdomadaires, puisqu'on ne modifie que des occurrences ? (supprimer chaque occurrence, ou action « arrêter la répétition » ?) | M7 |
-| Q3 | Comportement de la **recherche** (par titre, sur le jour ou sur tout ?) et du **filtre** (catégorie ? priorité ?) | M9 |
+| Q3 | **Recherche et filtre** — M9 mis de côté. Choix faits avant la mise de côté : recherche par titre sur toutes les dates ; filtre par catégories + « Masquer les terminées », gardé au changement de jour, pas au rechargement ; pas de réorganisation avec un filtre actif | M9 |
 | ~~Q4~~ | ~~État vide d'une journée~~ → carte de progression masquée + « Rien de prévu ce jour-là » / « Appuie sur + pour ajouter une tâche » | Tranché |
-| Q5 | **Catégorie par défaut** à la création (aucune présélection, ou « Perso » ?) | M4 |
-| Q6 | Rappel inactif en phase 1 : **masquer, griser ou laisser** le bouton ? | M4 |
+| ~~Q5~~ | ~~Catégorie par défaut~~ → **aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie | Tranché |
+| ~~Q6~~ | ~~Rappel inactif en phase 1~~ → **interrupteur actif** (valeur enregistrée) avec la mention « Notifications bientôt disponibles » | Tranché |
 | ~~Q7~~ | ~~Langue des commentaires et des commits~~ → **français** pour les deux | Tranché |
 | Q8 | **Export / import JSON** des données comme filet de sécurité ? | M10 |
 | Q9 | Un **déplacement d'occurrence** vers un autre jour est-il autorisé ? | M7 |
 | Q10 | ~~Dexie~~ → **accepté** (M3). **date-fns** : à décider quand le besoin se présente | M3 |
 | Q11 | **Hébergement** de la PWA | M10 |
+| ~~Q12~~ | ~~Jour affiché dans l'URL~~ → **paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) | Tranché |
+| Q13 | **APK (Capacitor) au lieu de la PWA ?** Revient sur D3. Un APK ne se met pas à jour seul : réinstallation manuelle, vérification d'un `version.json` au démarrage avec lien de téléchargement, mises à jour à distance de la partie web (Capgo, Appflow) ou Play Store en test interne. Avis actuel : rester en PWA, sauf besoin natif (notifications fiables) | Plus tard |
+| ~~Q14~~ | ~~Défilement de l'écran principal~~ → **bandeau de la semaine collant** en haut ; en-tête, progression et tâches défilent | Tranché |
 
 ## Décisions prises en cours de route
 
 - **Titre de l'écran** : « Hier », « Aujourd'hui », « Demain », sinon « Vendredi 9 octobre » (M2).
 - **Priorité sur la carte** : 3 points (pleins selon la priorité) à la place des 3 barres de la maquette, avec libellé accessible « Priorité haute »… (M2).
 - **Carte de progression** : pas de cercle décoratif en fond (M2).
+- **Pastilles de catégorie du formulaire** : neutres (blanc, contour) ; la sélectionnée prend la teinte de sa catégorie avec texte et contour d'accent, au lieu du fond plein de la maquette (M4).
+- **Calendrier** : grille mensuelle maison plutôt qu'`ion-datetime` (point sous le numéro, cellules de 48 px). Ouvert depuis un formulaire : même feuille sans aperçu, boutons « Aujourd'hui » et « Choisir ce jour » (M5).
+- **Réorganisation** : pas de mode « Réorganiser » ni de ↑ ↓ ; une poignée à gauche de chaque carte, à maintenir puis faire glisser (M8).
 - **Date longue de l'en-tête** : affichée seulement quand le titre est « Hier », « Aujourd'hui » ou « Demain » (M2).
+- **Changer de jour par balayage** sur l’écran du jour (gauche : jour suivant, droite : jour précédent), ajout hors maquette demandé par Liam.

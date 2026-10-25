@@ -1,13 +1,13 @@
 import { Injectable, computed, inject, resource, signal } from '@angular/core';
 
-import { toIsoDate, weekDays } from '../../../core/utils/date.utils';
+import { todayIso, weekDays } from '../../../core/utils/date.utils';
 import { TaskRepository } from '../data/task.repository';
-import { DayItem, DayProgress } from '../model/task.model';
+import { DayItem, DayProgress, NewTask, Task } from '../model/task.model';
 
 @Injectable({ providedIn: 'root' })
 export class TaskStore {
   private readonly repository = inject(TaskRepository);
-  private readonly day = signal(toIsoDate(new Date()));
+  private readonly day = signal(todayIso());
   private readonly week = computed(() => weekDays(this.day()));
 
   private readonly items = resource({
@@ -24,6 +24,7 @@ export class TaskStore {
   readonly selectedDay = this.day.asReadonly();
   readonly daysWithItems = computed(() => new Set(this.markedDays.value()));
   readonly dayItems = this.items.value;
+  readonly dayLoading = this.items.isLoading;
   readonly progress = computed<DayProgress>(() => {
     const total = this.dayItems().length;
     const done = this.dayItems().filter((item) => item.done).length;
@@ -34,11 +35,53 @@ export class TaskStore {
     this.day.set(day);
   }
 
+  getTask(id: string): Promise<Task | undefined> {
+    return this.repository.getTask(id);
+  }
+
+  listForDay(day: string): Promise<DayItem[]> {
+    return this.repository.listForDay(day);
+  }
+
+  datesWithItems(from: string, to: string): Promise<string[]> {
+    return this.repository.datesWithItems(from, to);
+  }
+
+  async createTask(task: NewTask): Promise<void> {
+    await this.repository.createTask(task);
+    this.reload();
+  }
+
+  async updateTask(id: string, task: NewTask): Promise<void> {
+    await this.repository.updateTask(id, task);
+    this.reload();
+  }
+
+  async deleteTask(id: string): Promise<void> {
+    await this.repository.deleteTask(id);
+    this.reload();
+  }
+
+  // Mise à jour immédiate de l'écran, puis enregistrement de l'ordre du jour
+  moveItem(from: number, to: number): void {
+    this.items.update((items) => {
+      const next = [...items];
+      next.splice(to, 0, ...next.splice(from, 1));
+      return next;
+    });
+    void this.repository.reorderDay(this.dayItems().map((item) => item.id));
+  }
+
   // Mise à jour immédiate de l'écran, puis enregistrement
   toggle(id: string): void {
     const item = this.dayItems().find((dayItem) => dayItem.id === id);
     if (!item) return;
     this.items.update((items) => items.map((dayItem) => (dayItem.id === id ? { ...dayItem, done: !item.done } : dayItem)));
     void this.repository.setDone(id, !item.done);
+  }
+
+  private reload(): void {
+    this.items.reload();
+    this.markedDays.reload();
   }
 }

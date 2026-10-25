@@ -1,7 +1,7 @@
-import { addDays, toIsoDate } from '../../../core/utils/date.utils';
+import { addDays, todayIso } from '../../../core/utils/date.utils';
 import { Task } from '../model/task.model';
 
-const today = toIsoDate(new Date());
+const today = todayIso();
 const createdAt = new Date().toISOString();
 
 export const MOCK_TASKS: Task[] = [

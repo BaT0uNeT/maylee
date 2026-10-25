@@ -125,7 +125,7 @@ Format de référence : **mobile 390 × 844**. Tous les textes visibles sont en 
 - Cas limite : **aucune tâche** dans la journée → afficher un état vide à concevoir (voir Q4).
 
 **Rangée « Mes tâches »**
-- Titre à gauche. À droite : bouton rond **recherche** (🔍), bouton rond **filtre** (⚙), bouton pastille **« Réorganiser »**. *(Le comportement exact de la recherche et du filtre n'est pas encore défini : voir Q3.)*
+- Titre à gauche. À droite : bouton rond **recherche** (🔍), bouton rond **filtre** (⚙), bouton pastille **« Réorganiser »**. *(Recherche et filtre mis de côté (M9) : les deux boutons sont retirés de l'appli pour l'instant. « Réorganiser » est remplacé par une poignée sur chaque carte (M8).)*
 
 **Carte de tâche**
 - Fond = fond teinté de la catégorie (ou `#ECEAF4` si terminée), rayon 20.

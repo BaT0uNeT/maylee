@@ -1,0 +1,13 @@
+// Interrupteur de la maquette : 48 × 28, poignée de 22
+ion-toggle {
+  --track-background: var(--td-switch-off);
+  --track-background-checked: var(--ion-color-primary);
+  --handle-width: 22px;
+  --handle-height: 22px;
+  --handle-spacing: 3px;
+
+  &::part(track) {
+    width: 48px;
+    height: 28px;
+  }
+}

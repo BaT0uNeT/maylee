@@ -28,6 +28,7 @@
   --color-ink: var(--ion-text-color);
   --color-muted: var(--td-text-secondary);
   --color-on-tint: var(--td-text-on-tint);
+  --color-faint: var(--td-text-faint);
   --color-border-soft: var(--td-border-soft);
   --color-border-field: var(--td-border-field);
 
@@ -81,8 +82,11 @@
   --text-screen--letter-spacing: -0.02em;
   --text-sheet: 20px;
   --text-sheet--line-height: 26px;
+  --text-sheet--letter-spacing: -0.01em;
   --text-section: 18px;
   --text-section--line-height: 24px;
+  --text-month: 17px;
+  --text-month--line-height: 22px;
   --text-task: 16px;
   --text-task--line-height: 20px;
   --text-body: 15px;
@@ -95,4 +99,35 @@
   --text-weekday--letter-spacing: 0.04em;
   --text-day: 18px;
   --text-day--line-height: 22px;
+  --text-close: 22px;
+  --text-fab: 26px;
+}
+
+/* Boutons partagés ; btn-choice est sélectionné quand aria-pressed="true" */
+@utility btn-primary {
+  @apply h-13 rounded-button bg-primary text-task font-extrabold text-on-primary disabled:opacity-50;
+}
+@utility btn-secondary {
+  @apply h-13 rounded-button border-solid border-border-field bg-surface text-body font-bold text-ink;
+  border-width: var(--td-border-button);
+}
+@utility btn-icon {
+  @apply flex size-touch items-center justify-center rounded-full border border-solid border-border-soft bg-surface text-ink;
+}
+@utility btn-choice {
+  @apply h-touch flex-1 rounded-control border border-solid border-border-field bg-surface text-sm font-bold whitespace-nowrap text-ink aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary;
+}
+
+/* Marge ajoutée aux zones sûres (encoche, barre système) : pt-safe-5, pb-safe-6, top-safe-0, bottom-safe-5 */
+@utility pt-safe-* {
+  padding-top: calc(var(--ion-safe-area-top, 0px) + --spacing(--value(integer)));
+}
+@utility pb-safe-* {
+  padding-bottom: calc(var(--ion-safe-area-bottom, 0px) + --spacing(--value(integer)));
+}
+@utility top-safe-* {
+  top: calc(var(--ion-safe-area-top, 0px) + --spacing(--value(integer)));
+}
+@utility bottom-safe-* {
+  bottom: calc(var(--ion-safe-area-bottom, 0px) + --spacing(--value(integer)));
 }

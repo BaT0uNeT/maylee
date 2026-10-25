@@ -2,25 +2,21 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M3 fait. **M4 : découpage à valider par Liam** avant de commencer l'étape 1.
+> **État actuel** : M8 terminé. M6 et M9 mis de côté par Liam (code de M9 retiré, découpages gardés ci-dessous). Prochain jalon à choisir (M7 ou M10).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [TODO.md](../TODO.md).
 
 ## Ce qui existe
 
-- Thème de la maquette (`src/theme/variables.scss`), Tailwind 4 branché sur ces variables (`src/global.css`), police Figtree locale, locale `fr-FR`.
-- Routes : `/` → `/tasks` → `/tasks/today` (`TodayPage`).
-- Dates : `core/utils/date.utils.ts` (conversion et ajout de jours sur `YYYY-MM-DD`) ; affichage via le pipe `date` en `fr-FR`.
-- En-tête du jour : `features/tasks/components/day-header` (boutons calendrier et profil sans action).
-- Modèle `features/tasks/model/task.model.ts` (`Task`, `DayItem`, `Category`, `Priority`), catégories et tâches fictives (`mock-tasks.constants.ts`) dans `constants/`, `TaskStore` (`state/`) : jour sélectionné, éléments du jour et jours marqués chargés via `resource()` depuis le repository, `toggle` (écran mis à jour puis enregistrement).
-- `data/task.repository.ts` : classe abstraite `TaskRepository` (`listForDay`, `datesWithItems`, `setDone`), qui sert de clé d'injection ; implémentation `LocalTaskRepository` (IndexedDB via Dexie), fournie dans `main.ts`.
-- `data/task.database.ts` : base Dexie `todolist`, version 1 (`tasks`, index `date`) ; données fictives insérées à la création de la base.
-- `utils/day-items.utils.ts` : `dayItems(tasks, day)` construit les `DayItem` d'un jour (filtre, tri par `order`).
-- Liste du jour dans `today.page` ; carte `components/task-card` (couleurs de catégorie, pastille, horaire, icônes, priorité en 3 points, état « terminée » grisé et barré) ; `TaskStore.toggle` coche / décoche en mémoire. Pastille de catégorie à largeur minimale commune pour aligner les horaires.
-- Carte de progression `components/progress-card` (texte, anneau SVG) ; `TaskStore.progress` calcule fait / total / pourcentage.
-- Bandeau `components/week-strip` (semaine du jour sélectionné, points des jours avec tâches) ; `TaskStore.selectDay`, `daysWithItems` ; `weekDays` dans `date.utils.ts`. Données fictives : 2 tâches de plus, à J-2 et J+1.
-- Dans `today.page` : rangée « Mes tâches » (recherche, filtre, Réorganiser : sans action), état vide (carte de progression masquée), bouton + flottant (sans action).
+- **Thème** : `theme/variables.scss` (tokens `--td-*`), Tailwind 4 branché dessus (`global.css`), Figtree locale, locale `fr-FR`. Utilitaires maison dans `global.css` : zones sûres (`pt-safe-*`, `pb-safe-*`, `top-safe-*`, `bottom-safe-*`) et boutons (`btn-primary`, `btn-secondary`, `btn-icon`, `btn-choice` sélectionné par `aria-pressed`).
+- **Routes** : `/` → `/tasks/day?date=YYYY-MM-DD` (`DayPage`) ; `/tasks/edit/:id` (`EditTaskPage`). Paramètres reçus en `input()` (`withComponentInputBinding`).
+- **Core** : `utils/date.utils.ts` (dates `YYYY-MM-DD` : `todayIso`, `isIsoDate`, `addDays`, `weekDays`, `monthDays`…, heures `HH:mm`, `timeRangeLabel`) ; `services/sheet.service.ts` (`SheetService.open(component, props)` → `{ data, role }`) ; `constants/sheet.constants.ts` (`SHEET_OPTIONS`, `SHEET_ROLES`) ; `components/sheet-header` (titre + croix qui ferme la feuille).
+- **Données** : `model/task.model.ts` ; `TaskRepository` (classe abstraite = clé d'injection) et `LocalTaskRepository` (Dexie, base `todolist` v1, données fictives au premier lancement), fourni dans `main.ts`. `TaskStore` : jour sélectionné, éléments du jour et jours marqués par `resource()`, `dayLoading`, `progress`, mises à jour optimistes (`toggle`, `moveItem`).
+- **Écran du jour** (`pages/day`) : en-tête (`day-header`), bandeau de la semaine collant (`week-strip`), progression (`progress-card`), « Mes tâches » (titre seul), cartes (`task-card`, poignée de réorganisation), état vide masqué pendant le chargement, bouton + (feuille « Nouvelle tâche »). Le jour vient de l'URL : bandeau, balayage et calendrier font `goToDay` (une entrée d'historique par jour ; sans date valide, `replaceUrl` avec le jour du store). Balayage : directive `directives/day-swipe` (contenu qui suit le doigt, seuil 60 px, sortie puis entrée animées).
+- **Formulaire** partagé `components/task-form` + `utils/task-form.utils.ts` (`createTaskForm`, `toTaskInput`) : feuille `sheets/new-task` et page `pages/edit-task` (enregistrer, supprimer après `ion-alert`). Changer la date place la tâche en fin du nouveau jour.
+- **Feuilles** (`sheets/`, `ion-modal` classe `sheet`, `expandToScroll: false`) : `day-picker` (grille maison, points des jours, aperçu ; `fromForm` : sans aperçu, « Choisir ce jour »), `time` (`ion-picker` heures/minutes + durées, fin plafonnée à 23:59). Libellés et points des jours partagés : `utils/day-cell.utils.ts`.
+- **Pièges** : `provideIonicAngular({ useSetInputAPI: true })` pour passer les `componentProps` aux `input()` ; ne pas nommer un champ `modal` dans un composant ouvert en modale ; zone qui défile dans une feuille = classe `ion-content-scroll-host` ; `overflow-x-clip` (pas `hidden`) sur l'écran du jour pour garder le bandeau collant.
 
 ---
 
@@ -48,17 +44,78 @@ Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au b
 | 3 | `LocalTaskRepository` sur IndexedDB (schéma versionné), données de départ au premier lancement — après Q10 | Données visibles dans les outils du navigateur, écran identique | ✅ |
 | 4 | Cocher persistant | Cocher, recharger la page : l'état est conservé | ✅ |
 
+- Réorganisation sans mode : poignée `ion-reorder` (`reorder-two-outline`, libellé « Déplacer « … » ») à gauche de chaque carte ; liste dans un `ion-reorder-group` toujours actif (rôles `list` / `listitem`, écart entre cartes en `pb-2` pour que le décalage pendant le glissement le compte). `ionReorderEnd` → `complete()` puis `TaskStore.moveItem(from, to)` : écran mis à jour, puis `reorderDay(ids)` du repository réécrit `order` de toutes les tâches du jour (`bulkUpdate` Dexie). Bouton « Réorganiser » retiré.
 ---
 
-## M4 — Création et édition (tâches ponctuelles)
+## M4 — Création et édition (tâches ponctuelles) ✅
 
 Hors périmètre : répétition (M7), « Réutiliser » et « Dupliquer » (M6), choix de la date au calendrier (M5 : en attendant, la date est affichée sans être modifiable).
 
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
-| 1 | Feuille « Nouvelle tâche » vide : le + ouvre un `ion-modal` à breakpoints (poignée, titre, bouton fermer) | Ouvrir, fermer (croix, glisser, voile) | ⏭️ |
-| 2 | Formulaire réactif typé : titre (obligatoire), description (compteur 0 / 200), date affichée, catégorie (Q5), priorité (Moyenne par défaut), rappel (Q6) | Champs fidèles à la maquette, bouton désactivé sans titre | ⬜ |
-| 3 | Horaire facultatif : bouton en pointillés « Ajouter », heure de début puis de fin facultative (`ion-datetime`), fin après le début | Ajouter, modifier, retirer un horaire | ⬜ |
-| 4 | Création : `createTask` dans le repository et le store, tâche ajoutée en fin de journée | La tâche apparaît, progression et bandeau à jour, conservée au rechargement | ⬜ |
-| 5 | Page « Modifier la tâche » (route avec l'id) : toucher une carte l'ouvre, champs pré-remplis, « Enregistrer » (`updateTask`). Partage du formulaire avec la feuille : à proposer avant | Modifier, enregistrer, retour à la liste à jour | ⬜ |
-| 6 | « Supprimer la tâche » avec confirmation (`ion-alert`), `deleteTask` | Annuler ne fait rien ; confirmer retire la tâche | ⬜ |
+| 1 | Feuille « Nouvelle tâche » vide : le + ouvre un `ion-modal` à breakpoints (poignée, titre, bouton fermer) | Ouvrir, fermer (croix, glisser, voile) | ✅ |
+| 2 | Formulaire réactif typé : titre (obligatoire), description (compteur 0 / 200), date affichée, catégorie (Q5), priorité (Moyenne par défaut), rappel (Q6) | Champs fidèles à la maquette, bouton désactivé sans titre | ✅ |
+| 3 | Horaire facultatif : bouton en pointillés « Ajouter », feuille dédiée (heure de début + durée facultative), fin après le début | Ajouter, modifier, retirer un horaire | ✅ |
+| 4 | Création : `createTask` dans le repository et le store, tâche ajoutée en fin de journée | La tâche apparaît, progression et bandeau à jour, conservée au rechargement | ✅ |
+| 5 | Page « Modifier la tâche » (route avec l'id) : toucher une carte l'ouvre, champs pré-remplis, « Enregistrer » (`updateTask`). Partage du formulaire avec la feuille : à proposer avant | Modifier, enregistrer, retour à la liste à jour | ✅ |
+| 6 | « Supprimer la tâche » avec confirmation (`ion-alert`), `deleteTask` | Annuler ne fait rien ; confirmer retire la tâche | ✅ |
+
+---
+
+## M5 — Calendrier ✅
+
+Feuille « Choisir un jour » (maquette `Calendrier.dc.html`, SPECS 9.2), dans `sheets/day-picker`. Grille maison (`monthDays` dans `date.utils.ts`), pas d'`ion-datetime`. Depuis un formulaire : même feuille sans aperçu, boutons « Aujourd'hui » et « Choisir ce jour ».
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Feuille vide : le bouton calendrier de l'en-tête l'ouvre (poignée, titre « Choisir un jour », fermer) | Ouvrir, fermer | ✅ |
+| 2 | Grille du mois : mois précédent / suivant, « Octobre 2026 », L M M J V S D, jours des mois voisins grisés, aujourd'hui (contour), jour choisi (violet). Toucher un jour le choisit dans la feuille seulement | Naviguer, choisir un jour | ✅ |
+| 3 | Points corail des jours avec tâches (`datesWithItems` sur la grille affichée), point jaune sur le jour choisi, légende | Points corrects en changeant de mois | ✅ |
+| 4 | Aperçu du jour choisi : titre (« Vendredi 9 octobre »), lignes teintées (titre + horaire) | L'aperçu suit le jour touché | ✅ |
+| 5 | « Aujourd'hui » et « Voir ce jour » : changent le jour sélectionné du store, la feuille se ferme ; en-tête, bandeau et liste suivent | Aller à un jour d'un autre mois et revenir à aujourd'hui | ✅ |
+| 6 | Date dans les formulaires : la case Date (« Nouvelle tâche » et « Modifier ») ouvre le calendrier ; changer la date d'une tâche existante la place en fin de journée du nouveau jour | Créer une tâche pour un autre jour, déplacer une tâche | ✅ |
+
+---
+
+## M6 — Réutiliser et dupliquer (mis de côté, découpage non validé)
+
+Feuille « Réutiliser une tâche » (maquette `Reutiliser.dc.html`, SPECS 9.4) dans `sheets/reuse-task`, ouverte depuis « Nouvelle tâche » ; bouton « Dupliquer » de la page « Modifier » (SPECS 9.5). La copie est indépendante de l'originale. Hors périmètre : mention « Chaque semaine » des tâches répétées (M7).
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Bouton « Réutiliser » (pastille `primary-tint`, icône `time-outline`) dans l'en-tête de « Nouvelle tâche » ; il ouvre une feuille vide « Réutiliser une tâche » (titre, fermer). `sheet-header` accepte un bouton en plus (projection de contenu) | Ouvrir, fermer, la feuille « Nouvelle tâche » reste intacte | ⬜ |
+| 2 | `listReusable(query?)` dans le repository et le store ; section « Récentes » : cartes teintées (titre, pastille de catégorie, horaire), sélection unique (cercle coché violet, contour violet) | Liste fidèle à la maquette, une seule tâche sélectionnée | ⬜ |
+| 3 | Champ « Rechercher une tâche passée » : filtre la liste par titre | Taper un mot réduit la liste ; aucun résultat : message | ⬜ |
+| 4 | « Pour quel jour ? » (Aujourd'hui / Demain / Autre → calendrier « Choisir ce jour ») et « Continuer » (désactivé sans sélection) : la feuille se ferme et le formulaire « Nouvelle tâche » est pré-rempli (titre, description, catégorie, priorité, horaire, rappel) avec la date cible | Réutiliser une tâche, la créer, l'originale est inchangée | ⬜ |
+| 5 | Bouton rond « Dupliquer la tâche » (`copy-outline`, `primary-tint`) à droite du titre de « Modifier » | Voir question 2 | ⬜ |
+
+Questions à trancher :
+1. **Quelles tâches dans « Récentes » ?** Proposition : toutes les tâches (passées et à venir), **une seule par titre** (la plus récente), triées de la plus récente à la plus ancienne, 20 au plus ; la recherche porte sur toutes. Variante : seulement les jours passés, comme le dit le placeholder.
+2. **Que fait « Dupliquer » ?** Proposition : le calendrier « Choisir ce jour » s'ouvre, puis la feuille « Nouvelle tâche » pré-remplie avec ce jour (on peut encore tout modifier avant « Créer la tâche »). Variante plus rapide : la copie est créée directement en fin de journée du jour choisi, avec un toast « Tâche dupliquée au jeudi 29 octobre ».
+
+---
+
+## M8 — Réorganisation ✅
+
+Pas de mode : une poignée à gauche de chaque carte, qu'on maintient puis fait glisser (demande de Liam, remplace le mode « Réorganiser » / ↑ ↓ de la maquette). Ionic 9 : `ion-reorder-group` + `ion-reorder`, événement `ionReorderEnd` puis `complete()`.
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Poignée à gauche de chaque carte, glisser-déposer toujours actif ; ordre mis à jour à l'écran (`TaskStore.moveItem`) ; bouton « Réorganiser » retiré | Glisser une carte vers le bas / le haut, les autres se décalent | ✅ |
+| 2 | Enregistrement : `reorderDay(ids)` dans le repository (réécrit `order` des tâches du jour) | Déplacer, recharger : l'ordre est conservé | ✅ |
+
+Question à trancher plus tard : `ion-reorder` ne se manipule ni au clavier ni au lecteur d'écran. Alternative accessible (actions « Monter » / « Descendre » sur la poignée) ou non ?
+
+---
+
+## M9 — Recherche et filtre (mis de côté)
+
+Mis de côté par Liam : étapes 1 et 2 avaient été faites puis **retirées du code** (feuilles `search` et `filter`, `searchTasks`, filtre du store, boutons loupe et filtre). Découpage gardé pour plus tard.
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Loupe → feuille « Rechercher » : champ (focus à l'ouverture), résultats par titre sur **toutes les dates** (`searchTasks(query)` dans le repository), lignes teintées titre + date + horaire, triées par date ; toucher un résultat affiche ce jour et ferme la feuille ; « Aucun résultat » | Chercher un mot, aller au jour trouvé | ⬜ |
+| 2 | Filtre → feuille « Filtrer » : catégories (pastilles, plusieurs possibles) et « Masquer les terminées » ; « Appliquer » / « Réinitialiser ». Filtre gardé dans le store, appliqué à la liste du jour (la progression reste calculée sur toute la journée) | Filtrer, changer de jour : le filtre s'applique toujours | ⬜ |
+| 3 | Filtre actif visible : bouton filtre en `primary-tint` avec un point ; liste vide à cause du filtre : « Aucune tâche ne correspond au filtre » + lien « Réinitialiser » | Le bouton signale le filtre, l'état vide est distinct de « Rien de prévu » | ⬜ |
+
+Décisions (Q3) : recherche par titre sur toutes les dates ; filtre par catégories + « Masquer les terminées » (pas de priorité), gardé au changement de jour mais pas au rechargement ; réorganisation impossible tant qu'un filtre est actif.

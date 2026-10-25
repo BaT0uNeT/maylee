@@ -1,0 +1,88 @@
+<div
+  class="flex max-h-[calc(100dvh-var(--ion-safe-area-top,0px)-40px)] flex-col gap-3 px-screen pt-6 pb-safe-6"
+>
+  <app-sheet-header heading="Choisir un jour" />
+
+  <div class="flex flex-col gap-3 rounded-card border border-solid border-border-soft p-2">
+    <div class="flex items-center justify-between">
+      <button
+        type="button"
+        aria-label="Mois précédent"
+        class="flex size-touch items-center justify-center rounded-full bg-primary-tint text-primary-dark"
+        (click)="changeMonth(-1)"
+      >
+        <ion-icon name="chevron-back-outline" aria-hidden="true" class="text-xl"></ion-icon>
+      </button>
+      <span class="text-month font-extrabold first-letter:uppercase" aria-live="polite">{{ monthDate() | date: 'MMMM y' }}</span>
+      <button
+        type="button"
+        aria-label="Mois suivant"
+        class="flex size-touch items-center justify-center rounded-full bg-primary-tint text-primary-dark"
+        (click)="changeMonth(1)"
+      >
+        <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-xl"></ion-icon>
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <div class="grid grid-cols-7 gap-1" aria-hidden="true">
+        @for (weekday of weekdays(); track $index) {
+          <span class="text-center text-meta font-bold text-muted">{{ weekday | date: 'EEEEE' }}</span>
+        }
+      </div>
+      <div class="grid grid-cols-7 gap-1">
+        @for (cell of cells(); track cell.iso) {
+          <button
+            type="button"
+            [attr.aria-label]="cell.label"
+            [attr.aria-current]="cell.picked ? 'date' : null"
+            class="flex h-12 w-full flex-col items-center justify-center gap-0.75 rounded-button"
+            [class]="cell.cellClass"
+            (click)="pick(cell.iso)"
+          >
+            <span class="text-body leading-5">{{ cell.number }}</span>
+            <span class="size-1.25 rounded-full" [class]="cell.dotClass"></span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-2 flex items-center gap-1.5 text-meta text-muted">
+    <span class="size-1.5 rounded-full bg-coral" aria-hidden="true"></span>
+    Jour avec des tâches
+  </div>
+
+  @if (!fromForm()) {
+    <div class="flex min-h-0 flex-col gap-2">
+      <span class="text-sm font-extrabold first-letter:uppercase">{{ pickedDate() | date: 'EEEE d MMMM' }}</span>
+      <div class="ion-content-scroll-host flex min-h-0 flex-col gap-2 overflow-y-auto">
+        @for (item of preview(); track item.id) {
+          <div class="flex h-12 flex-none items-center justify-between gap-2.5 rounded-button px-3.5" [class]="item.bgClass">
+            <span class="truncate text-body font-bold">{{ item.title }}</span>
+            @if (item.time) {
+              <span class="flex-none text-meta font-semibold text-on-tint">{{ item.time }}</span>
+            }
+          </div>
+        } @empty {
+          @if (!pickedItems.isLoading()) {
+            <p class="m-0 text-body text-muted">Rien de prévu ce jour-là</p>
+          }
+        }
+      </div>
+    </div>
+  }
+
+  <div class="flex flex-none gap-2.5">
+    <button
+      type="button"
+      class="btn-secondary flex-1"
+      (click)="chooseToday()"
+    >
+      Aujourd'hui
+    </button>
+    <button type="button" class="btn-primary flex-1" (click)="confirm()">
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</div>

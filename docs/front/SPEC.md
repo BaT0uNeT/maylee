@@ -9,7 +9,7 @@ Une appli Ionic + Angular qui affiche les tâches **d'un jour sélectionné**. E
 ## Les couches
 
 ```
-Page (routée)            today.page         assemble les composants, lit le store
+Page (routée)            day.page           assemble les composants, lit le store
    │
 Composants               day-header, week-strip, progress-card, task-card…
    │                     affichage seul : inputs en entrée, outputs pour les actions
@@ -52,11 +52,12 @@ front/src/
 ├─ global.css                 Ionic + Tailwind ; expose le thème en classes (@theme)
 └─ app/
    ├─ app.routes.ts           / → /tasks (lazy)
-   ├─ core/                   transverse : constants/, utils/
+   ├─ core/                   transverse : constants/, utils/, services/ (SheetService), components/ (sheet-header)
    └─ features/tasks/         tout ce qui est propre à la todolist
-      ├─ tasks.routes.ts      /tasks/today
-      ├─ pages/               today ; edit (M4)
-      ├─ components/          day-header ; les autres en M2
+      ├─ tasks.routes.ts      /tasks/day
+      ├─ pages/               day ; edit-task
+      ├─ components/          day-header, week-strip, progress-card, task-card, task-form
+      ├─ directives/          day-swipe (balayage entre les jours)
       ├─ model/               types (M2, complétés en M3)
       ├─ constants/           catégories, priorités…
       ├─ state/               TaskStore (M2)
@@ -75,10 +76,10 @@ Ce qui est marqué d'un jalon n'existe pas encore.
 | M3 | Vraies données : types, `TaskRepository`, IndexedDB, store branché |
 | M4 | Créer, modifier, supprimer une tâche ponctuelle (feuille + page) |
 | M5 | Calendrier « Choisir un jour », relié à l'en-tête et au bandeau |
-| M6 | Réutiliser et dupliquer une tâche |
+| M6 | Réutiliser et dupliquer une tâche *(mis de côté)* |
 | M7 | Tâches hebdomadaires : occurrences calculées + exceptions |
 | M8 | Réorganiser la liste du jour |
-| M9 | Recherche et filtre |
+| M9 | Recherche et filtre *(mis de côté)* |
 | M10 | PWA : installation, mise à jour, déploiement |
 
 Détail et état de chaque étape : [ETAPES.md](ETAPES.md).

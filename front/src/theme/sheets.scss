@@ -1,0 +1,22 @@
+// Feuilles du bas (ion-modal à breakpoints), hauteur ajustée au contenu
+ion-modal.sheet {
+  --height: auto;
+  --border-radius: var(--td-radius-sheet);
+  --backdrop-opacity: 1;
+
+  &::part(backdrop) {
+    background: var(--td-overlay);
+  }
+
+  &::part(handle) {
+    width: 40px;
+    height: 4px;
+    background: var(--td-sheet-handle);
+  }
+
+  .ion-page {
+    position: relative;
+    display: block;
+    contain: none;
+  }
+}

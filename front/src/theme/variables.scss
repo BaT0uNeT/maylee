@@ -94,6 +94,7 @@
   --td-surface: #ffffff;
   --td-text-secondary: #5d5878;
   --td-text-on-tint: #4a4568;            /* méta-infos sur cartes teintées */
+  --td-text-faint: #6f6a8c;              /* jours des mois voisins dans le calendrier */
   --td-border-soft: #e4dff5;
   --td-border-field: #8f89ad;            /* contour des champs et boutons de choix (≥ 3:1) */
   --td-primary-dark: #4a2fc4;            /* texte / icônes violet sur fond clair */
@@ -140,6 +141,9 @@
   --td-gap-s: 10px;
   --td-gap-m: 12px;
   --td-gap-l: 16px;
+
+  /* Bordures */
+  --td-border-button: 1.5px;             /* contour des boutons secondaires */
 
   /* Tailles */
   --td-touch-target: 44px;               /* zone tactile minimale */
