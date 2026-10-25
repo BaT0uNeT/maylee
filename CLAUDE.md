@@ -76,6 +76,7 @@ Quand une factorisation est possible (helper, utilitaire, composant partagé…)
 - L'application Ionic/Angular est dans [front/](front/).
 - Angular : standalone, `OnPush`, signals, `inject()`, `@if` / `@for`, formulaires réactifs typés, TypeScript strict sans `any`.
 - Logique métier hors des composants (store ou fonctions pures).
+- Templates sans logique : un événement appelle une méthode du composant (pas `store.x()` dans le template) ; une valeur dérivée (texte assemblé, horaire, libellé) est un `computed`.
 - **Suffixes de fichiers** : `*.model.ts` (types, dans `model/`), `*.constants.ts` (dans `constants/`), `*.utils.ts` (fonctions pures, dans `utils/`), plus les suffixes Angular (`.component`, `.page`, `.store`, `.routes`…).
 - **Constantes** dans un dossier `constants/`, un fichier `<sujet>.constants.ts` par sujet : `features/<module>/constants/` pour un module, `core/constants/` si transverse. Jamais dans `model/` ni dans les composants (même une constante locale).
 - Dates : toujours des dates calendaires locales `YYYY-MM-DD`, jamais d'instant UTC pour une tâche.

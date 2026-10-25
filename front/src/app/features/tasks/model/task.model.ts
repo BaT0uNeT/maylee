@@ -20,3 +20,9 @@ export interface DayItem {
   repeats: boolean;
   done: boolean;
 }
+
+export interface DayProgress {
+  done: number;
+  total: number;
+  percent: number;
+}

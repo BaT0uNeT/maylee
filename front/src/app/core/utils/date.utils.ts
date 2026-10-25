@@ -14,3 +14,9 @@ export function addDays(iso: string, days: number): string {
   date.setDate(date.getDate() + days);
   return toIsoDate(date);
 }
+
+// Les 7 jours (lundi → dimanche) de la semaine
+export function weekDays(iso: string): string[] {
+  const monday = addDays(iso, -((parseIsoDate(iso).getDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+}

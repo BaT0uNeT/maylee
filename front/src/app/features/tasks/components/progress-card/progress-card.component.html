@@ -1,0 +1,31 @@
+<div class="flex h-hero items-center justify-between overflow-hidden rounded-hero bg-primary px-5 py-4">
+  <div class="flex flex-col gap-0.5">
+    <span class="text-sheet font-extrabold text-on-primary">{{ summary() }}</span>
+    <span class="text-label leading-4.5 font-medium text-on-primary-soft">{{ remaining() }}</span>
+  </div>
+
+  <svg
+    width="56"
+    height="56"
+    viewBox="0 0 56 56"
+    role="img"
+    [attr.aria-label]="ringLabel()"
+    class="flex-none"
+  >
+    <circle cx="28" cy="28" r="24" fill="none" stroke-width="6" class="stroke-ring-track" />
+    <circle
+      cx="28"
+      cy="28"
+      r="24"
+      fill="none"
+      stroke-width="6"
+      stroke-linecap="round"
+      pathLength="100"
+      stroke-dasharray="100"
+      [attr.stroke-dashoffset]="ringOffset()"
+      transform="rotate(-90 28 28)"
+      class="stroke-sun"
+    />
+    <text x="28" y="33" text-anchor="middle" class="fill-on-primary text-label font-extrabold">{{ progress().percent }}%</text>
+  </svg>
+</div>

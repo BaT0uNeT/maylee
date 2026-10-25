@@ -51,3 +51,6 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 ## Décisions prises en cours de route
 
 - **Titre de l'écran** : « Hier », « Aujourd'hui », « Demain », sinon « Vendredi 9 octobre » (M2).
+- **Priorité sur la carte** : 3 points (pleins selon la priorité) à la place des 3 barres de la maquette, avec libellé accessible « Priorité haute »… (M2).
+- **Carte de progression** : pas de cercle décoratif en fond (M2).
+- **Date longue de l'en-tête** : affichée seulement quand le titre est « Hier », « Aujourd'hui » ou « Demain » (M2).

@@ -19,6 +19,8 @@ export class DayHeaderComponent {
   protected readonly yesterday = addDays(this.today, -1);
   protected readonly tomorrow = addDays(this.today, 1);
   protected readonly date = computed(() => parseIsoDate(this.day()));
+  // Hors Hier / Aujourd'hui / Demain, le titre porte déjà la date
+  protected readonly isRelative = computed(() => [this.yesterday, this.today, this.tomorrow].includes(this.day()));
 
   constructor() {
     addIcons({ calendarOutline });

@@ -35,8 +35,8 @@
   --color-on-primary: var(--ion-color-primary-contrast);
   --color-primary-dark: var(--td-primary-dark);
   --color-primary-tint: var(--td-primary-tint);
-  --color-primary-decor: var(--td-primary-decor);
   --color-on-primary-soft: var(--td-on-primary-soft);
+  --color-ring-track: var(--td-ring-track);
   --color-coral: var(--ion-color-secondary);
   --color-sun: var(--ion-color-tertiary);
   --color-danger: var(--ion-color-danger);

@@ -1,0 +1,18 @@
+<div class="flex justify-between">
+  @for (day of days(); track day.iso) {
+    <button
+      type="button"
+      [attr.aria-label]="day.label"
+      [attr.aria-current]="day.selected ? 'date' : null"
+      class="flex h-18 min-w-touch flex-1 flex-col items-center justify-center gap-0.75 rounded-day"
+      [class]="day.selected ? 'bg-primary text-on-primary' : 'bg-transparent text-ink'"
+      (click)="select.emit(day.iso)"
+    >
+      <span class="text-weekday font-bold uppercase" [class]="day.selected ? 'text-on-primary-soft' : 'text-muted'">
+        {{ day.weekday }}
+      </span>
+      <span class="text-day" [class]="day.selected ? 'font-extrabold' : 'font-bold'">{{ day.number }}</span>
+      <span class="size-1.25 rounded-full" [class]="day.dotClass"></span>
+    </button>
+  }
+</div>

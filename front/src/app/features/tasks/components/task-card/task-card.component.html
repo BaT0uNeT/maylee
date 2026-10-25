@@ -1,0 +1,47 @@
+<div class="flex items-center gap-2.5 rounded-card py-2.5 pr-3.5 pl-2" [class]="item().done ? 'bg-done-bg' : colors().bg">
+  <button
+    type="button"
+    [attr.aria-label]="checkLabel()"
+    class="flex size-touch flex-none items-center justify-center bg-transparent"
+    (click)="toggle.emit()"
+  >
+    @if (item().done) {
+      <span class="flex size-checkbox items-center justify-center rounded-full bg-primary text-on-primary">
+        <ion-icon name="checkmark-outline" aria-hidden="true" class="text-base"></ion-icon>
+      </span>
+    } @else {
+      <span class="size-checkbox rounded-full border-2 border-solid bg-surface" [class]="colors().border"></span>
+    }
+  </button>
+
+  <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+    <span class="text-task font-bold" [class]="item().done ? 'text-done-text line-through' : ''">{{ item().title }}</span>
+
+    <div class="flex flex-wrap items-center gap-2 text-on-tint">
+      <span
+        class="inline-flex h-5.5 min-w-19 items-center justify-center rounded-full bg-surface px-2.5 text-meta font-bold"
+        [class]="item().done ? 'text-done-text' : colors().fg"
+      >
+        {{ category().label }}
+      </span>
+      @if (time()) {
+        <span class="flex items-center gap-1 text-meta font-semibold">
+          <ion-icon name="time-outline" aria-hidden="true" class="text-sm"></ion-icon>
+          {{ time() }}
+        </span>
+      }
+      @if (item().repeats) {
+        <ion-icon name="repeat-outline" aria-label="Se répète chaque semaine" class="text-sm"></ion-icon>
+      }
+      @if (item().reminder) {
+        <ion-icon name="notifications-outline" aria-label="Rappel activé" class="text-sm"></ion-icon>
+      }
+    </div>
+  </div>
+
+  <span role="img" [attr.aria-label]="priority().label" class="flex flex-none gap-0.75">
+    <span class="size-1.75 rounded-full" [class]="dotOn()"></span>
+    <span class="size-1.75 rounded-full" [class]="priority().dots >= 2 ? dotOn() : 'bg-priority-off'"></span>
+    <span class="size-1.75 rounded-full" [class]="priority().dots >= 3 ? dotOn() : 'bg-priority-off'"></span>
+  </span>
+</div>

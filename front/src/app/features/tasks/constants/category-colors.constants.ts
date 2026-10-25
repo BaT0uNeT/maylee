@@ -1,0 +1,10 @@
+import { Category } from '../model/task.model';
+
+// Classes écrites en entier pour que Tailwind les détecte
+export const CATEGORY_COLOR_CLASSES: Record<Category['color'], { bg: string; fg: string; border: string }> = {
+  1: { bg: 'bg-cat-1-bg', fg: 'text-cat-1-fg', border: 'border-cat-1-fg' },
+  2: { bg: 'bg-cat-2-bg', fg: 'text-cat-2-fg', border: 'border-cat-2-fg' },
+  3: { bg: 'bg-cat-3-bg', fg: 'text-cat-3-fg', border: 'border-cat-3-fg' },
+  4: { bg: 'bg-cat-4-bg', fg: 'text-cat-4-fg', border: 'border-cat-4-fg' },
+  5: { bg: 'bg-cat-5-bg', fg: 'text-cat-5-fg', border: 'border-cat-5-fg' },
+};
