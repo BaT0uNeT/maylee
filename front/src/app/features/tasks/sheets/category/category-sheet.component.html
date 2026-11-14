@@ -1,0 +1,57 @@
+<form class="flex flex-col gap-4 px-screen pt-6 pb-safe-6" [formGroup]="form" (ngSubmit)="save()">
+  <app-sheet-header [heading]="heading()" />
+
+  <label class="flex flex-col gap-1.5">
+    <span class="flex justify-between text-label font-bold">
+      <span>Nom</span>
+      <span class="font-medium text-muted">{{ labelLength() }} / 20</span>
+    </span>
+    <input
+      type="text"
+      formControlName="label"
+      maxlength="20"
+      placeholder="Ex. Sport"
+      class="h-12 rounded-control border border-solid border-border-field bg-surface px-3.5 text-body text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+    />
+    @if (taken()) {
+      <span class="text-meta font-semibold text-danger">Cette catégorie existe déjà</span>
+    }
+  </label>
+
+  <div class="flex flex-col gap-1.5">
+    <span class="text-label font-bold">Couleur</span>
+    <div class="grid grid-cols-8 gap-1.5">
+      @for (option of colors(); track option.color) {
+        <button
+          type="button"
+          class="flex aspect-square items-center justify-center rounded-full border-2 border-solid"
+          [class]="option.classes"
+          [attr.aria-label]="option.name"
+          [attr.aria-pressed]="option.selected"
+          (click)="selectColor(option.color)"
+        >
+          @if (option.selected) {
+            <ion-icon name="checkmark-outline" aria-hidden="true" class="text-lg"></ion-icon>
+          }
+        </button>
+      }
+    </div>
+  </div>
+
+  <ion-toggle formControlName="isDefault" mode="ios" justify="space-between" class="min-h-touch">
+    <span class="flex items-center gap-2.5">
+      <ion-icon name="star-outline" aria-hidden="true" class="text-xl text-primary-dark"></ion-icon>
+      <span class="flex flex-col">
+        <span class="text-body font-semibold">Catégorie par défaut</span>
+        <span class="text-meta text-muted">Présélectionnée pour une nouvelle tâche</span>
+      </span>
+    </span>
+  </ion-toggle>
+
+  <button type="submit" class="btn-primary" [disabled]="form.invalid || taken()">{{ submitLabel() }}</button>
+  @if (canDelete()) {
+    <button type="button" class="-mt-2 h-12 rounded-button bg-transparent text-body font-bold text-danger" (click)="delete()">
+      Supprimer la catégorie
+    </button>
+  }
+</form>

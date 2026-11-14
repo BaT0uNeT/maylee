@@ -1,4 +1,4 @@
-import { DayItem, NewTask, Task } from '../model/task.model';
+import { Category, DayItem, NewTask, Task } from '../model/task.model';
 
 // Seul point d'accès aux données pour le store ; l'implémentation (Local, puis Http) est choisie dans main.ts
 export abstract class TaskRepository {
@@ -13,4 +13,17 @@ export abstract class TaskRepository {
   abstract deleteTask(id: string): Promise<void>;
   // Réécrit l'ordre des tâches du jour selon la liste d'ids
   abstract reorderDay(ids: string[]): Promise<void>;
+  // Triées par `order`
+  abstract listCategories(): Promise<Category[]>;
+  // Ajoute la catégorie en fin de liste
+  abstract createCategory(category: Pick<Category, 'label' | 'color'>): Promise<Category>;
+  abstract updateCategory(id: string, changes: Pick<Category, 'label' | 'color'>): Promise<void>;
+  // Les tâches de la catégorie passent dans `replacementId`
+  abstract deleteCategory(id: string, replacementId: string): Promise<void>;
+  // `id` devient la seule catégorie par défaut ; sans `id`, plus aucune
+  abstract setDefaultCategory(id?: string): Promise<void>;
+  // Réécrit l'ordre des catégories selon la liste d'ids
+  abstract reorderCategories(ids: string[]): Promise<void>;
+  // Nombre de tâches par id de catégorie (catégories sans tâche absentes)
+  abstract countTasksByCategory(): Promise<Record<string, number>>;
 }

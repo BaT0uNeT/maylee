@@ -61,6 +61,12 @@
   --color-cat-4-fg: var(--td-cat-4-fg);
   --color-cat-5-bg: var(--td-cat-5-bg);
   --color-cat-5-fg: var(--td-cat-5-fg);
+  --color-cat-6-bg: var(--td-cat-6-bg);
+  --color-cat-6-fg: var(--td-cat-6-fg);
+  --color-cat-7-bg: var(--td-cat-7-bg);
+  --color-cat-7-fg: var(--td-cat-7-fg);
+  --color-cat-8-bg: var(--td-cat-8-bg);
+  --color-cat-8-fg: var(--td-cat-8-fg);
 
   --radius-card: var(--td-radius-card);
   --radius-hero: var(--td-radius-hero);
@@ -116,6 +122,11 @@
 }
 @utility btn-choice {
   @apply h-touch flex-1 rounded-control border border-solid border-border-field bg-surface text-sm font-bold whitespace-nowrap text-ink aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary;
+}
+
+/* Élément déplacé par ion-reorder : pas d'ombre rectangulaire autour de la carte arrondie */
+ion-reorder-group > .reorder-selected {
+  box-shadow: none;
 }
 
 /* Marge ajoutée aux zones sûres (encoche, barre système) : pt-safe-5, pb-safe-6, top-safe-0, bottom-safe-5 */

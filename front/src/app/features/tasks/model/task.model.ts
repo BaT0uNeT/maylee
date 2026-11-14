@@ -3,8 +3,10 @@ export type Priority = 'high' | 'medium' | 'low';
 export interface Category {
   id: string;
   label: string;
-  // Emplacement dans la palette du thème (--td-cat-1…5)
-  color: 1 | 2 | 3 | 4 | 5;
+  color: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  order: number;
+  // Présélectionnée dans « Nouvelle tâche » ; une seule à la fois
+  isDefault?: boolean;
 }
 
 // Tâche ponctuelle ; dates locales YYYY-MM-DD, heures HH:mm

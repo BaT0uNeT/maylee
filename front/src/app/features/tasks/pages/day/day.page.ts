@@ -81,6 +81,10 @@ export class DayPage {
     void this.nav.navigateForward(['/tasks/edit', id]);
   }
 
+  protected openCategories(): void {
+    void this.nav.navigateForward('/tasks/categories');
+  }
+
   protected openNewTask(): void {
     void this.sheets.open(NewTaskSheetComponent);
   }

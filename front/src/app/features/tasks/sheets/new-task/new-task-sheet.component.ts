@@ -4,6 +4,7 @@ import { ModalController } from '@ionic/angular';
 
 import { SheetHeaderComponent } from '../../../../core/components/sheet-header/sheet-header.component';
 import { TaskFormComponent } from '../../components/task-form/task-form.component';
+import { CategoryStore } from '../../state/category.store';
 import { TaskStore } from '../../state/task.store';
 import { createTaskForm, toTaskInput } from '../../utils/task-form.utils';
 
@@ -17,7 +18,10 @@ export class NewTaskSheetComponent {
   private readonly modals = inject(ModalController);
   private readonly store = inject(TaskStore);
 
-  protected readonly form = createTaskForm(inject(NonNullableFormBuilder), { date: this.store.selectedDay() });
+  protected readonly form = createTaskForm(inject(NonNullableFormBuilder), {
+    date: this.store.selectedDay(),
+    categoryId: inject(CategoryStore).defaultCategory()?.id,
+  });
 
   protected async create(): Promise<void> {
     if (this.form.invalid) return;

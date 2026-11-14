@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { calendarOutline } from 'ionicons/icons';
+import { calendarOutline, pricetagsOutline } from 'ionicons/icons';
 
 import { addDays, parseIsoDate, todayIso } from '../../../../core/utils/date.utils';
 
@@ -15,6 +15,7 @@ import { addDays, parseIsoDate, todayIso } from '../../../../core/utils/date.uti
 export class DayHeaderComponent {
   readonly day = input.required<string>();
   readonly openCalendar = output();
+  readonly openCategories = output();
 
   protected readonly today = todayIso();
   protected readonly yesterday = addDays(this.today, -1);
@@ -24,6 +25,6 @@ export class DayHeaderComponent {
   protected readonly isRelative = computed(() => [this.yesterday, this.today, this.tomorrow].includes(this.day()));
 
   constructor() {
-    addIcons({ calendarOutline });
+    addIcons({ calendarOutline, pricetagsOutline });
   }
 }

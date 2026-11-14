@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { DayItem, NewTask, Task } from '../model/task.model';
+import { Category, DayItem, NewTask, Task } from '../model/task.model';
 import { dayItems } from '../utils/day-items.utils';
 import { TaskDatabase } from './task.database';
 import { TaskRepository } from './task.repository';
@@ -46,6 +46,45 @@ export class LocalTaskRepository extends TaskRepository {
   // bulkUpdate : une seule écriture pour tout le lot ({ key: id de la tâche, changes: champs à modifier }).
   async reorderDay(ids: string[]): Promise<void> {
     await this.db.tasks.bulkUpdate(ids.map((id, order) => ({ key: id, changes: { order } })));
+  }
+
+  async listCategories(): Promise<Category[]> {
+    return this.db.categories.toCollection().sortBy('order');
+  }
+
+  async createCategory({ label, color }: Pick<Category, 'label' | 'color'>): Promise<Category> {
+    const orders = (await this.db.categories.toArray()).map((category) => category.order);
+    const category = { id: crypto.randomUUID(), label, color, order: Math.max(-1, ...orders) + 1 };
+    await this.db.categories.add(category);
+    return category;
+  }
+
+  async updateCategory(id: string, changes: Pick<Category, 'label' | 'color'>): Promise<void> {
+    await this.db.categories.update(id, changes);
+  }
+
+  async deleteCategory(id: string, replacementId: string): Promise<void> {
+    await this.db.transaction('rw', this.db.tasks, this.db.categories, async () => {
+      await this.db.tasks.filter((task) => task.categoryId === id).modify({ categoryId: replacementId });
+      await this.db.categories.delete(id);
+    });
+  }
+
+  async setDefaultCategory(id?: string): Promise<void> {
+    await this.db.transaction('rw', this.db.categories, async () => {
+      await this.db.categories.toCollection().modify({ isDefault: false });
+      if (id) await this.db.categories.update(id, { isDefault: true });
+    });
+  }
+
+  async reorderCategories(ids: string[]): Promise<void> {
+    await this.db.categories.bulkUpdate(ids.map((id, order) => ({ key: id, changes: { order } })));
+  }
+
+  async countTasksByCategory(): Promise<Record<string, number>> {
+    const counts: Record<string, number> = {};
+    await this.db.tasks.each(({ categoryId }) => (counts[categoryId] = (counts[categoryId] ?? 0) + 1));
+    return counts;
   }
 
   // Position d'une tâche ajoutée en fin de journée : plus grand `order` du jour + 1.

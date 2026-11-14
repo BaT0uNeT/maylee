@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { IonIcon, IonReorder } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, notificationsOutline, reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
@@ -7,7 +7,7 @@ import { timeRangeLabel } from '../../../../core/utils/date.utils';
 import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { DayItem } from '../../model/task.model';
-import { categoryById } from '../../utils/category.utils';
+import { CategoryStore } from '../../state/category.store';
 
 @Component({
   selector: 'app-task-card',
@@ -20,7 +20,9 @@ export class TaskCardComponent {
   readonly toggleDone = output();
   readonly open = output();
 
-  protected readonly category = computed(() => categoryById(this.item().categoryId));
+  private readonly categoryStore = inject(CategoryStore);
+
+  protected readonly category = computed(() => this.categoryStore.categoryById(this.item().categoryId));
   protected readonly colors = computed(() => CATEGORY_COLOR_CLASSES[this.category().color]);
   protected readonly priority = computed(() => PRIORITIES[this.item().priority]);
   protected readonly time = computed(() => timeRangeLabel(this.item().startTime, this.item().endTime));

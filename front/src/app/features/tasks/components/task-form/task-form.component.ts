@@ -4,25 +4,25 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { IonIcon, IonToggle } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { calendarOutline, closeOutline, notificationsOutline, timeOutline } from 'ionicons/icons';
+import { add, calendarOutline, closeOutline, notificationsOutline, timeOutline } from 'ionicons/icons';
 import { startWith, switchMap } from 'rxjs';
 
 import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
 import { SheetService } from '../../../../core/services/sheet.service';
 import { parseIsoDate, timeRangeLabel } from '../../../../core/utils/date.utils';
-import { CATEGORIES } from '../../constants/categories.constants';
 import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { Priority, TimeRange } from '../../model/task.model';
+import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
 import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
+import { CategoryStore } from '../../state/category.store';
 import { TaskForm } from '../../utils/task-form.utils';
 
 // Champs d'une tâche, partagés par la feuille « Nouvelle tâche » et la page « Modifier »
 @Component({
   selector: 'app-task-form',
   templateUrl: 'task-form.component.html',
-  styleUrl: 'task-form.component.scss',
   imports: [DatePipe, IonIcon, IonToggle, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
@@ -31,6 +31,7 @@ export class TaskFormComponent {
   readonly form = input.required<TaskForm>();
 
   private readonly sheets = inject(SheetService);
+  private readonly categoryStore = inject(CategoryStore);
 
   private readonly value = toSignal(
     toObservable(this.form).pipe(switchMap((form) => form.valueChanges.pipe(startWith(form.getRawValue())))),
@@ -40,7 +41,7 @@ export class TaskFormComponent {
   protected readonly timeLabel = computed(() => timeRangeLabel(this.value()?.startTime, this.value()?.endTime));
   protected readonly descriptionLength = computed(() => this.value()?.description?.length ?? 0);
   protected readonly categories = computed(() =>
-    CATEGORIES.map((category) => {
+    this.categoryStore.categories().map((category) => {
       const colors = CATEGORY_COLOR_CLASSES[category.color];
       const selected = category.id === this.value()?.categoryId;
       return { ...category, selected, classes: selected ? `${colors.bg} ${colors.fg} ${colors.border}` : 'border-border-field bg-surface text-ink' };
@@ -55,7 +56,7 @@ export class TaskFormComponent {
   );
 
   constructor() {
-    addIcons({ calendarOutline, closeOutline, notificationsOutline, timeOutline });
+    addIcons({ add, calendarOutline, closeOutline, notificationsOutline, timeOutline });
   }
 
   protected async openDate(): Promise<void> {
@@ -82,6 +83,12 @@ export class TaskFormComponent {
 
   protected selectCategory(categoryId: string): void {
     this.form().controls.categoryId.setValue(categoryId);
+  }
+
+  // La catégorie créée est sélectionnée
+  protected async openNewCategory(): Promise<void> {
+    const { data, role } = await this.sheets.open<string>(CategorySheetComponent);
+    if (role === SHEET_ROLES.confirm && data) this.selectCategory(data);
   }
 
   protected selectPriority(priority: Priority): void {

@@ -114,7 +114,7 @@
   --td-priority-on: #1b1535;
   --td-priority-off: rgba(27, 21, 53, 0.18);
 
-  /* Palette des catégories (1 à 5) : fond teinté / accent (texte, contour, sélection) */
+  /* Palette des catégories (1 à 8) : fond teinté / accent (texte, contour, sélection) */
   --td-cat-1-bg: #e7e0ff;
   --td-cat-1-fg: #4a2fc4;
   --td-cat-2-bg: #cff5e1;
@@ -125,6 +125,12 @@
   --td-cat-4-fg: #8f3f00;
   --td-cat-5-bg: #ffd9e6;
   --td-cat-5-fg: #9c1f4f;
+  --td-cat-6-bg: #fff2bf;
+  --td-cat-6-fg: #745400;
+  --td-cat-7-bg: #c8f1ee;
+  --td-cat-7-fg: #0a5c58;
+  --td-cat-8-bg: #e1e5ee;
+  --td-cat-8-fg: #384259;
 
   /* Rayons */
   --td-radius-card: 20px;

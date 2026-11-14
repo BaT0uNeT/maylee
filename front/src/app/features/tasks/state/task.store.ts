@@ -82,6 +82,11 @@ export class TaskStore {
     void this.repository.setDone(id, !item.done);
   }
 
+  // Mise à jour immédiate de l'écran ; la base est déjà à jour (suppression d'une catégorie)
+  replaceCategory(from: string, to: string): void {
+    this.items.update((items) => items.map((item) => (item.categoryId === from ? { ...item, categoryId: to } : item)));
+  }
+
   private reload(): void {
     this.items.reload();
     this.markedDays.reload();

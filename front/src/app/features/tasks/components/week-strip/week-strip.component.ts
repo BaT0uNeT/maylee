@@ -4,7 +4,7 @@ import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
 
-import { parseIsoDate } from '../../../../core/utils/date.utils';
+import { parseIsoDate, todayIso } from '../../../../core/utils/date.utils';
 import { dayAriaLabel, dayDotClass } from '../../utils/day-cell.utils';
 
 @Component({
@@ -21,6 +21,7 @@ export class WeekStripComponent {
   readonly weekChange = output<1 | -1>();
 
   private readonly locale = inject(LOCALE_ID);
+  private readonly today = todayIso();
 
   protected readonly days = computed(() =>
     this.week().map((iso) => {
@@ -34,7 +35,9 @@ export class WeekStripComponent {
         selected,
         buttonClass: selected
           ? 'bg-primary text-on-primary'
-          : iso.slice(0, 7) === this.selectedDay().slice(0, 7)
+          : iso === this.today
+            ? 'bg-transparent text-primary-dark inset-ring-2 inset-ring-primary'
+            : iso.slice(0, 7) === this.selectedDay().slice(0, 7)
             ? 'bg-transparent text-ink'
             : 'bg-transparent text-faint',
         dotClass: dayDotClass(this.markedDays().has(iso), selected),

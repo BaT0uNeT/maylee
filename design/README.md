@@ -57,6 +57,7 @@ design/
 | Coche | `checkmark` |
 | Ajouter (FAB) | `add` |
 | Profil | `person-outline` |
+| Catégories (bouton d'en-tête) | `pricetags-outline` |
 | Liste (onglet Aujourd'hui) | `list-outline` |
 | Terminées (onglet supprimé) | `checkmark-circle-outline` *(non utilisé)* |
 

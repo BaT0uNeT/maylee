@@ -28,7 +28,7 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 - [ ] **M10 bis — PWA** (reportée) : `@angular/pwa`, manifeste, service worker, message « nouvelle version disponible », hébergement HTTPS.
 - [ ] **M11 — Phase 2 : back-end** ([ARCHITECTURE.md](ARCHITECTURE.md)).
 - [x] **M18 — Navigation entre les jours** : balayage sur toute la page, flèches de semaine, jours d'un autre mois atténués, calendrier en un toucher, balayage des mois.
-- [ ] **M19 — Catégories personnalisées** : catégories en base, palette fixe, écran « Catégories », création depuis le formulaire, suppression avec réaffectation.
+- [x] **M19 — Catégories personnalisées** : catégories en base, palette fixe de 8 couleurs, création depuis le formulaire, écran « Catégories » (avatar « L »), suppression avec réaffectation, réorganisation, catégorie par défaut.
 
 ---
 
@@ -49,7 +49,7 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 | Q2 | Comment **arrêter une série** de tâches hebdomadaires, puisqu'on ne modifie que des occurrences ? (supprimer chaque occurrence, ou action « arrêter la répétition » ?) | M7 |
 | Q3 | **Recherche et filtre** — M9 mis de côté. Choix faits avant la mise de côté : recherche par titre sur toutes les dates ; filtre par catégories + « Masquer les terminées », gardé au changement de jour, pas au rechargement ; pas de réorganisation avec un filtre actif | M9 |
 | ~~Q4~~ | ~~État vide d'une journée~~ → carte de progression masquée + « Rien de prévu ce jour-là » / « Appuie sur + pour ajouter une tâche » | Tranché |
-| ~~Q5~~ | ~~Catégorie par défaut~~ → **aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie | Tranché |
+| ~~Q5~~ | ~~Catégorie par défaut~~ → **aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie ; depuis M19, une catégorie par défaut facultative est présélectionnée | Tranché |
 | ~~Q6~~ | ~~Rappel inactif en phase 1~~ → **interrupteur actif** (valeur enregistrée) avec la mention « Notifications bientôt disponibles » | Tranché |
 | ~~Q7~~ | ~~Langue des commentaires et des commits~~ → **français** pour les deux | Tranché |
 | Q8 | **Export / import JSON** des données comme filet de sécurité ? | M10 |
@@ -70,5 +70,6 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 - **Réorganisation** : pas de mode « Réorganiser » ni de ↑ ↓ ; une poignée à gauche de chaque carte, à maintenir puis faire glisser (M8).
 - **Date longue de l'en-tête** : affichée seulement quand le titre est « Hier », « Aujourd'hui » ou « Demain » (M2).
 - **Changer de jour par balayage** sur l’écran du jour (gauche : jour suivant, droite : jour précédent), ajout hors maquette demandé par Liam.
-- **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18).
+- **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18) ; aujourd'hui entouré d'un contour violet, comme dans le calendrier.
 - **Calendrier** : sans aperçu des tâches du jour ; grille de 6 rangées fixes ; balayage pour changer de mois (M18).
+- **Catégories personnalisées** (M19) : palette fixe de 8 couleurs (numéro de couleur enregistré, pas de sélecteur libre) ; écran « Catégories » ouvert par l'avatar « L » ; supprimer une catégorie utilisée = choisir celle qui reprend ses tâches ; ordre par poignée (liste, pas de grille : `ion-reorder` est vertical seulement) ; catégorie par défaut facultative, présélectionnée dans « Nouvelle tâche » (sans elle, Q5 s'applique : aucune présélection) ; pas de maquette.
