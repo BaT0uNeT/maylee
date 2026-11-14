@@ -5,17 +5,16 @@ import { addIcons } from 'ionicons';
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
 
 import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { monthDays, parseIsoDate, startOfMonth, timeRangeLabel, todayIso, weekDays } from '../../../../core/utils/date.utils';
+import { SwipeDirective } from '../../../../core/directives/swipe.directive';
+import { monthDays, parseIsoDate, startOfMonth, todayIso, weekDays } from '../../../../core/utils/date.utils';
 import { SheetHeaderComponent } from '../../../../core/components/sheet-header/sheet-header.component';
-import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { TaskStore } from '../../state/task.store';
-import { categoryById } from '../../utils/category.utils';
 import { dayAriaLabel, dayDotClass } from '../../utils/day-cell.utils';
 
 @Component({
   selector: 'app-day-picker-sheet',
   templateUrl: 'day-picker-sheet.component.html',
-  imports: [DatePipe, IonIcon, SheetHeaderComponent],
+  imports: [DatePipe, IonIcon, SheetHeaderComponent, SwipeDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DayPickerSheetComponent {
@@ -25,7 +24,7 @@ export class DayPickerSheetComponent {
   private readonly today = todayIso();
 
   readonly day = input.required<string>();
-  // Ouverte depuis un formulaire : pas d'aperçu, « Choisir ce jour »
+  // Ouverte depuis un formulaire : « Choisir ce jour »
   readonly fromForm = input(false);
 
   protected readonly picked = linkedSignal(() => this.day());
@@ -61,20 +60,6 @@ export class DayPickerSheetComponent {
       };
     });
   });
-
-  protected readonly pickedDate = computed(() => parseIsoDate(this.picked()));
-  protected readonly pickedItems = resource({
-    params: () => (this.fromForm() ? undefined : this.picked()),
-    loader: ({ params }) => this.store.listForDay(params),
-  });
-  protected readonly preview = computed(() =>
-    (this.pickedItems.value() ?? []).map(({ id, title, categoryId, startTime, endTime }) => ({
-      id,
-      title,
-      time: timeRangeLabel(startTime, endTime),
-      bgClass: CATEGORY_COLOR_CLASSES[categoryById(categoryId).color].bg,
-    })),
-  );
 
   constructor() {
     addIcons({ chevronBackOutline, chevronForwardOutline });

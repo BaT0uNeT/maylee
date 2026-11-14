@@ -1,14 +1,16 @@
 <ion-content>
-  <div class="flex flex-col gap-4 overflow-x-clip px-screen pt-safe-5 pb-28">
+  <div class="flex min-h-full flex-col gap-4 overflow-x-clip px-screen pt-safe-5">
     <app-day-header [day]="store.selectedDay()" (openCalendar)="openCalendar()" />
     <app-week-strip
       class="sticky top-safe-0 z-10 -mx-screen -my-2 bg-bg px-screen py-2"
+      [week]="store.shownWeek()"
       [selectedDay]="store.selectedDay()"
       [markedDays]="store.daysWithItems()"
       (daySelect)="goToDay($event)"
+      (weekChange)="changeWeek($event)"
     />
 
-    <div appDaySwipe class="flex flex-col gap-4" (daySwipe)="swipeDay($event)">
+    <div appSwipe class="flex flex-1 flex-col gap-4 pb-28" (swipe)="swipeDay($event)">
       @if (hasItems()) {
         <app-progress-card [progress]="store.progress()" />
       }

@@ -27,6 +27,15 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 - [ ] **M10 — APK Android** (Q13) : plateforme Android Capacitor, intégration native (barre d'état, retour, clavier), icône, APK signé, mises à jour.
 - [ ] **M10 bis — PWA** (reportée) : `@angular/pwa`, manifeste, service worker, message « nouvelle version disponible », hébergement HTTPS.
 - [ ] **M11 — Phase 2 : back-end** ([ARCHITECTURE.md](ARCHITECTURE.md)).
+- [x] **M18 — Navigation entre les jours** : balayage sur toute la page, flèches de semaine, jours d'un autre mois atténués, calendrier en un toucher, balayage des mois.
+- [ ] **M19 — Catégories personnalisées** : catégories en base, palette fixe, écran « Catégories », création depuis le formulaire, suppression avec réaffectation.
+
+---
+
+## À faire ensuite (demandes de Liam)
+
+- [ ] **Rappels** : rendre « Me le rappeler » effectif (notifications locales, possibles en APK via Capacitor).
+- [ ] **Couleurs et thèmes** : revoir la palette (thèmes ?).
 
 ---
 
@@ -61,3 +70,5 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 - **Réorganisation** : pas de mode « Réorganiser » ni de ↑ ↓ ; une poignée à gauche de chaque carte, à maintenir puis faire glisser (M8).
 - **Date longue de l'en-tête** : affichée seulement quand le titre est « Hier », « Aujourd'hui » ou « Demain » (M2).
 - **Changer de jour par balayage** sur l’écran du jour (gauche : jour suivant, droite : jour précédent), ajout hors maquette demandé par Liam.
+- **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18).
+- **Calendrier** : sans aperçu des tâches du jour ; grille de 6 rangées fixes ; balayage pour changer de mois (M18).

@@ -2,9 +2,9 @@ import { DestroyRef, Directive, ElementRef, inject, output } from '@angular/core
 import { AnimationController, GestureController } from '@ionic/angular';
 
 // Balayage horizontal : le contenu suit le doigt, sort, puis revient par l'autre côté. Émet 1 (vers la gauche) ou -1
-@Directive({ selector: '[appDaySwipe]' })
-export class DaySwipeDirective {
-  readonly daySwipe = output<1 | -1>();
+@Directive({ selector: '[appSwipe]' })
+export class SwipeDirective {
+  readonly swipe = output<1 | -1>();
 
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly animations = inject(AnimationController);
@@ -13,8 +13,9 @@ export class DaySwipeDirective {
   constructor() {
     const gesture = inject(GestureController).create({
       el: this.el,
-      gestureName: 'day-swipe',
+      gestureName: 'swipe',
       direction: 'x',
+      gesturePriority: 50,
       canStart: () => !this.sliding,
       onMove: ({ deltaX }) => this.drag(deltaX),
       onEnd: ({ deltaX }) => void this.end(deltaX),
@@ -36,7 +37,7 @@ export class DaySwipeDirective {
       const direction = deltaX < 0 ? 1 : -1;
       const width = this.el.offsetWidth;
       await this.slide(deltaX, -direction * width);
-      this.daySwipe.emit(direction);
+      this.swipe.emit(direction);
       await this.slide(direction * width, 0);
     }
     this.sliding = false;

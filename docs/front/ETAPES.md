@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M8 terminé, M6 et M9 mis de côté. M10 : APK Android d'abord (Q13), découpage proposé ci-dessous, **à valider par Liam** avant l'étape 1.
+> **État actuel** : **M18 (navigation entre les jours) terminé**, à vérifier par Liam. Prochain proposé : M19 (catégories personnalisées), questions à trancher avant l'étape 1. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : premier build fait, suite du découpage à reprendre. Sous-appli Courses : voir [shopping/TODO.md](../shopping/TODO.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [TODO.md](../TODO.md).
@@ -13,9 +13,9 @@ Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au b
 - **Routes** : `/` → `/tasks/day?date=YYYY-MM-DD` (`DayPage`) ; `/tasks/edit/:id` (`EditTaskPage`). Paramètres reçus en `input()` (`withComponentInputBinding`).
 - **Core** : `utils/date.utils.ts` (dates `YYYY-MM-DD` : `todayIso`, `isIsoDate`, `addDays`, `weekDays`, `monthDays`…, heures `HH:mm`, `timeRangeLabel`) ; `services/sheet.service.ts` (`SheetService.open(component, props)` → `{ data, role }`) ; `constants/sheet.constants.ts` (`SHEET_OPTIONS`, `SHEET_ROLES`) ; `components/sheet-header` (titre + croix qui ferme la feuille).
 - **Données** : `model/task.model.ts` ; `TaskRepository` (classe abstraite = clé d'injection) et `LocalTaskRepository` (Dexie, base `todolist` v1, données fictives au premier lancement), fourni dans `main.ts`. `TaskStore` : jour sélectionné, éléments du jour et jours marqués par `resource()`, `dayLoading`, `progress`, mises à jour optimistes (`toggle`, `moveItem`).
-- **Écran du jour** (`pages/day`) : en-tête (`day-header`), bandeau de la semaine collant (`week-strip`), progression (`progress-card`), « Mes tâches » (titre seul), cartes (`task-card`, poignée de réorganisation), état vide masqué pendant le chargement, bouton + (feuille « Nouvelle tâche »). Le jour vient de l'URL : bandeau, balayage et calendrier font `goToDay` (une entrée d'historique par jour ; sans date valide, `replaceUrl` avec le jour du store). Balayage : directive `directives/day-swipe` (contenu qui suit le doigt, seuil 60 px, sortie puis entrée animées).
+- **Écran du jour** (`pages/day`) : en-tête (`day-header`), bandeau de la semaine collant (`week-strip`), progression (`progress-card`), « Mes tâches » (titre seul), cartes (`task-card`, poignée de réorganisation), état vide masqué pendant le chargement, bouton + (feuille « Nouvelle tâche »). Le jour vient de l'URL : bandeau, balayage et calendrier font `goToDay` (une entrée d'historique par jour ; sans date valide, `replaceUrl` avec le jour du store). Balayage : directive partagée `core/directives/swipe` (contenu qui suit le doigt, seuil 60 px, sortie puis entrée animées, priorité 50 pour passer devant le glissement des feuilles). Bandeau : chevrons qui changent la semaine affichée (`TaskStore.shownWeek`) sans changer de jour, jours d'un autre mois atténués.
 - **Formulaire** partagé `components/task-form` + `utils/task-form.utils.ts` (`createTaskForm`, `toTaskInput`) : feuille `sheets/new-task` et page `pages/edit-task` (enregistrer, supprimer après `ion-alert`). Changer la date place la tâche en fin du nouveau jour.
-- **Feuilles** (`sheets/`, `ion-modal` classe `sheet`, `expandToScroll: false`) : `day-picker` (grille maison, points des jours, aperçu ; `fromForm` : sans aperçu, « Choisir ce jour »), `time` (`ion-picker` heures/minutes + durées, fin plafonnée à 23:59). Libellés et points des jours partagés : `utils/day-cell.utils.ts`.
+- **Feuilles** (`sheets/`, `ion-modal` classe `sheet`, `expandToScroll: false`) : `day-picker` (grille maison de 6 rangées fixes, points des jours, balayage pour changer de mois, sans aperçu ; `fromForm` : « Choisir ce jour » au lieu de « Voir ce jour »), `time` (`ion-picker` heures/minutes + durées, fin plafonnée à 23:59). Libellés et points des jours partagés : `utils/day-cell.utils.ts`.
 - **Pièges** : `provideIonicAngular({ useSetInputAPI: true })` pour passer les `componentProps` aux `input()` ; ne pas nommer un champ `modal` dans un composant ouvert en modale ; zone qui défile dans une feuille = classe `ion-content-scroll-host` ; `overflow-x-clip` (pas `hidden`) sur l'écran du jour pour garder le bandeau collant.
 
 ---
@@ -146,3 +146,47 @@ Questions à trancher :
 4. **Export / import JSON (Q8)** : l'ajouter maintenant en étape 6 ? Avis : oui, avant de partager l'appli.
 
 PWA (ancien découpage de M10) : reportée, à reprendre après l'APK.
+
+---
+
+## M18 — Navigation entre les jours ✅
+
+Demandes de Liam : balayage sur toute la page, flèches de semaine, jours d'un autre mois atténués, calendrier plus direct.
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Balayage sur toute la page : la zone sous le bandeau occupe toute la hauteur de l'écran (`min-h-full` + `flex-1`, marge du bas `pb-28` incluse), y compris sous « Rien de prévu ce jour-là » | Balayer dans le vide en bas de l'écran, jour vide ou plein | ✅ |
+| 2 | Bandeau de la semaine : chevrons à gauche et à droite (« Semaine précédente / suivante ») → changent la semaine affichée sans changer de jour (`TaskStore.shownWeek` / `changeWeek`, revient à la semaine du jour choisi quand il change) ; jours à `min-w-0` (~40 px de large sur un petit téléphone) | Changer de semaine : le jour, la liste et l'URL ne bougent pas ; points corrects ; toucher un jour le choisit | ✅ |
+| 3 | Bandeau : jours d'un autre mois que le jour choisi atténués (`text-faint`, comme le calendrier) | Choisir le 30 octobre : les jours de novembre sont plus pâles | ✅ |
+| 4 | Calendrier : aperçu du jour (titre et liste des tâches) retiré ; le reste inchangé (toucher un jour le choisit dans la feuille, « Aujourd'hui » et « Voir ce jour / Choisir ce jour »). Liam a renoncé à la fermeture au toucher | Toucher un jour : plus de liste sous le calendrier | ✅ |
+| 5 | Calendrier : balayer la grille change de mois (même animation que les jours, directive partagée `SwipeDirective`) ; grille fixée à 6 rangées (même hauteur pour tous les mois) ; numéro centré dans sa case, point en bas | Balayer à gauche / à droite, les points suivent ; glisser vers le bas ferme toujours la feuille | ✅ |
+
+Questions à trancher :
+1. ~~Factorisation~~ → `SwipeDirective` (sortie `swipe`) dans `core/directives`, partagée par l'écran du jour et le calendrier.
+2. ~~Calendrier~~ → légende « Jour avec des tâches » et bouton « Aujourd'hui » gardés.
+3. ~~Chevrons~~ → à gauche et à droite des jours, comme demandé (jours ~40 px de large).
+
+---
+
+## M19 — Catégories personnalisées (proposé, à valider)
+
+Les 5 catégories en dur (`CATEGORIES`) deviennent des données : on peut en créer, renommer, recolorer, supprimer.
+
+- **Stockage** : table `categories` dans la base Dexie (version 2), remplie avec les 5 catégories actuelles **sous les mêmes id** : les tâches existantes n'ont rien à migrer. `Category { id, label, color, order }`. Repository + `CategoryStore` à signaux ; `categoryById` passe par le store.
+- **Couleurs** : choix dans une **palette fixe** du thème (pas de sélecteur libre), pour garder le contraste du texte et des classes Tailwind écrites en entier. Palette étendue de 5 à 8 (`--td-cat-6…8`). Plusieurs catégories peuvent partager une couleur.
+- **Règles** : nom obligatoire, unique (sans tenir compte des majuscules), 20 caractères au plus ; au moins une catégorie (Q5 : catégorie obligatoire).
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Maquette (page HTML) : écran « Catégories », feuille « Nouvelle / Modifier la catégorie », pastille « + » du formulaire, suppression | Maquette validée | ⬜ |
+| 2 | Données : table `categories` (Dexie v2), repository, `CategoryStore` ; formulaire, cartes et calendrier lisent le store | Écran identique, base v2 visible dans les outils du navigateur | ⬜ |
+| 3 | Palette étendue à 8 couleurs (tokens + `CATEGORY_COLOR_CLASSES`) | Build OK | ⬜ |
+| 4 | Écran « Catégories » (liste : pastille de couleur, nom, nombre de tâches) ; feuille de création / modification (nom, couleur) | Créer, renommer, recolorer : les cartes suivent | ⬜ |
+| 5 | Dans le formulaire de tâche : pastille « + Nouvelle » en fin de liste → même feuille, la catégorie créée est sélectionnée | Créer une catégorie sans quitter la tâche | ⬜ |
+| 6 | Suppression : catégorie utilisée → choisir celle qui reprend ses tâches (`ion-alert` à boutons radio) ; dernière catégorie : suppression impossible | Supprimer une catégorie utilisée, les tâches changent de couleur | ⬜ |
+
+Questions à trancher :
+1. **Accès à l'écran « Catégories »** : (a) l'avatar « L » de l'en-tête (aujourd'hui sans action) ; (b) une entrée du futur menu (M12) ; (c) seulement depuis le formulaire (« Gérer »). Avis : (a) maintenant, (b) quand le menu existe.
+2. **Suppression d'une catégorie utilisée** : réaffecter les tâches (avis), l'interdire tant qu'elle sert, ou supprimer aussi ses tâches ?
+3. **Ordre des catégories** : réorganisables (poignée, comme les tâches) ou ordre de création ? Avis : poignée, c'est déjà connu.
+4. **Maquette** : aucun écran dans `design/` → étape 1 pour la dessiner d'abord, ou on code directement avec les composants existants ?

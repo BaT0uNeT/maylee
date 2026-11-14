@@ -1,6 +1,6 @@
-import { Injectable, computed, inject, resource, signal } from '@angular/core';
+import { Injectable, computed, inject, linkedSignal, resource, signal } from '@angular/core';
 
-import { todayIso, weekDays } from '../../../core/utils/date.utils';
+import { addDays, todayIso, weekDays } from '../../../core/utils/date.utils';
 import { TaskRepository } from '../data/task.repository';
 import { DayItem, DayProgress, NewTask, Task } from '../model/task.model';
 
@@ -8,7 +8,8 @@ import { DayItem, DayProgress, NewTask, Task } from '../model/task.model';
 export class TaskStore {
   private readonly repository = inject(TaskRepository);
   private readonly day = signal(todayIso());
-  private readonly week = computed(() => weekDays(this.day()));
+  private readonly weekStart = linkedSignal(() => weekDays(this.day())[0]);
+  private readonly week = computed(() => weekDays(this.weekStart()));
 
   private readonly items = resource({
     params: () => this.day(),
@@ -22,6 +23,7 @@ export class TaskStore {
   });
 
   readonly selectedDay = this.day.asReadonly();
+  readonly shownWeek = this.week;
   readonly daysWithItems = computed(() => new Set(this.markedDays.value()));
   readonly dayItems = this.items.value;
   readonly dayLoading = this.items.isLoading;
@@ -35,12 +37,12 @@ export class TaskStore {
     this.day.set(day);
   }
 
-  getTask(id: string): Promise<Task | undefined> {
-    return this.repository.getTask(id);
+  changeWeek(weeks: number): void {
+    this.weekStart.update((start) => addDays(start, weeks * 7));
   }
 
-  listForDay(day: string): Promise<DayItem[]> {
-    return this.repository.listForDay(day);
+  getTask(id: string): Promise<Task | undefined> {
+    return this.repository.getTask(id);
   }
 
   datesWithItems(from: string, to: string): Promise<string[]> {

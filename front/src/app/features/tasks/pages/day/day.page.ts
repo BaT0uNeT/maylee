@@ -5,13 +5,13 @@ import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 
 import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
+import { SwipeDirective } from '../../../../core/directives/swipe.directive';
 import { SheetService } from '../../../../core/services/sheet.service';
 import { addDays, isIsoDate } from '../../../../core/utils/date.utils';
 import { DayHeaderComponent } from '../../components/day-header/day-header.component';
 import { ProgressCardComponent } from '../../components/progress-card/progress-card.component';
 import { TaskCardComponent } from '../../components/task-card/task-card.component';
 import { WeekStripComponent } from '../../components/week-strip/week-strip.component';
-import { DaySwipeDirective } from '../../directives/day-swipe.directive';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
 import { NewTaskSheetComponent } from '../../sheets/new-task/new-task-sheet.component';
 import { TaskStore } from '../../state/task.store';
@@ -24,8 +24,8 @@ import { TaskStore } from '../../state/task.store';
     IonIcon,
     IonReorderGroup,
     DayHeaderComponent,
-    DaySwipeDirective,
     ProgressCardComponent,
+    SwipeDirective,
     TaskCardComponent,
     WeekStripComponent,
   ],
@@ -61,6 +61,10 @@ export class DayPage {
   // Balayage vers la gauche : jour suivant ; vers la droite : jour précédent
   protected swipeDay(direction: number): void {
     this.goToDay(addDays(this.store.selectedDay(), direction));
+  }
+
+  protected changeWeek(weeks: number): void {
+    this.store.changeWeek(weeks);
   }
 
   protected reorder(event: ReorderEndCustomEvent): void {
