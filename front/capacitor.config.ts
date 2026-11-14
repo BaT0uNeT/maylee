@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'fr.liammay.todolist',
-  appName: 'Todolist',
+  appName: 'Maylee',
   webDir: 'www'
 };
 
