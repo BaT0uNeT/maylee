@@ -78,6 +78,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Natif | **Capacitor** (installé par défaut par le CLI) | **Non utilisé** pour l'instant. Pourrait servir plus tard pour de vraies notifications locales. |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
+| Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; services Spring Boot à venir | Dans `back/`. Plan : [back/ETAPES.md](back/ETAPES.md). |
 
 ### Environnement
 
@@ -100,6 +101,14 @@ npx ng version
 
 # Build de production (nécessaire pour tester le service worker)
 npx ng build
+```
+
+```bash
+cd back
+
+# Kafka et Kafbat UI (http://localhost:8090)
+docker compose up -d
+docker compose stop            # arrête en gardant les topics ; « down » supprime les conteneurs et leurs données
 ```
 
 ---

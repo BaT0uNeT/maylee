@@ -23,6 +23,7 @@ Toutes ces décisions ont été prises par Liam ou validées par lui le 3 octobr
 | D15 | La répétition se règle **à la création** (et non dans l'écran de modification) | Réponse de Liam. |
 | D16 | **Pas d'onglet « Terminées »** | Réponse de Liam. |
 | D17 | Écran des modules **retiré de la maquette** mais à prévoir plus tard | Réponse de Liam. |
+| D18 | **Back des recettes** (Courses), le 14/11/2026 : une API `maylee-api` et des workers reliés par **Kafka**, dans `back/` | Exception à D5, assumée pour apprendre Kafka : les traitements lents (IA) tournent dans des programmes séparés. L'API reste un monolithe modulaire (module `recipes`, puis `tasks`). Plan : [back/ETAPES.md](back/ETAPES.md). |
 
 ---
 
@@ -51,7 +52,7 @@ Toutes ces décisions ont été prises par Liam ou validées par lui le 3 octobr
 
 ### Principes
 
-1. **Un seul front, un seul back**, découpés en **modules** (monolithe modulaire). Pas de microservices.
+1. **Un seul front, un seul back**, découpés en **modules** (monolithe modulaire). Pas de microservices, sauf les workers Kafka des recettes (D18).
 2. Côté front, chaque module est un **dossier `features/<nom>`** avec ses routes **chargées à la demande** (lazy loading) et sa propre navigation. Un seul module existe : `tasks`.
 3. **Le `TaskRepository` est la seule couture** entre l'UI et les données. Les composants et le store **ne connaissent jamais** IndexedDB ni HTTP. C'est ce qui permettra de brancher l'API Spring Boot sans réécrire les écrans.
 4. **Un store à signaux** (`TaskStore`, service `providedIn: 'root'` ou fourni par la feature) expose l'état aux composants : tâches du jour sélectionné, jour sélectionné, mode réorganisation, progression, etc. Les composants lisent des `computed`, ils n'appellent pas le repository directement.
@@ -294,7 +295,7 @@ Les noms de dossiers sous `front/src/app` sont une **proposition** ; l'important
 - **Contrat** : API REST. L'implémentation `HttpTaskRepository` remplace `LocalTaskRepository` derrière la même interface `TaskRepository`.
 - **Fonctions attendues** : authentification (les utilisateurs sont quelques personnes de confiance), **synchronisation** entre appareils, **rappels par push web**, sauvegarde des données.
 - **À trancher le moment venu** : modèle d'authentification (un autre projet de Liam utilise « choisir son nom au lancement », sans mot de passe ; pour la todolist partagée entre quelques personnes, ce modèle est-il acceptable ?), stratégie de synchronisation (hors-ligne d'abord, résolution de conflits), hébergement.
-- **Autres modules** : un **écran de sélection de modules** sera ajouté à la coquille du front (chaque module avec sa propre barre d'onglets). **Le module « Courses » devra faire l'objet d'une décision** : l'intégrer au monolithe (donc un seul langage de back) ou garder une appli séparée liée depuis le hub. **Ne pas décider maintenant.**
+- **Autres modules** : un **écran de sélection de modules** sera ajouté à la coquille du front (chaque module avec sa propre barre d'onglets). Le back du module « Courses » est décidé : D18.
 
 ---
 

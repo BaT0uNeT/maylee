@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Clé et mots de passe dans ~/.gradle/gradle.properties, hors du dépôt
+    signingConfigs {
+        release {
+            if (project.hasProperty('MAYLEE_STORE_FILE')) {
+                storeFile file(MAYLEE_STORE_FILE)
+                storePassword MAYLEE_STORE_PASSWORD
+                keyAlias MAYLEE_KEY_ALIAS
+                keyPassword MAYLEE_KEY_PASSWORD
+            }
+        }
+    }
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

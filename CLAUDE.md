@@ -6,6 +6,8 @@ Sources de vérité :
 - [docs/TODO.md](docs/TODO.md) : jalons et questions ouvertes.
 - [docs/front/ETAPES.md](docs/front/ETAPES.md) : **état d'avancement du front**, étape par étape. **À lire en premier** pour savoir où on en est.
 - [docs/front/SPEC.md](docs/front/SPEC.md) : comment le front est construit (couches, flux, dossiers, roadmap).
+- [docs/shopping/TODO.md](docs/shopping/TODO.md) : **sous-appli Courses** (plan, étapes, questions, état). À lire en premier pour tout travail sur Courses.
+- [docs/back/ETAPES.md](docs/back/ETAPES.md) : **back des recettes avec Kafka** (contrat des topics, conventions, étapes, état). À lire en premier pour tout travail dans `back/`.
 - [design/](design/) : **la maquette à suivre**.
 
 Ce fichier fixe les règles de travail ; en cas de conflit, **ce fichier prime**.
@@ -55,6 +57,7 @@ Quand une factorisation est possible (helper, utilitaire, composant partagé…)
 - Mettre à jour `docs/README.md` quand une technologie ou une librairie est ajoutée.
 
 ## Façon de travailler
+- **Ne pas hésiter à poser des questions** : si une demande n'est pas claire ou qu'un choix est à faire, demander à Liam plutôt que deviner.
 - Avancer **jalon par jalon** ([docs/TODO.md](docs/TODO.md)), et **étape par étape** à l'intérieur d'un jalon ([docs/front/ETAPES.md](docs/front/ETAPES.md)) :
   - au début d'un jalon, écrire son découpage dans ETAPES.md et le faire valider ;
   - **une seule étape à la fois**, puis s'arrêter : résumer, dire quoi vérifier, attendre le feu vert ;
@@ -69,7 +72,7 @@ Quand une factorisation est possible (helper, utilitaire, composant partagé…)
 - Suivre la maquette. Si un point est ambigu ou absent, poser la question plutôt qu'improviser.
 - Valeurs exactes : `design/tokens/` et `design/screens/*.dc.html` font foi, puis [design/SPECS.md](design/SPECS.md).
 - `screens/*.dc.html` = référence de lecture (styles inline, `aria-label`), **pas du code à copier** ; ignorer `<x-dc>`, `<helmet>`, `<sc-for>`/`<sc-if>`.
-- `design/tokens/` = export d'origine de la maquette (valeurs de référence). Le thème vivant est `front/src/theme/variables.scss` (palette de catégories générique `--td-cat-1…5`) : c'est lui qu'on modifie.
+- `design/tokens/` = export d'origine de la maquette (valeurs de référence). Le thème vivant est `front/src/theme/variables.scss` (palette de catégories générique `--td-cat-1…8`) : c'est lui qu'on modifie.
 - Icônes : Ionicons outline (table dans [design/README.md](design/README.md)), pas d'emoji.
 
 ## Repères

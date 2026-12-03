@@ -1,0 +1,52 @@
+services:
+  # Le serveur Kafka : il reçoit les messages, les range et les garde
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: maylee-kafka
+    ports:
+      # Le port 9092 du PC mène au port 9092 du conteneur
+      - "9092:9092"
+    environment:
+      # Numéro de ce serveur (on n'en a qu'un)
+      KAFKA_NODE_ID: 1
+      # Il fait deux métiers : stocker les messages (broker) et organiser le cluster (controller)
+      KAFKA_PROCESS_ROLES: broker,controller
+      # Qui organise le cluster : le serveur n°1, joignable sur kafka:9093 (lui-même)
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      # Les « portes » d'entrée du serveur :
+      #   19092 pour les autres conteneurs (Kafbat UI)
+      #   9092  pour ton PC (tes services Spring)
+      #   9093  pour l'organisation interne du cluster
+      KAFKA_LISTENERS: PLAINTEXT://:19092,PLAINTEXT_HOST://:9092,CONTROLLER://:9093
+      # L'adresse que le serveur donne au client pour revenir le voir, selon la porte utilisée.
+      # Un conteneur l'appelle « kafka », ton PC l'appelle « localhost ».
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:19092,PLAINTEXT_HOST://localhost:9092
+      # Toutes les portes parlent en clair (pas de chiffrement, pas de mot de passe : on est en local)
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+
+      # Kafka copie normalement ses données sur plusieurs serveurs.
+      # On n'en a qu'un, donc une seule copie de ses topics internes.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+      # false : écrire dans un topic qui n'existe pas échoue (sinon il serait créé tout seul).
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+
+  # L'interface web pour regarder dans Kafka : http://localhost:8090
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.5.0
+    container_name: maylee-kafka-ui
+    ports:
+      # Le port 8090 du PC mène au port 8080 de l'interface
+      - "8090:8080"
+    environment:
+      # Nom affiché dans l'interface
+      KAFKA_CLUSTERS_0_NAME: maylee
+      # Elle tourne dans un conteneur, donc elle passe par la porte « kafka:19092 »
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:19092
+    # Démarre après Kafka
+    depends_on:
+      - kafka
