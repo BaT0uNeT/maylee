@@ -78,7 +78,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Natif | **Capacitor** (installé par défaut par le CLI) | **Non utilisé** pour l'instant. Pourrait servir plus tard pour de vraies notifications locales. |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
-| Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; services Spring Boot à venir | Dans `back/`. Plan : [back/ETAPES.md](back/ETAPES.md). |
+| Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, Jackson 3 | Dans `back/`. Plan : [back/ETAPES.md](back/ETAPES.md). |
 
 ### Environnement
 
@@ -109,6 +109,9 @@ cd back
 # Kafka et Kafbat UI (http://localhost:8090)
 docker compose up -d
 docker compose stop            # arrête en gardant les topics ; « down » supprime les conteneurs et leurs données
+
+mvn -q compile                 # compile tous les modules
+mvn -q install                 # à faire avant de lancer un service (sinon maylee-common est introuvable)
 ```
 
 ---

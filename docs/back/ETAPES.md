@@ -2,7 +2,7 @@
 
 **À lire en début de conversation sur le back.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : étape 0 terminée le 03/12/2026. **Étape 1 à démarrer** : rien n'est encore créé dans `back/` à part `docker-compose.yml` (création automatique des topics désactivée).
+> **État actuel** : étape 1 terminée le 03/12/2026 (partitions et réplicas des topics dans `maylee-kafka.yml` : `maylee.kafka.topic-partitions` / `topic-replicas`). Non observés : broker arrêté et Casse sans `.get()`. Étape 2 terminée le 04/12/2026 (`worker-extractor`, config consumer dans `maylee-kafka.yml`, `FlyerListener`). Étape 3 terminée le 04/12/2026 (`maylee-llm`, `PromoNormalizer`, `ExtractorConfig`, `FlyerListener` complet ; pause de la 3.3 retirée). Étape 4 terminée le 04/12/2026 : 4.1 faite (records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient`, `Topics.REQUESTS` / `SUGGESTED`). 4.2 faite (`worker-recipe-generator`, `GeneratorProperties`, `GeneratorConfig`, `RecipePlanner`). 4.3 faite (`RecipeDraft`, `LlmClient.suggestRecipes`, `RecipeAssembler`). 4.4 faite (`RecipeGenerator`, topic `recipes.suggested`, `maylee.generator.concurrency` dans le YAML seulement). **Étape 5 à démarrer** : Liam génère `maylee-api` avec Initializr. Schéma des classes : `learning/extractor-classes.md`.
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 But : **apprendre Kafka** en construisant le back des recettes du module Courses. Une notion par étape, toujours observable (Kafbat UI ou logs). Une étape est finie quand sa vérification donne le résultat attendu et que tu sais répondre à ses questions « À expliquer ».
@@ -27,6 +27,8 @@ back/                            Maven multi-module (maylee-parent)
 ## Contrat : topics et événements
 
 Les programmes ne se connaissent pas : ils partagent seulement ces topics et ces formats. Tout changement passe d'abord par ce tableau.
+
+Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `events/promo/` (prospectus et promos), `events/recipe/` (demandes et recettes). Les workers et `maylee-llm` restent à plat (classes package-private) tant qu'ils ont moins de ~6 classes.
 
 | Topic | Clé | Valeur | Écrit par | Lu par (groupe) |
 |---|---|---|---|---|
@@ -115,11 +117,11 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 | Étape | Notion Kafka | Statut |
 |---|---|---|
 | 0 — Kafka sans code | topics, partitions, offsets, groupes | ✅ |
-| 1 — Premier producer | sérialisation, clé, accusé de réception | ⏭️ |
-| 2 — Premier consumer | groupe, offset, reprise | ⬜ |
-| 3 — Lire, transformer, écrire | au moins une fois, doublons | ⬜ |
-| 4 — Une demande par utilisateur | partitionnement, parallélisme, rebalance | ⬜ |
-| 5 — Premier bout en bout | consumer idempotent | ⬜ |
+| 1 — Premier producer | sérialisation, clé, accusé de réception | ✅ |
+| 2 — Premier consumer | groupe, offset, reprise | ✅ |
+| 3 — Lire, transformer, écrire | au moins une fois, doublons | ✅ |
+| 4 — Une demande par utilisateur | partitionnement, parallélisme, rebalance | ✅ |
+| 5 — Premier bout en bout | consumer idempotent | ⏭️ |
 | 6 — Quand ça casse | retry, backoff, DLT, message empoisonné | ⬜ |
 | 7 — Rejouer | reset d'offsets, rétention | ⬜ |
 | 8 — Vraie IA, vrai prospectus | traitements lents, quotas, claim check | ⬜ |
@@ -157,9 +159,9 @@ Le fetcher lit le prospectus d'exemple, publie un `FlyerFetched` dans `recipes.p
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
-| 1 | Claude | `maylee-parent` (Spring Boot 4.2.0), `maylee-common` (records `FlyerFetched`, `Topics`, `WeekIds`), `back/.gitignore` | Compilation OK | ⏭️ |
-| 2 | Toi + Claude | `worker-fetcher` (Initializr, par toi) ; `recipes.promos.raw` déclaré avec `KafkaAdmin.NewTopics` ; config producer commune (`maylee-kafka.yml`) : `StringSerializer`, `JacksonJsonSerializer`, `acks: all`, `enable.idempotence: true`, `spring.json.add.type.headers: false` | Au démarrage, le topic apparaît | ⬜ |
-| 3 | Claude | Prospectus d'exemple dans les ressources du fetcher, au format `produit \| catégorie \| prix \| unité \| oui/non` (11 produits alimentaires, une perceuse, un plaid) ; `FlyerFetchJob` (`ApplicationRunner`) : `send(topic, weekId, event).get(30, SECONDS)`, log de la partition et de l'offset, fin du programme | `FLYER_WEEK` = `2026-W46` puis `2026-W47` : deux messages, semaine en clé ; même semaine relancée : même partition, offset suivant ; broker arrêté : erreur au délai | ⬜ |
+| 1 | Claude | `maylee-parent` (Spring Boot 4.2.0), `maylee-common` (records `FlyerFetched`, `Topics`, `WeekIds`), `back/.gitignore` | Compilation OK | ✅ |
+| 2 | Toi + Claude | `worker-fetcher` (Initializr, par toi) ; `recipes.promos.raw` déclaré par un bean `NewTopic` ; config producer commune (`maylee-kafka.yml`) : `StringSerializer`, `JacksonJsonSerializer`, `acks: all`, `enable.idempotence: true`, `spring.json.add.type.headers: false` | Au démarrage, le topic apparaît | ✅ |
+| 3 | Claude | Prospectus d'exemple dans les ressources du fetcher, au format `produit \| catégorie \| prix \| unité \| oui/non` (11 produits alimentaires, une perceuse, un plaid) ; `FlyerFetchJob` (`ApplicationRunner`) : `send(topic, weekId, event).get(30, SECONDS)`, log de la partition et de l'offset, fin du programme | `FLYER_WEEK` = `2026-W46` puis `2026-W47` : deux messages, semaine en clé ; même semaine relancée : même partition, offset suivant ; broker arrêté : erreur au délai | ✅ |
 
 Casse : retire le `.get()` et arrête le broker : le programme finit avec le code 0, alors que rien n'est parti (un cron n'y verrait que du feu).
 À expliquer : ce que garantit `acks=all`, et le risque avec `acks=0` ; pourquoi attendre `send()` ici (dans une API web : un callback) ; ce que fait l'idempotence (pas de doublon quand un lot est renvoyé) et ce qu'elle ne fait pas (relancer le programme = nouveau message) ; pourquoi la semaine en clé.
@@ -171,8 +173,8 @@ L'extractor tourne en continu et logue chaque prospectus reçu (semaine, taille)
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
-| 1 | Toi + Claude | `worker-extractor` (Initializr par toi, `spring.main.web-application-type: none`) ; config consumer commune : `auto-offset-reset: earliest`, `StringDeserializer`, `ErrorHandlingDeserializer` qui délègue à `JacksonJsonDeserializer`, `spring.json.use.type.headers: false`, `spring.json.trusted.packages: dev.maylee.common.events` ; listener du groupe `promo-extractor`, type attendu dans `spring.json.value.default.type` | Le log apparaît moins d'une seconde après le fetcher | ⬜ |
-| 2 | Toi | Extractor arrêté, fetcher lancé 3 fois, redémarrage ; puis une 2e instance ; puis le groupe `promo-extractor-2` | Les 3 messages manqués sont lus, retard 3 → 0 ; les 3 partitions se partagent entre les 2 instances ; le nouveau groupe relit tout | ⬜ |
+| 1 | Toi + Claude | `worker-extractor` (Initializr par toi, `spring.main.web-application-type: none`) ; config consumer commune : `auto-offset-reset: earliest`, `StringDeserializer`, `ErrorHandlingDeserializer` qui délègue à `JacksonJsonDeserializer`, `spring.json.use.type.headers: false`, `spring.json.trusted.packages: dev.maylee.common.events.*` ; listener du groupe `promo-extractor`, type attendu dans `spring.json.value.default.type` (attribut `properties` du listener) | Le log apparaît moins d'une seconde après le fetcher | ✅ |
+| 2 | Toi | Extractor arrêté, fetcher lancé 3 fois, redémarrage ; puis une 2e instance ; puis le groupe `promo-extractor-2` | Les 3 messages manqués sont lus, retard 3 → 0 ; les 3 partitions se partagent entre les 2 instances ; le nouveau groupe relit tout | ✅ |
 
 À expliquer : qui stocke l'offset d'un groupe (le broker, topic `__consumer_offsets`) et quand Spring le commite (après le listener, pour chaque lot du `poll()`) ; `earliest` contre `latest`, qui ne jouent que pour un groupe sans offset commité ; ce qui se passe si le programme plante au milieu d'un message (relu : « au moins une fois »).
 Pièges : changer de `groupId` crée un nouveau lecteur ; sans `ErrorHandlingDeserializer`, un message illisible bloque le consumer (rôle complet à l'étape 6) ; un listener qui dépasse 5 minutes (`max.poll.interval.ms`) est exclu du groupe (étape 8).
@@ -183,9 +185,9 @@ L'extractor transforme le prospectus en `PromosExtracted` et le publie dans `rec
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
-| 1 | Claude | `maylee-llm` : `LlmClient`, `FakeLlmClient` (lit le format d'exemple, ignore le non-alimentaire) ; `PromoNormalizer` (catégories, prix plausibles, doublons) ; records `PromosExtracted`, `PromoItem` | Compilation OK | ⬜ |
-| 2 | Claude | Topic `recipes.promos.items` (rétention d'un an) ; listener : extraire, normaliser, publier, attendre l'accusé avant de rendre la main | Un message de 11 promos | ⬜ |
-| 3 | Toi + Claude | `Thread.sleep(15_000)` après l'envoi, fetcher lancé, arrêt brutal pendant la pause, redémarrage ; puis retirer la pause | Deux messages pour la même semaine | ⬜ |
+| 1 | Claude | `maylee-llm` : `LlmClient`, `FakeLlmClient` (lit le format d'exemple, ignore le non-alimentaire), `PromoDraft` (promo brute de l'IA) ; `PromoNormalizer` dans l'extractor (catégories, prix plausibles, doublons, dates du lundi au dimanche) ; records `PromosExtracted`, `PromoItem` | Compilation OK | ✅ |
+| 2 | Claude | Topic `recipes.promos.items` (rétention d'un an) ; listener : extraire, normaliser, publier, attendre l'accusé avant de rendre la main | Un message de 11 promos | ✅ |
+| 3 | Toi + Claude | `Thread.sleep(15_000)` après l'envoi, fetcher lancé, arrêt brutal pendant la pause, redémarrage ; puis retirer la pause | Deux messages pour la même semaine | ✅ |
 
 À expliquer : pourquoi publier avant de commiter l'offset d'entrée ; pourquoi des doublons avec un code correct, et pourquoi on les accepte (les consumers suivants les absorbent) ; pourquoi l'événement porte toutes les promos plutôt qu'un identifiant ; ce que changeraient les transactions Kafka (écriture et commit atomiques).
 Pièges : envoyer sans attendre l'accusé (la semaine est perdue sans bruit) ; attraper toutes les exceptions (Spring commite comme si tout allait bien) ; après un arrêt brutal, le redémarrage peut attendre 45 s (`session.timeout.ms`).
@@ -196,10 +198,10 @@ Le planner publie une `RecipeRequest` par utilisateur (clé `userId`), le genera
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
-| 1 | Claude | Records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient` ; `GeneratorProperties` (`MAYLEE_USERS`, portions, recettes par semaine, `concurrency`) | Compilation OK | ⬜ |
-| 2 | Toi + Claude | `worker-recipe-generator` (Initializr, par toi) ; planner (groupe `recipe-planner`) : topic `recipes.requests`, une demande par utilisateur, tous les envois puis `CompletableFuture.allOf(...).get(30, SECONDS)` | `MAYLEE_USERS=liam,sophie,paul,lea,max` : 5 demandes ; chaque utilisateur garde sa partition d'une semaine à l'autre | ⬜ |
-| 3 | Claude | `RecipeAssembler`, recettes factices dans `FakeLlmClient` | Compilation OK | ⬜ |
-| 4 | Claude | Generator (groupe `recipe-generator`, `concurrency = "${maylee.generator.concurrency:1}"`) : topic `recipes.suggested`, clé `userId` | `concurrency` 3 : 3 threads ; 4 : un thread sans partition ; 2e instance : rebalance dans les logs ; bonus : `group.protocol: consumer` (rebalance piloté par le broker) | ⬜ |
+| 1 | Claude | Records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient` | Compilation OK | ✅ |
+| 2 | Toi + Claude | `worker-recipe-generator` (Initializr, par toi) ; `GeneratorProperties` (`MAYLEE_USERS`, portions, recettes par semaine, `concurrency`) ; planner (groupe `recipe-planner`) : topic `recipes.requests`, une demande par utilisateur, tous les envois puis `CompletableFuture.allOf(...).get(30, SECONDS)` | `MAYLEE_USERS=liam,sophie,paul,lea,max` : 5 demandes ; chaque utilisateur garde sa partition d'une semaine à l'autre | ✅ |
+| 3 | Claude | `RecipeAssembler`, recettes factices dans `FakeLlmClient` (`RecipeDraft`) | Compilation OK | ✅ |
+| 4 | Claude | Generator (groupe `recipe-generator`, `concurrency = "${maylee.generator.concurrency:1}"`) : topic `recipes.suggested`, clé `userId` | `concurrency` 3 : 3 threads ; 4 : un thread sans partition ; 2e instance : rebalance dans les logs ; bonus : `group.protocol: consumer` (rebalance piloté par le broker) | ✅ |
 
 À expliquer : pourquoi `userId` ici et `weekId` avant ; pourquoi plus de consumers que de partitions ne sert à rien ; pourquoi ajouter des partitions déplace des clés et casse leur ordre ; ce qui arrive si le planner plante après 3 envois sur 5 (doublons, absorbés à l'étape 5).
 Pièges : avec la semaine en clé, tout irait dans une partition (clé chaude) ; 5 utilisateurs sur 3 partitions ne se répartissent pas forcément bien ; une rebalance pendant un traitement peut le faire refaire ailleurs.
@@ -327,3 +329,8 @@ Une étape chacun, au choix : plusieurs brokers (`min.insync.replicas`, électio
 ## Journal
 
 Une ligne par étape terminée : ce qui t'a surpris.
+
+- **Étape 1** (03/12/2026) : W46 et W47 dans la même partition. Deux clés peuvent partager une partition ; ce qui casse l'ordre, c'est changer le nombre de partitions (une même clé change de partition).
+- **Étape 2** (04/12/2026) : un consumer arrêté ne perd rien, il prend du retard ; changer de `groupId` crée un nouveau lecteur qui relit tout.
+- **Étape 3** (04/12/2026) : un code correct produit quand même des doublons (crash entre la publication et le commit) ; on les accepte et on les absorbe plus loin.
+- **Étape 4** (04/12/2026) : le parallélisme est plafonné par les partitions (un 4e thread reste sans rien) ; les doublons d'amont se propagent à chaque étage.

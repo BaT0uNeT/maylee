@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: worker-fetcher
+  config:
+    import: classpath:maylee-kafka.yml

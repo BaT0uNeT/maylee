@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : premier build fait, suite du découpage à reprendre. Sous-appli Courses : voir [shopping/TODO.md](../shopping/TODO.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1 et 3 faites ; étape 4 (APK signé) en cours : config prête, clé à créer et APK à tester par Liam ; mises à jour par `version.json` (option b) ; reste 2, 5 et Q4 (export / import). Sous-appli Courses : voir [shopping/TODO.md](../shopping/TODO.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [TODO.md](../TODO.md).
@@ -128,11 +128,11 @@ Q13 tranchée : **APK Android d'abord** avec Capacitor (déjà présent : `@capa
 
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
-| 1 | Plateforme Android : `@capacitor/android` (nouvelle dépendance), `npx cap add android` → dossier `front/android/` (versionné), script `build` + `npx cap sync`. README mis à jour | L'appli s'ouvre sur l'émulateur ou le téléphone, les tâches s'enregistrent et restent après fermeture | ⬜ |
+| 1 | Plateforme Android : `@capacitor/android` (nouvelle dépendance), `npx cap add android` → dossier `front/android/` (versionné), script `build` + `npx cap sync`. README mis à jour | L'appli s'ouvre sur l'émulateur ou le téléphone, les tâches s'enregistrent et restent après fermeture | ✅ |
 | 2 | Intégration native : barre d'état (couleur, icônes sombres, `@capacitor/status-bar`), zones sûres en plein écran (Android 15+), bouton retour (remonte l'historique, quitte l'appli à la racine, ferme d'abord une feuille ouverte), clavier qui ne masque pas les champs | Barre d'état lisible, rien sous l'encoche, retour cohérent, champ visible clavier ouvert | ⬜ |
-| 3 | Icône et écran de démarrage : une image source, déclinées pour Android (`@capacitor/assets`, outil de dev) | Icône sur l'écran d'accueil et écran de démarrage corrects | ⬜ |
-| 4 | APK signé : clé de signature (créée par Liam, gardée **hors du dépôt**), `versionCode` / `versionName`, build `release` → fichier `.apk` à installer | L'APK s'installe sur un téléphone (sources inconnues autorisées) | ⬜ |
-| 5 | Mises à jour : selon la question 2 | Installer une version plus récente : les tâches sont conservées | ⬜ |
+| 3 | Icône et écran de démarrage : une image source, déclinées pour Android (`@capacitor/assets`, outil de dev) | Icône sur l'écran d'accueil et écran de démarrage corrects | ✅ |
+| 4 | APK signé : clé de signature (créée par Liam, gardée **hors du dépôt**), `versionCode` / `versionName`, build `release` → fichier `.apk` à installer. Signature lue dans `~/.gradle/gradle.properties` (`MAYLEE_STORE_FILE`, `MAYLEE_STORE_PASSWORD`, `MAYLEE_KEY_ALIAS`, `MAYLEE_KEY_PASSWORD`), `*.jks` ignorés par Git, script `npm run apk:release` | L'APK s'installe sur un téléphone (sources inconnues autorisées) | 🔄 |
+| 5 | Mises à jour : au démarrage, lecture d'un `version.json` hébergé ; `versionCode` plus grand → proposition de télécharger le nouvel APK | Installer une version plus récente : les tâches sont conservées | ⬜ |
 
 Points importants :
 - **Garder la même clé de signature** pour toutes les versions : une mise à jour signée autrement oblige à désinstaller, ce qui **efface les tâches**.
@@ -140,9 +140,9 @@ Points importants :
 - Un APK ne sert qu'à Android. Pour un iPhone : PWA (plus tard) ou appli iOS (Mac + compte développeur Apple payant).
 
 Questions à trancher :
-1. **Identifiant de l'appli** : garder `fr.todolist.app` ? Il ne peut plus changer après la première installation. Avis : prendre un identifiant à toi, par ex. `fr.liam.todolist`.
-2. **Mises à jour** : (a) manuelles (je t'envoie l'APK, tu l'installes par-dessus) ; (b) au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK ; (c) mises à jour à distance de la partie web (Capgo) ; (d) Play Store en test interne (compte développeur 25 $). Avis : (a) pour commencer, (b) si l'appli est partagée à d'autres personnes.
-3. **Icône** : coche blanche sur carré violet `#5B3FE8`, ou image fournie par toi ?
+1. ~~Identifiant de l'appli~~ → **`fr.liammay.todolist`** (ne peut plus changer).
+2. ~~Mises à jour~~ → **(b)** : au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK (écartées : envoi manuel, Capgo, Play Store). Reste à choisir l'hébergement du `version.json` et de l'APK.
+3. ~~Icône~~ → faite (étape 3).
 4. **Export / import JSON (Q8)** : l'ajouter maintenant en étape 6 ? Avis : oui, avant de partager l'appli.
 
 PWA (ancien découpage de M10) : reportée, à reprendre après l'APK.

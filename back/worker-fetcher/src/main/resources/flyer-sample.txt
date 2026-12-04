@@ -1,0 +1,13 @@
+Filet de poulet | viande | 6.99 | kg | non
+Steak haché 5 % | viande | 3.79 | 500 g | oui
+Saumon atlantique | poisson | 4.49 | 250 g | non
+Tomates grappe | fruits et légumes | 1.99 | kg | non
+Courgettes | fruits et légumes | 1.49 | kg | non
+Pommes Gala | fruits et légumes | 2.29 | 2 kg | oui
+Pâtes penne | épicerie | 0.89 | 500 g | non
+Riz basmati | épicerie | 1.69 | 1 kg | non
+Mozzarella | crèmerie | 0.79 | 125 g | non
+Crème fraîche épaisse | crèmerie | 1.29 | 40 cl | non
+Œufs plein air | crèmerie | 2.49 | 12 pièces | oui
+Perceuse sans fil 20 V | bricolage | 39.99 | pièce | non
+Plaid polaire | maison | 9.99 | pièce | non

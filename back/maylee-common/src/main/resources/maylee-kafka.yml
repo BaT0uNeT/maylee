@@ -1,0 +1,31 @@
+# Config Kafka commune, importée par chaque appli (spring.config.import)
+maylee:
+  kafka:
+    # Taille des topics déclarés par les applis ; changer partitions déplace des clés
+    topic-partitions: 3
+    topic-replicas: 1
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      # Accusé de réception seulement quand toutes les copies à jour ont écrit le message
+      acks: all
+      properties:
+        # Un lot renvoyé après une coupure n'est pas écrit deux fois
+        enable.idempotence: true
+        # JSON pur : pas de nom de classe Java dans les en-têtes
+        spring.json.add.type.headers: false
+    consumer:
+      # Groupe sans offset enregistré : on lit depuis le début du topic
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Un message illisible devient une erreur gérable au lieu de bloquer le consumer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        # Pas d'en-tête de type : chaque listener donne le type attendu (spring.json.value.default.type)
+        spring.json.use.type.headers: false
+        spring.json.trusted.packages: dev.maylee.common.events.*
