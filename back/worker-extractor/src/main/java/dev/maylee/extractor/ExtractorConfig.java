@@ -29,7 +29,7 @@ class ExtractorConfig {
     }
 
     @Bean
-    LlmClient llmClient() {
-        return new FakeLlmClient();
+    LlmClient llmClient(@Value("${FAKE_LLM_FAILURE_RATE:0}") double failureRate) {
+        return new FakeLlmClient(failureRate);
     }
 }

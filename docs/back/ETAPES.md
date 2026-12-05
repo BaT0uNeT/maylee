@@ -2,7 +2,7 @@
 
 **À lire en début de conversation sur le back.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : étape 1 terminée le 03/12/2026 (partitions et réplicas des topics dans `maylee-kafka.yml` : `maylee.kafka.topic-partitions` / `topic-replicas`). Non observés : broker arrêté et Casse sans `.get()`. Étape 2 terminée le 04/12/2026 (`worker-extractor`, config consumer dans `maylee-kafka.yml`, `PromoExtractor`). Étape 3 terminée le 04/12/2026 (`maylee-llm`, `PromoNormalizer`, `ExtractorConfig`, `PromoExtractor` (ex-`PromoExtractor`) complet ; pause de la 3.3 retirée). Étape 4 terminée le 04/12/2026 : 4.1 faite (records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient`, `Topics.REQUESTS` / `SUGGESTED`). 4.2 faite (`worker-recipe-generator`, `GeneratorProperties`, `GeneratorConfig`, `RecipePlanner`). 4.3 faite (`RecipeDraft`, `LlmClient.suggestRecipes`, `RecipeAssembler`). 4.4 faite (`RecipeGenerator`, topic `recipes.suggested`, `maylee.generator.concurrency` dans le YAML seulement). Étape 5 terminée le 05/12/2026 : Postgres `maylee-postgres` (port **5433**), `maylee-api` (module `recipes` : `V1__recipe_suggestion.sql` avec `recipes` en `jsonb`, `RecipeSuggestion`, `RecipeSuggestionRepository.upsert` natif `on conflict … where generated_at <`, `RecipeSuggestionsConsumer`, `RecipeSuggestionService`, `RecipesController`, ProblemDetail ; `WebConfig` pour le CORS). Décision K8 ouverte (tables enrichies). **Étape 6 à démarrer.** Schéma des classes : `learning/back-classes.md`.
+> **État actuel** : étape 1 terminée le 03/12/2026 (partitions et réplicas des topics dans `maylee-kafka.yml` : `maylee.kafka.topic-partitions` / `topic-replicas`). Non observés : broker arrêté et Casse sans `.get()`. Étape 2 terminée le 04/12/2026 (`worker-extractor`, config consumer dans `maylee-kafka.yml`, `PromoExtractor`). Étape 3 terminée le 04/12/2026 (`maylee-llm`, `PromoNormalizer`, `ExtractorConfig`, `PromoExtractor` (ex-`PromoExtractor`) complet ; pause de la 3.3 retirée). Étape 4 terminée le 04/12/2026 : 4.1 faite (records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient`, `Topics.REQUESTS` / `SUGGESTED`). 4.2 faite (`worker-recipe-generator`, `GeneratorProperties`, `GeneratorConfig`, `RecipePlanner`). 4.3 faite (`RecipeDraft`, `LlmClient.suggestRecipes`, `RecipeAssembler`). 4.4 faite (`RecipeGenerator`, topic `recipes.suggested`, `maylee.generator.concurrency` dans le YAML seulement). Étape 5 terminée le 05/12/2026 : Postgres `maylee-postgres` (port **5433**), `maylee-api` (module `recipes` : `V1__recipe_suggestion.sql` avec `recipes` en `jsonb`, `RecipeSuggestion`, `RecipeSuggestionRepository.upsert` natif `on conflict … where generated_at <`, `RecipeSuggestionsConsumer`, `RecipeSuggestionService`, `RecipesController`, ProblemDetail ; `WebConfig` pour le CORS). Décision K8 ouverte (tables enrichies). Étape 6 terminée le 05/12/2026 : 6.1 faite (`NonRetryableException` dans `dev.maylee.common.kafka` ; `FakeLlmClient(failureRate)` lève une `IllegalStateException` au hasard, réglée par `FAKE_LLM_FAILURE_RATE` dans `ExtractorConfig` et `GeneratorConfig` ; `PromoExtractor` : prospectus vide → `NonRetryableException`). 6.2 faite : `KafkaErrorConfig` dans `maylee-common` (`@Import` dans extractor, generator, API) : `DefaultErrorHandler` + `DeadLetterPublishingRecoverer` (templates JSON et octets, partition d'origine), backoff 1/2/4/8 s, `NonRetryableException` non retentée, topics DLT via `Topics.CONSUMED` / `Topics.dlt()`. 6.3 faite (poison en DLT sans retry, en octets d'origine). Casse faite (insertion simple : 5 essais puis DLT), upsert remis. Synthèse faite. Étape 7 terminée le 05/12/2026 : 7.1 faite (table reconstruite, `W46` plus récent qu'avant : les doublons de la Casse, abandonnés en DLT, sont repris au rejeu) ; 7.2 sautée (vue en théorie). **Étape 8 à démarrer.** Schéma des classes : `learning/back-classes.md`.
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 But : **apprendre Kafka** en construisant le back des recettes du module Courses. Une notion par étape, toujours observable (Kafbat UI ou logs). Une étape est finie quand sa vérification donne le résultat attendu et que tu sais répondre à ses questions « À expliquer ».
@@ -124,9 +124,9 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 | 3 — Lire, transformer, écrire | au moins une fois, doublons | ✅ |
 | 4 — Une demande par utilisateur | partitionnement, parallélisme, rebalance | ✅ |
 | 5 — Premier bout en bout | consumer idempotent | ✅ |
-| 6 — Quand ça casse | retry, backoff, DLT, message empoisonné | ⏭️ |
-| 7 — Rejouer | reset d'offsets, rétention | ⬜ |
-| 8 — Vraie IA, vrai prospectus | traitements lents, quotas, claim check | ⬜ |
+| 6 — Quand ça casse | retry, backoff, DLT, message empoisonné | ✅ |
+| 7 — Rejouer | reset d'offsets, rétention | ✅ |
+| 8 — Vraie IA, vrai prospectus | traitements lents, quotas, claim check | ⏭️ |
 | 9 — Profils utilisateurs | topic compacté, outbox | ⬜ |
 | 10 — Historique des prix | Kafka Streams, KTable | ⬜ |
 | 11 — Déployer sur Railway | adresses annoncées, exploitation | ⬜ |
@@ -230,9 +230,9 @@ Un message en échec est retenté avec des délais croissants, puis mis de côt�
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
-| 1 | Claude | `NonRetryableException` ; `FAKE_LLM_FAILURE_RATE` dans `FakeLlmClient` ; prospectus vide → `NonRetryableException` | Compilation OK | ⬜ |
-| 2 | Claude | Config d'erreurs commune : `DefaultErrorHandler` avec `DeadLetterPublishingRecoverer` et `ExponentialBackOffWithMaxRetries(4)` (1 s, ×2, 10 s max), `addNotRetryableExceptions(NonRetryableException.class)` ; deux `KafkaTemplate` (JSON, et octets bruts pour les messages illisibles) ; topics `.DLT` avec autant de partitions que l'origine | Taux 0.5 : échecs puis réussites ; taux 1 : après ~15 s, la demande est dans `recipes.requests.DLT` avec ses en-têtes ; republiée depuis Kafbat UI (taux 0) : recettes générées | ⬜ |
-| 3 | Toi | Message empoisonné `{ pas du json` produit dans `recipes.promos.raw` depuis Kafbat UI | En DLT sans retry, le prospectus suivant passe ; pendant des retries, la partition attend, les autres continuent | ⬜ |
+| 1 | Claude | `NonRetryableException` ; `FAKE_LLM_FAILURE_RATE` dans `FakeLlmClient` ; prospectus vide → `NonRetryableException` | Compilation OK | ✅ |
+| 2 | Claude | Config d'erreurs commune : `DefaultErrorHandler` avec `DeadLetterPublishingRecoverer` et `ExponentialBackOffWithMaxRetries(4)` (1 s, ×2, 10 s max), `addNotRetryableExceptions(NonRetryableException.class)` ; deux `KafkaTemplate` (JSON, et octets bruts pour les messages illisibles) ; topics `.DLT` avec autant de partitions que l'origine | Taux 0.5 : échecs puis réussites ; taux 1 : après ~15 s, la demande est dans `recipes.requests.DLT` avec ses en-têtes ; republiée depuis Kafbat UI (taux 0) : recettes générées | ✅ |
+| 3 | Toi | Message empoisonné `{ pas du json` produit dans `recipes.promos.raw` depuis Kafbat UI | En DLT sans retry, le prospectus suivant passe ; pendant des retries, la partition attend, les autres continuent | ✅ |
 
 Casse : remets un instant l'insertion simple de l'étape 5 : le message n'est plus perdu, il finit en DLT. Une violation de contrainte, faut-il la retenter ?
 À expliquer : pourquoi retenter une donnée invalide ne sert à rien ; pourquoi la DLT a au moins autant de partitions que l'origine (même numéro de partition) ; ce que coûtent les retries bloquants, et l'alternative `@RetryableTopic` (la partition continue, l'ordre est perdu) ; pourquoi une DLT se surveille.
@@ -244,8 +244,8 @@ Reconstruire la table de l'API depuis le topic, puis régénérer une semaine pa
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
-| 1 | Toi | API arrêtée, table vidée, offsets de `maylee-api` remis au début, API redémarrée | Même nombre de lignes, mêmes recettes ; un reset sur un groupe actif est refusé | ⬜ |
-| 2 | Toi | Generator arrêté, offsets de `recipe-generator` placés à une date (`--to-datetime`), redémarrage | Recettes recalculées sans relire le prospectus | ⬜ |
+| 1 | Toi | API arrêtée, table vidée, offsets de `maylee-api` remis au début, API redémarrée | Même nombre de lignes, mêmes recettes ; un reset sur un groupe actif est refusé | ✅ |
+| 2 | Toi | Generator arrêté, offsets de `recipe-generator` placés à une date (`--to-datetime`), redémarrage | Recettes recalculées sans relire le prospectus | ⏭️ sautée |
 
 ```bash
 docker exec -it maylee-postgres psql -U maylee -d maylee -c "truncate recipe_suggestion"
@@ -337,3 +337,5 @@ Une ligne par étape terminée : ce qui t'a surpris.
 - **Étape 3** (04/12/2026) : un code correct produit quand même des doublons (crash entre la publication et le commit) ; on les accepte et on les absorbe plus loin.
 - **Étape 4** (04/12/2026) : le parallélisme est plafonné par les partitions (un 4e thread reste sans rien) ; les doublons d'amont se propagent à chaque étage.
 - **Étape 5** (05/12/2026) : `__consumer_offsets` montre un commit par partition et par lot, pas par message (5 messages → 4 commits) ; du prospectus extrait à la ligne en base, environ une demi-seconde.
+- **Étape 6** (05/12/2026) : pendant le backoff, c'est le thread qui dort, pas seulement la partition (1 thread : toutes les partitions attendent ; 3 threads : chacune à son rythme) ; un message illisible n'atteint même pas le listener.
+- **Étape 7** (05/12/2026) : la table reconstruite n'est pas l'ancienne table, c'est ce que dit le topic (`W46` plus récent : les messages abandonnés en DLT existaient toujours dans le topic).

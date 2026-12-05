@@ -1,5 +1,6 @@
 package dev.maylee.extractor;
 
+import dev.maylee.common.kafka.NonRetryableException;
 import dev.maylee.common.kafka.Topics;
 import dev.maylee.common.events.promo.FlyerFetched;
 import dev.maylee.common.events.promo.PromoItem;
@@ -39,6 +40,9 @@ class PromoExtractor {
     void onFlyer(ConsumerRecord<String, FlyerFetched> record) throws Exception {
         FlyerFetched flyer = record.value();
         log.info("Prospectus {} reçu (partition {}, offset {})", flyer.weekId(), record.partition(), record.offset());
+        if (flyer.content() == null || flyer.content().isBlank()) {
+            throw new NonRetryableException("Prospectus " + flyer.weekId() + " vide");
+        }
 
         List<PromoItem> items = PromoNormalizer.normalize(llmClient.extractPromos(flyer.content()), flyer.weekId());
         PromosExtracted event = new PromosExtracted(flyer.weekId(), flyer.store(), items, Instant.now());
