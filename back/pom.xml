@@ -25,6 +25,7 @@
 		<module>worker-fetcher</module>
 		<module>worker-extractor</module>
 		<module>worker-recipe-generator</module>
+		<module>maylee-api</module>
 	</modules>
 
 	<dependencyManagement>

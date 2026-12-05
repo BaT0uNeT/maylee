@@ -2,7 +2,7 @@
 
 **À lire en début de conversation sur le back.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : étape 1 terminée le 03/12/2026 (partitions et réplicas des topics dans `maylee-kafka.yml` : `maylee.kafka.topic-partitions` / `topic-replicas`). Non observés : broker arrêté et Casse sans `.get()`. Étape 2 terminée le 04/12/2026 (`worker-extractor`, config consumer dans `maylee-kafka.yml`, `FlyerListener`). Étape 3 terminée le 04/12/2026 (`maylee-llm`, `PromoNormalizer`, `ExtractorConfig`, `FlyerListener` complet ; pause de la 3.3 retirée). Étape 4 terminée le 04/12/2026 : 4.1 faite (records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient`, `Topics.REQUESTS` / `SUGGESTED`). 4.2 faite (`worker-recipe-generator`, `GeneratorProperties`, `GeneratorConfig`, `RecipePlanner`). 4.3 faite (`RecipeDraft`, `LlmClient.suggestRecipes`, `RecipeAssembler`). 4.4 faite (`RecipeGenerator`, topic `recipes.suggested`, `maylee.generator.concurrency` dans le YAML seulement). **Étape 5 à démarrer** : Liam génère `maylee-api` avec Initializr. Schéma des classes : `learning/extractor-classes.md`.
+> **État actuel** : étape 1 terminée le 03/12/2026 (partitions et réplicas des topics dans `maylee-kafka.yml` : `maylee.kafka.topic-partitions` / `topic-replicas`). Non observés : broker arrêté et Casse sans `.get()`. Étape 2 terminée le 04/12/2026 (`worker-extractor`, config consumer dans `maylee-kafka.yml`, `PromoExtractor`). Étape 3 terminée le 04/12/2026 (`maylee-llm`, `PromoNormalizer`, `ExtractorConfig`, `PromoExtractor` (ex-`PromoExtractor`) complet ; pause de la 3.3 retirée). Étape 4 terminée le 04/12/2026 : 4.1 faite (records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient`, `Topics.REQUESTS` / `SUGGESTED`). 4.2 faite (`worker-recipe-generator`, `GeneratorProperties`, `GeneratorConfig`, `RecipePlanner`). 4.3 faite (`RecipeDraft`, `LlmClient.suggestRecipes`, `RecipeAssembler`). 4.4 faite (`RecipeGenerator`, topic `recipes.suggested`, `maylee.generator.concurrency` dans le YAML seulement). Étape 5 terminée le 05/12/2026 : Postgres `maylee-postgres` (port **5433**), `maylee-api` (module `recipes` : `V1__recipe_suggestion.sql` avec `recipes` en `jsonb`, `RecipeSuggestion`, `RecipeSuggestionRepository.upsert` natif `on conflict … where generated_at <`, `RecipeSuggestionsConsumer`, `RecipeSuggestionService`, `RecipesController`, ProblemDetail ; `WebConfig` pour le CORS). Décision K8 ouverte (tables enrichies). **Étape 6 à démarrer.** Schéma des classes : `learning/back-classes.md`.
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 But : **apprendre Kafka** en construisant le back des recettes du module Courses. Une notion par étape, toujours observable (Kafbat UI ou logs). Une étape est finie quand sa vérification donne le résultat attendu et que tu sais répondre à ses questions « À expliquer ».
@@ -52,6 +52,7 @@ RecipesSuggested(weekId, userId, recipes: List<Recipe>, generatedAt)
 
 Conventions :
 - **Topics** : `<module>.<entité>[.<étape>]`, DLT `<topic>.DLT` ; 3 partitions, 1 réplica ; rétention 7 jours, 1 an pour `recipes.promos.items` (historique des prix). Déclarés par le code, jamais créés automatiquement.
+- **Classes des listeners** : nommées d'après leur rôle, comme leur groupe (`PromoExtractor` / `promo-extractor`), pas d'après le mécanisme ; méthodes `on<Message>`.
 - **Groupes** : un par rôle, nommé d'après lui. Deux rôles ne partagent jamais un groupe ; deux instances d'un même rôle le partagent toujours.
 - **Clés** : toujours une clé texte (`weekId` ou `userId`) ; elle décide de l'ordre et du parallélisme.
 - **Événements** : records immuables de `maylee-common`, nommés au passé (sauf `RecipeRequest`, une demande de travail), en JSON **sans en-tête de type Java**, instants UTC en ISO-8601, semaines `2026-W46` calculées en Europe/Paris, moins de 1 Mo.
@@ -89,6 +90,7 @@ Règles du back, en plus de CLAUDE.md :
 | K5 | Création des projets | ✅ Spring Initializr, sans corrigé |
 | K6 | IA | Proposé : Mistral, offre gratuite (« Experiment »), `mistral-small-latest` en réponse JSON ; Groq (gratuit) en secours. N'envoyer que le prospectus public et des préférences anonymes : l'offre gratuite peut servir à entraîner les modèles. À confirmer à l'étape 8 |
 | K7 | Hébergement | ✅ Railway (étape 11) |
+| K8 | Tables enrichies à partir de `recipe_suggestion` (`recipes` en `jsonb`) | À trancher quand un besoin arrive (liste de courses par ingrédient, favoris, recherche). Options : vue SQL sur le `jsonb` ; tables normalisées écrites par le même listener, dans la même transaction ; 2e listener dans un autre groupe, avec sa propre table. Les données de l'utilisateur (favoris, ingrédients cochés) vont toujours dans une table à part qui pointe vers `(user_id, week_id, recipe.id)`, car un rejeu écrase la projection |
 
 ## Modules et dépendances
 
@@ -121,8 +123,8 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 | 2 — Premier consumer | groupe, offset, reprise | ✅ |
 | 3 — Lire, transformer, écrire | au moins une fois, doublons | ✅ |
 | 4 — Une demande par utilisateur | partitionnement, parallélisme, rebalance | ✅ |
-| 5 — Premier bout en bout | consumer idempotent | ⏭️ |
-| 6 — Quand ça casse | retry, backoff, DLT, message empoisonné | ⬜ |
+| 5 — Premier bout en bout | consumer idempotent | ✅ |
+| 6 — Quand ça casse | retry, backoff, DLT, message empoisonné | ⏭️ |
 | 7 — Rejouer | reset d'offsets, rétention | ⬜ |
 | 8 — Vraie IA, vrai prospectus | traitements lents, quotas, claim check | ⬜ |
 | 9 — Profils utilisateurs | topic compacté, outbox | ⬜ |
@@ -212,10 +214,10 @@ Pièges : avec la semaine en clé, tout irait dans une partition (clé chaude) ;
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
-| 1 | Toi + Claude | `maylee-api` (Initializr, par toi) ; Postgres dans le compose, Flyway `V1__recipe_suggestion.sql` (une ligne par `(user_id, week_id)`, contrainte d'unicité), entité et repository (Claude) | L'API démarre, la table existe | ⬜ |
-| 2 | Claude | `RecipeSuggestionsConsumer` (groupe `maylee-api`, `@Transactional`) : d'abord une insertion simple (voir Casse), puis un upsert qui ignore un événement au `generatedAt` plus ancien | Fetcher relancé : toujours une ligne par utilisateur et semaine, `updated_at` plus récent ; un vieux message republié depuis Kafbat UI est ignoré | ⬜ |
-| 3 | Claude | `RecipesController` : `GET /api/recipes/suggestions?week=2026-W46` (sans `week` : la plus récente), `GET /api/recipes/weeks`, en-tête `X-User-Id`, 404 en ProblemDetail ; CORS (`CORS_ALLOWED_ORIGINS` : `ionic serve` et l'APK, d'origine `https://localhost`) | `curl -H "X-User-Id: liam" http://localhost:8080/api/recipes/suggestions` renvoie 3 recettes | ⬜ |
-| 4 | Toi | API arrêtée, fetcher relancé, API redémarrée | Elle rattrape son retard seule | ⬜ |
+| 1 | Toi + Claude | `maylee-api` (Initializr, par toi) ; Postgres dans le compose, Flyway `V1__recipe_suggestion.sql` (une ligne par `(user_id, week_id)`, contrainte d'unicité), entité et repository (Claude) | L'API démarre, la table existe | ✅ |
+| 2 | Claude | `RecipeSuggestionsConsumer` (groupe `maylee-api`, `@Transactional`) : d'abord une insertion simple (voir Casse), puis un upsert qui ignore un événement au `generatedAt` plus ancien | Fetcher relancé : toujours une ligne par utilisateur et semaine, `updated_at` plus récent ; un vieux message republié depuis Kafbat UI est ignoré | ✅ |
+| 3 | Claude | `RecipesController` : `GET /api/recipes/suggestions?week=2026-W46` (sans `week` : la plus récente), `GET /api/recipes/weeks`, en-tête `X-User-Id`, 404 en ProblemDetail ; CORS (`CORS_ALLOWED_ORIGINS` : `ionic serve` et l'APK, d'origine `https://localhost`) | `curl -H "X-User-Id: liam" http://localhost:8080/api/recipes/suggestions` renvoie 3 recettes | ✅ |
+| 4 | Toi | API arrêtée, fetcher relancé, API redémarrée | Elle rattrape son retard seule | ✅ |
 
 Casse : avec l'insertion simple, relance le fetcher pour la même semaine : contrainte d'unicité violée, 10 tentatives immédiates, puis le message est abandonné (retard à 0, base inchangée). C'est le comportement par défaut que l'étape 6 remplace.
 À expliquer : pourquoi l'API n'appelle jamais les workers ; pourquoi l'upsert et `generatedAt` rendent doublons et rejeux sans effet ; ce qui arrive si l'API plante entre le commit en base et celui de l'offset ; où est la vérité (dans le topic : la table se reconstruit, étape 7).
@@ -334,3 +336,4 @@ Une ligne par étape terminée : ce qui t'a surpris.
 - **Étape 2** (04/12/2026) : un consumer arrêté ne perd rien, il prend du retard ; changer de `groupId` crée un nouveau lecteur qui relit tout.
 - **Étape 3** (04/12/2026) : un code correct produit quand même des doublons (crash entre la publication et le commit) ; on les accepte et on les absorbe plus loin.
 - **Étape 4** (04/12/2026) : le parallélisme est plafonné par les partitions (un 4e thread reste sans rien) ; les doublons d'amont se propagent à chaque étage.
+- **Étape 5** (05/12/2026) : `__consumer_offsets` montre un commit par partition et par lot, pas par message (5 messages → 4 commits) ; du prospectus extrait à la ligne en base, environ une demi-seconde.

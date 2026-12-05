@@ -20,14 +20,14 @@ import org.springframework.stereotype.Component;
  * Lit un prospectus, en extrait les promos alimentaires et les publie dans {@code recipes.promos.items}.
  */
 @Component
-class FlyerListener {
+class PromoExtractor {
 
-    private static final Logger log = LoggerFactory.getLogger(FlyerListener.class);
+    private static final Logger log = LoggerFactory.getLogger(PromoExtractor.class);
 
     private final LlmClient llmClient;
     private final KafkaTemplate<String, PromosExtracted> kafkaTemplate;
 
-    FlyerListener(LlmClient llmClient, KafkaTemplate<String, PromosExtracted> kafkaTemplate) {
+    PromoExtractor(LlmClient llmClient, KafkaTemplate<String, PromosExtracted> kafkaTemplate) {
         this.llmClient = llmClient;
         this.kafkaTemplate = kafkaTemplate;
     }

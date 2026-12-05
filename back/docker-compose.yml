@@ -50,3 +50,15 @@ services:
     # Démarre après Kafka
     depends_on:
       - kafka
+
+  # La base de maylee-api : les recettes rangées par utilisateur et semaine
+  postgres:
+    image: postgres:18
+    container_name: maylee-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      # Identifiants locaux seulement (sur Railway : variables du service)
+      POSTGRES_DB: maylee
+      POSTGRES_USER: maylee
+      POSTGRES_PASSWORD: maylee
