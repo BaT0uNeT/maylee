@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Courses › Recettes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.hatch{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 10px)}
+</style>
+</helmet>
+<div style="width: 470px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">2 · Courses › Recettes</h1>
+<div style="display: flex; gap: 50px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">{{t.label}} <span style="font-weight: 500; color: #5D5878">— {{t.sub}}</span></p>
+<div style="width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; box-sizing: border-box">
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.surface}}; color: {{t.text}}; display: grid; place-items: center; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+</button>
+<h2 style="margin: 0; flex: 1; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Courses</h2>
+</div>
+<div role="tablist" aria-label="Onglets Courses" style="display: flex; padding: 4px; border-radius: 16px; background: {{t.segBg}}">
+<button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: transparent; color: {{t.segOffText}}; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg>Liste</button>
+<button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: {{t.segOn}}; color: {{t.segOnText}}; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 8px rgba(27,21,53,.08)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1.3-3 4-3 8h3"/></svg>Recettes</button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px">
+<span role="progressbar" aria-label="Actualisation des recettes" style="width: 36px; height: 36px; border-radius: 999px; background: {{t.surface}}; border: 1px solid {{t.border}}; display: grid; place-items: center; color: {{t.primaryInk}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+</span>
+<span style="font-size: 12px; font-weight: 700; color: {{t.text2}}">Relâcher pour actualiser</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 0 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; color: {{t.text2}}; letter-spacing: .04em">2026-W46</span>
+<h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -0.01em">Semaine du 9 novembre</h3>
+</div>
+<button aria-label="Changer d’utilisateur, actuellement Liam" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.surface}}; color: {{t.text}}; font-size: 14px; font-weight: 700">
+<span style="width: 30px; height: 30px; border-radius: 999px; background: {{t.yellow}}; color: {{t.onYellow}}; display: grid; place-items: center; font-weight: 800">L</span>Liam
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+</div>
+
+<sc-if value="{{t.light}}" hint-placeholder-val="{{true}}">
+<div style="position: relative; overflow: hidden; border-radius: 24px; background: {{t.heroBg}}; color: {{t.heroText}}; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="position: absolute; width: 150px; height: 150px; border-radius: 999px; background: {{t.heroDeco}}; right: -40px; top: -60px"></span>
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; line-height: 26px; font-weight: 800">5 recettes cette semaine</span>
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; color: {{t.heroSub}}">12 promos · 3 coupons Lidl Plus</span>
+</div>
+<span style="position: relative; width: 48px; height: 48px; border-radius: 999px; background: {{t.yellow}}; color: {{t.onYellow}}; display: grid; place-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v10" stroke-dasharray="2 2.5"/></svg>
+</span>
+</div>
+</sc-if>
+<sc-if value="{{t.dark}}" hint-placeholder-val="{{false}}">
+<div style="position: relative; overflow: hidden; border-radius: 24px; background: {{t.heroBg}}; color: {{t.heroText}}; padding: 16px 20px; display: flex; align-items: center; gap: 18px">
+<span class="hatch" style="position: absolute; inset: 0"></span>
+<span style="position: absolute; width: 170px; height: 170px; border-radius: 999px; background: {{t.heroDeco}}; right: -50px; top: -70px"></span>
+<span style="position: absolute; width: 170px; height: 170px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); right: -14px; top: -40px"></span>
+<span style="position: relative; font-size: 84px; line-height: 80px; font-weight: 800; letter-spacing: -0.06em; color: {{t.yellow}}">5</span>
+<div style="position: relative; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: -0.01em">recettes de saison, cette semaine</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: {{t.heroSub}}">12 promos utilisées · 3 coupons Lidl Plus à activer</span>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{t.recipes}}" as="r" hint-placeholder-count="3">
+<article style="position: relative; overflow: hidden; border-radius: 20px; background: {{r.c.bg}}; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="position: absolute; width: 132px; height: 132px; border-radius: 999px; background: {{r.c.deco}}; right: -34px; top: -46px"></span>
+<sc-if value="{{t.dark}}" hint-placeholder-val="{{false}}"><span style="position: absolute; width: 132px; height: 132px; border-radius: 999px; border: 1px solid {{r.c.ink}}; opacity: .35; right: -6px; top: -22px"></span></sc-if>
+<div style="position: relative; display: flex; gap: 12px; align-items: flex-start">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="height: 24px; padding: 0 10px; border-radius: 999px; background: {{t.chip}}; color: {{r.c.ink}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">{{r.type}}</span>
+<sc-if value="{{r.lp}}" hint-placeholder-val="{{true}}"><span style="height: 24px; padding: 0 10px; border-radius: 999px; background: {{t.yellow}}; color: {{t.onYellow}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg>Lidl Plus</span></sc-if>
+</div>
+<h4 style="margin: 0; font-size: 18px; line-height: 23px; font-weight: 800; letter-spacing: -0.01em; color: {{t.text}}">{{r.title}}</h4>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{t.text3}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 14.3c1.8.7 3 2.3 3.5 4.7"/></svg>{{r.servings}} portions</span>
+</div>
+<div aria-label="{{r.time}} minutes de préparation" style="display: flex; flex-direction: column; align-items: flex-end; color: {{r.c.ink}}; padding-right: 2px">
+<span style="font-size: {{t.numSize}}; line-height: .9; font-weight: 800; letter-spacing: -0.05em">{{r.time}}</span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: .04em">MIN</span>
+</div>
+</div>
+<div style="position: relative; display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{r.promos}}" as="p" hint-placeholder-count="2">
+<span style="height: 28px; padding: 0 10px; border-radius: 999px; background: {{t.chip}}; color: {{t.chipText}}; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px">{{p.name}} <b style="font-weight: 800; color: {{r.c.ink}}">{{p.price}}</b></span>
+</sc-for>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":470,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = (bg, ink, deco) => ({ bg, ink, deco });
+    const light = { light: true, dark: false, label: 'A · Claire', sub: 'fidèle aux tokens de la todolist',
+      bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', text2: '#5D5878', text3: '#4A4568', border: '#E4DFF5',
+      primaryInk: '#4A2FC4', heroBg: '#5B3FE8', heroDeco: '#7058F0', heroText: '#FFFFFF', heroSub: '#E4DEFF',
+      yellow: '#FFD24A', onYellow: '#1B1535', chip: '#FFFFFF', chipText: '#1B1535',
+      segBg: '#E9E4FF', segOn: '#FFFFFF', segOnText: '#4A2FC4', segOffText: '#4A4568', numSize: '38px',
+      shadow: '0 24px 60px rgba(27,21,53,.16)',
+      cats: { violet: C('#E7E0FF', '#4A2FC4', '#D6CBFF'), green: C('#CFF5E1', '#0E6B45', '#A9EAC8'), blue: C('#D3E8FF', '#0F4C9A', '#B0D4FF'), orange: C('#FFE0C7', '#8F3F00', '#FFC99E'), pink: C('#FFD9E6', '#9C1F4F', '#FFBBD2') } };
+    const dark = { light: false, dark: true, label: 'B · Sombre', sub: 'encre violette, éditoriale',
+      bg: '#120E24', surface: '#1C1734', text: '#F4F1FF', text2: '#B5AED6', text3: '#D3CDEE', border: '#363059',
+      primaryInk: '#B9ABFF', heroBg: 'linear-gradient(140deg,#5A3FE6 0%,#3A24A8 62%,#2B1B80 100%)', heroDeco: 'rgba(176,160,255,.26)', heroText: '#FFFFFF', heroSub: '#DCD5FF',
+      yellow: '#FFD24A', onYellow: '#1B1535', chip: '#120E24', chipText: '#F4F1FF',
+      segBg: '#1C1734', segOn: '#9C88FF', segOnText: '#130E29', segOffText: '#B5AED6', numSize: '50px',
+      shadow: '0 24px 60px rgba(18,14,36,.4)',
+      cats: { violet: C('#2B2257', '#CBC0FF', '#3B2F7A'), green: C('#123529', '#86E4B7', '#1B4C3B'), blue: C('#122A4B', '#96C6FF', '#1B3D6B'), orange: C('#3A2414', '#FFB47D', '#56351D'), pink: C('#3B192C', '#FFA2C6', '#572640') } };
+    const recipes = [
+      { title: 'Gratin de butternut au chèvre', type: 'Au four', cat: 'orange', time: 50, servings: 4, lp: true,
+        promos: [{ name: 'Butternut', price: '1,49 €' }, { name: 'Bûche de chèvre', price: '1,99 €' }, { name: 'Crème fraîche', price: '0,89 €' }] },
+      { title: 'Poulet rôti, pommes de terre au thym', type: 'Viande', cat: 'pink', time: 75, servings: 4, lp: true,
+        promos: [{ name: 'Poulet fermier', price: '6,99 €' }, { name: 'Pommes de terre', price: '1,79 €' }] },
+      { title: 'Curry de pois chiches et épinards', type: 'Végétarien', cat: 'green', time: 30, servings: 4, lp: false,
+        promos: [{ name: 'Pois chiches', price: '0,69 €' }, { name: 'Lait de coco', price: '0,99 €' }, { name: 'Épinards', price: '1,29 €' }] }
+    ];
+    const themes = [dark].map((t) => ({ ...t, recipes: recipes.map((r) => ({ ...r, c: t.cats[r.cat] })) }));
+    return { themes };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Menu des modules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 910px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">1 · Menu des modules <span style="font-weight: 600; color: #5D5878">— ion-menu, bouton à gauche du titre</span></h1>
+<div style="display: flex; gap: 50px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">{{t.label}} <span style="font-weight: 500; color: #5D5878">— menu ouvert depuis Courses</span></p>
+<div style="position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: {{t.shadow}}">
+<div aria-hidden="true" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 999px; background: {{t.surface}}"></span><span style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em">Courses</span></div>
+<span style="height: 48px; border-radius: 16px; background: {{t.surface}}"></span>
+<span style="height: 96px; border-radius: 24px; background: {{t.heroBg}}"></span>
+<span style="height: 150px; border-radius: 20px; background: {{t.block1}}"></span>
+<span style="height: 150px; border-radius: 20px; background: {{t.block2}}"></span>
+</div>
+<div style="position: absolute; inset: 0; background: {{t.scrim}}"></div>
+<nav aria-label="Modules" style="position: absolute; left: 0; top: 0; bottom: 0; width: 304px; background: {{t.panel}}; border-radius: 0 28px 28px 0; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<span style="font-size: {{t.brandSize}}; line-height: 1; font-weight: 800; letter-spacing: -0.04em">Maylee<span style="color: {{t.coral}}">.</span></span>
+<button aria-label="Fermer le menu" style="width: 44px; height: 44px; border-radius: 999px; border: none; background: {{t.surface2}}; color: {{t.text}}; display: grid; place-items: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 20px; background: {{t.surface2}}">
+<span style="width: 44px; height: 44px; border-radius: 999px; background: #FFD24A; color: #1B1535; display: grid; place-items: center; font-size: 18px; font-weight: 800">L</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">Liam</span><span style="font-size: 12px; font-weight: 600; color: {{t.text2}}">Changer d’utilisateur</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: .06em; color: {{t.text2}}; padding: 0 12px 4px">MODULES</span>
+<a href="#" style="height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border-radius: 16px; color: {{t.text}}; text-decoration: none; font-size: 17px; font-weight: 700">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+<span style="flex: 1">Tâches</span><span style="font-size: 13px; font-weight: 700; color: {{t.text2}}">4 à faire</span></a>
+<a href="#" aria-current="page" style="height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border-radius: 16px; background: {{t.activeBg}}; color: {{t.activeText}}; text-decoration: none; font-size: 17px; font-weight: 800">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2l2.2 10.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L20.5 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+<span style="flex: 1">Courses</span><span style="height: 24px; padding: 0 8px; border-radius: 999px; background: {{t.activeBadge}}; color: {{t.activeBadgeText}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">Actif</span></a>
+</div>
+<span style="margin-top: auto; padding: 0 12px; font-size: 12px; line-height: 17px; font-weight: 500; color: {{t.text2}}">Toucher le voile ou le bouton retour pour fermer.</span>
+</nav>
+</div>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 18px; width: 390px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">Le bouton sur l’en-tête Tâches</p>
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 700; color: #1B1535">{{v.name}} <span style="font-weight: 500; color: #5D5878">{{v.note}}</span></p>
+<div style="display: flex; gap: 20px">
+<sc-for list="{{v.rows}}" as="h" hint-placeholder-count="2">
+<div style="width: 390px; height: 110px; box-sizing: border-box; border-radius: 28px; background: {{h.t.bg}}; color: {{h.t.text}}; padding: 0 20px; display: flex; align-items: center; gap: 12px">
+<sc-if value="{{v.left}}" hint-placeholder-val="{{true}}"><button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid {{h.t.border}}; background: {{h.t.surface}}; color: {{h.t.text}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></sc-if>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; line-height: 16px; font-weight: 600; color: {{h.t.text2}}">Lundi 9 novembre 2026</span>
+<span style="font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -0.02em">Aujourd’hui</span>
+</div>
+<sc-if value="{{v.mid}}" hint-placeholder-val="{{false}}"><button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid {{h.t.border}}; background: {{h.t.surface}}; color: {{h.t.text}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button></sc-if>
+<button aria-label="Ouvrir le calendrier" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: none; background: {{h.t.primary}}; color: {{h.t.onPrimary}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button>
+<sc-if value="{{v.avatarPlain}}" hint-placeholder-val="{{true}}"><button aria-label="Profil" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: none; background: #FFD24A; color: #1B1535; font-size: 16px; font-weight: 800; padding: 0">L</button></sc-if>
+<sc-if value="{{v.avatarMenu}}" hint-placeholder-val="{{false}}"><button aria-label="Ouvrir le menu des modules (Liam)" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: none; background: #FFD24A; color: #1B1535; font-size: 16px; font-weight: 800; padding: 0">L<span aria-hidden="true" style="position: absolute; right: -3px; bottom: -3px; width: 20px; height: 20px; border-radius: 999px; background: {{h.t.text}}; color: {{h.t.bg}}; display: grid; place-items: center; border: 2px solid {{h.t.bg}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></span></button></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<div style="border-radius: 20px; background: #FFFFFF; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; color: #1B1535">
+<span style="font-size: 15px; font-weight: 800">Retenu : à gauche du titre</span>
+<span style="font-size: 14px; line-height: 21px; font-weight: 500; color: #4A4568">C’est la place d’ion-menu-button : identique dans Tâches et dans Courses, et seul ce bouton ouvre le menu : le glissement depuis le bord reste le retour d’Android.</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":910,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const light = { label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', surface2: '#F6F4FF', panel: '#FFFFFF', text: '#1B1535', text2: '#5D5878', border: '#E4DFF5',
+      primary: '#5B3FE8', onPrimary: '#FFFFFF', coral: '#FF6B4A', heroBg: '#5B3FE8', block1: '#FFE0C7', block2: '#FFD9E6', scrim: 'rgba(27,21,53,.55)',
+      activeBg: '#E9E4FF', activeText: '#4A2FC4', activeBadge: '#5B3FE8', activeBadgeText: '#FFFFFF', brandSize: '26px', shadow: '0 24px 60px rgba(27,21,53,.16)' };
+    const dark = { label: 'B · Sombre', bg: '#120E24', surface: '#1C1734', surface2: '#262043', panel: '#1C1734', text: '#F4F1FF', text2: '#B5AED6', border: '#363059',
+      primary: '#9C88FF', onPrimary: '#130E29', coral: '#FF7D5E', heroBg: '#4A32C8', block1: '#3A2414', block2: '#3B192C', scrim: 'rgba(6,4,14,.62)',
+      activeBg: '#9C88FF', activeText: '#130E29', activeBadge: '#130E29', activeBadgeText: '#F4F1FF', brandSize: '34px', shadow: '0 24px 60px rgba(18,14,36,.4)' };
+    const rows = [{ t: dark }];
+    const variants = [
+      { name: 'À gauche du titre', note: '— bouton menu en tête, le reste inchangé', left: true, mid: false, avatarPlain: true, avatarMenu: false, rows }
+    ];
+    return { themes: [dark], variants };
+  }
+}
+</script>
+</body>
+</html>

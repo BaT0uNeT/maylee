@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Toast d’ajout à la liste</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 470px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">4 · Toast de confirmation</h1>
+<div style="display: flex; gap: 50px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">{{t.label}} <span style="font-weight: 500; color: #5D5878">— après « Ajouter à la liste »</span></p>
+<div style="position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: {{t.shadow}}">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: {{t.surface}}; border-bottom: 1px solid {{t.border}}">
+<button aria-label="Retour aux recettes" style="width: 44px; height: 44px; border-radius: 999px; border: none; background: transparent; color: {{t.text}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span style="font-size: 17px; font-weight: 800; letter-spacing: -0.01em">Gratin de butternut au chèvre</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 22px 20px; display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; gap: 14px; align-items: flex-start">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: {{t.numBg}}; color: {{t.numText}}; font-size: 17px; font-weight: 800; display: grid; place-items: center">{{s.n}}</span>
+<p style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 500; opacity: .9">{{s.text}}</p>
+</li>
+</sc-for>
+</ol>
+<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 112px; border-radius: 18px; background: {{t.toastBg}}; color: {{t.toastText}}; padding: 8px 8px 8px 14px; display: flex; align-items: center; gap: 12px; box-shadow: {{t.toastShadow}}">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 999px; background: #FFD24A; color: #1B1535; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<span style="flex: 1; font-size: 15px; line-height: 20px; font-weight: 700">8 ingrédients ajoutés à la liste</span>
+<a href="#" style="height: 44px; padding: 0 14px; border-radius: 12px; color: {{t.toastLink}}; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px">Voir</a>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 26px; background: {{t.surface}}; border-top: 1px solid {{t.border}}">
+<button style="width: 100%; height: 56px; border: none; border-radius: 16px; background: {{t.doneBg}}; color: {{t.doneText}}; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ajouté à la liste</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":470,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const light = { label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', border: '#E4DFF5', numBg: '#E9E4FF', numText: '#4A2FC4',
+      toastBg: '#1B1535', toastText: '#FFFFFF', toastLink: '#FFD24A', toastShadow: '0 12px 30px rgba(27,21,53,.28)',
+      doneBg: '#E9E4FF', doneText: '#4A2FC4', shadow: '0 24px 60px rgba(27,21,53,.16)' };
+    const dark = { label: 'B · Sombre', bg: '#120E24', surface: '#1C1734', text: '#F4F1FF', border: '#363059', numBg: '#2D2558', numText: '#D4CBFF',
+      toastBg: '#F4F1FF', toastText: '#1B1535', toastLink: '#4A2FC4', toastShadow: '0 12px 30px rgba(0,0,0,.45)',
+      doneBg: '#2D2558', doneText: '#D4CBFF', shadow: '0 24px 60px rgba(18,14,36,.4)' };
+    const steps = [
+      'Préchauffer le four à 200 °C. Éplucher la butternut, retirer les graines et la couper en cubes de 2 cm.',
+      'Faire revenir l’oignon émincé et l’ail dans l’huile d’olive pendant 5 minutes, à feu moyen.',
+      'Ajouter la butternut, saler, poivrer, râper un peu de muscade et cuire 10 minutes en remuant.',
+      'Verser dans un plat à gratin, napper de crème fraîche et répartir les rondelles de chèvre.',
+      'Couvrir de gruyère et enfourner 25 minutes, jusqu’à ce que le dessus soit bien doré.'
+    ].map((text, i) => ({ text, n: i + 1 }));
+    return { themes: [dark], steps };
+  }
+}
+</script>
+</body>
+</html>

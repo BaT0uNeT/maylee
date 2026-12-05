@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tokens du thème sombre et choix des directions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width: 1560px; height: 1380px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif; color: #1B1535">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em">8 · Tokens du thème sombre <span style="font-weight: 600; color: #5D5878">— mêmes noms que variables.scss, à brancher sous un sélecteur .dark</span></h1>
+<div style="display: flex; gap: 32px; align-items: flex-start">
+<table style="width: 980px; border-collapse: separate; border-spacing: 0; background: #FFFFFF; border-radius: 20px; overflow: hidden; font-size: 13px; line-height: 18px">
+<thead>
+<tr style="background: #1B1535; color: #FFFFFF; text-align: left">
+<th style="padding: 12px 16px; font-weight: 800">Variable</th>
+<th style="padding: 12px 8px; font-weight: 800">Clair (actuel)</th>
+<th style="padding: 12px 8px; font-weight: 800">Sombre</th>
+<th style="padding: 12px 16px; font-weight: 800">Rôle · contraste mesuré</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="28">
+<tr>
+<td style="padding: 7px 16px; border-top: 1px solid #E4DFF5; font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 600">{{r.name}}<sc-if value="{{r.isNew}}" hint-placeholder-val="{{false}}"><span style="margin-left: 6px; font-family: 'Figtree', sans-serif; font-size: 11px; font-weight: 800; color: #4A2FC4">nouveau</span></sc-if></td>
+<td style="padding: 7px 8px; border-top: 1px solid #E4DFF5"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 7px; background: {{r.a}}; box-shadow: inset 0 0 0 1px rgba(27,21,53,.15)"></span><span style="font-family: ui-monospace, Consolas, monospace; font-size: 12px">{{r.aLabel}}</span></span></td>
+<td style="padding: 7px 8px; border-top: 1px solid #E4DFF5"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 7px; background: {{r.b}}; box-shadow: inset 0 0 0 1px rgba(27,21,53,.15)"></span><span style="font-family: ui-monospace, Consolas, monospace; font-size: 12px">{{r.bLabel}}</span></span></td>
+<td style="padding: 7px 16px; border-top: 1px solid #E4DFF5; color: #4A4568">{{r.role}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
+<section style="border-radius: 20px; background: #120E24; color: #F4F1FF; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 800">Direction retenue : sombre, éditoriale</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #B5AED6">Fond d’encre violette #120E24 tiré de #1B1535, trois niveaux distingués par la luminosité seule (fond, surface, surface-2), sans ombre. Le violet est éclairci en #9C88FF et porte un texte sombre (6,6:1). Plus de caractère par la typographie : chiffres très gras et serrés (temps, nombre de recettes, numéros d’étape en corail « 01 »), logo « Maylee. » au point corail. Le jaune ne sert qu’à ce qui doit attirer l’œil.</p>
+</section>
+<section style="border-radius: 20px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 800">La carte de recette sans photo</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A4568">La couleur vient du type de plat (Au four, Viande, Végétarien, Poisson, Pâtes), toujours écrit dans la pastille. Le temps devient l’image : un grand chiffre à l’accent de la catégorie, posé sur un disque plus soutenu qui déborde comme sur le héro. En B, un anneau fin décalé donne du relief. Les promos sont des puces nom + prix, lisibles d’un coup d’œil.</p>
+</section>
+<section style="border-radius: 20px; background: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 800">Le héro violet, transposé en sombre</h2>
+<p style="margin: 0; font-size: 14px; line-height: 21px; color: #4A4568">Un violet plein sur fond d’encre aurait été criard. Il devient un dégradé discret #5A3FE6 → #2B1B80 qui se fond dans le fond, avec de fines hachures à 6 %, le cercle décoratif en voile translucide et un second cercle au trait. Le grand « 5 » jaune remplace l’anneau de progression : c’est la seule tache jaune de l’écran.</p>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1560,"height":1380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const R = (name, a, b, role, opts = {}) => ({ name, a, b, aLabel: opts.aLabel ?? a, bLabel: opts.bLabel ?? b, role, isNew: !!opts.isNew });
+    const rows = [
+      R('--ion-background-color', '#F6F4FF', '#120E24', 'Fond d’écran · texte 16,9:1'),
+      R('--td-surface', '#FFFFFF', '#1C1734', 'Cartes, feuilles, barre du bas'),
+      R('--td-surface-2', '#F6F4FF', '#262043', 'Panneau utilisateur, bouton fermer', { isNew: true }),
+      R('--ion-text-color', '#1B1535', '#F4F1FF', 'Texte principal'),
+      R('--td-text-secondary', '#5D5878', '#B5AED6', 'Légendes · 8,2:1 sur surface, 7,3:1 sur surface-2'),
+      R('--td-text-on-tint', '#4A4568', '#D3CDEE', 'Méta sur cartes teintées · ≥ 9,5:1'),
+      R('--td-border-soft', '#E4DFF5', '#363059', 'Séparateurs (décor seul)'),
+      R('--td-border-field', '#8F89AD', '#7A73A3', 'Champs, cases à cocher · 3,9:1'),
+      R('--ion-color-primary', '#5B3FE8', '#9C88FF', 'Boutons principaux, segment actif, cases cochées'),
+      R('--ion-color-primary-contrast', '#FFFFFF', '#130E29', 'Texte sur primaire · 6,6:1 en sombre'),
+      R('--td-primary-dark', '#4A2FC4', '#B9ABFF', 'Texte et icônes violets · 8,5:1 sur surface'),
+      R('--td-primary-tint', '#E9E4FF', '#2D2558', 'Boutons secondaires, numéros d’étape'),
+      R('--td-primary-tint-text', '#4A2FC4', '#D4CBFF', 'Texte sur primaire teinté · 9,1:1', { isNew: true }),
+      R('--td-hero-bg', '#5B3FE8', 'linear-gradient(140deg,#5A3FE6,#2B1B80)', 'Carte héro · blanc ≥ 6,4:1', { isNew: true, bLabel: '#5A3FE6 → #2B1B80' }),
+      R('--td-hero-deco', '#7058F0', 'rgba(176,160,255,.26)', 'Cercle décoratif du héro', { isNew: true, bLabel: 'B0A0FF à 26 %' }),
+      R('--td-on-primary-soft', '#E4DEFF', '#DCD5FF', 'Texte secondaire du héro · 7,5:1'),
+      R('--ion-color-secondary', '#FF6B4A', '#FF7D5E', 'Corail : ajout, badge Promo · texte #1B1535 6,9:1'),
+      R('--ion-color-tertiary', '#FFD24A', '#FFD24A', 'Jaune : avatar, Lidl Plus · texte #1B1535 12,1:1'),
+      R('--td-tertiary-tint', '#FFF4CC', '#2A2216', 'Encart coupons, bandeau hors ligne', { isNew: true }),
+      R('--ion-color-danger', '#B42318', '#FF8B7B', 'Vider le panier, erreur · 7,0:1 sur son fond'),
+      R('--td-danger-tint', '#FDE3E0', '#3A1720', 'Fond des actions de suppression', { isNew: true }),
+      R('--td-overlay', 'rgba(27,21,53,.55)', 'rgba(6,4,14,.62)', 'Voile derrière menu et feuilles', { aLabel: '1B1535 à 55 %', bLabel: '06040E à 62 %' }),
+      R('--td-done-bg', '#ECEAF4', '#1A1630', 'Article dans le panier, coupon activé'),
+      R('--td-done-text', '#6B6785', '#8E88AE', 'Texte barré · 5,2:1'),
+      R('--td-toast-bg', '#1B1535', '#F4F1FF', 'Toast inversé · lien #FFD24A / #4A2FC4', { isNew: true }),
+      R('--td-cat-1-bg / -fg', '#E7E0FF', '#2B2257', 'Pâtes · accent #CBC0FF, 8,5:1'),
+      R('--td-cat-2-bg / -fg', '#CFF5E1', '#123529', 'Végétarien · accent #86E4B7, 8,8:1'),
+      R('--td-cat-3-bg / -fg', '#D3E8FF', '#122A4B', 'Poisson · accent #96C6FF, 8,1:1'),
+      R('--td-cat-4-bg / -fg', '#FFE0C7', '#3A2414', 'Au four · accent #FFB47D, 8,4:1'),
+      R('--td-cat-5-bg / -fg', '#FFD9E6', '#3B192C', 'Viande · accent #FFA2C6, 8,3:1'),
+      R('--td-cat-N-deco', '#FFC99E', '#56351D', 'Disque décoratif des cartes (ex. cat. 4)', { isNew: true })
+    ];
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>
