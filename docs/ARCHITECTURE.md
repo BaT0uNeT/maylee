@@ -13,7 +13,7 @@ Toutes ces décisions ont été prises par Liam ou validées par lui le 3 octobr
 | D5 | **Monolithe modulaire** (un front, un back) à terme | Ni applis séparées à fusionner, ni microservices (disproportionné pour un développeur seul avec peu d'utilisateurs). |
 | D6 | Back futur : **Spring Boot** (probable) | Stack maîtrisée par Liam. À confirmer au moment de la phase 2. |
 | D7 | Design **vif et dynamique**, pas sobre | Demande de Liam après la première maquette (qui était plus sobre). |
-| D8 | **Pas de mode sombre** pour l'instant | Demande de Liam. |
+| D8 | **Pas de mode sombre pour les tâches** ; le module Courses est en thème sombre *(révisé le 05/12/2026)* | Demande de Liam ; direction sombre retenue pour Courses. |
 | D9 | Bandeau de la semaine **conservé** | Validé par Liam. |
 | D10 | **Date et horaire facultatifs** | Une tâche peut ne pas avoir d'horaire (et la date est celle du jour par défaut). |
 | D11 | **Réorganisation** possible dans la liste d'une journée | Demande de Liam. |
@@ -22,8 +22,11 @@ Toutes ces décisions ont été prises par Liam ou validées par lui le 3 octobr
 | D14 | Répétition : **hebdomadaire uniquement** | Réponse de Liam (« c'est très bien comme ça »). |
 | D15 | La répétition se règle **à la création** (et non dans l'écran de modification) | Réponse de Liam. |
 | D16 | **Pas d'onglet « Terminées »** | Réponse de Liam. |
-| D17 | Écran des modules **retiré de la maquette** mais à prévoir plus tard | Réponse de Liam. |
+| D17 | Écran des modules **retiré de la maquette** ; remplacé par un menu (D19) | Réponse de Liam. |
 | D18 | **Back des recettes** (Courses), le 14/11/2026 : une API `maylee-api` et des workers reliés par **Kafka**, dans `back/` | Exception à D5, assumée pour apprendre Kafka : les traitements lents (IA) tournent dans des programmes séparés. L'API reste un monolithe modulaire (module `recipes`, puis `tasks`). Plan : [back/ETAPES.md](back/ETAPES.md). |
+| D19 | **Changer de module** (Tâches / Courses) par un `ion-menu` ouvert par un bouton à gauche du titre, jamais en glissant ; panneau sombre partout | Le balayage sert déjà aux jours, aux onglets et au retour Android. Décidé le 05/12/2026. |
+| D20 | Liste de courses dans **une table de la base Dexie des tâches** | Réponse de Liam (Q3 de Courses). |
+| D21 | Recettes colorées par **type de plat** (`dishType`, 5 valeurs) renvoyé par le back | Pas de photo de recette ; couleur liée à une donnée écrite sur la carte. |
 
 ---
 
@@ -53,7 +56,7 @@ Toutes ces décisions ont été prises par Liam ou validées par lui le 3 octobr
 ### Principes
 
 1. **Un seul front, un seul back**, découpés en **modules** (monolithe modulaire). Pas de microservices, sauf les workers Kafka des recettes (D18).
-2. Côté front, chaque module est un **dossier `features/<nom>`** avec ses routes **chargées à la demande** (lazy loading) et sa propre navigation. Un seul module existe : `tasks`.
+2. Côté front, chaque module est un **dossier `features/<nom>`** avec ses routes **chargées à la demande** (lazy loading) et sa propre navigation. Modules : `tasks`, et `shopping` en cours ([shopping/SPEC.md](shopping/SPEC.md)).
 3. **Le `TaskRepository` est la seule couture** entre l'UI et les données. Les composants et le store **ne connaissent jamais** IndexedDB ni HTTP. C'est ce qui permettra de brancher l'API Spring Boot sans réécrire les écrans.
 4. **Un store à signaux** (`TaskStore`, service `providedIn: 'root'` ou fourni par la feature) expose l'état aux composants : tâches du jour sélectionné, jour sélectionné, mode réorganisation, progression, etc. Les composants lisent des `computed`, ils n'appellent pas le repository directement.
 5. **Les modules ne communiquent que par des interfaces** (et jamais en important les internes d'un autre module). Cette règle vaut déjà pour le front et vaudra pour le back.

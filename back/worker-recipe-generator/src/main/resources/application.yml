@@ -2,7 +2,9 @@ spring:
   application:
     name: worker-recipe-generator
   config:
-    import: classpath:maylee-kafka.yml
+    import:
+      - classpath:maylee-kafka.yml
+      - classpath:maylee-llm.yml
 
 maylee:
   generator:

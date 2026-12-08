@@ -6,9 +6,9 @@ Sources de vérité :
 - [docs/TODO.md](docs/TODO.md) : jalons et questions ouvertes.
 - [docs/front/ETAPES.md](docs/front/ETAPES.md) : **état d'avancement du front**, étape par étape. **À lire en premier** pour savoir où on en est.
 - [docs/front/SPEC.md](docs/front/SPEC.md) : comment le front est construit (couches, flux, dossiers, roadmap).
-- [docs/shopping/TODO.md](docs/shopping/TODO.md) : **sous-appli Courses** (plan, étapes, questions, état). À lire en premier pour tout travail sur Courses.
+- [docs/shopping/TODO.md](docs/shopping/TODO.md) : **sous-appli Courses** (plan, étapes, questions, état). À lire en premier pour tout travail sur Courses ; construction dans [docs/shopping/SPEC.md](docs/shopping/SPEC.md).
 - [docs/back/ETAPES.md](docs/back/ETAPES.md) : **back des recettes avec Kafka** (contrat des topics, conventions, étapes, état). À lire en premier pour tout travail dans `back/`.
-- [design/](design/) : **la maquette à suivre**.
+- [design/](design/) : **la maquette à suivre** (Tâches à la racine, Courses dans [design/shopping/](design/shopping/)).
 
 Ce fichier fixe les règles de travail ; en cas de conflit, **ce fichier prime**.
 
@@ -70,7 +70,7 @@ Quand une factorisation est possible (helper, utilitaire, composant partagé…)
 
 ## Maquette ([design/](design/))
 - Suivre la maquette. Si un point est ambigu ou absent, poser la question plutôt qu'improviser.
-- Valeurs exactes : `design/tokens/` et `design/screens/*.dc.html` font foi, puis [design/SPECS.md](design/SPECS.md).
+- Valeurs exactes : `design/tokens/` et `design/screens/*.dc.html` font foi, puis [design/SPECS.md](design/SPECS.md) ; pour Courses, `design/shopping/screens/*.dc.html` puis [design/shopping/SPECS.md](design/shopping/SPECS.md).
 - `screens/*.dc.html` = référence de lecture (styles inline, `aria-label`), **pas du code à copier** ; ignorer `<x-dc>`, `<helmet>`, `<sc-for>`/`<sc-if>`.
 - `design/tokens/` = export d'origine de la maquette (valeurs de référence). Le thème vivant est `front/src/theme/variables.scss` (palette de catégories générique `--td-cat-1…8`) : c'est lui qu'on modifie.
 - Icônes : Ionicons outline (table dans [design/README.md](design/README.md)), pas d'emoji.

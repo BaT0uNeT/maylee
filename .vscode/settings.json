@@ -1,0 +1,6 @@
+{
+    "maven.view": "flat",
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "terminal.integrated.enablePersistentSessions": true,
+    "terminal.integrated.persistentSessionReviveProcess": "onExitAndWindowClose"
+}

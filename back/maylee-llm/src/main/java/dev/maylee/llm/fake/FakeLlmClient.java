@@ -1,6 +1,10 @@
-package dev.maylee.llm;
+package dev.maylee.llm.fake;
 
 import dev.maylee.common.events.promo.PromoItem;
+import dev.maylee.llm.LlmClient;
+import dev.maylee.llm.LlmProperties;
+import dev.maylee.llm.PromoDraft;
+import dev.maylee.llm.RecipeDraft;
 import dev.maylee.llm.RecipeDraft.IngredientDraft;
 import java.math.BigDecimal;
 import java.util.List;
@@ -12,21 +16,21 @@ import java.util.stream.IntStream;
  * IA factice : pas de réseau, pas de quota, réponses prévisibles.
  * Lit le format d'exemple {@code produit | catégorie | prix | unité | oui/non} et ignore le non-alimentaire ;
  * écrit des recettes simples autour d'une promo chacune.
- * Peut simuler des pannes passagères : {@code failureRate} entre 0 (jamais) et 1 (toujours).
+ * Peut simuler une IA lente ({@code delay} par appel) et des pannes passagères ({@code failureRate}).
  */
 public class FakeLlmClient implements LlmClient {
 
     private static final Set<String> NON_FOOD = Set.of("bricolage", "maison");
 
-    private final double failureRate;
+    private final LlmProperties.Fake settings;
 
-    public FakeLlmClient(double failureRate) {
-        this.failureRate = failureRate;
+    public FakeLlmClient(LlmProperties.Fake settings) {
+        this.settings = settings;
     }
 
     @Override
     public List<PromoDraft> extractPromos(String flyerContent) {
-        failSometimes();
+        simulateCall();
         return flyerContent.lines()
                 .map(line -> line.split("\\|"))
                 .filter(parts -> parts.length == 5)
@@ -42,7 +46,7 @@ public class FakeLlmClient implements LlmClient {
 
     @Override
     public List<RecipeDraft> suggestRecipes(List<PromoItem> promos, int servings, int recipeCount) {
-        failSometimes();
+        simulateCall();
         if (promos.isEmpty()) {
             return List.of();
         }
@@ -64,9 +68,16 @@ public class FakeLlmClient implements LlmClient {
                 .toList();
     }
 
-    // Exception ordinaire : le gestionnaire d'erreurs la retentera
-    private void failSometimes() {
-        if (ThreadLocalRandom.current().nextDouble() < failureRate) {
+    // Temps de réponse, puis panne éventuelle
+    private void simulateCall() {
+        try {
+            Thread.sleep(settings.delay());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("IA factice : attente interrompue", e);
+        }
+        // Exception ordinaire : le gestionnaire d'erreurs la retentera
+        if (ThreadLocalRandom.current().nextDouble() < settings.failureRate()) {
             throw new IllegalStateException("IA factice : panne simulée");
         }
     }

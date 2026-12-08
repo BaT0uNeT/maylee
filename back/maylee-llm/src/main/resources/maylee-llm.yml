@@ -1,0 +1,38 @@
+# Config de l'IA, importée par chaque worker qui l'appelle (spring.config.import)
+maylee:
+  llm:
+    # fake (sans réseau), mistral ou groq
+    provider: ${LLM_PROVIDER:fake}
+    fake:
+      # Part d'appels en échec, de 0 à 1
+      failure-rate: ${FAKE_LLM_FAILURE_RATE:0}
+      # Temps de réponse simulé, ex. 6s
+      delay: ${FAKE_LLM_DELAY:0s}
+    # API « chat completions » (format OpenAI) : un bloc par fournisseur, choisi par LLM_PROVIDER
+    # Clés secrètes : dans back/.env, jamais dans un fichier commité
+    chat:
+      mistral:
+        base-url: ${MISTRAL_BASE_URL:https://api.mistral.ai/v1}
+        api-key: ${MISTRAL_API_KEY:}
+        model: ${MISTRAL_MODEL:mistral-small-latest}
+        timeout: ${LLM_TIMEOUT:60s}
+      groq:
+        base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
+        api-key: ${GROQ_API_KEY:}
+        model: ${GROQ_MODEL:llama-3.3-70b-versatile}
+        timeout: ${LLM_TIMEOUT:60s}
+
+# Les consumers qui appellent l'IA sont lents
+spring:
+  kafka:
+    consumer:
+      # Un appel à l'IA peut prendre des dizaines de secondes : un message par poll()
+      max-poll-records: 1
+      properties:
+        # Délai maximum entre deux poll() avant exclusion du groupe (15 min ; 5 min par défaut)
+        max.poll.interval.ms: 900000
+
+# debug : affiche aussi la réponse brute de l'IA
+logging:
+  level:
+    dev.maylee.llm: ${LLM_LOG_LEVEL:info}

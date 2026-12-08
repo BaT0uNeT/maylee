@@ -6,6 +6,9 @@ maylee:
     topic-replicas: 1
 
 spring:
+  main:
+    # Pas de logo Spring au démarrage
+    banner-mode: off
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     producer:
@@ -29,3 +32,10 @@ spring:
         # Pas d'en-tête de type : chaque listener donne le type attendu (spring.json.value.default.type)
         spring.json.use.type.headers: false
         spring.json.trusted.packages: dev.maylee.common.events.*
+
+# Commun à tous les programmes : seulement les erreurs, sauf nos classes (dev.maylee)
+# Pour revoir un logger : variable d'environnement, ex. LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_KAFKA=INFO
+logging:
+  level:
+    root: ERROR
+    dev.maylee: INFO

@@ -12,11 +12,11 @@ Particularités du produit :
 - **réutiliser** une tâche existante (la recréer rapidement sur un autre jour) ;
 - **tâches hebdomadaires** (répétition par jours de la semaine), modifiables **occurrence par occurrence uniquement** ;
 - catégories colorées, trois niveaux de priorité, rappel (activable mais inactif en phase 1) ;
-- design **vif et dynamique** (violet / corail / jaune), pas de mode sombre pour l'instant.
+- design **vif et dynamique** (violet / corail / jaune), pas de mode sombre pour les tâches.
 
-L'application est conçue pour **évoluer** : d'autres modules (courses, chat) pourront s'y ajouter plus tard, dans un **monolithe modulaire** (un front, un back). Mais **seule la todolist est dans le périmètre actuel**.
+L'application est conçue pour **évoluer** en **monolithe modulaire** (un front, un back). Un second module est en cours : **Courses** (liste de courses et recettes de la semaine à partir des promos Lidl), en thème sombre, accessible par un menu. Plan : [shopping/TODO.md](shopping/TODO.md).
 
-La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d'origine est un canvas « Maquette Todolist » dans Claude (lien privé : https://claude.ai/artifact/64RnHpmQWpZaxr1Dxkqprb).
+La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d'origine est un canvas « Maquette Todolist » dans Claude (lien privé : https://claude.ai/artifact/64RnHpmQWpZaxr1Dxkqprb). La maquette de Courses est dans [design/shopping/](../design/shopping/).
 
 ---
 
@@ -52,14 +52,13 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 
 | Élément | Statut |
 |---|---|
-| **Écran de sélection de modules** (Courses, Chat…) | Écarté pour l'instant. **À ne pas oublier pour la suite** : prévoir que la coquille de l'appli puisse l'accueillir (en-tête, routes par module). |
 | **Onglet « Terminées »** | Écarté. Les tâches cochées restent dans la liste du jour, grisées et barrées. |
-| **Mode sombre** | Pas pour l'instant. Utiliser des variables CSS pour que ce soit faisable plus tard. |
+| **Mode sombre des tâches** | Pas pour l'instant (seul Courses est sombre). |
 | **Modification de toute la série** d'une tâche répétée | Écarté : on modifie **une occurrence à la fois**. |
 | **Répétitions quotidienne / mensuelle** | Écarté : **hebdomadaire uniquement** (le modèle peut rester extensible). |
 | **Back-end, authentification, synchronisation** | Phase 2 (voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
 | **Rappels / notifications effectifs** | Phase 2 (nécessitent un serveur, voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
-| **Autres modules (courses, chat)** | Plus tard. Un projet voisin (MayMeal, Angular + NestJS) existe séparément : **ne pas le mélanger à ce dépôt**. |
+| **Autres modules (chat…)** | Plus tard. Un projet voisin (MayMeal, Angular + NestJS) existe séparément : **ne pas le mélanger à ce dépôt**. |
 
 ---
 
@@ -123,6 +122,7 @@ mvn -q install                 # à faire avant de lancer un service (sinon mayl
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Décisions, architecture, modèle de données, règles métier, conventions, PWA, phase 2 |
 | [TODO.md](TODO.md) | Jalons et questions ouvertes |
 | [front/ETAPES.md](front/ETAPES.md) | État d'avancement du front, étape par étape |
-| [front/SPEC.md](front/SPEC.md) | Comment le front est construit : couches, flux, dossiers, roadmap |
-| [design/](../design/) | Maquette : tokens, écrans, spécifications ([SPECS.md](../design/SPECS.md)) |
+| [front/SPEC.md](front/SPEC.md) | Comment le front des tâches est construit : couches, flux, dossiers, roadmap |
+| [shopping/TODO.md](shopping/TODO.md), [shopping/SPEC.md](shopping/SPEC.md) | Module Courses : plan et construction |
+| [design/](../design/) | Maquette : tokens, écrans, spécifications ([SPECS.md](../design/SPECS.md) ; Courses : [shopping/SPECS.md](../design/shopping/SPECS.md)) |
 | [CLAUDE.md](../CLAUDE.md) | Règles de travail pour Claude Code |

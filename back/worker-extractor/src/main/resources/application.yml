@@ -2,4 +2,6 @@ spring:
   application:
     name: worker-extractor
   config:
-    import: classpath:maylee-kafka.yml
+    import:
+      - classpath:maylee-kafka.yml
+      - classpath:maylee-llm.yml

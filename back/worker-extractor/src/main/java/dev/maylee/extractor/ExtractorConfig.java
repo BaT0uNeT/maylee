@@ -1,8 +1,6 @@
 package dev.maylee.extractor;
 
 import dev.maylee.common.kafka.Topics;
-import dev.maylee.llm.FakeLlmClient;
-import dev.maylee.llm.LlmClient;
 import java.time.Duration;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.common.config.TopicConfig;
@@ -12,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
 /**
- * Beans de l'extractor : le topic qu'il écrit et l'IA qu'il utilise.
+ * Beans de l'extractor : le topic qu'il écrit.
  */
 @Configuration
 class ExtractorConfig {
@@ -26,10 +24,5 @@ class ExtractorConfig {
                 .replicas(replicas)
                 .config(TopicConfig.RETENTION_MS_CONFIG, String.valueOf(Duration.ofDays(365).toMillis()))
                 .build();
-    }
-
-    @Bean
-    LlmClient llmClient(@Value("${FAKE_LLM_FAILURE_RATE:0}") double failureRate) {
-        return new FakeLlmClient(failureRate);
     }
 }

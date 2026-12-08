@@ -1,0 +1,51 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-MayleeApiApplication<maylee-api>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "dev.maylee.api.MayleeApiApplication",
+            "projectName": "maylee-api",
+            "args": "",
+            "envFile": "${workspaceFolder}/back/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-WorkerExtractorApplication<worker-extractor>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "dev.maylee.extractor.WorkerExtractorApplication",
+            "projectName": "worker-extractor",
+            "args": "",
+            "envFile": "${workspaceFolder}/back/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-WorkerRecipeGeneratorApplication<worker-recipe-generator>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "dev.maylee.generator.WorkerRecipeGeneratorApplication",
+            "projectName": "worker-recipe-generator",
+            "args": "",
+            "envFile": "${workspaceFolder}/back/.env",
+            "env": {
+                "MAYLEE_USERS": "liam,sophie,paul,lea,max"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-WorkerFetcherApplication<worker-fetcher>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "dev.maylee.fetcher.WorkerFetcherApplication",
+            "projectName": "worker-fetcher",
+            "args": "",
+            "envFile": "${workspaceFolder}/back/.env",
+            "env": {
+                "FLYER_WEEK": "2026-W49",
+                "FLYER_FILE": "${workspaceFolder}/back/flyers/flyer-lidl.pdf"
+            }
+        }
+    ]
+}
