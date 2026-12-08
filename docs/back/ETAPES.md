@@ -1,65 +1,11 @@
 # Étapes du back (Kafka) — état d'avancement
 
-**À lire en début de conversation sur le back.** Mis à jour à chaque étape terminée.
+**À lire en début de conversation sur le back.** Mis à jour à chaque étape terminée. Construction (contrat des topics, conventions, modules) : [SPEC.md](SPEC.md) ; décisions K : [DECISIONS.md](../DECISIONS.md) ; vue d'ensemble des étapes : [ROADMAP.md](../ROADMAP.md).
 
-> **État actuel** : étape 1 terminée le 03/12/2026 (partitions et réplicas des topics dans `maylee-kafka.yml` : `maylee.kafka.topic-partitions` / `topic-replicas`). Non observés : broker arrêté et Casse sans `.get()`. Étape 2 terminée le 04/12/2026 (`worker-extractor`, config consumer dans `maylee-kafka.yml`, `PromoExtractor`). Étape 3 terminée le 04/12/2026 (`maylee-llm`, `PromoNormalizer`, `ExtractorConfig`, `PromoExtractor` (ex-`PromoExtractor`) complet ; pause de la 3.3 retirée). Étape 4 terminée le 04/12/2026 : 4.1 faite (records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient`, `Topics.REQUESTS` / `SUGGESTED`). 4.2 faite (`worker-recipe-generator`, `GeneratorProperties`, `GeneratorConfig`, `RecipePlanner`). 4.3 faite (`RecipeDraft`, `LlmClient.suggestRecipes`, `RecipeAssembler`). 4.4 faite (`RecipeGenerator`, topic `recipes.suggested`, `maylee.generator.concurrency` dans le YAML seulement). Étape 5 terminée le 05/12/2026 : Postgres `maylee-postgres` (port **5433**), `maylee-api` (module `recipes` : `V1__recipe_suggestion.sql` avec `recipes` en `jsonb`, `RecipeSuggestion`, `RecipeSuggestionRepository.upsert` natif `on conflict … where generated_at <`, `RecipeSuggestionsConsumer`, `RecipeSuggestionService`, `RecipesController`, ProblemDetail ; `WebConfig` pour le CORS). Décision K8 ouverte (tables enrichies). Étape 6 terminée le 05/12/2026 : 6.1 faite (`NonRetryableException` dans `dev.maylee.common.kafka` ; `FakeLlmClient(failureRate)` lève une `IllegalStateException` au hasard, réglée par `FAKE_LLM_FAILURE_RATE` dans `ExtractorConfig` et `GeneratorConfig` ; `PromoExtractor` : prospectus vide → `NonRetryableException`). 6.2 faite : `KafkaErrorConfig` dans `maylee-common` (`@Import` dans extractor, generator, API) : `DefaultErrorHandler` + `DeadLetterPublishingRecoverer` (templates JSON et octets, partition d'origine), backoff 1/2/4/8 s, `NonRetryableException` non retentée, topics DLT via `Topics.CONSUMED` / `Topics.dlt()`. 6.3 faite (poison en DLT sans retry, en octets d'origine). Casse faite (insertion simple : 5 essais puis DLT), upsert remis. Synthèse faite. Étape 7 terminée le 05/12/2026 : 7.1 faite (table reconstruite, `W46` plus récent qu'avant : les doublons de la Casse, abandonnés en DLT, sont repris au rejeu) ; 7.2 sautée (vue en théorie). **Étape 8 en cours** : code des 8.1 à 8.4 écrit, vérifications de Liam à faire. 8.1 : `FakeLlmClient(failureRate, delay)`. 8.2 : `max-poll-records: 1` et `max.poll.interval.ms: 900000` dans `maylee-llm.yml` (donc pour les workers qui appellent l'IA, pas l'API) ; Casse à faire en baissant à 10000. 8.3 : `maylee-llm` rangé en packages : racine (`LlmClient`, brouillons, `LlmConfig` importée par `@Import` dans extractor et generator, `LlmProperties` sur `maylee.llm.*`, lus dans `maylee-llm.yml` importé par `spring.config.import` : `LLM_PROVIDER`, `FAKE_LLM_FAILURE_RATE`, `FAKE_LLM_DELAY`, `MISTRAL_BASE_URL`, `MISTRAL_API_KEY`, `MISTRAL_MODEL`, `LLM_TIMEOUT`), `fake/` (`FakeLlmClient`), `mistral/` (`MistralLlmClient` avec `RestClient` et `response_format: json_object`, `MistralPrompts`, `MistralChat` pour le format de l'API, `MistralAnswers` pour les brouillons tolérants), `FileFlyerSource` (PDFBox 3.0.8, `FLYER_FILE`), `back/.env` (lu par les configurations VS Code). 8.4 : dans `MistralLlmClient`, 4xx sauf 408/429 → `NonRetryableException`, le reste retenté. 8.5 (claim check) non faite. K6 à confirmer. Schéma des classes : `learning/back-classes.md`.
+> **État actuel** : étape 1 terminée le 03/12/2026 (partitions et réplicas des topics dans `maylee-kafka.yml` : `maylee.kafka.topic-partitions` / `topic-replicas`). Non observés : broker arrêté et Casse sans `.get()`. Étape 2 terminée le 04/12/2026 (`worker-extractor`, config consumer dans `maylee-kafka.yml`, `PromoExtractor`). Étape 3 terminée le 04/12/2026 (`maylee-llm`, `PromoNormalizer`, `ExtractorConfig`, `PromoExtractor` (ex-`PromoExtractor`) complet ; pause de la 3.3 retirée). Étape 4 terminée le 04/12/2026 : 4.1 faite (records `RecipeRequest`, `RecipesSuggested`, `Recipe`, `Ingredient`, `Topics.REQUESTS` / `SUGGESTED`). 4.2 faite (`worker-recipe-generator`, `GeneratorProperties`, `GeneratorConfig`, `RecipePlanner`). 4.3 faite (`RecipeDraft`, `LlmClient.suggestRecipes`, `RecipeAssembler`). 4.4 faite (`RecipeGenerator`, topic `recipes.suggested`, `maylee.generator.concurrency` dans le YAML seulement). Étape 5 terminée le 05/12/2026 : Postgres `maylee-postgres` (port **5433**), `maylee-api` (module `recipes` : `V1__recipe_suggestion.sql` avec `recipes` en `jsonb`, `RecipeSuggestion`, `RecipeSuggestionRepository.upsert` natif `on conflict … where generated_at <`, `RecipeSuggestionsConsumer`, `RecipeSuggestionService`, `RecipesController`, ProblemDetail ; `WebConfig` pour le CORS). Décision K8 ouverte (tables enrichies). Étape 6 terminée le 05/12/2026 : 6.1 faite (`NonRetryableException` dans `dev.maylee.common.kafka` ; `FakeLlmClient(failureRate)` lève une `IllegalStateException` au hasard, réglée par `FAKE_LLM_FAILURE_RATE` dans `ExtractorConfig` et `GeneratorConfig` ; `PromoExtractor` : prospectus vide → `NonRetryableException`). 6.2 faite : `KafkaErrorConfig` dans `maylee-common` (`@Import` dans extractor, generator, API) : `DefaultErrorHandler` + `DeadLetterPublishingRecoverer` (templates JSON et octets, partition d'origine), backoff 1/2/4/8 s, `NonRetryableException` non retentée, topics DLT via `Topics.CONSUMED` / `Topics.dlt()`. 6.3 faite (poison en DLT sans retry, en octets d'origine). Casse faite (insertion simple : 5 essais puis DLT), upsert remis. Synthèse faite. Étape 7 terminée le 05/12/2026 : 7.1 faite (table reconstruite, `W46` plus récent qu'avant : les doublons de la Casse, abandonnés en DLT, sont repris au rejeu) ; 7.2 sautée (vue en théorie). **Étape 8 terminée le 08/12/2026** (8.2 : réglages faits, Casse sautée ; 8.5 claim check non faite, inutile à 17 000 caractères) : 8.1 : `FakeLlmClient(failureRate, delay)`. 8.2 : `max-poll-records: 1` et `max.poll.interval.ms: 900000` dans `maylee-llm.yml` (donc pour les workers qui appellent l'IA, pas l'API) ; Casse à faire en baissant à 10000. 8.3 : `maylee-llm` rangé en packages : racine (`LlmClient`, brouillons, `LlmConfig` importée par `@Import` dans extractor et generator, `LlmProperties` sur `maylee.llm.*`, lus dans `maylee-llm.yml` importé par `spring.config.import` : `LLM_PROVIDER`, `FAKE_LLM_FAILURE_RATE`, `FAKE_LLM_DELAY`, `MISTRAL_BASE_URL`, `MISTRAL_API_KEY`, `MISTRAL_MODEL`, `LLM_TIMEOUT`), `fake/` (`FakeLlmClient`), `chat/` (voir plus bas), `FileFlyerSource` (PDFBox 3.0.8, `FLYER_FILE`) ; prospectus réels dans `back/flyers/` (ignoré par git), 1er essai : `flyer-lidl.pdf`, S49/2026, 83 pages, ~72 000 caractères de texte, `back/.env` (lu par les configurations VS Code). 8.4 : dans `ChatLlmClient`, 4xx sauf 408/429 → `NonRetryableException`, le reste retenté. 1er essai Mistral : HTTP 402 (API payante sur le plan gratuit), message en DLT sans retry. `mistral/` devient `chat/` (`ChatLlmClient`, `ChatApi`, `ChatAnswers`, `ChatPrompts`) : un client pour toute API « chat completions », un bloc par fournisseur sous `maylee.llm.chat` (`mistral`, `groq` : `LLM_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL`), lu en `Map<String, ChatProvider>` ; Groq gratuit (`openai/gpt-oss-120b`, 8 000 tokens/min) : 413 sur le prospectus entier (~27 700 tokens) ; `FileFlyerSource` ne garde que les pages alimentaires (marqueurs : prix au kilo ou au litre, `mangerbouger`, `Rayon`, `Catégorie 1`, `Mat. Gr.`) : 30 pages sur 83, 33 700 caractères sur 71 600, puis nettoyage (espaces, références d'article, prix au kilo, lettres isolées du texte en biais, lignes répétées sans prix ni quantité ni « Lidl Plus ») : 17 150 caractères ; essai suivant : HTTP 400 `json_validate_failed` (JSON généré vide) → `reasoning-effort` par fournisseur (`GROQ_REASONING_EFFORT`, `low` par défaut, champ omis si absent) et `json_validate_failed` retenté au lieu d'aller en DLT ; logs d'appel (durée, tokens, `finish_reason`), réponse brute en `LLM_LOG_LEVEL=debug`. **K10 décidée le 08/12/2026** (planner retiré, une liste commune par semaine dans `recipes.generated`, personnalisation dans l'API, étape 9 mise de côté) : **Étape 8 bis : code écrit le 08/12/2026** (8 bis.1, .2, .4 et partie code du .5 ; compilation OK) : à toi le .3 (premier démarrage du generator en `fake`) et le ménage dans Kafbat UI. `MAYLEE_USERS` retiré de `.vscode/launch.json`, `learning/commandes.md` et `learning/back-classes.md` à jour. Schéma des classes : `learning/back-classes.md`.
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 But : **apprendre Kafka** en construisant le back des recettes du module Courses. Une notion par étape, toujours observable (Kafbat UI ou logs). Une étape est finie quand sa vérification donne le résultat attendu et que tu sais répondre à ses questions « À expliquer ».
-
-## Ce qu'on construit
-
-Les recettes de la semaine du module Courses (côté front : [shopping/TODO.md](../shopping/TODO.md)). Chaque lundi, le fetcher publie le prospectus Lidl ; l'extractor en tire les promos ; le planner fait une demande par utilisateur ; le generator écrit les recettes avec l'IA ; l'API les range dans Postgres et les sert au front. Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
-
-```
-back/                            Maven multi-module (maylee-parent)
-├─ docker-compose.yml            kafka, Kafbat UI, postgres (étape 5)
-├─ maylee-common/                événements (records), noms des topics, config Kafka commune
-├─ maylee-llm/                   IA factice (étape 3), vraie IA (étape 8)
-├─ worker-fetcher/               tâche du lundi → recipes.promos.raw
-├─ worker-extractor/             promo-extractor : raw → recipes.promos.items
-├─ worker-recipe-generator/      recipe-planner : items → recipes.requests
-│                                recipe-generator : requests → recipes.suggested
-├─ maylee-api/                   maylee-api : recipes.suggested → Postgres → REST
-└─ worker-price-history/         Kafka Streams (étape 10)
-```
-
-## Contrat : topics et événements
-
-Les programmes ne se connaissent pas : ils partagent seulement ces topics et ces formats. Tout changement passe d'abord par ce tableau.
-
-Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `events/promo/` (prospectus et promos), `events/recipe/` (demandes et recettes). Les workers et `maylee-llm` restent à plat (classes package-private) tant qu'ils ont moins de ~6 classes.
-
-| Topic | Clé | Valeur | Écrit par | Lu par (groupe) |
-|---|---|---|---|---|
-| `recipes.promos.raw` | `weekId` | `FlyerFetched` | worker-fetcher | worker-extractor (`promo-extractor`) |
-| `recipes.promos.items` | `weekId` | `PromosExtracted` | worker-extractor | planner (`recipe-planner`) |
-| `recipes.requests` | `userId` | `RecipeRequest` | planner | generator (`recipe-generator`) |
-| `recipes.suggested` | `userId` | `RecipesSuggested` | generator | maylee-api (`maylee-api`) |
-| `<topic>.DLT` | clé d'origine | message en échec + en-têtes `kafka_dlt-*` | gestionnaire d'erreurs | toi, dans Kafbat UI |
-| `users.profiles` (étape 9) | `userId` | `UserProfile` (valeur nulle = suppression) | maylee-api (outbox) | generator |
-| `recipes.prices.history` (étape 10) | produit | `PriceStats` | worker-price-history | — |
-
-```
-FlyerFetched(weekId, store, source, content, fetchedAt)
-PromosExtracted(weekId, store, items: List<PromoItem>, extractedAt)
-  PromoItem(name, category, price, unit, validFrom, validUntil, requiresLidlPlus)
-RecipeRequest(weekId, userId, servings, recipeCount, promos: List<PromoItem>, requestedAt)
-RecipesSuggested(weekId, userId, recipes: List<Recipe>, generatedAt)
-  Recipe(id, title, servings, prepMinutes, ingredients: List<Ingredient>, steps, promos)
-  Ingredient(name, quantity, unit, onPromo)
-```
-
-Conventions :
-- **Topics** : `<module>.<entité>[.<étape>]`, DLT `<topic>.DLT` ; 3 partitions, 1 réplica ; rétention 7 jours, 1 an pour `recipes.promos.items` (historique des prix). Déclarés par le code, jamais créés automatiquement.
-- **Classes des listeners** : nommées d'après leur rôle, comme leur groupe (`PromoExtractor` / `promo-extractor`), pas d'après le mécanisme ; méthodes `on<Message>`.
-- **Groupes** : un par rôle, nommé d'après lui. Deux rôles ne partagent jamais un groupe ; deux instances d'un même rôle le partagent toujours.
-- **Clés** : toujours une clé texte (`weekId` ou `userId`) ; elle décide de l'ordre et du parallélisme.
-- **Événements** : records immuables de `maylee-common`, nommés au passé (sauf `RecipeRequest`, une demande de travail), en JSON **sans en-tête de type Java**, instants UTC en ISO-8601, semaines `2026-W46` calculées en Europe/Paris, moins de 1 Mo.
-- **Évolution** : on ajoute des champs (les consumers ignorent les inconnus) ; jamais de renommage ni de suppression, sinon un nouveau topic `.v2`.
-- **Producers** : `acks=all`, idempotence, attente de l'accusé de réception avant de rendre la main.
-- **Consumers** : idempotents (un message peut arriver deux fois, jamais zéro) ; on n'avale jamais une exception dans un listener ; `NonRetryableException` pour une donnée invalide.
-- **Configuration** : variables d'environnement ; secrets dans `back/.env` (jamais commité), variables scellées sur Railway.
 
 ## Comment on travaille une étape
 
@@ -77,61 +23,7 @@ Règles du back, en plus de CLAUDE.md :
 - Pas de tests (K4).
 - Explications dans le chat, en 1–2 phrases, avec un parallèle Spring ou base de données.
 - Ne pas hésiter à mettre à jour [learning/kafka.md](../../learning/kafka.md) (notions apprises, en court) dès qu'une notion est vue ou précisée.
-- Dépendances : celles du tableau « Modules » ; toute autre se demande. `docs/README.md` suit chaque ajout.
-
-## Décisions
-
-| # | Sujet | Décision |
-|---|---|---|
-| K1 | Emplacement | ✅ Dossier `back/` dans ce dépôt, tags `back-etape-N` |
-| K2 | Qui écrit quoi | ✅ Claude écrit le code, une sous-étape à la fois, en expliquant chaque choix ; tu génères les applis avec Initializr, tu lances, observes et casses |
-| K3 | ARCHITECTURE D5 : « monolithe modulaire, pas de microservices » | ✅ Exception assumée pour apprendre (D18) : `maylee-api` reste le seul back appelé par le front (monolithe modulaire : module `recipes`, puis `tasks`), les workers sont des programmes séparés reliés par Kafka |
-| K4 | Tests | ✅ Aucun |
-| K5 | Création des projets | ✅ Spring Initializr, sans corrigé |
-| K6 | IA | Proposé : Mistral, offre gratuite (« Experiment »), `mistral-small-latest` en réponse JSON ; Groq (gratuit) en secours. N'envoyer que le prospectus public et des préférences anonymes : l'offre gratuite peut servir à entraîner les modèles. À confirmer à l'étape 8 |
-| K7 | Hébergement | ✅ Railway (étape 11) |
-| K8 | Tables enrichies à partir de `recipe_suggestion` (`recipes` en `jsonb`) | À trancher quand un besoin arrive (liste de courses par ingrédient, favoris, recherche). Options : vue SQL sur le `jsonb` ; tables normalisées écrites par le même listener, dans la même transaction ; 2e listener dans un autre groupe, avec sa propre table. Les données de l'utilisateur (favoris, ingrédients cochés) vont toujours dans une table à part qui pointe vers `(user_id, week_id, recipe.id)`, car un rejeu écrase la projection |
-
-## Modules et dépendances
-
-Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev.maylee`, la même version de Spring Boot partout (la stable par défaut). Dézippe dans `back/<module>`, puis remplace le `<parent>` du pom par `maylee-parent` (`<relativePath>../pom.xml</relativePath>`). Retire `src/test` et les starters `*-test` (K4). Lombok inutile : les records suffisent.
-
-| Module | Étape | Type | Dépendances Initializr | À ajouter dans le pom |
-|---|---|---|---|---|
-| `maylee-parent` | 1 | pom parent, écrit à la main | — | parent `spring-boot-starter-parent`, liste des modules |
-| `maylee-common` | 1 | bibliothèque, écrite à la main | — | `spring-boot-starter-kafka`, `spring-boot-starter-jackson` |
-| `worker-fetcher` | 1 | appli sans web | Spring for Apache Kafka | `maylee-common` ; `org.apache.pdfbox:pdfbox` (étape 8, version à préciser) |
-| `worker-extractor` | 2 | appli sans web | Spring for Apache Kafka | `maylee-common` ; `maylee-llm` (étape 3) |
-| `maylee-llm` | 3 | bibliothèque, écrite à la main | — | `maylee-common` ; `spring-boot-starter-restclient` (étape 8) |
-| `worker-recipe-generator` | 4 | appli sans web | Spring for Apache Kafka | `maylee-common`, `maylee-llm` |
-| `maylee-api` | 5 | appli web | Spring Web, Spring for Apache Kafka, Spring Data JPA, PostgreSQL Driver, Flyway Migration, Validation, Spring Boot Actuator | `maylee-common` ; `flyway-database-postgresql` si Initializr ne l'a pas mis |
-| `worker-price-history` | 10 | appli sans web | Spring for Apache Kafka Streams | `maylee-common` |
-
-## Poste de travail (vérifié le 14/11/2026)
-
-- JDK 25 (compile pour Java 21), Maven 3.9.9, Docker 27.1 et Compose 2.29.
-- Acquis du tuto `C:\Dev\tutos\kafka` : compose KRaft, topic déclaré, producer JSON avec callback. Pas encore fait : un listener. L'étape 1 est en partie une révision.
-- Lancer un service : une configuration VS Code par service, ou en PowerShell `$env:FLYER_WEEK="2026-W46"; mvn -pl worker-fetcher spring-boot:run` après `mvn -q install` dans `back/` (sinon `maylee-common` est introuvable).
-- Arrêt brutal (équivalent de `kill -9`) : Gestionnaire des tâches, ou `Stop-Process -Id <pid> -Force` (PID affiché au démarrage de Spring Boot). Ctrl+C fait un arrêt propre.
-
-## Vue d'ensemble
-
-| Étape | Notion Kafka | Statut |
-|---|---|---|
-| 0 — Kafka sans code | topics, partitions, offsets, groupes | ✅ |
-| 1 — Premier producer | sérialisation, clé, accusé de réception | ✅ |
-| 2 — Premier consumer | groupe, offset, reprise | ✅ |
-| 3 — Lire, transformer, écrire | au moins une fois, doublons | ✅ |
-| 4 — Une demande par utilisateur | partitionnement, parallélisme, rebalance | ✅ |
-| 5 — Premier bout en bout | consumer idempotent | ✅ |
-| 6 — Quand ça casse | retry, backoff, DLT, message empoisonné | ✅ |
-| 7 — Rejouer | reset d'offsets, rétention | ✅ |
-| 8 — Vraie IA, vrai prospectus | traitements lents, quotas, claim check | 🔄 |
-| 9 — Profils utilisateurs | topic compacté, outbox | ⬜ |
-| 10 — Historique des prix | Kafka Streams, KTable | ⬜ |
-| 11 — Déployer sur Railway | adresses annoncées, exploitation | ⬜ |
-
----
+- Dépendances : celles du tableau « Modules » de [SPEC.md](SPEC.md) ; toute autre se demande. `docs/README.md` suit chaque ajout.
 
 ## Étape 0 — Kafka sans code
 
@@ -196,7 +88,7 @@ Pièges : envoyer sans attendre l'accusé (la semaine est perdue sans bruit) ; a
 
 ## Étape 4 — Une demande par utilisateur : clés et partitions
 
-Le planner publie une `RecipeRequest` par utilisateur (clé `userId`), le generator en fait des `RecipesSuggested`. Notions : clé → partition (hachage, modulo le nombre de partitions), ordre par clé, parallélisme limité par les partitions, `concurrency`, rebalance, fan-out, clé chaude.
+Le planner publie une `RecipeRequest` par utilisateur (clé `userId`), le generator en fait des `RecipesSuggested`. Planner retiré par K10 (mêmes entrées pour tous). Notions : clé → partition (hachage, modulo le nombre de partitions), ordre par clé, parallélisme limité par les partitions, `concurrency`, rebalance, fan-out, clé chaude.
 
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
@@ -263,16 +155,34 @@ La lenteur d'abord avec l'IA factice (sans quota), puis la vraie IA (K6) et un v
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
 | 1 | Claude | `FAKE_LLM_DELAY` dans `FakeLlmClient` | Compilation OK | ✅ |
-| 2 | Toi + Claude | Provoquer puis corriger le dépassement (voir Casse) ; réglages finaux des consumers lents : `max-poll-records: 1`, `max.poll.interval.ms: 900000` | Plus de rebalance pendant un traitement long | 🔄 |
-| 3 | Claude | `MistralLlmClient` (`RestClient`, réponse JSON imposée, `LLM_TIMEOUT`) ; brouillons tolérants (nombres reçus en texte, puis normalisation) ; `FileFlyerSource` (PDFBox, `FLYER_FILE`) ; `back/.env` avec `LLM_PROVIDER` et `MISTRAL_API_KEY` | Compilation OK | 🔄 |
-| 4 | Claude | Classement des erreurs HTTP de l'IA : 408, 429, 5xx et coupures à retenter ; autres 4xx → `NonRetryableException` | Clé fausse : 401, DLT sans retry ; 5 utilisateurs : 429 absorbés par les retries ; promos plausibles | 🔄 |
+| 2 | Toi + Claude | Provoquer puis corriger le dépassement (voir Casse) ; réglages finaux des consumers lents : `max-poll-records: 1`, `max.poll.interval.ms: 900000` | Plus de rebalance pendant un traitement long | ✅ réglages faits, Casse sautée |
+| 3 | Claude | `ChatLlmClient` (Mistral, Groq… ; `RestClient`, réponse JSON imposée, `LLM_TIMEOUT`) ; brouillons tolérants (nombres reçus en texte, puis normalisation) ; `FileFlyerSource` (PDFBox, `FLYER_FILE`) ; `back/.env` avec `LLM_PROVIDER` et la clé du fournisseur | Compilation OK ; vrai PDF → promos (Groq) | ✅ |
+| 4 | Claude | Classement des erreurs HTTP de l'IA : 408, 429, 5xx et coupures à retenter ; autres 4xx → `NonRetryableException` | Clé fausse : 401, DLT sans retry ; 5 utilisateurs : 429 absorbés par les retries ; promos plausibles | ✅ 402, 404, 413 en DLT sans retry ; recettes W49 en base |
 | 5 | Claude | Facultatif : claim check (au-delà de ~900 Ko, contenu en base, le message porte l'identifiant) | Un gros prospectus passe | ⬜ |
 
 Casse : `max.poll.interval.ms` à 10 s. (a) Délai factice de 20 s : exclusion du groupe, rebalance, la même demande retraitée en boucle. (b) Délai de 6 s, generator arrêté pendant que 5 demandes arrivent, puis relancé : le lot dépasse 10 s ; avec `max-poll-records: 1`, plus de problème.
 À expliquer : ce qui se passe au-delà de `max.poll.interval.ms` ; pourquoi `max-poll-records: 1` pour un traitement lent (500 par lot par défaut) ; pourquoi le message ne transporte pas le PDF.
 Pièges : un prospectus fait d'images donne un texte vide avec PDFBox (à tester tôt) ; un mauvais prompt remplit la DLT : corriger, puis rejouer (étape 7) ; garder `MAYLEE_GENERATOR_CONCURRENCY=1` avec une offre gratuite.
 
+## Étape 8 bis — Recettes communes à tous (K10)
+
+Le planner disparaît : le generator lit directement les promos, fait un seul appel à l'IA par semaine et publie une liste commune dans `recipes.generated` ; l'API la sert à tout le monde. Notions : faire évoluer le contrat (nouveau topic plutôt que modifier l'ancien), un groupe qui change de topic d'entrée (pas d'offset → `auto-offset-reset`), topics et groupes orphelins.
+
+| # | Qui | À faire | À vérifier | Statut |
+|---|---|---|---|---|
+| 1 | Claude | `maylee-common` : `RecipesGenerated(weekId, recipes, generatedAt)`, `Topics.GENERATED` (dans `CONSUMED`) | Compilation OK | ✅ code |
+| 2 | Claude | `maylee-llm` : prompt qui demande une liste variée. Generator : `RecipeGenerator` écoute `recipes.promos.items` (groupe `recipe-generator` gardé), identifiants `weekId-n`, publie dans `recipes.generated` (clé `weekId`) ; `RecipePlanner` et `maylee.generator.users` retirés, `recipes-per-week` → `recipe-count` (8 à essayer), `servings` gardé comme portions de base ; `MAYLEE_RECIPE_COUNT` | Compilation OK | ✅ code |
+| 3 | Toi | Premier démarrage du generator avec `LLM_PROVIDER=fake`, sans rien régler ; prédis d'abord le nombre de messages dans `recipes.generated` | Une liste par semaine présente dans `recipes.promos.items`, pas une seule (voir À expliquer) ; puis fetcher relancé : un appel, un message | ⬜ |
+| 4 | Claude | API : Flyway `V2` (table `recipe`, une ligne par recette : `id`, `week_id`, `position`, champs de la recette, listes en `jsonb` ; `recipe_suggestion` supprimée), `RecipeEntity`, `RecipeRepository`, `RecipeService`, `GeneratedRecipesConsumer` (si une version aussi récente existe : ignoré ; sinon les recettes de la semaine sont remplacées en bloc) sur `recipes.generated` (groupe `maylee-api`), mêmes endpoints sans `X-User-Id`, réponse `RecipesGenerated` | `curl http://localhost:8080/api/recipes/suggestions` : la liste de la semaine | ✅ code, à vérifier |
+| 5 | Claude + Toi | Nettoyage : `RecipeRequest`, `RecipesSuggested`, `Topics.REQUESTS` / `SUGGESTED` retirés (Claude) ; topics `recipes.requests`, `recipes.suggested` et leurs DLT supprimés, groupe `recipe-planner` supprimé (toi, Kafbat UI) | Compilation OK ; plus rien d'orphelin dans Kafbat UI | ✅ code, Kafbat UI à faire |
+
+À expliquer : pourquoi un nouveau topic plutôt que réutiliser `recipes.suggested` (clé et format changent, anciens messages illisibles par le nouveau code) ; ce que fait un groupe qui s'abonne à un topic où il n'a aucun offset, et pourquoi c'est dangereux ici (rétention d'un an sur `recipes.promos.items`, quota de l'IA) ; comment l'éviter (`--reset-offsets --to-latest` avant le premier démarrage) ; pourquoi l'API, elle, peut tout relire sans risque ; ce que deviennent un topic et un groupe que plus personne n'utilise.
+Pièges : 8 recettes dans une seule réponse font beaucoup de tokens en sortie (JSON coupé, `finish_reason: length`, ou 413 chez Groq) : baisser le nombre ou découper en deux appels.
+Débloque le front : un seul format de recettes, sans utilisateur, pour le branchement de l'API.
+
 ## Étape 9 — Profils utilisateurs : topic compacté et outbox
+
+Mise de côté par K10 : les profils restent dans l'API, qui filtre en SQL ; rien d'autre ne les lit.
 
 De vrais profils (portions, recettes par semaine, exclusions) remplacent `MAYLEE_USERS`, gérés par l'API et transmis par le topic compacté `users.profiles` : Kafka sert ici de table. Notions : compaction, tombstone, topic comme table, double écriture, outbox.
 
@@ -319,15 +229,6 @@ Débloque le front : les recettes sur le téléphone, avec l'API déployée en H
 
 Une étape chacun, au choix : plusieurs brokers (`min.insync.replicas`, élection de leader), transactions et exactly-once, Schema Registry, retries non bloquants (`@RetryableTopic`), share groups, observabilité (métriques, alerte sur le retard, traces), Debezium à la place du relais de l'outbox, sécurité (TLS, SASL, ACL).
 
-## Côté front
-
-| Étape back | Débloque côté front ([shopping/TODO.md](../shopping/TODO.md)) |
-|---|---|
-| aucune | C1 navigation, C2 liste de courses, C3 recettes d'exemple |
-| 5 | Branchement de l'API (semaine courante, liste des semaines) |
-| 9 | Écran Profil |
-| 11 | Recettes sur le téléphone, API en HTTPS |
-
 ## Journal
 
 Une ligne par étape terminée : ce qui t'a surpris.
@@ -338,4 +239,5 @@ Une ligne par étape terminée : ce qui t'a surpris.
 - **Étape 4** (04/12/2026) : le parallélisme est plafonné par les partitions (un 4e thread reste sans rien) ; les doublons d'amont se propagent à chaque étage.
 - **Étape 5** (05/12/2026) : `__consumer_offsets` montre un commit par partition et par lot, pas par message (5 messages → 4 commits) ; du prospectus extrait à la ligne en base, environ une demi-seconde.
 - **Étape 6** (05/12/2026) : pendant le backoff, c'est le thread qui dort, pas seulement la partition (1 thread : toutes les partitions attendent ; 3 threads : chacune à son rythme) ; un message illisible n'atteint même pas le listener.
+- **Étape 8** (08/12/2026) : la vraie IA casse surtout sur ses limites (402 payant, 404 modèle retiré, 413 quota par minute, 400 JSON vide), et c'est le texte envoyé qu'il a fallu réduire (71 600 → 17 150 caractères), pas Kafka qu'il a fallu régler ; avec les bons logs, chaque échec se lit en une ligne.
 - **Étape 7** (05/12/2026) : la table reconstruite n'est pas l'ancienne table, c'est ce que dit le topic (`W46` plus récent : les messages abandonnés en DLT existaient toujours dans le topic).

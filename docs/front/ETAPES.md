@@ -2,10 +2,10 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1 et 3 faites ; étape 4 (APK signé) en cours : config prête, clé à créer et APK à tester par Liam ; mises à jour par `version.json` (option b) ; reste 2, 5 et Q4 (export / import). Sous-appli Courses : voir [shopping/TODO.md](../shopping/TODO.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1 et 3 faites ; étape 4 (APK signé) en cours : config prête, clé à créer et APK à tester par Liam ; mises à jour par `version.json` (option b) ; reste 2, 5 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
-Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [TODO.md](../TODO.md).
+Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
 
 ## Ce qui existe
 
@@ -141,7 +141,7 @@ Points importants :
 
 Questions à trancher :
 1. ~~Identifiant de l'appli~~ → **`fr.liammay.todolist`** (ne peut plus changer).
-2. ~~Mises à jour~~ → **(b)** : au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK (écartées : envoi manuel, Capgo, Play Store). Reste à choisir l'hébergement du `version.json` et de l'APK.
+2. ~~Mises à jour~~ → **(b)** : au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK (écartées : envoi manuel, Capgo, Play Store). Hébergement : **Releases GitHub** du dépôt public `BaT0uNeT/todolist` (APK + `version.json` joints à chaque release, lus à `…/releases/latest/download/version.json`). Vérification à chaque démarrage, silencieuse sans réseau, via `CapacitorHttp`.
 3. ~~Icône~~ → faite (étape 3).
 4. **Export / import JSON (Q8)** : l'ajouter maintenant en étape 6 ? Avis : oui, avant de partager l'appli.
 

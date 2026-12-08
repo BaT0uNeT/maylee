@@ -14,6 +14,6 @@ public record LlmProperties(String provider, Fake fake, Map<String, ChatProvider
     public record Fake(double failureRate, Duration delay) {
     }
 
-    public record ChatProvider(String baseUrl, String apiKey, String model, Duration timeout) {
+    public record ChatProvider(String baseUrl, String apiKey, String model, Duration timeout, String reasoningEffort) {
     }
 }

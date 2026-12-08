@@ -28,10 +28,7 @@
             "mainClass": "dev.maylee.generator.WorkerRecipeGeneratorApplication",
             "projectName": "worker-recipe-generator",
             "args": "",
-            "envFile": "${workspaceFolder}/back/.env",
-            "env": {
-                "MAYLEE_USERS": "liam,sophie,paul,lea,max"
-            }
+            "envFile": "${workspaceFolder}/back/.env"
         },
         {
             "type": "java",

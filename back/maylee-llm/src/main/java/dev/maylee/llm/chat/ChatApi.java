@@ -1,5 +1,6 @@
 package dev.maylee.llm.chat;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
@@ -8,8 +9,11 @@ import java.util.List;
  */
 final class ChatApi {
 
+    // reasoning_effort : seulement pour les modèles qui « réfléchissent » ; null → champ absent du JSON
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     record Request(String model, List<Message> messages,
-                   @JsonProperty("response_format") ResponseFormat responseFormat, double temperature) {
+                   @JsonProperty("response_format") ResponseFormat responseFormat, double temperature,
+                   @JsonProperty("reasoning_effort") String reasoningEffort) {
     }
 
     record Message(String role, String content) {

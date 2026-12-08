@@ -1,8 +1,8 @@
 package dev.maylee.generator;
 
+import dev.maylee.common.events.promo.PromosExtracted;
 import dev.maylee.common.events.recipe.Ingredient;
 import dev.maylee.common.events.recipe.Recipe;
-import dev.maylee.common.events.recipe.RecipeRequest;
 import dev.maylee.llm.RecipeDraft;
 import java.util.List;
 import java.util.Locale;
@@ -12,19 +12,19 @@ import java.util.stream.IntStream;
 
 /**
  * Transforme les brouillons de l'IA en recettes du contrat : identifiant stable,
- * portions de la demande, ingrédients en promo repérés par leur nom.
+ * portions de base, ingrédients en promo repérés par leur nom.
  */
 final class RecipeAssembler {
 
     private RecipeAssembler() {
     }
 
-    static List<Recipe> assemble(List<RecipeDraft> drafts, RecipeRequest request) {
-        Set<String> promoNames = request.promos().stream()
+    static List<Recipe> assemble(List<RecipeDraft> drafts, PromosExtracted promos, int servings, int recipeCount) {
+        Set<String> promoNames = promos.items().stream()
                 .map(promo -> key(promo.name()))
                 .collect(Collectors.toSet());
 
-        return IntStream.range(0, Math.min(drafts.size(), request.recipeCount()))
+        return IntStream.range(0, Math.min(drafts.size(), recipeCount))
                 .mapToObj(i -> {
                     RecipeDraft draft = drafts.get(i);
                     List<Ingredient> ingredients = draft.ingredients().stream()
@@ -32,10 +32,10 @@ final class RecipeAssembler {
                                     promoNames.contains(key(item.name()))))
                             .toList();
                     return new Recipe(
-                            // Même demande → mêmes identifiants : un doublon remplace au lieu d'ajouter
-                            request.weekId() + "-" + request.userId() + "-" + (i + 1),
+                            // Même semaine → mêmes identifiants : un doublon remplace au lieu d'ajouter
+                            promos.weekId() + "-" + (i + 1),
                             draft.title(),
-                            request.servings(),
+                            servings,
                             draft.prepMinutes(),
                             ingredients,
                             draft.steps(),

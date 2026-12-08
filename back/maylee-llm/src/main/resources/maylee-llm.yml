@@ -8,8 +8,6 @@ maylee:
       failure-rate: ${FAKE_LLM_FAILURE_RATE:0}
       # Temps de réponse simulé, ex. 6s
       delay: ${FAKE_LLM_DELAY:0s}
-    # API « chat completions » (format OpenAI) : un bloc par fournisseur, choisi par LLM_PROVIDER
-    # Clés secrètes : dans back/.env, jamais dans un fichier commité
     chat:
       mistral:
         base-url: ${MISTRAL_BASE_URL:https://api.mistral.ai/v1}
@@ -19,8 +17,9 @@ maylee:
       groq:
         base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
         api-key: ${GROQ_API_KEY:}
-        model: ${GROQ_MODEL:llama-3.3-70b-versatile}
+        model: ${GROQ_MODEL:openai/gpt-oss-120b}
         timeout: ${LLM_TIMEOUT:60s}
+        reasoning-effort: ${GROQ_REASONING_EFFORT:low}
 
 # Les consumers qui appellent l'IA sont lents
 spring:

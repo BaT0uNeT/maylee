@@ -1,8 +1,8 @@
 package dev.maylee.generator;
 
+import dev.maylee.common.events.promo.PromosExtracted;
 import dev.maylee.common.events.recipe.Recipe;
-import dev.maylee.common.events.recipe.RecipeRequest;
-import dev.maylee.common.events.recipe.RecipesSuggested;
+import dev.maylee.common.events.recipe.RecipesGenerated;
 import dev.maylee.common.kafka.Topics;
 import dev.maylee.llm.LlmClient;
 import java.time.Instant;
@@ -16,7 +16,8 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 /**
- * Pour chaque demande, fait écrire les recettes par l'IA et les publie dans {@code recipes.suggested}.
+ * Pour chaque semaine de promos, fait écrire par l'IA une liste de recettes commune à tous
+ * et la publie dans {@code recipes.generated}.
  */
 @Component
 class RecipeGenerator {
@@ -24,31 +25,30 @@ class RecipeGenerator {
     private static final Logger log = LoggerFactory.getLogger(RecipeGenerator.class);
 
     private final LlmClient llmClient;
-    private final KafkaTemplate<String, RecipesSuggested> kafkaTemplate;
+    private final GeneratorProperties properties;
+    private final KafkaTemplate<String, RecipesGenerated> kafkaTemplate;
 
-    RecipeGenerator(LlmClient llmClient, KafkaTemplate<String, RecipesSuggested> kafkaTemplate) {
+    RecipeGenerator(LlmClient llmClient, GeneratorProperties properties,
+                    KafkaTemplate<String, RecipesGenerated> kafkaTemplate) {
         this.llmClient = llmClient;
+        this.properties = properties;
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    // concurrency : nombre de threads consumers ; chacun reçoit une part des partitions
     @KafkaListener(
-            topics = Topics.REQUESTS,
+            topics = Topics.PROMOS_ITEMS,
             groupId = "recipe-generator",
-            concurrency = "${maylee.generator.concurrency:1}",
-            properties = "spring.json.value.default.type=dev.maylee.common.events.recipe.RecipeRequest")
-    void onRequest(ConsumerRecord<String, RecipeRequest> record) throws Exception {
-        RecipeRequest request = record.value();
-        log.info("Demande {} / {} reçue (partition {}, offset {}, thread {})",
-                request.weekId(), request.userId(), record.partition(), record.offset(),
-                Thread.currentThread().getName());
+            properties = "spring.json.value.default.type=dev.maylee.common.events.promo.PromosExtracted")
+    void onPromos(ConsumerRecord<String, PromosExtracted> record) throws Exception {
+        PromosExtracted promos = record.value();
+        log.info("Promos {} reçues (partition {}, offset {})", promos.weekId(), record.partition(), record.offset());
 
         List<Recipe> recipes = RecipeAssembler.assemble(
-                llmClient.suggestRecipes(request.promos(), request.servings(), request.recipeCount()),
-                request);
-        RecipesSuggested event = new RecipesSuggested(request.weekId(), request.userId(), recipes, Instant.now());
+                llmClient.suggestRecipes(promos.items(), properties.servings(), properties.recipeCount()),
+                promos, properties.servings(), properties.recipeCount());
+        RecipesGenerated event = new RecipesGenerated(promos.weekId(), recipes, Instant.now());
 
-        kafkaTemplate.send(Topics.SUGGESTED, request.userId(), event).get(30, TimeUnit.SECONDS);
-        log.info("{} recettes publiées pour {} / {}", recipes.size(), request.weekId(), request.userId());
+        kafkaTemplate.send(Topics.GENERATED, promos.weekId(), event).get(30, TimeUnit.SECONDS);
+        log.info("{} recettes publiées pour {}", recipes.size(), promos.weekId());
     }
 }

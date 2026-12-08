@@ -13,12 +13,15 @@ design/
 │  ├─ variables.scss          ← thème Ionic + variables --td-* (à fusionner dans src/theme/variables.scss)
 │  ├─ design-tokens.json      ← mêmes valeurs en JSON (référence, outillage)
 │  └─ category.ts             ← catégories et priorités (libellés + variables CSS)
-└─ screens/                   ← sources des 5 écrans de la maquette (référence de lecture)
-   ├─ Main.dc.html            ← Aujourd'hui (le seul écran interactif)
-   ├─ Calendrier.dc.html      ← feuille « Choisir un jour »
-   ├─ Nouvelle.dc.html        ← feuille « Nouvelle tâche » (avec répétition hebdomadaire)
-   ├─ Reutiliser.dc.html      ← feuille « Réutiliser une tâche »
-   └─ Modifier.dc.html        ← page « Modifier la tâche » (occurrence d'une tâche répétée)
+├─ screens/                   ← sources des 5 écrans de la maquette (référence de lecture)
+│  ├─ Main.dc.html            ← Aujourd'hui (le seul écran interactif)
+│  ├─ Calendrier.dc.html      ← feuille « Choisir un jour »
+│  ├─ Nouvelle.dc.html        ← feuille « Nouvelle tâche » (avec répétition hebdomadaire)
+│  ├─ Reutiliser.dc.html      ← feuille « Réutiliser une tâche »
+│  └─ Modifier.dc.html        ← page « Modifier la tâche » (occurrence d'une tâche répétée)
+└─ shopping/                  ← module Courses (thème sombre)
+   ├─ SPECS.md                ← palette sombre, écrans, Ionic, icônes
+   └─ screens/                ← menu, Recettes, détail, toast, états, Liste, tokens
 ```
 
 ## Comment utiliser ce dossier
@@ -68,6 +71,6 @@ Les icônes de la maquette sont des tracés fins aux extrémités arrondies ; la
 - Jamais de **texte blanc sur le corail** (`#FF6B4A`) : utiliser le texte sombre `#1B1535`.
 - **Zones tactiles ≥ 44 px** ; **libellé accessible** sur tout bouton icône seule.
 - **Priorité** : barres **et** libellé ; **catégorie** : pastille avec texte (jamais la couleur seule).
-- La **barre d'onglets** affichée dans l'écran « Aujourd'hui » de la maquette **n'est pas finale** : l'onglet « Terminées » est supprimé (voir question ouverte Q1 dans [TODO.md](../docs/TODO.md)).
-- **Pas de mode sombre** pour l'instant ; utiliser les variables CSS pour que ce soit faisable plus tard.
-- **L'écran de sélection de modules** (Courses, Chat…) est volontairement absent de la maquette ; il est à prévoir plus tard dans l'en-tête de la coquille.
+- La **barre d'onglets** affichée dans l'écran « Aujourd'hui » de la maquette **n'est pas finale** : l'onglet « Terminées » est supprimé (voir question ouverte Q1 dans [ROADMAP.md](../docs/ROADMAP.md)).
+- **Pas de mode sombre pour les Tâches** ; seul Courses est sombre (voir [shopping/SPECS.md](shopping/SPECS.md)).
+- **Changer de module** : menu ouvert par un bouton à gauche du titre, dessiné avec Courses ([shopping/screens/Menu.dc.html](shopping/screens/Menu.dc.html)).

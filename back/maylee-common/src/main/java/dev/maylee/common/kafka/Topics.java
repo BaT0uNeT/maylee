@@ -14,19 +14,16 @@ public final class Topics {
     /** Promos alimentaires extraites, un message par semaine. Gardé un an (historique des prix). */
     public static final String PROMOS_ITEMS = "recipes.promos.items";
 
-    /** Demandes de recettes, une par utilisateur et par semaine. */
-    public static final String REQUESTS = "recipes.requests";
-
-    /** Recettes générées, un message par utilisateur et par semaine. */
-    public static final String SUGGESTED = "recipes.suggested";
+    /** Recettes de la semaine, communes à tous, un message par semaine. */
+    public static final String GENERATED = "recipes.generated";
 
     /** Topics lus par un listener, donc qui ont une DLT. */
-    public static final List<String> CONSUMED = List.of(PROMOS_RAW, PROMOS_ITEMS, REQUESTS, SUGGESTED);
+    public static final List<String> CONSUMED = List.of(PROMOS_RAW, PROMOS_ITEMS, GENERATED);
 
     private Topics() {
     }
 
-    /** Topic où sont mis de côté les messages en échec, ex. {@code recipes.requests.DLT}. */
+    /** Topic où sont mis de côté les messages en échec, ex. {@code recipes.generated.DLT}. */
     public static String dlt(String topic) {
         return topic + ".DLT";
     }

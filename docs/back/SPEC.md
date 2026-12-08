@@ -1,0 +1,75 @@
+# Spec du back — comment c'est construit
+
+Le back des recettes du module Courses : programmes, contrat Kafka, conventions, modules. Ailleurs : avancement et journal dans [ETAPES.md](ETAPES.md), décisions K dans [DECISIONS.md](../DECISIONS.md), vue d'ensemble du projet dans [ARCHITECTURE.md](../ARCHITECTURE.md).
+
+## Ce qu'on construit
+
+Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md](../shopping/ETAPES.md)). Chaque lundi, le fetcher publie le prospectus Lidl ; l'extractor en tire les promos ; le generator écrit avec l'IA une liste de recettes commune à la semaine ; l'API la range dans Postgres et la sert au front, filtrée et triée selon le profil de chacun (K10). Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
+
+```
+back/                            Maven multi-module (maylee-parent)
+├─ docker-compose.yml            kafka, Kafbat UI, postgres (étape 5)
+├─ maylee-common/                événements (records), noms des topics, config Kafka commune
+├─ maylee-llm/                   IA factice (étape 3), vraie IA (étape 8)
+├─ worker-fetcher/               tâche du lundi → recipes.promos.raw
+├─ worker-extractor/             promo-extractor : raw → recipes.promos.items
+├─ worker-recipe-generator/      recipe-generator : items → recipes.generated
+├─ maylee-api/                   maylee-api : recipes.generated → Postgres → REST
+└─ worker-price-history/         Kafka Streams (étape 10)
+```
+
+## Contrat : topics et événements
+
+Les programmes ne se connaissent pas : ils partagent seulement ces topics et ces formats. Tout changement passe d'abord par ce tableau.
+
+Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `events/promo/` (prospectus et promos), `events/recipe/` (demandes et recettes). Les workers et `maylee-llm` restent à plat (classes package-private) tant qu'ils ont moins de ~6 classes.
+
+| Topic | Clé | Valeur | Écrit par | Lu par (groupe) |
+|---|---|---|---|---|
+| `recipes.promos.raw` | `weekId` | `FlyerFetched` | worker-fetcher | worker-extractor (`promo-extractor`) |
+| `recipes.promos.items` | `weekId` | `PromosExtracted` | worker-extractor | generator (`recipe-generator`) |
+| `recipes.generated` | `weekId` | `RecipesGenerated` | generator | maylee-api (`maylee-api`) |
+| `<topic>.DLT` | clé d'origine | message en échec + en-têtes `kafka_dlt-*` | gestionnaire d'erreurs | toi, dans Kafbat UI |
+| `recipes.prices.history` (étape 10) | produit | `PriceStats` | worker-price-history | — |
+
+```
+FlyerFetched(weekId, store, source, content, fetchedAt)
+PromosExtracted(weekId, store, items: List<PromoItem>, extractedAt)
+  PromoItem(name, category, price, unit, validFrom, validUntil, requiresLidlPlus)
+RecipesGenerated(weekId, recipes: List<Recipe>, generatedAt)
+  Recipe(id, title, servings, prepMinutes, ingredients: List<Ingredient>, steps, promos)
+  Ingredient(name, quantity, unit, onPromo)
+```
+
+Conventions :
+- **Topics** : `<module>.<entité>[.<étape>]`, DLT `<topic>.DLT` ; 3 partitions, 1 réplica ; rétention 7 jours, 1 an pour `recipes.promos.items` (historique des prix). Déclarés par le code, jamais créés automatiquement.
+- **Classes des listeners** : nommées d'après leur rôle, comme leur groupe (`PromoExtractor` / `promo-extractor`), pas d'après le mécanisme ; méthodes `on<Message>`.
+- **Groupes** : un par rôle, nommé d'après lui. Deux rôles ne partagent jamais un groupe ; deux instances d'un même rôle le partagent toujours.
+- **Clés** : toujours une clé texte (`weekId` ou `userId`) ; elle décide de l'ordre et du parallélisme.
+- **Événements** : records immuables de `maylee-common`, nommés au passé, en JSON **sans en-tête de type Java**, instants UTC en ISO-8601, semaines `2026-W46` calculées en Europe/Paris, moins de 1 Mo.
+- **Évolution** : on ajoute des champs (les consumers ignorent les inconnus) ; jamais de renommage ni de suppression, sinon un nouveau topic `.v2`.
+- **Producers** : `acks=all`, idempotence, attente de l'accusé de réception avant de rendre la main.
+- **Consumers** : idempotents (un message peut arriver deux fois, jamais zéro) ; on n'avale jamais une exception dans un listener ; `NonRetryableException` pour une donnée invalide.
+- **Configuration** : variables d'environnement ; secrets dans `back/.env` (jamais commité), variables scellées sur Railway.
+
+## Modules et dépendances
+
+Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev.maylee`, la même version de Spring Boot partout (la stable par défaut). Dézippe dans `back/<module>`, puis remplace le `<parent>` du pom par `maylee-parent` (`<relativePath>../pom.xml</relativePath>`). Retire `src/test` et les starters `*-test` (K4). Lombok inutile : les records suffisent.
+
+| Module | Étape | Type | Dépendances Initializr | À ajouter dans le pom |
+|---|---|---|---|---|
+| `maylee-parent` | 1 | pom parent, écrit à la main | — | parent `spring-boot-starter-parent`, liste des modules |
+| `maylee-common` | 1 | bibliothèque, écrite à la main | — | `spring-boot-starter-kafka`, `spring-boot-starter-jackson` |
+| `worker-fetcher` | 1 | appli sans web | Spring for Apache Kafka | `maylee-common` ; `org.apache.pdfbox:pdfbox` (étape 8, version à préciser) |
+| `worker-extractor` | 2 | appli sans web | Spring for Apache Kafka | `maylee-common` ; `maylee-llm` (étape 3) |
+| `maylee-llm` | 3 | bibliothèque, écrite à la main | — | `maylee-common` ; `spring-boot-starter-restclient` (étape 8) |
+| `worker-recipe-generator` | 4 | appli sans web | Spring for Apache Kafka | `maylee-common`, `maylee-llm` |
+| `maylee-api` | 5 | appli web | Spring Web, Spring for Apache Kafka, Spring Data JPA, PostgreSQL Driver, Flyway Migration, Validation, Spring Boot Actuator | `maylee-common` ; `flyway-database-postgresql` si Initializr ne l'a pas mis |
+| `worker-price-history` | 10 | appli sans web | Spring for Apache Kafka Streams | `maylee-common` |
+
+## Poste de travail (vérifié le 14/11/2026)
+
+- JDK 25 (compile pour Java 21), Maven 3.9.9, Docker 27.1 et Compose 2.29.
+- Acquis du tuto `C:\Dev\tutos\kafka` : compose KRaft, topic déclaré, producer JSON avec callback. Pas encore fait : un listener. L'étape 1 est en partie une révision.
+- Lancer un service : une configuration VS Code par service, ou en PowerShell `$env:FLYER_WEEK="2026-W46"; mvn -pl worker-fetcher spring-boot:run` après `mvn -q install` dans `back/` (sinon `maylee-common` est introuvable).
+- Arrêt brutal (équivalent de `kill -9`) : Gestionnaire des tâches, ou `Stop-Process -Id <pid> -Force` (PID affiché au démarrage de Spring Boot). Ctrl+C fait un arrêt propre.

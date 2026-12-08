@@ -8,9 +8,5 @@ spring:
 
 maylee:
   generator:
-    # Liste séparée par des virgules, ex. MAYLEE_USERS=liam,sophie,paul
-    users: ${MAYLEE_USERS:liam}
     servings: 2
-    recipes-per-week: 3
-    # Threads consumers du generator ; au-delà du nombre de partitions, ils restent inactifs
-    concurrency: 1
+    recipe-count: ${MAYLEE_RECIPE_COUNT:8}

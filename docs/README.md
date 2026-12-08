@@ -14,7 +14,7 @@ Particularités du produit :
 - catégories colorées, trois niveaux de priorité, rappel (activable mais inactif en phase 1) ;
 - design **vif et dynamique** (violet / corail / jaune), pas de mode sombre pour les tâches.
 
-L'application est conçue pour **évoluer** en **monolithe modulaire** (un front, un back). Un second module est en cours : **Courses** (liste de courses et recettes de la semaine à partir des promos Lidl), en thème sombre, accessible par un menu. Plan : [shopping/TODO.md](shopping/TODO.md).
+L'application est conçue pour **évoluer** en **monolithe modulaire** (un front, un back). Un second module est en cours : **Courses** (liste de courses et recettes de la semaine à partir des promos Lidl), en thème sombre, accessible par un menu. Plan : [shopping/ETAPES.md](shopping/ETAPES.md).
 
 La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d'origine est un canvas « Maquette Todolist » dans Claude (lien privé : https://claude.ai/artifact/64RnHpmQWpZaxr1Dxkqprb). La maquette de Courses est dans [design/shopping/](../design/shopping/).
 
@@ -77,7 +77,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Natif | **Capacitor** (installé par défaut par le CLI) | **Non utilisé** pour l'instant. Pourrait servir plus tard pour de vraies notifications locales. |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
-| Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, Jackson 3 ; API : Spring Web MVC, Spring Data JPA, **PostgreSQL 18**, Flyway | Dans `back/`. Plan : [back/ETAPES.md](back/ETAPES.md). |
+| Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, Jackson 3 ; API : Spring Web MVC, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |
 
 ### Environnement
 
@@ -111,7 +111,10 @@ docker compose stop            # arrête en gardant les topics ; « down » supp
 
 mvn -q compile                 # compile tous les modules
 mvn -q install                 # à faire avant de lancer un service (sinon maylee-common est introuvable)
+# back/.env (jamais commité) : LLM_PROVIDER=fake|mistral|groq, MISTRAL_API_KEY, GROQ_API_KEY ; lu par les configurations VS Code
 ```
+
+Toutes les commandes du back (services, Kafka, Postgres, curl) : `learning/commandes.md` (notes de Liam, non versionnées).
 
 ---
 
@@ -119,10 +122,11 @@ mvn -q install                 # à faire avant de lancer un service (sinon mayl
 
 | Fichier | Contenu |
 |---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Décisions, architecture, modèle de données, règles métier, conventions, PWA, phase 2 |
-| [TODO.md](TODO.md) | Jalons et questions ouvertes |
-| [front/ETAPES.md](front/ETAPES.md) | État d'avancement du front, étape par étape |
-| [front/SPEC.md](front/SPEC.md) | Comment le front des tâches est construit : couches, flux, dossiers, roadmap |
-| [shopping/TODO.md](shopping/TODO.md), [shopping/SPEC.md](shopping/SPEC.md) | Module Courses : plan et construction |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Vue d'ensemble : les parties du projet, principes, structure du dépôt, phase 2, glossaire |
+| [DECISIONS.md](DECISIONS.md) | Toutes les décisions (D projet, Q front, S Courses, K back) |
+| [ROADMAP.md](ROADMAP.md) | Jalons des trois parties et questions ouvertes |
+| [front/SPEC.md](front/SPEC.md), [front/ETAPES.md](front/ETAPES.md) | Front des tâches : construction (couches, modèle de données, règles métier, conventions, PWA) et avancement |
+| [shopping/SPEC.md](shopping/SPEC.md), [shopping/ETAPES.md](shopping/ETAPES.md) | Module Courses : construction et avancement |
+| [back/SPEC.md](back/SPEC.md), [back/ETAPES.md](back/ETAPES.md) | Back des recettes (Kafka) : contrat des topics, conventions, modules ; étapes et journal |
 | [design/](../design/) | Maquette : tokens, écrans, spécifications ([SPECS.md](../design/SPECS.md) ; Courses : [shopping/SPECS.md](../design/shopping/SPECS.md)) |
 | [CLAUDE.md](../CLAUDE.md) | Règles de travail pour Claude Code |

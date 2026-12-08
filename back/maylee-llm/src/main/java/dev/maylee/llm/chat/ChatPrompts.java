@@ -16,7 +16,7 @@ final class ChatPrompts {
 
     // Arguments : nombre de recettes, nombre de personnes
     static final String SUGGEST_RECIPES = """
-            Tu es un assistant culinaire. Écris %d recettes simples pour %d personnes.
+            Tu es un assistant culinaire. Écris %d recettes simples et variées pour %d personnes.
             Chaque recette utilise au moins un des produits en promotion donnés ; reprends alors son nom exact.
             Réponds uniquement avec ce JSON :
             {"recipes": [{"title": "Poulet aux courgettes", "prepMinutes": "30",

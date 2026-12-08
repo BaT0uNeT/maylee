@@ -2,12 +2,13 @@
 
 Sources de vérité :
 - [docs/README.md](docs/README.md) : présentation, périmètre, stack, commandes.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : décisions, architecture, modèle de données, règles métier, conventions.
-- [docs/TODO.md](docs/TODO.md) : jalons et questions ouvertes.
-- [docs/front/ETAPES.md](docs/front/ETAPES.md) : **état d'avancement du front**, étape par étape. **À lire en premier** pour savoir où on en est.
-- [docs/front/SPEC.md](docs/front/SPEC.md) : comment le front est construit (couches, flux, dossiers, roadmap).
-- [docs/shopping/TODO.md](docs/shopping/TODO.md) : **sous-appli Courses** (plan, étapes, questions, état). À lire en premier pour tout travail sur Courses ; construction dans [docs/shopping/SPEC.md](docs/shopping/SPEC.md).
-- [docs/back/ETAPES.md](docs/back/ETAPES.md) : **back des recettes avec Kafka** (contrat des topics, conventions, étapes, état). À lire en premier pour tout travail dans `back/`.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : vue d'ensemble (parties du projet, principes, structure du dépôt, glossaire).
+- [docs/DECISIONS.md](docs/DECISIONS.md) : toutes les décisions (D projet, Q front, S Courses, K back).
+- [docs/ROADMAP.md](docs/ROADMAP.md) : jalons des trois parties et questions ouvertes.
+- Chaque partie a deux fichiers : `SPEC.md` (comment c'est construit) et `ETAPES.md` (où on en est, **à lire en premier**) :
+  - front des tâches : [docs/front/ETAPES.md](docs/front/ETAPES.md), [docs/front/SPEC.md](docs/front/SPEC.md) (couches, modèle de données, règles métier, conventions) ;
+  - **sous-appli Courses** : [docs/shopping/ETAPES.md](docs/shopping/ETAPES.md), [docs/shopping/SPEC.md](docs/shopping/SPEC.md) ;
+  - **back des recettes avec Kafka** (tout travail dans `back/`) : [docs/back/ETAPES.md](docs/back/ETAPES.md), [docs/back/SPEC.md](docs/back/SPEC.md) (contrat des topics, conventions, modules).
 - [design/](design/) : **la maquette à suivre** (Tâches à la racine, Courses dans [design/shopping/](design/shopping/)).
 
 Ce fichier fixe les règles de travail ; en cas de conflit, **ce fichier prime**.
@@ -53,17 +54,17 @@ Ne pas écrire de tests.
 Quand une factorisation est possible (helper, utilitaire, composant partagé…), **la proposer d'abord** et attendre l'accord avant de la faire.
 
 ## Dépendances et README
-- Demander avant d'ajouter une dépendance (Dexie, date-fns… sont encore à valider, cf. Q10 dans docs/TODO.md).
+- Demander avant d'ajouter une dépendance (Dexie, date-fns… sont encore à valider, cf. Q10 dans docs/ROADMAP.md).
 - Mettre à jour `docs/README.md` quand une technologie ou une librairie est ajoutée.
 
 ## Façon de travailler
 - **Ne pas hésiter à poser des questions** : si une demande n'est pas claire ou qu'un choix est à faire, demander à Liam plutôt que deviner.
-- Avancer **jalon par jalon** ([docs/TODO.md](docs/TODO.md)), et **étape par étape** à l'intérieur d'un jalon ([docs/front/ETAPES.md](docs/front/ETAPES.md)) :
+- Avancer **jalon par jalon** ([docs/ROADMAP.md](docs/ROADMAP.md)), et **étape par étape** à l'intérieur d'un jalon ([docs/front/ETAPES.md](docs/front/ETAPES.md)) :
   - au début d'un jalon, écrire son découpage dans ETAPES.md et le faire valider ;
   - **une seule étape à la fois**, puis s'arrêter : résumer, dire quoi vérifier, attendre le feu vert ;
   - après chaque étape : mettre à jour ETAPES.md (statut, « État actuel ») pour que les autres conversations sachent où on en est ;
   - en fin de jalon, cocher le jalon et proposer le suivant.
-- Demander avant de changer la structure ou de trancher une question ouverte (docs/TODO.md). Une fois tranchée, la reporter dans docs/TODO.md.
+- Demander avant de changer la structure ou de trancher une question ouverte (docs/ROADMAP.md). Une fois tranchée, la reporter dans docs/DECISIONS.md (et la retirer de ROADMAP.md). Toute nouvelle décision va dans docs/DECISIONS.md.
 - Rester simple : pas de NgRx, pas d'abstraction sans besoin réel (seule couture voulue : `TaskRepository`).
 - **Code le plus simple possible** : le minimum qui répond à l'étape, sans anticiper ni gérer de cas que personne n'a demandés. Préférer ce qu'Angular/Ionic fournit déjà (pipes `date`, `@switch` dans le template…) à du code maison ; pas de constante ni de fichier utilitaire pour une valeur utilisée une seule fois.
 - Vérifier les versions installées (`package.json`, `ionic info`) et se fier à la doc de **ces** versions.

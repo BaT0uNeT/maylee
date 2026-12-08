@@ -1,10 +1,12 @@
-# Avancement — Todolist
+# Roadmap
 
-Découpage de chaque jalon en étapes : [front/ETAPES.md](front/ETAPES.md).
-
-## Roadmap par jalons
+Une ligne par jalon, pour les trois parties. Le détail et l'état de chaque étape sont dans les `ETAPES.md` ; les décisions dans [DECISIONS.md](DECISIONS.md).
 
 Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque jalon.
+
+## Front des tâches
+
+Détail : [front/ETAPES.md](front/ETAPES.md).
 
 - [x] **M0 — Projet créé**
   `ionic start todolist blank --type=angular`, l'appli démarre.
@@ -13,7 +15,7 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 - [x] **M2 — Écran « Aujourd'hui » avec données en mémoire**
   Bandeau de semaine, carte de progression (anneau SVG), liste de cartes, cocher/décocher, FAB (sans action). Données **en dur** (les mêmes que la maquette). *Apprentissage : `ion-content`, `ion-list`, signals pour l'état.*
 - [x] **M3 — Modèle, repository et store**
-  Types ([ARCHITECTURE.md](ARCHITECTURE.md), modèle de données), interface `TaskRepository`, **implémentation IndexedDB** (confirmer Dexie avec Liam), `TaskStore` à signaux ; remplacer les données en dur. *Apprentissage : IndexedDB, injection d'une interface via un jeton.*
+  Types ([front/SPEC.md](front/SPEC.md), modèle de données), interface `TaskRepository`, **implémentation IndexedDB** (Dexie), `TaskStore` à signaux ; remplacer les données en dur. *Apprentissage : IndexedDB, injection d'une interface via un jeton.*
 - [x] **M4 — Création et édition (tâches ponctuelles)**
   Feuille « Nouvelle tâche » (sans répétition) ; page « Modifier la tâche » ; suppression avec confirmation. *Apprentissage : `ion-modal` à breakpoints, formulaires réactifs dans Ionic, `ion-picker` pour l'horaire.*
 - [x] **M5 — Calendrier**
@@ -30,46 +32,63 @@ Cocher au fur et à mesure. L'agent propose le jalon suivant à la fin de chaque
 - [x] **M18 — Navigation entre les jours** : balayage sur toute la page, flèches de semaine, jours d'un autre mois atténués, calendrier en un toucher, balayage des mois.
 - [x] **M19 — Catégories personnalisées** : catégories en base, palette fixe de 8 couleurs, création depuis le formulaire, écran « Catégories » (avatar « L »), suppression avec réaffectation, réorganisation, catégorie par défaut.
 
----
-
-## À faire ensuite (demandes de Liam)
+À faire ensuite (demandes de Liam) :
 
 - [ ] **Rappels** : rendre « Me le rappeler » effectif (notifications locales, possibles en APK via Capacitor).
 - [ ] **Couleurs et thèmes** : revoir la palette (thèmes ?).
+
+## Courses
+
+Détail : [shopping/ETAPES.md](shopping/ETAPES.md).
+
+- [ ] **C1 — Navigation et thème** : maquette reportée ; thème sombre, menu Tâches / Courses, onglets Liste / Recettes.
+- [ ] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités, sauvegarde locale.
+- [ ] **C3 — Recettes (données d'exemple)** : cartes, états de l'onglet, détail d'une recette, « Ajouter à la liste ».
+
+## Back des recettes (Kafka)
+
+Détail : [back/ETAPES.md](back/ETAPES.md) ; construction : [back/SPEC.md](back/SPEC.md).
+
+| Étape | Notion Kafka | Statut |
+|---|---|---|
+| 0 — Kafka sans code | topics, partitions, offsets, groupes | ✅ |
+| 1 — Premier producer | sérialisation, clé, accusé de réception | ✅ |
+| 2 — Premier consumer | groupe, offset, reprise | ✅ |
+| 3 — Lire, transformer, écrire | au moins une fois, doublons | ✅ |
+| 4 — Une demande par utilisateur | partitionnement, parallélisme, rebalance | ✅ |
+| 5 — Premier bout en bout | consumer idempotent | ✅ |
+| 6 — Quand ça casse | retry, backoff, DLT, message empoisonné | ✅ |
+| 7 — Rejouer | reset d'offsets, rétention | ✅ |
+| 8 — Vraie IA, vrai prospectus | traitements lents, quotas, claim check | ✅ |
+| 8 bis — Recettes communes à tous (K10) | évolution du contrat, nouveau topic d'entrée et offsets | 🔄 |
+| 9 — Profils utilisateurs | topic compacté, outbox | mise de côté (K10) |
+| 10 — Historique des prix | Kafka Streams, KTable | ⬜ |
+| 11 — Déployer sur Railway | adresses annoncées, exploitation | ⬜ |
+
+Ce que chaque étape du back débloque côté Courses :
+
+| Étape back | Débloque côté front |
+|---|---|
+| aucune | C1 navigation, C2 liste de courses, C3 recettes d'exemple |
+| 5 | Branchement de l'API (semaine courante, liste des semaines) |
+| Profils dans l'API (K10) | Écran Profil |
+| 11 | Recettes sur le téléphone, API en HTTPS |
 
 ---
 
 ## Questions ouvertes
 
-À poser à Liam **au moment où elles bloquent**, pas avant.
+À poser à Liam **au moment où elles bloquent**, pas avant. Une fois tranchée, une question passe dans [DECISIONS.md](DECISIONS.md).
 
 | # | Question | Impact |
 |---|---|---|
 | Q1 | **Contenu final de la barre d'onglets** — *M1 : pas de barre tant qu'il n'y a qu'un écran.* (l'onglet « Terminées » est supprimé ; « Profil » n'est pas conçu). Peut-être pas de barre d'onglets tant qu'il n'y a qu'un module ? | Navigation (M1/M2) |
 | Q2 | Comment **arrêter une série** de tâches hebdomadaires, puisqu'on ne modifie que des occurrences ? (supprimer chaque occurrence, ou action « arrêter la répétition » ?) | M7 |
 | Q3 | **Recherche et filtre** — M9 mis de côté. Choix faits avant la mise de côté : recherche par titre sur toutes les dates ; filtre par catégories + « Masquer les terminées », gardé au changement de jour, pas au rechargement ; pas de réorganisation avec un filtre actif | M9 |
-| ~~Q4~~ | ~~État vide d'une journée~~ → carte de progression masquée + « Rien de prévu ce jour-là » / « Appuie sur + pour ajouter une tâche » | Tranché |
-| ~~Q5~~ | ~~Catégorie par défaut~~ → **aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie ; depuis M19, une catégorie par défaut facultative est présélectionnée | Tranché |
-| ~~Q6~~ | ~~Rappel inactif en phase 1~~ → **interrupteur actif** (valeur enregistrée) avec la mention « Notifications bientôt disponibles » | Tranché |
-| ~~Q7~~ | ~~Langue des commentaires et des commits~~ → **français** pour les deux | Tranché |
 | Q8 | **Export / import JSON** des données comme filet de sécurité ? | M10 |
 | Q9 | Un **déplacement d'occurrence** vers un autre jour est-il autorisé ? | M7 |
-| Q10 | ~~Dexie~~ → **accepté** (M3). **date-fns** : à décider quand le besoin se présente | M3 |
+| Q10 | **date-fns** : à décider quand le besoin se présente (Dexie : accepté) | — |
 | Q11 | **Hébergement** de la PWA | M10 |
-| ~~Q12~~ | ~~Jour affiché dans l'URL~~ → **paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) | Tranché |
-| ~~Q13~~ | ~~APK au lieu de la PWA ?~~ → **APK Android d'abord** (Capacitor), PWA plus tard. Découpage dans ETAPES.md (M10) | Tranché |
-| ~~Q14~~ | ~~Défilement de l'écran principal~~ → **bandeau de la semaine collant** en haut ; en-tête, progression et tâches défilent | Tranché |
+| K8 | Tables enrichies à partir de `recipe_suggestion` : options dans [DECISIONS.md](DECISIONS.md) | Back, au premier besoin |
 
-## Décisions prises en cours de route
-
-- **Titre de l'écran** : « Hier », « Aujourd'hui », « Demain », sinon « Vendredi 9 octobre » (M2).
-- **Priorité sur la carte** : 3 points (pleins selon la priorité) à la place des 3 barres de la maquette, avec libellé accessible « Priorité haute »… (M2).
-- **Carte de progression** : pas de cercle décoratif en fond (M2).
-- **Pastilles de catégorie du formulaire** : neutres (blanc, contour) ; la sélectionnée prend la teinte de sa catégorie avec texte et contour d'accent, au lieu du fond plein de la maquette (M4).
-- **Calendrier** : grille mensuelle maison plutôt qu'`ion-datetime` (point sous le numéro, cellules de 48 px). Ouvert depuis un formulaire : même feuille sans aperçu, boutons « Aujourd'hui » et « Choisir ce jour » (M5).
-- **Réorganisation** : pas de mode « Réorganiser » ni de ↑ ↓ ; une poignée à gauche de chaque carte, à maintenir puis faire glisser (M8).
-- **Date longue de l'en-tête** : affichée seulement quand le titre est « Hier », « Aujourd'hui » ou « Demain » (M2).
-- **Changer de jour par balayage** sur l’écran du jour (gauche : jour suivant, droite : jour précédent), ajout hors maquette demandé par Liam.
-- **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18) ; aujourd'hui entouré d'un contour violet, comme dans le calendrier.
-- **Calendrier** : sans aperçu des tâches du jour ; grille de 6 rangées fixes ; balayage pour changer de mois (M18).
-- **Catégories personnalisées** (M19) : palette fixe de 8 couleurs (numéro de couleur enregistré, pas de sélecteur libre) ; écran « Catégories » ouvert par l'avatar « L » ; supprimer une catégorie utilisée = choisir celle qui reprend ses tâches ; ordre par poignée (liste, pas de grille : `ion-reorder` est vertical seulement) ; catégorie par défaut facultative, présélectionnée dans « Nouvelle tâche » (sans elle, Q5 s'applique : aucune présélection) ; pas de maquette.
+Courses : aucune pour l'instant.

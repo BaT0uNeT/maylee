@@ -70,7 +70,7 @@ public class KafkaErrorConfig {
 
         // 2. Le « recoverer » : appelé quand on abandonne un message. Au lieu de le jeter, il le publie en DLT,
         // avec des en-têtes kafka_dlt-* (exception, message, stacktrace, topic/partition/offset d'origine).
-        // La lambda choisit la destination : recipes.requests, partition 2 → recipes.requests.DLT, partition 2.
+        // La lambda choisit la destination : recipes.generated, partition 2 → recipes.generated.DLT, partition 2.
         // Garder la partition garde l'ordre par clé, et dit d'où vient le message.
         DeadLetterPublishingRecoverer recoverer = new DeadLetterPublishingRecoverer(templates,
                 (record, exception) -> new TopicPartition(Topics.dlt(record.topic()), record.partition()));
@@ -115,7 +115,7 @@ public class KafkaErrorConfig {
 
     /**
      * Les topics DLT, un par topic lu : recipes.promos.raw.DLT, recipes.promos.items.DLT,
-     * recipes.requests.DLT, recipes.suggested.DLT. La création automatique est désactivée :
+     * recipes.generated.DLT. La création automatique est désactivée :
      * sans eux, la publication en DLT échouerait.
      * Autant de partitions que l'origine, pour pouvoir garder la partition du message.
      * Au démarrage, KafkaAdmin crée ceux qui manquent.
@@ -128,7 +128,7 @@ public class KafkaErrorConfig {
                 .toArray(NewTopic[]::new));
     }
 
-    // ex. recipes.requests-2@17, clé liam
+    // ex. recipes.generated-2@17, clé 2026-W46
     private static String origin(ConsumerRecord<?, ?> record) {
         return "%s-%d@%d, clé %s".formatted(record.topic(), record.partition(), record.offset(), record.key());
     }

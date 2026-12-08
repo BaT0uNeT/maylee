@@ -31,6 +31,7 @@ public class ChatLlmClient implements LlmClient {
     private final RestClient restClient;
     private final JsonMapper jsonMapper;
     private final String model;
+    private final String reasoningEffort;
 
     public ChatLlmClient(String name, LlmProperties.ChatProvider settings, RestClient.Builder builder,
                          JsonMapper jsonMapper) {
@@ -48,13 +49,18 @@ public class ChatLlmClient implements LlmClient {
                 .defaultStatusHandler(
                         status -> status.is4xxClientError() && status.value() != 408 && status.value() != 429,
                         (request, response) -> {
-                            throw new NonRetryableException(name + " a refusé la demande : HTTP "
-                                    + response.getStatusCode().value() + " "
-                                    + new String(response.getBody().readAllBytes(), StandardCharsets.UTF_8));
+                            String error = name + " a refusé la demande : HTTP " + response.getStatusCode().value() + " "
+                                    + new String(response.getBody().readAllBytes(), StandardCharsets.UTF_8);
+                            // Sauf JSON généré invalide (Groq) : le modèle ne répond pas deux fois pareil, on retente
+                            if (error.contains("json_validate_failed")) {
+                                throw new IllegalStateException(error);
+                            }
+                            throw new NonRetryableException(error);
                         })
                 .build();
         this.jsonMapper = jsonMapper;
         this.model = settings.model();
+        this.reasoningEffort = settings.reasoningEffort();
     }
 
     @Override
@@ -81,7 +87,7 @@ public class ChatLlmClient implements LlmClient {
     private String chat(String systemPrompt, String userContent) {
         ChatApi.Request request = new ChatApi.Request(model,
                 List.of(new Message("system", systemPrompt), new Message("user", userContent)),
-                new ChatApi.ResponseFormat("json_object"), 0.2);
+                new ChatApi.ResponseFormat("json_object"), 0.2, reasoningEffort);
         log.info("Appel {} ({} caractères envoyés)...", name, userContent.length());
         long start = System.nanoTime();
         ChatApi.Response response = restClient.post().uri("/chat/completions").body(request).retrieve()

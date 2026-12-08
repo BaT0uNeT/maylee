@@ -9,26 +9,16 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
 /**
- * Beans du generator : ses réglages et les topics qu'il écrit
- * (demandes par le planner, recettes par le generator).
+ * Beans du generator : ses réglages et le topic qu'il écrit.
  */
 @Configuration
 @EnableConfigurationProperties(GeneratorProperties.class)
 class GeneratorConfig {
 
     @Bean
-    NewTopic requestsTopic(@Value("${maylee.kafka.topic-partitions}") int partitions,
-                           @Value("${maylee.kafka.topic-replicas}") int replicas) {
-        return TopicBuilder.name(Topics.REQUESTS)
-                .partitions(partitions)
-                .replicas(replicas)
-                .build();
-    }
-
-    @Bean
-    NewTopic suggestedTopic(@Value("${maylee.kafka.topic-partitions}") int partitions,
-                            @Value("${maylee.kafka.topic-replicas}") int replicas) {
-        return TopicBuilder.name(Topics.SUGGESTED)
+    NewTopic generatedTopic(@Value("${maylee.kafka.topic-partitions}") int partitions,
+                         @Value("${maylee.kafka.topic-replicas}") int replicas) {
+        return TopicBuilder.name(Topics.GENERATED)
                 .partitions(partitions)
                 .replicas(replicas)
                 .build();

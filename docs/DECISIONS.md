@@ -1,0 +1,90 @@
+# Décisions
+
+Toutes les décisions du projet, au même endroit. Une décision prise en cours de route s'ajoute ici ; les questions encore ouvertes sont dans [ROADMAP.md](ROADMAP.md).
+
+Préfixes : **D** projet et front des tâches · **Q** questions tranchées du front des tâches · **S** Courses · **K** back des recettes (Kafka).
+
+## Projet (D)
+
+Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
+
+| # | Décision | Raison |
+|---|---|---|
+| D1 | Techno : **Ionic + Angular** | Choix de Liam : techno en vogue, il connaît Angular, il veut apprendre Ionic. |
+| D2 | Appli **individuelle**, partagée avec quelques personnes | Pas de grand public : pas de store nécessaire. |
+| D3 | Diffusion **APK Android** d'abord (Capacitor, sans store), PWA ensuite *(révisé, Q13)* | Choix de Liam. Au départ : PWA d'abord, pour des mises à jour instantanées. |
+| D4 | **Pas de back-end en phase 1** | Données locales ; le back vient ensuite. La conséquence assumée : pas de rappels quand l'appli est fermée, pas de synchro. |
+| D5 | **Monolithe modulaire** (un front, un back) à terme | Ni applis séparées à fusionner, ni microservices (disproportionné pour un développeur seul avec peu d'utilisateurs). |
+| D6 | Back futur : **Spring Boot** (probable) | Stack maîtrisée par Liam. À confirmer au moment de la phase 2. |
+| D7 | Design **vif et dynamique**, pas sobre | Demande de Liam après la première maquette (qui était plus sobre). |
+| D8 | **Pas de mode sombre pour les tâches** ; le module Courses est en thème sombre *(révisé le 05/12/2026)* | Demande de Liam ; direction sombre retenue pour Courses. |
+| D9 | Bandeau de la semaine **conservé** | Validé par Liam. |
+| D10 | **Date et horaire facultatifs** | Une tâche peut ne pas avoir d'horaire (et la date est celle du jour par défaut). |
+| D11 | **Réorganisation** possible dans la liste d'une journée | Demande de Liam. |
+| D12 | **Réutiliser** une tâche + **tâches hebdomadaires** | Demande de Liam. |
+| D13 | Modification d'une tâche répétée : **occurrence seulement** | Réponse de Liam. |
+| D14 | Répétition : **hebdomadaire uniquement** | Réponse de Liam (« c'est très bien comme ça »). |
+| D15 | La répétition se règle **à la création** (et non dans l'écran de modification) | Réponse de Liam. |
+| D16 | **Pas d'onglet « Terminées »** | Réponse de Liam. |
+| D17 | Écran des modules **retiré de la maquette** ; remplacé par un menu (D19) | Réponse de Liam. |
+| D18 | **Back des recettes** (Courses), le 14/11/2026 : une API `maylee-api` et des workers reliés par **Kafka**, dans `back/` | Exception à D5, assumée pour apprendre Kafka : les traitements lents (IA) tournent dans des programmes séparés. L'API reste un monolithe modulaire (module `recipes`, puis `tasks`). Plan : [back/ETAPES.md](back/ETAPES.md). |
+| D19 | **Changer de module** (Tâches / Courses) par un `ion-menu` ouvert par un bouton à gauche du titre, jamais en glissant ; panneau sombre partout | Le balayage sert déjà aux jours, aux onglets et au retour Android. Décidé le 05/12/2026. |
+| D20 | Liste de courses dans **une table de la base Dexie des tâches** | Réponse de Liam (S3). |
+| D21 | Recettes colorées par **type de plat** (`dishType`, 5 valeurs) renvoyé par le back | Pas de photo de recette ; couleur liée à une donnée écrite sur la carte. |
+
+## Front des tâches
+
+### Questions tranchées (Q)
+
+| # | Question | Décision |
+|---|---|---|
+| Q4 | État vide d'une journée | Carte de progression masquée + « Rien de prévu ce jour-là » / « Appuie sur + pour ajouter une tâche » |
+| Q5 | Catégorie par défaut | **Aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie ; depuis M19, une catégorie par défaut facultative est présélectionnée |
+| Q6 | Rappel inactif en phase 1 | **Interrupteur actif** (valeur enregistrée) avec la mention « Notifications bientôt disponibles » |
+| Q7 | Langue des commentaires et des commits | **Français** pour les deux |
+| Q10 | Dexie | **Accepté** (M3). date-fns : encore ouvert, voir [ROADMAP.md](ROADMAP.md) |
+| Q12 | Jour affiché dans l'URL | **Paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) |
+| Q13 | APK au lieu de la PWA ? | **APK Android d'abord** (Capacitor), PWA plus tard. Découpage dans [front/ETAPES.md](front/ETAPES.md) (M10) |
+| Q14 | Défilement de l'écran principal | **Bandeau de la semaine collant** en haut ; en-tête, progression et tâches défilent |
+
+### Décisions prises en cours de route
+
+- **Titre de l'écran** : « Hier », « Aujourd'hui », « Demain », sinon « Vendredi 9 octobre » (M2).
+- **Priorité sur la carte** : 3 points (pleins selon la priorité) à la place des 3 barres de la maquette, avec libellé accessible « Priorité haute »… (M2).
+- **Carte de progression** : pas de cercle décoratif en fond (M2).
+- **Pastilles de catégorie du formulaire** : neutres (blanc, contour) ; la sélectionnée prend la teinte de sa catégorie avec texte et contour d'accent, au lieu du fond plein de la maquette (M4).
+- **Calendrier** : grille mensuelle maison plutôt qu'`ion-datetime` (point sous le numéro, cellules de 48 px). Ouvert depuis un formulaire : même feuille sans aperçu, boutons « Aujourd'hui » et « Choisir ce jour » (M5).
+- **Réorganisation** : pas de mode « Réorganiser » ni de ↑ ↓ ; une poignée à gauche de chaque carte, à maintenir puis faire glisser (M8).
+- **Date longue de l'en-tête** : affichée seulement quand le titre est « Hier », « Aujourd'hui » ou « Demain » (M2).
+- **Changer de jour par balayage** sur l’écran du jour (gauche : jour suivant, droite : jour précédent), ajout hors maquette demandé par Liam.
+- **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18) ; aujourd'hui entouré d'un contour violet, comme dans le calendrier.
+- **Calendrier** : sans aperçu des tâches du jour ; grille de 6 rangées fixes ; balayage pour changer de mois (M18).
+- **Catégories personnalisées** (M19) : palette fixe de 8 couleurs (numéro de couleur enregistré, pas de sélecteur libre) ; écran « Catégories » ouvert par l'avatar « L » ; supprimer une catégorie utilisée = choisir celle qui reprend ses tâches ; ordre par poignée (liste, pas de grille : `ion-reorder` est vertical seulement) ; catégorie par défaut facultative, présélectionnée dans « Nouvelle tâche » (sans elle, Q5 s'applique : aucune présélection) ; pas de maquette.
+
+## Courses (S)
+
+| # | Question | Décision |
+|---|---|---|
+| S1 | Changer de module | Menu ouvert par un bouton de l'en-tête |
+| S2 | Place du bouton du menu | À gauche du titre, dans Tâches comme dans Courses |
+| S3 | Stockage de la liste | Table ajoutée à la base Dexie des tâches |
+| S4 | Détail d'une recette | Page plein écran avec retour |
+| S5 | Thème | Courses en sombre, Tâches reste clair |
+| S6 | Couleur des cartes de recette | Champ `dishType` renvoyé par le back |
+| S7 | États de l'onglet Recettes | Dans le plan de Courses ; tirer pour recharger et pastille utilisateur au branchement de l'API |
+| S8 | Couleur du menu | Panneau sombre partout, y compris ouvert depuis Tâches |
+
+## Back des recettes (K)
+
+| # | Sujet | Décision |
+|---|---|---|
+| K1 | Emplacement | ✅ Dossier `back/` dans ce dépôt, tags `back-etape-N` |
+| K2 | Qui écrit quoi | ✅ Claude écrit le code, une sous-étape à la fois, en expliquant chaque choix ; Liam génère les applis avec Initializr, lance, observe et casse |
+| K3 | D5 : « monolithe modulaire, pas de microservices » | ✅ Exception assumée pour apprendre (D18) : `maylee-api` reste le seul back appelé par le front (monolithe modulaire : module `recipes`, puis `tasks`), les workers sont des programmes séparés reliés par Kafka |
+| K4 | Tests | ✅ Aucun |
+| K5 | Création des projets | ✅ Spring Initializr, sans corrigé |
+| K6 | IA | Mistral essayé le 08/12/2026 : HTTP 402, l'API demande l'offre payante « Pay-As-You-Go » sur le plan gratuit (plus d'offre « Experiment »). Retenu pour l'instant : **Groq gratuit**, `openai/gpt-oss-120b` (30 requêtes/min, **8 000 tokens/min**, 200 000 tokens/jour). Mistral et Groq passent par le même `ChatLlmClient` (API « chat completions »), un bloc par fournisseur dans `maylee-llm.yml`. N'envoyer que le prospectus public et des préférences anonymes : l'offre gratuite peut servir à entraîner les modèles |
+| K7 | Hébergement | ✅ Railway (étape 11) |
+| K8 | Tables enrichies à partir de `recipe_suggestion` (`recipes` en `jsonb`) | À trancher quand un besoin arrive (liste de courses par ingrédient, favoris, recherche). Options : vue SQL sur le `jsonb` ; tables normalisées écrites par le même listener, dans la même transaction ; 2e listener dans un autre groupe, avec sa propre table. Les données de l'utilisateur (favoris, ingrédients cochés) vont toujours dans une table à part qui pointe vers `(user_id, week_id, recipe.id)`, car un rejeu écrase la projection |
+| K9 | Prospectus trop long pour le quota de l'IA | Prospectus entier : ~71 600 caractères, ~27 700 tokens → Groq répond 413 (limite 8 000 tokens/min). ✅ Filtre par page dans le fetcher (`FileFlyerSource`) : 30 pages alimentaires sur 83, ~33 700 caractères, encore ~13 000 tokens → toujours 413. ✅ Option (b) retenue le 08/12/2026 : nettoyage dans `FileFlyerSource`, 17 150 caractères (−76 % au total), ~6 600 tokens estimés : sous la limite, de peu. Options écartées pour l'instant : (a) découper le texte en morceaux dans `ChatLlmClient` (~10 000 caractères, attente `retry-after` sur 429, un seul `PromosExtracted`) : fiable, ~4 min par prospectus, un produit à cheval sur deux morceaux peut être perdu ou lu deux fois ; (c) retirer aussi les pages de marketing pur : gain faible, règles fragiles ; (d) découper dans le fetcher, un message par morceau : il faudrait rassembler les morceaux ensuite (état), trop lourd pour l'instant ; (e) Mistral en « Pay-As-You-Go » (de l'ordre du centime par prospectus, à vérifier) avec une limite de dépenses : plus de quota par minute, mais payant |
+| K10 | Recettes communes ou par utilisateur | ✅ Le 08/12/2026 : **une liste de recettes commune par semaine, plus de planner**. Le planner envoyait à l'IA les mêmes promos et réglages pour chaque utilisateur : N appels identiques (429 sur Groq dès 5 utilisateurs), et une variété due au hasard du modèle, pas une personnalisation. Le generator lit `recipes.promos.items` et fait un seul appel par semaine : liste variée, publiée dans `recipes.generated` (clé `weekId`). `recipes.requests`, `RecipeRequest` et `recipes.suggested` disparaissent. L'API stocke une ligne par recette (table `recipe`, semaine en colonne) et personnalise à la lecture : filtre SQL selon le profil (colonnes ou tables à ajouter le moment venu, ex. végé, sans porc), tri selon les favoris et repas appréciés, quantités mises à l'échelle des portions par calcul. Étape 9 (topic compacté `users.profiles`, outbox) mise de côté : aucun programme hors de l'API n'a besoin des profils ; à reprendre si un vrai besoin apparaît (ex. le generator qui tient compte des goûts de tous les utilisateurs). Écartés : un appel à l'IA par utilisateur (coût proportionnel au nombre d'utilisateurs, sans gain tant que les entrées sont les mêmes) ; un worker sélecteur qui lit `users.profiles` (surtout justifié pour apprendre : la sélection tient en SQL) |
