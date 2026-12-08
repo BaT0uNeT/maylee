@@ -71,7 +71,7 @@ Un article : nom, quantité et unité facultatives, coché ou non, recettes d'or
 
 ## C3 — Recettes (données d'exemple)
 
-Types miroirs de l'API, qui servent de contrat pour son branchement : `RecipesSuggested { weekId: '2026-W46', userId, recipes, generatedAt }`, `Recipe { id, title, dishType, servings, prepMinutes, ingredients, steps, promos }`, `Ingredient { name, quantity, unit, onPromo }`, `PromoItem { name, category, price, unit, validFrom, validUntil, requiresLidlPlus }`.
+Types miroirs de l'API, qui servent de contrat pour son branchement : `RecipesGenerated { weekId: '2026-W46', recipes, generatedAt }` (K10 : mêmes recettes pour tous), `Recipe { id, title, dishType, servings, prepMinutes, ingredients, steps, promos }`, `Ingredient { name, quantity, unit, onPromo }`, `PromoItem { name, category, price, unit, validFrom, validUntil, requiresLidlPlus }`.
 
 `dishType` (à ajouter au back) : 5 valeurs fixes, chacune avec son libellé et sa couleur de catégorie — Pâtes (cat 1), Végétarien (2), Poisson (3), Au four (4), Viande (5). Le libellé est toujours écrit sur la carte.
 

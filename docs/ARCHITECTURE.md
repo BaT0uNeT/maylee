@@ -24,7 +24,7 @@ Vue d'ensemble du projet. Le détail de chaque partie est dans sa spec : front d
                            module recipes | (tasks) | (chat)
                                          ▲
                                          │ Kafka (D18)
-                        workers des recettes : fetcher, extractor, generator
+                        workers des recettes : fetcher, extractor, generator, price-history
 ```
 
 ## Principes
@@ -81,4 +81,4 @@ todo-list/
 | **Monolithe modulaire** | Une seule application découpée en modules internes aux frontières nettes. |
 | **PWA** | Application web installable, avec service worker et fonctionnement hors-ligne. |
 | **FAB** | Bouton d'action flottant (ici, le bouton d'ajout corail). |
-| **Worker** | Programme du back des recettes qui lit et écrit des topics Kafka (fetcher, extractor, generator). |
+| **Worker** | Programme du back des recettes qui lit et écrit des topics Kafka (fetcher, extractor, generator, price-history). |

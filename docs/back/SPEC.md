@@ -4,7 +4,7 @@ Le back des recettes du module Courses : programmes, contrat Kafka, conventions,
 
 ## Ce qu'on construit
 
-Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md](../shopping/ETAPES.md)). Chaque lundi, le fetcher publie le prospectus Lidl ; l'extractor en tire les promos ; le generator écrit avec l'IA une liste de recettes commune à la semaine ; l'API la range dans Postgres et la sert au front, filtrée et triée selon le profil de chacun (K10). Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
+Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md](../shopping/ETAPES.md)). Chaque lundi, le fetcher publie le prospectus Lidl ; l'extractor en tire les promos ; le generator écrit avec l'IA une liste de recettes commune à la semaine ; l'API la range dans Postgres (une ligne par recette) et la sert au front ; plus tard, filtrée et triée selon le profil de chacun (K10). En parallèle, price-history tient l'historique des prix de chaque produit. Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
 
 ```
 back/                            Maven multi-module (maylee-parent)
@@ -15,7 +15,7 @@ back/                            Maven multi-module (maylee-parent)
 ├─ worker-extractor/             promo-extractor : raw → recipes.promos.items
 ├─ worker-recipe-generator/      recipe-generator : items → recipes.generated
 ├─ maylee-api/                   maylee-api : recipes.generated → Postgres → REST
-└─ worker-price-history/         Kafka Streams (étape 10)
+└─ worker-price-history/         price-history (Kafka Streams) : items → recipes.prices.history
 ```
 
 ## Contrat : topics et événements
@@ -27,10 +27,10 @@ Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `ev
 | Topic | Clé | Valeur | Écrit par | Lu par (groupe) |
 |---|---|---|---|---|
 | `recipes.promos.raw` | `weekId` | `FlyerFetched` | worker-fetcher | worker-extractor (`promo-extractor`) |
-| `recipes.promos.items` | `weekId` | `PromosExtracted` | worker-extractor | generator (`recipe-generator`) |
+| `recipes.promos.items` | `weekId` | `PromosExtracted` | worker-extractor | generator (`recipe-generator`), worker-price-history (`price-history`) |
 | `recipes.generated` | `weekId` | `RecipesGenerated` | generator | maylee-api (`maylee-api`) |
 | `<topic>.DLT` | clé d'origine | message en échec + en-têtes `kafka_dlt-*` | gestionnaire d'erreurs | toi, dans Kafbat UI |
-| `recipes.prices.history` (étape 10) | produit | `PriceStats` | worker-price-history | — |
+| `recipes.prices.history` (compacté) | produit normalisé | `PriceStats` | worker-price-history | — |
 
 ```
 FlyerFetched(weekId, store, source, content, fetchedAt)
@@ -39,6 +39,7 @@ PromosExtracted(weekId, store, items: List<PromoItem>, extractedAt)
 RecipesGenerated(weekId, recipes: List<Recipe>, generatedAt)
   Recipe(id, title, servings, prepMinutes, ingredients: List<Ingredient>, steps, promos)
   Ingredient(name, quantity, unit, onPromo)
+PriceStats(product, unit, minPrice, lastPrice, lastWeek, weeks: SortedSet<String>)
 ```
 
 Conventions :
@@ -65,7 +66,7 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 | `maylee-llm` | 3 | bibliothèque, écrite à la main | — | `maylee-common` ; `spring-boot-starter-restclient` (étape 8) |
 | `worker-recipe-generator` | 4 | appli sans web | Spring for Apache Kafka | `maylee-common`, `maylee-llm` |
 | `maylee-api` | 5 | appli web | Spring Web, Spring for Apache Kafka, Spring Data JPA, PostgreSQL Driver, Flyway Migration, Validation, Spring Boot Actuator | `maylee-common` ; `flyway-database-postgresql` si Initializr ne l'a pas mis |
-| `worker-price-history` | 10 | appli sans web | Spring for Apache Kafka Streams | `maylee-common` |
+| `worker-price-history` | 10 | appli sans web | Spring for Apache Kafka Streams | `maylee-common` ; `org.apache.kafka:kafka-streams` (version gérée par Spring Boot) |
 
 ## Poste de travail (vérifié le 14/11/2026)
 

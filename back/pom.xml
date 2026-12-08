@@ -26,6 +26,7 @@
 		<module>worker-extractor</module>
 		<module>worker-recipe-generator</module>
 		<module>maylee-api</module>
+		<module>worker-price-history</module>
 	</modules>
 
 	<dependencyManagement>

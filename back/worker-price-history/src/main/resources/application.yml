@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: worker-price-history
+  main:
+    web-application-type: none
+  config:
+    import: classpath:maylee-kafka.yml
+  kafka:
+    streams:
+      # Identité de l'appli : préfixe des topics internes, groupe de consumers, dossier de l'état local
+      application-id: price-history
+      properties:
+        # Résultats publiés chaque seconde au lieu de toutes les 30 s : plus facile à observer
+        commit.interval.ms: 1000

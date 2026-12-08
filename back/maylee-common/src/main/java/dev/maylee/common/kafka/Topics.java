@@ -17,6 +17,9 @@ public final class Topics {
     /** Recettes de la semaine, communes à tous, un message par semaine. */
     public static final String GENERATED = "recipes.generated";
 
+    /** Historique des prix par produit, compacté : la dernière valeur de chaque clé. */
+    public static final String PRICES_HISTORY = "recipes.prices.history";
+
     /** Topics lus par un listener, donc qui ont une DLT. */
     public static final List<String> CONSUMED = List.of(PROMOS_RAW, PROMOS_ITEMS, GENERATED);
 

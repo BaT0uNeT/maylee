@@ -2,6 +2,16 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Spring Boot-WorkerPriceHistoryApplication<worker-price-history>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "dev.maylee.pricehistory.WorkerPriceHistoryApplication",
+            "projectName": "worker-price-history",
+            "args": "",
+            "envFile": "${workspaceFolder}/back/.env"
+        },
+        {
+            "type": "java",
             "name": "Spring Boot-MayleeApiApplication<maylee-api>",
             "request": "launch",
             "cwd": "${workspaceFolder}",
