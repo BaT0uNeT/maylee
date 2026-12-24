@@ -88,6 +88,8 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 
 ## Commandes utiles
 
+Tout lancer depuis une fenêtre (Docker, API, workers, front) et recompiler le back ou le front : `launcher/Maylee.exe`, à compiler une fois avec `launcher/build.cmd` (C# / WPF, rien à installer). Le bouton « Variables » change les valeurs de `back/.env` pour le lanceur seulement (gardées dans `launcher/settings.json`, non versionné).
+
 ```bash
 cd front
 
@@ -111,7 +113,7 @@ docker compose stop            # arrête en gardant les topics ; « down » supp
 
 mvn -q compile                 # compile tous les modules
 mvn -q install                 # à faire avant de lancer un service (sinon maylee-common est introuvable)
-# back/.env (jamais commité) : LLM_PROVIDER=fake|mistral|groq, MISTRAL_API_KEY, GROQ_API_KEY ; lu par les configurations VS Code
+# back/.env (jamais commité) : ports, base, Kafka, IA, logs ; lu par les configurations VS Code, docker compose et le lanceur
 ```
 
 Toutes les commandes du back (services, Kafka, Postgres, curl) : `learning/commandes.md` (notes de Liam, non versionnées).

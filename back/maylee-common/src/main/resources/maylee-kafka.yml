@@ -2,15 +2,15 @@
 maylee:
   kafka:
     # Taille des topics déclarés par les applis ; changer partitions déplace des clés
-    topic-partitions: 3
-    topic-replicas: 1
+    topic-partitions: ${KAFKA_TOPIC_PARTITIONS:3}
+    topic-replicas: ${KAFKA_TOPIC_REPLICAS:1}
 
 spring:
   main:
     # Pas de logo Spring au démarrage
     banner-mode: off
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:${KAFKA_PORT:9092}}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
@@ -23,7 +23,7 @@ spring:
         spring.json.add.type.headers: false
     consumer:
       # Groupe sans offset enregistré : on lit depuis le début du topic
-      auto-offset-reset: earliest
+      auto-offset-reset: ${KAFKA_AUTO_OFFSET_RESET:earliest}
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       # Un message illisible devient une erreur gérable au lieu de bloquer le consumer
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
@@ -37,5 +37,5 @@ spring:
 # Pour revoir un logger : variable d'environnement, ex. LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_KAFKA=INFO
 logging:
   level:
-    root: ERROR
-    dev.maylee: INFO
+    root: ${LOG_LEVEL:ERROR}
+    dev.maylee: ${MAYLEE_LOG_LEVEL:INFO}

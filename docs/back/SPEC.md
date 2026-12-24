@@ -51,7 +51,7 @@ Conventions :
 - **Évolution** : on ajoute des champs (les consumers ignorent les inconnus) ; jamais de renommage ni de suppression, sinon un nouveau topic `.v2`.
 - **Producers** : `acks=all`, idempotence, attente de l'accusé de réception avant de rendre la main.
 - **Consumers** : idempotents (un message peut arriver deux fois, jamais zéro) ; on n'avale jamais une exception dans un listener ; `NonRetryableException` pour une donnée invalide.
-- **Configuration** : variables d'environnement ; secrets dans `back/.env` (jamais commité), variables scellées sur Railway.
+- **Configuration** : variables d'environnement, toutes listées dans `back/.env` (jamais commité, secrets compris) ; les `.yml` et `docker-compose.yml` y font référence par `${VARIABLE:défaut}`. Sur Railway : variables scellées.
 
 ## Modules et dépendances
 

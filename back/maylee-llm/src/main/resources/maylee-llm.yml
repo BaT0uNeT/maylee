@@ -26,10 +26,10 @@ spring:
   kafka:
     consumer:
       # Un appel à l'IA peut prendre des dizaines de secondes : un message par poll()
-      max-poll-records: 1
+      max-poll-records: ${LLM_MAX_POLL_RECORDS:1}
       properties:
         # Délai maximum entre deux poll() avant exclusion du groupe (15 min ; 5 min par défaut)
-        max.poll.interval.ms: 900000
+        max.poll.interval.ms: ${LLM_MAX_POLL_INTERVAL_MS:900000}
 
 # debug : affiche aussi la réponse brute de l'IA
 logging:

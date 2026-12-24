@@ -62,7 +62,7 @@ Détail : [back/ETAPES.md](back/ETAPES.md) ; construction : [back/SPEC.md](back/
 | 8 — Vraie IA, vrai prospectus | traitements lents, quotas, claim check | ✅ |
 | 8 bis — Recettes communes à tous (K10) | évolution du contrat, nouveau topic d'entrée et offsets | ✅ |
 | 9 — Profils utilisateurs | topic compacté, outbox | mise de côté (K10) |
-| 10 — Historique des prix | Kafka Streams, KTable | 🔄 |
+| 10 — Historique des prix | Kafka Streams, KTable | ✅ |
 | 11 — Déployer sur Railway | adresses annoncées, exploitation | ⬜ |
 
 Ce que chaque étape du back débloque côté Courses :

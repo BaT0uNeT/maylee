@@ -8,5 +8,5 @@ spring:
 
 maylee:
   generator:
-    servings: 2
+    servings: ${MAYLEE_SERVINGS:2}
     recipe-count: ${MAYLEE_RECIPE_COUNT:8}

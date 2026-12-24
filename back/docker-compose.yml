@@ -1,11 +1,12 @@
+# Ports et identifiants : back/.env (lu tout seul par docker compose), sinon la valeur après « :- »
 services:
   # Le serveur Kafka : il reçoit les messages, les range et les garde
   kafka:
     image: apache/kafka:4.4.0
     container_name: maylee-kafka
     ports:
-      # Le port 9092 du PC mène au port 9092 du conteneur
-      - "9092:9092"
+      # Le port KAFKA_PORT du PC mène au port 9092 du conteneur
+      - "${KAFKA_PORT:-9092}:9092"
     environment:
       # Numéro de ce serveur (on n'en a qu'un)
       KAFKA_NODE_ID: 1
@@ -22,7 +23,7 @@ services:
       KAFKA_LISTENERS: PLAINTEXT://:19092,PLAINTEXT_HOST://:9092,CONTROLLER://:9093
       # L'adresse que le serveur donne au client pour revenir le voir, selon la porte utilisée.
       # Un conteneur l'appelle « kafka », ton PC l'appelle « localhost ».
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:19092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:19092,PLAINTEXT_HOST://localhost:${KAFKA_PORT:-9092}
       # Toutes les portes parlent en clair (pas de chiffrement, pas de mot de passe : on est en local)
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
 
@@ -40,8 +41,8 @@ services:
     image: ghcr.io/kafbat/kafka-ui:v1.5.0
     container_name: maylee-kafka-ui
     ports:
-      # Le port 8090 du PC mène au port 8080 de l'interface
-      - "8090:8080"
+      # Le port KAFKA_UI_PORT du PC mène au port 8080 de l'interface
+      - "${KAFKA_UI_PORT:-8090}:8080"
     environment:
       # Nom affiché dans l'interface
       KAFKA_CLUSTERS_0_NAME: maylee
@@ -56,9 +57,9 @@ services:
     image: postgres:18
     container_name: maylee-postgres
     ports:
-      - "5433:5432"
+      - "${DB_PORT:-5433}:5432"
     environment:
       # Identifiants locaux seulement (sur Railway : variables du service)
-      POSTGRES_DB: maylee
-      POSTGRES_USER: maylee
-      POSTGRES_PASSWORD: maylee
+      POSTGRES_DB: ${DB_NAME:-maylee}
+      POSTGRES_USER: ${DB_USERNAME:-maylee}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-maylee}

@@ -1,10 +1,13 @@
+server:
+  port: ${API_PORT:8080}
+
 spring:
   application:
     name: maylee-api
   config:
     import: classpath:maylee-kafka.yml
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/maylee}
+    url: ${DB_URL:jdbc:postgresql://localhost:${DB_PORT:5433}/${DB_NAME:maylee}}
     username: ${DB_USERNAME:maylee}
     password: ${DB_PASSWORD:maylee}
   jpa:
@@ -21,4 +24,4 @@ spring:
 maylee:
   cors:
     # ionic serve, et l'APK Capacitor (origine https://localhost)
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8100,https://localhost}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:${FRONT_PORT:8100},https://localhost}

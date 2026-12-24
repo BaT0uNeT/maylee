@@ -11,4 +11,4 @@ spring:
       application-id: price-history
       properties:
         # Résultats publiés chaque seconde au lieu de toutes les 30 s : plus facile à observer
-        commit.interval.ms: 1000
+        commit.interval.ms: ${PRICE_HISTORY_COMMIT_INTERVAL_MS:1000}

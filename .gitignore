@@ -1,1 +1,5 @@
 learning/
+
+# Lanceur Windows : compilé et réglages locaux
+launcher/*.exe
+launcher/settings.json
