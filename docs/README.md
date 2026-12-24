@@ -73,7 +73,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Langage | **TypeScript strict** | `strict: true`. |
 | Styles | **Tailwind CSS 4** (sans preflight) + variables CSS Ionic | Valeurs dans `src/theme/variables.scss`, exposées à Tailwind dans `src/global.css` (`@theme`). |
 | Police | **Figtree** (400, 500, 600, 700, 800) | `@fontsource/figtree` (sous-ensemble latin), hébergée localement pour le hors-ligne. |
-| PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10. |
+| PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10 bis. |
 | Natif | **Capacitor 8** (Android) | APK signé, diffusé par les releases GitHub ; contenu web mis à jour sans réinstallation par `@capgo/capacitor-updater` 8 (sans le service Capgo). |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |

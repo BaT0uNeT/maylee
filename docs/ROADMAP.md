@@ -26,7 +26,7 @@ Détail : [front/ETAPES.md](front/ETAPES.md).
 - [x] **M8 — Réorganisation**
   Poignée à gauche de chaque carte avec `ion-reorder-group` (sans mode) ; persistance de l'ordre du jour. *Apprentissage : API de réorganisation d'Ionic.*
 - [ ] **M9 — Recherche et filtre** *(Mis de côté par Liam, code retiré ; boutons loupe et filtre retirés de l'écran. Découpage et choix de Q3 gardés dans ETAPES.md pour plus tard.)*
-- [ ] **M10 — APK Android** (Q13) : plateforme Android Capacitor, intégration native (barre d'état, retour, clavier), icône, APK signé, mises à jour.
+- [x] **M10 — APK Android** (Q13) : plateforme Android Capacitor, icône, APK signé, mises à jour.
 - [ ] **M10 bis — PWA** (reportée) : `@angular/pwa`, manifeste, service worker, message « nouvelle version disponible », hébergement HTTPS.
 - [ ] **M11 — Phase 2 : back-end** ([ARCHITECTURE.md](ARCHITECTURE.md)).
 - [x] **M18 — Navigation entre les jours** : balayage sur toute la page, flèches de semaine, jours d'un autre mois atténués, calendrier en un toucher, balayage des mois.
@@ -85,10 +85,9 @@ Ce que chaque étape du back débloque côté Courses :
 | Q1 | **Contenu final de la barre d'onglets** — *M1 : pas de barre tant qu'il n'y a qu'un écran.* (l'onglet « Terminées » est supprimé ; « Profil » n'est pas conçu). Peut-être pas de barre d'onglets tant qu'il n'y a qu'un module ? | Navigation (M1/M2) |
 | Q2 | Comment **arrêter une série** de tâches hebdomadaires, puisqu'on ne modifie que des occurrences ? (supprimer chaque occurrence, ou action « arrêter la répétition » ?) | M7 |
 | Q3 | **Recherche et filtre** — M9 mis de côté. Choix faits avant la mise de côté : recherche par titre sur toutes les dates ; filtre par catégories + « Masquer les terminées », gardé au changement de jour, pas au rechargement ; pas de réorganisation avec un filtre actif | M9 |
-| Q8 | **Export / import JSON** des données comme filet de sécurité ? | M10 |
 | Q9 | Un **déplacement d'occurrence** vers un autre jour est-il autorisé ? | M7 |
 | Q10 | **date-fns** : à décider quand le besoin se présente (Dexie : accepté) | — |
-| Q11 | **Hébergement** de la PWA | M10 |
+| Q11 | **Hébergement** de la PWA | M10 bis |
 | K8 | Tables enrichies à partir de `recipe_suggestion` : options dans [DECISIONS.md](DECISIONS.md) | Back, au premier besoin |
 
 Courses : aucune pour l'instant.

@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1, 3 et 4 (APK signé, installé) faites ; étape 5 (mises à jour, `UpdateService`) codée : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`) ; à tester sur le téléphone ; reste 2 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
@@ -123,28 +123,26 @@ Décisions (Q3) : recherche par titre sur toutes les dates ; filtre par catégor
 
 ---
 
-## M10 — APK Android (proposé, à valider)
+## M10 — APK Android (terminé)
 
 Q13 tranchée : **APK Android d'abord** avec Capacitor (déjà présent : `@capacitor/core` 8, `capacitor.config.ts`, appId `fr.todolist.app`), la PWA plus tard. Sur le poste : SDK Android présent ; Java installé = 25, alors que Gradle / Android attend le JDK 21 fourni avec Android Studio (à régler à l'étape 1). Les commandes qui lancent l'appli (Android Studio, émulateur, téléphone en USB) sont faites par Liam.
 
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
 | 1 | Plateforme Android : `@capacitor/android` (nouvelle dépendance), `npx cap add android` → dossier `front/android/` (versionné), script `build` + `npx cap sync`. README mis à jour | L'appli s'ouvre sur l'émulateur ou le téléphone, les tâches s'enregistrent et restent après fermeture | ✅ |
-| 2 | Intégration native : barre d'état (couleur, icônes sombres, `@capacitor/status-bar`), zones sûres en plein écran (Android 15+), bouton retour (remonte l'historique, quitte l'appli à la racine, ferme d'abord une feuille ouverte), clavier qui ne masque pas les champs | Barre d'état lisible, rien sous l'encoche, retour cohérent, champ visible clavier ouvert | ⬜ |
 | 3 | Icône et écran de démarrage : une image source, déclinées pour Android (`@capacitor/assets`, outil de dev) | Icône sur l'écran d'accueil et écran de démarrage corrects | ✅ |
 | 4 | APK signé : clé de signature (créée par Liam, gardée **hors du dépôt**), `versionCode` / `versionName`, build `release` → fichier `.apk` à installer. Signature lue dans `~/.gradle/gradle.properties` (`MAYLEE_STORE_FILE`, `MAYLEE_STORE_PASSWORD`, `MAYLEE_KEY_ALIAS`, `MAYLEE_KEY_PASSWORD`), `*.jks` ignorés par Git, script `npm run apk:release` | L'APK s'installe sur un téléphone (sources inconnues autorisées) | ✅ |
-| 5 | Mises à jour : au démarrage et au retour dans l'appli, lecture d'un `version.json` hébergé ; `versionCode` plus grand → proposition de télécharger le nouvel APK ; sinon, `versionName` plus grand → même proposition, puis `www.zip` téléchargé et appliqué aussitôt (`@capgo/capacitor-updater`) | Les deux types de mise à jour s'appliquent, les tâches sont conservées | 🔄 |
+| 5 | Mises à jour : au démarrage et au retour dans l'appli, lecture d'un `version.json` hébergé ; `versionCode` plus grand → proposition de télécharger le nouvel APK ; sinon, `versionName` plus grand → même proposition, puis `www.zip` téléchargé et appliqué aussitôt (`@capgo/capacitor-updater`) | Les deux types de mise à jour s'appliquent, les tâches sont conservées | ✅ |
 
 Points importants :
 - **Garder la même clé de signature** pour toutes les versions : une mise à jour signée autrement oblige à désinstaller, ce qui **efface les tâches**.
-- Les tâches vivent dans l'appli (IndexedDB de la WebView) : désinstaller l'appli les efface. L'export / import JSON (Q8) devient plus utile qu'avec la PWA.
+- Les tâches vivent dans l'appli (IndexedDB de la WebView) : désinstaller l'appli les efface.
 - Un APK ne sert qu'à Android. Pour un iPhone : PWA (plus tard) ou appli iOS (Mac + compte développeur Apple payant).
 
-Questions à trancher :
+Questions tranchées :
 1. ~~Identifiant de l'appli~~ → **`fr.liammay.todolist`** (ne peut plus changer).
 2. ~~Mises à jour~~ → **(b)** : au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK (écartées : envoi manuel, service Capgo, Play Store). Complété par la mise à jour du contenu web seul, avec le plugin Capgo sans son service. Hébergement : **Releases GitHub** du dépôt public `BaT0uNeT/maylee`, adresse dans `src/environments/` (APK + `version.json` joints à chaque release, lus à `…/releases/latest/download/version.json`). Vérification à chaque démarrage, silencieuse sans réseau, via `CapacitorHttp`.
 3. ~~Icône~~ → faite (étape 3).
-4. **Export / import JSON (Q8)** : l'ajouter maintenant en étape 6 ? Avis : oui, avant de partager l'appli.
 
 PWA (ancien découpage de M10) : reportée, à reprendre après l'APK.
 

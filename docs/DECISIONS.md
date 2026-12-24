@@ -45,6 +45,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | Q7 | Langue des commentaires et des commits | **Français** pour les deux |
 | Q10 | Dexie | **Accepté** (M3). date-fns : encore ouvert, voir [ROADMAP.md](ROADMAP.md) |
 | Q12 | Jour affiché dans l'URL | **Paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) |
+| Q8 | Export / import JSON des données ? | **Non** : pas jugé utile |
 | Q13 | APK au lieu de la PWA ? | **APK Android d'abord** (Capacitor), PWA plus tard. Découpage dans [front/ETAPES.md](front/ETAPES.md) (M10) |
 | Q14 | Défilement de l'écran principal | **Bandeau de la semaine collant** en haut ; en-tête, progression et tâches défilent |
 

@@ -243,4 +243,4 @@ Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (cl
 
 ### Données en phase 1
 
-- Les données restent **sur l'appareil** de chaque personne (IndexedDB). **Pas de synchronisation** entre appareils. Prévenir les utilisateurs que vider les données du navigateur efface leurs tâches (un **export/import JSON** simple pourrait être un bon filet de sécurité — à discuter, Q8 dans [ROADMAP.md](../ROADMAP.md)).
+- Les données restent **sur l'appareil** de chaque personne (IndexedDB). **Pas de synchronisation** entre appareils. Prévenir les utilisateurs que vider les données du navigateur efface leurs tâches.
