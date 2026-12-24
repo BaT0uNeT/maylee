@@ -74,7 +74,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Styles | **Tailwind CSS 4** (sans preflight) + variables CSS Ionic | Valeurs dans `src/theme/variables.scss`, exposées à Tailwind dans `src/global.css` (`@theme`). |
 | Police | **Figtree** (400, 500, 600, 700, 800) | `@fontsource/figtree` (sous-ensemble latin), hébergée localement pour le hors-ligne. |
 | PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10. |
-| Natif | **Capacitor 8** (Android) | APK signé, diffusé par les releases GitHub. |
+| Natif | **Capacitor 8** (Android) | APK signé, diffusé par les releases GitHub ; contenu web mis à jour sans réinstallation par `@capgo/capacitor-updater` 8 (sans le service Capgo). |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
 | Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, **Kafka Streams**, Jackson 3 ; API : Spring Web MVC, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |
@@ -103,11 +103,16 @@ npx ng version
 # Build de production (nécessaire pour tester le service worker)
 npx ng build
 
-# APK signé + version.json, dans android/app/build/outputs/apk/release/
+# APK signé, version.json et www.zip, dans android/app/build/outputs/apk/release/
 npm run apk:release
 ```
 
-Publier une mise à jour de l'appli : `npm run release` dans `front/` augmente la version, construit l'APK et crée la release GitHub ; Maylee la propose au démarrage suivant. Demande le [GitHub CLI](https://cli.github.com) connecté (`gh auth login`). Committer ensuite `android/app/build.gradle`, qui garde le numéro de version.
+Publier une mise à jour de l'appli (dans `front/`, avec le [GitHub CLI](https://cli.github.com) connecté par `gh auth login`) :
+- `npm run release` : seul le code Angular a changé. Maylee installe la version toute seule à l'ouverture ou au retour dans l'appli.
+- `npm run release:apk` : la partie Android a changé (plugin Capacitor, icône, permission, `capacitor.config.ts`, `android/`). Maylee propose de télécharger l'APK.
+- Numéro de version : le suivant par défaut, ou au choix avec `npm run release 2.0`.
+
+Committer ensuite `android/app/build.gradle`, qui garde le numéro de version.
 
 ```bash
 cd back

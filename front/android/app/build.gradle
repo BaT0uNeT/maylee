@@ -7,8 +7,8 @@ android {
         applicationId "fr.liammay.todolist"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1"
+        versionCode 3
+        versionName "1.3.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -65,7 +65,13 @@ tasks.register('writeVersionJson') {
     ])
     doLast { output.get().asFile.text = json }
 }
-tasks.configureEach { if (name == 'assembleRelease') finalizedBy('writeVersionJson') }
+// Contenu web seul, téléchargé par l'appli quand l'APK n'a pas besoin de changer
+tasks.register('zipWeb', Zip) {
+    from '../../www'
+    archiveFileName = 'www.zip'
+    destinationDirectory = layout.buildDirectory.dir('outputs/apk/release')
+}
+tasks.configureEach { if (name == 'assembleRelease') finalizedBy('writeVersionJson', 'zipWeb') }
 
 try {
     def servicesJSON = file('google-services.json')

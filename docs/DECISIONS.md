@@ -31,6 +31,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D19 | **Changer de module** (Tâches / Courses) par un `ion-menu` ouvert par un bouton à gauche du titre, jamais en glissant ; panneau sombre partout | Le balayage sert déjà aux jours, aux onglets et au retour Android. Décidé le 05/12/2026. |
 | D20 | Liste de courses dans **une table de la base Dexie des tâches** | Réponse de Liam (S3). |
 | D21 | Recettes colorées par **type de plat** (`dishType`, 5 valeurs) renvoyé par le back | Pas de photo de recette ; couleur liée à une donnée écrite sur la carte. |
+| D22 | **Mises à jour de l'appli** : contenu web remplacé sans réinstallation (`@capgo/capacitor-updater`, sans le service Capgo), APK proposé seulement si la partie Android change ; fichiers dans les releases GitHub | Choix de Liam : ne pas repasser par un APK à chaque version. |
 
 ## Front des tâches
 

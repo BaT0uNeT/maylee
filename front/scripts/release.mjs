@@ -1,4 +1,5 @@
-// Publie une version : numéro augmenté, APK signé, release GitHub (lancé par npm run release)
+// Publie une version sur GitHub : npm run release [numéro]
+// --apk : la partie Android a changé, l'APK doit être réinstallé
 import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -16,9 +17,16 @@ try {
 }
 
 const gradle = readFileSync(GRADLE_FILE, 'utf8');
-const code = Number(gradle.match(/versionCode (\d+)/)[1]) + 1;
-const [, major, minor] = gradle.match(/versionName "(\d+)\.(\d+)"/);
-const name = `${major}.${Number(minor) + 1}`;
+const withApk = process.argv.includes('--apk');
+const code = Number(gradle.match(/versionCode (\d+)/)[1]) + (withApk ? 1 : 0);
+const current = gradle.match(/versionName "(.+)"/)[1];
+const name =
+  process.argv.slice(2).find((arg) => arg !== '--apk') ?? current.replace(/\d+$/, (last) => Number(last) + 1);
+
+if (!/^\d+(\.\d+){1,2}$/.test(name) || name.localeCompare(current, undefined, { numeric: true }) <= 0) {
+  console.error(`Version « ${name} » refusée : attendu un numéro comme 2.0 ou 1.4.1, plus grand que ${current}.`);
+  process.exit(1);
+}
 
 writeFileSync(
   GRADLE_FILE,
@@ -27,11 +35,16 @@ writeFileSync(
 
 try {
   run('npm run apk:release');
-  run(`gh release create v${name} ${OUTPUT}/app-release.apk ${OUTPUT}/version.json --repo ${REPOSITORY} --title "Maylee ${name}" --notes ""`);
+  const files = ['app-release.apk', 'version.json', 'www.zip'].map((file) => `${OUTPUT}/${file}`).join(' ');
+  run(`gh release create v${name} ${files} --repo ${REPOSITORY} --title "Maylee ${name}" --notes ""`);
 } catch {
   writeFileSync(GRADLE_FILE, gradle);
   console.error(`Échec : version ${name} non publiée, numéro de version rétabli.`);
   process.exit(1);
 }
 
-console.log(`Version ${name} publiée : Maylee la proposera au prochain démarrage.`);
+console.log(
+  withApk
+    ? `Version ${name} publiée : Maylee proposera l'APK à la prochaine ouverture.`
+    : `Version ${name} publiée : Maylee l'installera toute seule à la prochaine ouverture.`,
+);

@@ -11,6 +11,6 @@ import { UpdateService } from './core/services/update.service';
 })
 export class AppComponent {
   constructor() {
-    void inject(UpdateService).check();
+    inject(UpdateService).start();
   }
 }
