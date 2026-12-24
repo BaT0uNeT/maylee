@@ -59,11 +59,13 @@ apply from: 'capacitor.build.gradle'
 // version.json, lu par l'appli pour détecter une mise à jour : à joindre à la release avec l'APK
 tasks.register('writeVersionJson') {
     def output = layout.buildDirectory.file('outputs/apk/release/version.json')
-    def json = groovy.json.JsonOutput.toJson([
-        versionCode: android.defaultConfig.versionCode,
-        versionName: android.defaultConfig.versionName
-    ])
-    doLast { output.get().asFile.text = json }
+    def webZip = layout.buildDirectory.file('outputs/apk/release/www.zip')
+    def version = [versionCode: android.defaultConfig.versionCode, versionName: android.defaultConfig.versionName]
+    dependsOn 'zipWeb'
+    doLast {
+        def checksum = webZip.get().asFile.bytes.digest('SHA-256')
+        output.get().asFile.text = groovy.json.JsonOutput.toJson(version + [checksum: checksum])
+    }
 }
 // Contenu web seul, téléchargé par l'appli quand l'APK n'a pas besoin de changer
 tasks.register('zipWeb', Zip) {
@@ -71,7 +73,7 @@ tasks.register('zipWeb', Zip) {
     archiveFileName = 'www.zip'
     destinationDirectory = layout.buildDirectory.dir('outputs/apk/release')
 }
-tasks.configureEach { if (name == 'assembleRelease') finalizedBy('writeVersionJson', 'zipWeb') }
+tasks.configureEach { if (name == 'assembleRelease') finalizedBy('writeVersionJson') }
 
 try {
     def servicesJSON = file('google-services.json')

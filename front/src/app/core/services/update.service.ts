@@ -4,12 +4,14 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { AlertController, LoadingController } from '@ionic/angular';
 
-import { APK_URL, FAILED_VERSION_KEY, VERSION_URL, WEB_URL } from '../constants/update.constants';
+import { APK_URL, FAILED_VERSION_KEY, RELEASES_URL, VERSION_URL } from '../constants/update.constants';
 
 // Contenu de version.json, joint à chaque release avec l'APK
 interface AppVersion {
   versionCode: number;
   versionName: string;
+  // Empreinte SHA-256 de www.zip, exigée par le plugin
+  checksum: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -66,17 +68,19 @@ export class UpdateService {
   }
 
   // Télécharge le contenu web, puis recharge l'appli dessus
-  private async install({ versionName }: AppVersion): Promise<void> {
+  private async install({ versionName, checksum }: AppVersion): Promise<void> {
     const loading = await this.loadings.create({ message: 'Mise à jour en cours…' });
     await loading.present();
     try {
-      const { id } = await CapacitorUpdater.download({ url: WEB_URL, version: versionName });
+      const url = `${RELEASES_URL}/download/v${versionName}/www.zip`;
+      const { id } = await CapacitorUpdater.download({ url, version: versionName, checksum });
       await CapacitorUpdater.set({ id });
-    } catch {
+    } catch (error) {
       await loading.dismiss();
       const alert = await this.alerts.create({
         header: 'Mise à jour impossible',
-        message: 'Vérifiez la connexion, puis relancez l’application.',
+        subHeader: 'Vérifiez la connexion, puis relancez l’application.',
+        message: error instanceof Error ? error.message : String(error),
         buttons: ['OK'],
       });
       await alert.present();
