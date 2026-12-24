@@ -4,6 +4,8 @@ Valeurs exactes : [tokens/](tokens/) et [screens/](screens/) font foi (voir [REA
 
 ## Design system (extrait de la maquette)
 
+> Couleurs du thème **clair** d'origine. L'appli s'affiche en sombre « Encre » (D8) : voir `front/src/theme/variables.scss`.
+
 Le design est **vif et dynamique** : fond lavande très clair, grande carte violette de progression, cartes de tâches **teintées selon la catégorie**, bouton d'ajout corail.
 
 ### Couleurs

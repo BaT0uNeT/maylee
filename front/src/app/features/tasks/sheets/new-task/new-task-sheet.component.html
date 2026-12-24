@@ -1,9 +1,10 @@
 <form
   class="flex flex-col gap-2.5 px-screen pt-6 pb-safe-6"
+  [class]="accent()"
   [formGroup]="form"
   (ngSubmit)="create()"
 >
-  <app-sheet-header heading="Nouvelle tâche" />
+  <app-sheet-header heading="Nouvelle tâche" class="accent-banner -mt-6 pt-6 pb-2" />
 
   <app-task-form [form]="form" />
 

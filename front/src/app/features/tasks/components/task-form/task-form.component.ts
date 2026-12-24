@@ -44,9 +44,14 @@ export class TaskFormComponent {
     this.categoryStore.categories().map((category) => {
       const colors = CATEGORY_COLOR_CLASSES[category.color];
       const selected = category.id === this.value()?.categoryId;
-      return { ...category, selected, classes: selected ? `${colors.bg} ${colors.fg} ${colors.border}` : 'border-border-field bg-surface text-ink' };
+      return { ...category, selected, classes: selected ? `${colors.accent} border-primary bg-primary text-on-primary` : `${colors.bg} ${colors.fg} border-transparent` };
     }),
   );
+  // Classe de la catégorie choisie, posée par la feuille et la page qui contiennent le formulaire
+  readonly accent = computed(() => {
+    const id = this.value()?.categoryId;
+    return id ? CATEGORY_COLOR_CLASSES[this.categoryStore.categoryById(id).color].accent : '';
+  });
   protected readonly priorities = computed(() =>
     (Object.keys(PRIORITIES) as Priority[]).map((priority) => ({
       priority,

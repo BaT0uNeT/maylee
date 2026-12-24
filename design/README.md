@@ -19,7 +19,7 @@ design/
 │  ├─ Nouvelle.dc.html        ← feuille « Nouvelle tâche » (avec répétition hebdomadaire)
 │  ├─ Reutiliser.dc.html      ← feuille « Réutiliser une tâche »
 │  └─ Modifier.dc.html        ← page « Modifier la tâche » (occurrence d'une tâche répétée)
-└─ shopping/                  ← module Courses (thème sombre)
+└─ shopping/                  ← module Courses
    ├─ SPECS.md                ← palette sombre, écrans, Ionic, icônes
    └─ screens/                ← menu, Recettes, détail, toast, états, Liste, tokens
 ```
@@ -72,5 +72,5 @@ Les icônes de la maquette sont des tracés fins aux extrémités arrondies ; la
 - **Zones tactiles ≥ 44 px** ; **libellé accessible** sur tout bouton icône seule.
 - **Priorité** : barres **et** libellé ; **catégorie** : pastille avec texte (jamais la couleur seule).
 - La **barre d'onglets** affichée dans l'écran « Aujourd'hui » de la maquette **n'est pas finale** : l'onglet « Terminées » est supprimé (voir question ouverte Q1 dans [ROADMAP.md](../docs/ROADMAP.md)).
-- **Pas de mode sombre pour les Tâches** ; seul Courses est sombre (voir [shopping/SPECS.md](shopping/SPECS.md)).
+- **L'appli est en thème sombre « Encre »** (D8) : les planches des Tâches montrent encore le thème clair, elles font foi pour la mise en page, pas pour les couleurs. Couleurs : `front/src/theme/variables.scss` et [shopping/SPECS.md](shopping/SPECS.md).
 - **Changer de module** : menu ouvert par un bouton à gauche du titre, dessiné avec Courses ([shopping/screens/Menu.dc.html](shopping/screens/Menu.dc.html)).

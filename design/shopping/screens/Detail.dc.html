@@ -15,7 +15,7 @@ button{font-family:inherit;cursor:pointer}
 .hatch{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 10px)}
 </style>
 </helmet>
-<div style="width: 890px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<div style="width: 890px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
 <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">3 · Détail d’une recette <span style="font-weight: 600; color: #5D5878">— haut de page, puis défilé jusqu’aux étapes</span></h1>
 <div style="display: flex; gap: 24px">
 <sc-for list="{{phones}}" as="p" hint-placeholder-count="4">
@@ -120,9 +120,9 @@ class Component extends DCLogic {
     const light = { light: true, dark: false, label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', text2: '#5D5878', text3: '#4A4568', border: '#E4DFF5',
       primary: '#5B3FE8', onPrimary: '#FFFFFF', coral: '#FF6B4A', yellow: '#FFD24A', yellowTint: '#FFF4CC', yellowLine: '#F5DE8A', chip: '#FFFFFF',
       shadow: '0 24px 60px rgba(27,21,53,.16)', btnShadow: '0 10px 22px rgba(91,63,232,.32)', cat: { bg: '#FFE0C7', ink: '#8F3F00', deco: '#FFC99E' } };
-    const dark = { light: false, dark: true, label: 'B · Sombre', bg: '#120E24', surface: '#1C1734', text: '#F4F1FF', text2: '#B5AED6', text3: '#D3CDEE', border: '#363059',
-      primary: '#9C88FF', onPrimary: '#130E29', coral: '#FF7D5E', yellow: '#FFD24A', yellowTint: '#2A2216', yellowLine: '#4A3C1E', chip: '#120E24',
-      shadow: '0 24px 60px rgba(18,14,36,.4)', btnShadow: 'none', cat: { bg: '#3A2414', ink: '#FFB47D', deco: '#56351D' } };
+    const dark = { light: false, dark: true, label: 'B · Sombre', bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3', border: '#34465A',
+      primary: '#F4F4F5', onPrimary: '#121214', coral: '#FF7D5E', yellow: '#FFD24A', yellowTint: '#2A2216', yellowLine: '#4A3C1E', chip: '#101922',
+      shadow: '0 24px 60px rgba(16,25,34,.4)', btnShadow: 'none', cat: { bg: '#73400F', ink: '#FFC894', deco: '#94571C' } };
     const phones = [];
     [dark].forEach((t, ti) => {
       phones.push({ t, c: t.cat, top: true, scroll: false, caption: 'haut de page', gapLeft: ti ? '32px' : '0' });

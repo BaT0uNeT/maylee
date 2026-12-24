@@ -17,7 +17,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D5 | **Monolithe modulaire** (un front, un back) à terme | Ni applis séparées à fusionner, ni microservices (disproportionné pour un développeur seul avec peu d'utilisateurs). |
 | D6 | Back futur : **Spring Boot** (probable) | Stack maîtrisée par Liam. À confirmer au moment de la phase 2. |
 | D7 | Design **vif et dynamique**, pas sobre | Demande de Liam après la première maquette (qui était plus sobre). |
-| D8 | **Pas de mode sombre pour les tâches** ; le module Courses est en thème sombre *(révisé le 05/12/2026)* | Demande de Liam ; direction sombre retenue pour Courses. |
+| D8 | **Toute l'appli est sombre**, thème « Encre » : fond bleu-gris, boutons et sélections en blanc, cartes aux couleurs vives, violet réservé à la carte de progression *(révisé le 24/12/2026)* | Demande de Liam, après essais. Le thème clair reste dans `:root` ; retirer `theme-dark` de `index.html` y revient. |
 | D9 | Bandeau de la semaine **conservé** | Validé par Liam. |
 | D10 | **Date et horaire facultatifs** | Une tâche peut ne pas avoir d'horaire (et la date est celle du jour par défaut). |
 | D11 | **Réorganisation** possible dans la liste d'une journée | Demande de Liam. |
@@ -57,7 +57,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 - **Réorganisation** : pas de mode « Réorganiser » ni de ↑ ↓ ; une poignée à gauche de chaque carte, à maintenir puis faire glisser (M8).
 - **Date longue de l'en-tête** : affichée seulement quand le titre est « Hier », « Aujourd'hui » ou « Demain » (M2).
 - **Changer de jour par balayage** sur l’écran du jour (gauche : jour suivant, droite : jour précédent), ajout hors maquette demandé par Liam.
-- **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18) ; aujourd'hui entouré d'un contour violet, comme dans le calendrier.
+- **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18) ; aujourd'hui entouré d'un contour à la couleur principale, comme dans le calendrier.
 - **Calendrier** : sans aperçu des tâches du jour ; grille de 6 rangées fixes ; balayage pour changer de mois (M18).
 - **Catégories personnalisées** (M19) : palette fixe de 8 couleurs (numéro de couleur enregistré, pas de sélecteur libre) ; écran « Catégories » ouvert par l'avatar « L » ; supprimer une catégorie utilisée = choisir celle qui reprend ses tâches ; ordre par poignée (liste, pas de grille : `ion-reorder` est vertical seulement) ; catégorie par défaut facultative, présélectionnée dans « Nouvelle tâche » (sans elle, Q5 s'applique : aucune présélection) ; pas de maquette.
 
@@ -69,7 +69,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | S2 | Place du bouton du menu | À gauche du titre, dans Tâches comme dans Courses |
 | S3 | Stockage de la liste | Table ajoutée à la base Dexie des tâches |
 | S4 | Détail d'une recette | Page plein écran avec retour |
-| S5 | Thème | Courses en sombre, Tâches reste clair |
+| S5 | Thème | Sombre (Encre), le même que les Tâches (D8) |
 | S6 | Couleur des cartes de recette | Champ `dishType` renvoyé par le back |
 | S7 | États de l'onglet Recettes | Dans le plan de Courses ; tirer pour recharger et pastille utilisateur au branchement de l'API |
 | S8 | Couleur du menu | Panneau sombre partout, y compris ouvert depuis Tâches |

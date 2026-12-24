@@ -14,7 +14,7 @@ body{margin:0;font-family:'Figtree',system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
 </style>
 </helmet>
-<div style="width: 1720px; height: 840px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<div style="width: 1720px; height: 840px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
 <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">5 · États de l’onglet Recettes <span style="font-weight: 600; color: #5D5878">— chargement, en préparation, hors ligne, erreur (écrans recadrés)</span></h1>
 <sc-for list="{{rows}}" as="row" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -111,12 +111,12 @@ class Component extends DCLogic {
       yellowTint: '#FFF4CC', yellowLine: '#F5DE8A', danger: '#B42318', dangerTint: '#FDE3E0',
       catOrange: '#FFE0C7', catGreen: '#CFF5E1', catViolet: '#E7E0FF', shadow: '0 24px 60px rgba(27,21,53,.16)',
       cats: { blue: { bg: '#D3E8FF', ink: '#0F4C9A', deco: '#B0D4FF' }, violet: { bg: '#E7E0FF', ink: '#4A2FC4', deco: '#D6CBFF' } } };
-    const dark = { label: 'B · Sombre', bg: '#120E24', surface: '#1C1734', text: '#F4F1FF', text2: '#B5AED6', text3: '#D3CDEE', border: '#363059',
-      primary: '#9C88FF', onPrimary: '#130E29', coral: '#FF7D5E', chip: '#120E24', skel: '#241E42', skel2: '#2C2652',
-      segBg: '#1C1734', segOn: '#9C88FF', segOnText: '#130E29', segOffText: '#B5AED6', numSize: '46px',
+    const dark = { label: 'B · Sombre', bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3', border: '#34465A',
+      primary: '#F4F4F5', onPrimary: '#121214', coral: '#FF7D5E', chip: '#101922', skel: '#22303D', skel2: '#2C3C4B',
+      segBg: '#1B2733', segOn: '#F4F4F5', segOnText: '#121214', segOffText: '#A3B2C2', numSize: '46px',
       yellowTint: '#2A2216', yellowLine: '#4A3C1E', danger: '#FF8B7B', dangerTint: '#3A1720',
-      catOrange: '#56351D', catGreen: '#1B4C3B', catViolet: '#3B2F7A', shadow: '0 24px 60px rgba(18,14,36,.4)',
-      cats: { blue: { bg: '#122A4B', ink: '#96C6FF', deco: '#1B3D6B' }, violet: { bg: '#2B2257', ink: '#CBC0FF', deco: '#3B2F7A' } } };
+      catOrange: '#94571C', catGreen: '#1B7556', catViolet: '#5546A8', shadow: '0 24px 60px rgba(16,25,34,.4)',
+      cats: { blue: { bg: '#154C86', ink: '#A8D5FF', deco: '#2166AB' }, violet: { bg: '#40338A', ink: '#D3C9FF', deco: '#5546A8' } } };
     const cards = [
       { title: 'Saumon, riz et brocolis', type: 'Poisson', cat: 'blue', time: 25, servings: 2, promos: 2 },
       { title: 'Pâtes au pesto et tomates cerises', type: 'Pâtes', cat: 'violet', time: 15, servings: 3, promos: 2 }

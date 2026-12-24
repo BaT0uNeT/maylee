@@ -17,7 +17,7 @@
         [class]="day.buttonClass"
         (click)="daySelect.emit(day.iso)"
       >
-        <span class="text-weekday font-bold uppercase" [class]="day.selected ? 'text-on-primary-soft' : 'text-muted'">
+        <span class="text-weekday font-bold uppercase" [class]="day.selected ? 'text-on-primary' : 'text-muted'">
           {{ day.weekday }}
         </span>
         <span class="text-day" [class]="day.selected ? 'font-extrabold' : 'font-bold'">{{ day.number }}</span>

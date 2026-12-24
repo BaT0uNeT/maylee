@@ -2,6 +2,7 @@
 ion-toggle {
   --track-background: var(--td-switch-off);
   --track-background-checked: var(--ion-color-primary);
+  --handle-background-checked: var(--ion-color-primary-contrast);
   --handle-width: 22px;
   --handle-height: 22px;
   --handle-spacing: 3px;

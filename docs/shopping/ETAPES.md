@@ -2,7 +2,7 @@
 
 **À lire en début de conversation sur Courses.** Mis à jour à chaque étape terminée. Règles de travail : [CLAUDE.md](../../CLAUDE.md). Construction du module : [SPEC.md](SPEC.md) ; décisions S : [DECISIONS.md](../DECISIONS.md) ; questions ouvertes : [ROADMAP.md](../ROADMAP.md) ; maquette : [design/shopping/](../../design/shopping/).
 
-> **État actuel** : C1 étape 1 faite (maquette). Étapes 2 et 3 codées puis retirées : à refaire en réutilisant le code commun de la todolist. Prochaine étape : C1 étape 2.
+> **État actuel** : C1 étape 1 faite (maquette). Étapes 2 et 3 codées puis retirées : à refaire en réutilisant le code commun de la todolist. Le thème sombre est déjà en place dans toute l'appli. Prochaine étape : C1 étape 2.
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 
@@ -10,7 +10,7 @@ Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 
 Second module de l'appli, à côté des **Tâches** : **Courses**, avec une **liste de courses** (locale) et les **recettes de la semaine** proposées par Maylee (back qui génère chaque semaine des recettes à partir des promos Lidl).
 
-Dans ce plan : navigation entre modules, thème sombre de Courses, liste de courses, recettes et leurs états à partir de **données d'exemple** au format de l'API.
+Dans ce plan : navigation entre modules, liste de courses, recettes et leurs états à partir de **données d'exemple** au format de l'API.
 
 Hors de ce plan :
 - **Branchement de l'API Maylee** : fait ensuite par un autre agent. Les écrans lisent les recettes et leur statut dans un store ; il lira l'API à la place des données d'exemple, sans toucher aux écrans. Il ajoutera aussi **tirer pour recharger** (dessiné dans la maquette). À savoir : l'APK tourne sur l'origine `https://localhost` ; ne jamais changer `androidScheme`, l'origine changerait et les tâches seraient perdues.
@@ -22,8 +22,8 @@ Hors de ce plan :
 
 ```
 Menu (bouton à gauche du titre, pas d'ouverture en glissant depuis le bord)
-├─ Tâches    /tasks       la todolist (thème clair)
-└─ Courses   /shopping    thème sombre
+├─ Tâches    /tasks       la todolist
+└─ Courses   /shopping
    ├─ Liste       onglet par défaut
    └─ Recettes    toucher l'onglet ou glisser
       └─ Détail d'une recette (page, retour)
@@ -34,7 +34,7 @@ Pas de balayage pour changer de module : le balayage horizontal change déjà de
 ## Adaptations à la todolist
 
 - **Maquette** : [design/shopping/](../../design/shopping/) fait foi (planches + [SPECS.md](../../design/shopping/SPECS.md)), séparée de celle des Tâches.
-- **Thème** : seul Courses est sombre ; Tâches garde le thème clair (D8 devient « pas de mode sombre pour Tâches »). Les variables sombres (mêmes noms `--td-*` / `--ion-*`, plus quelques nouvelles : `surface-2`, `hero-bg`, `tertiary-tint`, `danger-tint`, `cat-N-deco`) sont redéfinies sous une classe posée sur les pages Courses.
+- **Thème** : sombre « Encre », commun à toute l'appli (D8), déjà en place : classe `theme-dark` sur `<html>`. Courses y ajoute ses variables (`surface-2`, `hero-deco`, `tertiary-tint`, `danger-tint`, `toast-bg`, `skeleton`, `cat-N-deco`).
 - **Stockage** : une table ajoutée à la base Dexie des tâches (S3), avec une nouvelle version du schéma qui ne touche pas aux tâches existantes.
 - **Prix et quantités** : pipes `currency` et `number` d'Angular en `fr-FR` (« 4,99 € », « 1,5 kg »), pas de pipe maison.
 - **Pas de tests** ; la logique (saisie libre, fusion, statut) reste en fonctions pures dans `utils/` ou dans les stores.
@@ -43,7 +43,7 @@ Pas de balayage pour changer de module : le balayage horizontal change déjà de
 ## Ce que tu apprends
 
 Expliqué dans le chat à chaque étape, en parallèle avec Angular :
-- C1 : `ion-menu` et `MenuController` (≈ `mat-sidenav`), navigation racine d'Ionic (`navigateRoot`), variables CSS redéfinies sur une partie de l'arbre (≈ un thème Material appliqué par classe), `ion-segment` + `ion-segment-view` (≈ `mat-tab-group` qui glisse).
+- C1 : `ion-menu` et `MenuController` (≈ `mat-sidenav`), navigation racine d'Ionic (`navigateRoot`), thème par variables CSS posé par une classe (≈ un thème Material), `ion-segment` + `ion-segment-view` (≈ `mat-tab-group` qui glisse).
 - C2 : `ion-input`, un second store à signaux, une montée de version du schéma Dexie.
 - C3 : pipes `currency` et `number` en `fr-FR`, `ion-skeleton-text`, page routée, `ToastController` (≈ `MatSnackBar`).
 
@@ -54,8 +54,8 @@ Expliqué dans le chat à chaque étape, en parallèle avec Angular :
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
 | 1 | Reporter la maquette : planches dans `design/shopping/screens/`, palette sombre et écrans dans `design/shopping/SPECS.md`, construction dans `docs/shopping/SPEC.md` ; décisions dans DECISIONS.md (D8 révisé, D19 à D21) | Les planches s'ouvrent depuis `design/shopping/` ; la doc Maylee n'est plus nécessaire | ✅ |
-| 2 | Thème sombre de Courses : variables sous une classe (`variables.scss` + `@theme`) ; route `/shopping` avec une page sombre vide (en-tête, titre « Courses ») | La page est sombre, Tâches reste clair ; contrastes conformes à la table | ⏭️ |
-| 3 | Menu : `ion-menu` dans la coquille (`app.component`), « Maylee. », entrées Tâches / Courses (liste dans `core/constants`), entrée active marquée, panneau sombre partout (S8), bouton à gauche du titre dans Tâches et dans Courses, glissement désactivé  | Aller à Courses et revenir ; le retour Android ferme le menu | ⬜ |
+| 2 | Variables propres à Courses ajoutées au thème sombre (`variables.scss` + `@theme`) ; route `/shopping` avec une page vide (en-tête, titre « Courses ») | La page reprend le fond et le titre des Tâches ; Tâches ne change pas | ⏭️ |
+| 3 | Menu : `ion-menu` dans la coquille (`app.component`), « Maylee. », entrées Tâches / Courses (liste dans `core/constants`), entrée active marquée, panneau sombre partout (S8), bouton à gauche du titre dans Tâches et dans Courses, glissement désactivé | Aller à Courses et revenir ; le retour Android ferme le menu | ⬜ |
 | 4 | Onglets Liste / Recettes (`ion-segment` + `ion-segment-view`), contenu factice | Toucher ou glisser change d'onglet ; le menu ne s'ouvre pas en glissant | ⬜ |
 
 ## C2 — Liste de courses

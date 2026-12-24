@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ModalController } from '@ionic/angular';
 
@@ -22,6 +22,9 @@ export class NewTaskSheetComponent {
     date: this.store.selectedDay(),
     categoryId: inject(CategoryStore).defaultCategory()?.id,
   });
+
+  private readonly fields = viewChild(TaskFormComponent);
+  protected readonly accent = computed(() => this.fields()?.accent() ?? '');
 
   protected async create(): Promise<void> {
     if (this.form.invalid) return;

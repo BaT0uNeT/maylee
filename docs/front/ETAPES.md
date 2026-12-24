@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1, 3 et 4 (APK signé, installé) faites ; étape 5 (mises à jour, `UpdateService`) codée, à tester : le dépôt GitHub doit être accessible sans compte ; reste 2 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1, 3 et 4 (APK signé, installé) faites ; étape 5 (mises à jour, `UpdateService`) codée, à tester : le dépôt GitHub doit être accessible sans compte ; reste 2 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
@@ -10,6 +10,7 @@ Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au b
 ## Ce qui existe
 
 - **Thème** : `theme/variables.scss` (tokens `--td-*`), styles globaux d'Ionic dans `theme/sheets.scss` (feuilles) et `theme/toggle.scss` (interrupteurs), Tailwind 4 branché dessus (`global.css`), Figtree locale, locale `fr-FR`. Utilitaires maison dans `global.css` : zones sûres (`pt-safe-*`, `pb-safe-*`, `top-safe-*`, `bottom-safe-*`) et boutons (`btn-primary`, `btn-secondary`, `btn-icon`, `btn-choice` sélectionné par `aria-pressed`).
+- **Thème sombre** : classe `theme-dark` sur `<html>` (`index.html`), valeurs dans `variables.scss`. Dans « Nouvelle tâche » et « Modifier la tâche », `cat-accent-N` donne aux boutons et icônes la couleur de la catégorie (`TaskFormComponent.accent`) et `accent-banner` colore l'en-tête.
 - **Routes** : `/` → `/tasks/day?date=YYYY-MM-DD` (`DayPage`) ; `/tasks/edit/:id` (`EditTaskPage`) ; `/tasks/categories` (`CategoriesPage`). Paramètres reçus en `input()` (`withComponentInputBinding`).
 - **Core** : `utils/date.utils.ts` (dates `YYYY-MM-DD` : `todayIso`, `isIsoDate`, `addDays`, `weekDays`, `monthDays`…, heures `HH:mm`, `timeRangeLabel`) ; `services/sheet.service.ts` (`SheetService.open(component, props)` → `{ data, role }`) ; `constants/sheet.constants.ts` (`SHEET_OPTIONS`, `SHEET_ROLES`) ; `components/sheet-header` (titre + croix qui ferme la feuille).
 - **Données** : `model/task.model.ts` ; `TaskRepository` (classe abstraite = clé d'injection) et `LocalTaskRepository` (Dexie, base `todolist` v2 : tables `tasks` et `categories` ; tâches fictives et catégories de départ `DEFAULT_CATEGORIES` au premier lancement, catégories ajoutées par `upgrade` sur une base v1), fourni dans `main.ts`. `CategoryStore` (`categories`, `categoryById`) chargé avant le premier écran par `provideAppInitializer`. `TaskStore` : jour sélectionné, éléments du jour et jours marqués par `resource()`, `dayLoading`, `progress`, mises à jour optimistes (`toggle`, `moveItem`).

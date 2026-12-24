@@ -38,7 +38,10 @@
   --color-primary-tint: var(--td-primary-tint);
   --color-on-primary-soft: var(--td-on-primary-soft);
   --color-ring-track: var(--td-ring-track);
+  --color-hero: var(--td-hero-bg);
+  --color-accent-bg: var(--td-accent-bg);
   --color-coral: var(--ion-color-secondary);
+  --color-on-coral: var(--ion-color-secondary-contrast);
   --color-sun: var(--ion-color-tertiary);
   --color-danger: var(--ion-color-danger);
   --color-switch-off: var(--td-switch-off);
@@ -122,6 +125,11 @@
 }
 @utility btn-choice {
   @apply h-touch flex-1 rounded-control border border-solid border-border-field bg-surface text-sm font-bold whitespace-nowrap text-ink aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary;
+}
+
+/* Bandeau pleine largeur à la couleur de la catégorie, avec un cercle décoratif */
+@utility accent-banner {
+  @apply relative isolate -mx-screen overflow-hidden bg-accent-bg px-screen before:absolute before:-top-12 before:right-8 before:-z-10 before:size-32 before:rounded-full before:bg-primary/20;
 }
 
 /* Élément déplacé par ion-reorder : pas d'ombre rectangulaire autour de la carte arrondie */

@@ -6,7 +6,7 @@ Vue d'ensemble du module Courses. Écrans et valeurs : [design/shopping/SPECS.md
 
 ## En une phrase
 
-Un second module, `/shopping`, en thème sombre : une **liste de courses** locale et les **recettes de la semaine**. Chaque onglet lit un **store à signaux** ; les composants ne touchent jamais aux données.
+Un second module, `/shopping` : une **liste de courses** locale et les **recettes de la semaine**. Chaque onglet lit un **store à signaux** ; les composants ne touchent jamais aux données.
 
 ## Les couches
 
@@ -33,7 +33,7 @@ Données                  liste : table de la base Dexie des tâches
 
 ## Règles propres à Courses
 
-- **Thème** : les variables sombres sont redéfinies par une classe posée sur les pages Courses (et sur le menu) ; les composants n'utilisent que les tokens.
+- **Thème** : le thème sombre commun à l'appli (classe `theme-dark` sur `<html>`) ; les composants n'utilisent que les tokens.
 - **Liste** : saisie libre (« 2 kg pommes ») et fusion des quantités en fonctions pures ; elle marche sans réseau.
 - **Recettes** : types miroirs de l'API (`RecipesGenerated`, `Recipe` avec `dishType`, `Ingredient`, `PromoItem`) ; le statut (chargement, prêt, en préparation, erreur, hors ligne) vit dans `RecipesStore`. Brancher l'API ne change que le store.
 - **Branchement de l'API, à revoir avant de le faire** : l'organisation des fichiers (types, store, service d'accès à l'API) ; le contrat a changé avec K10 (`RecipesGenerated { weekId, recipes, generatedAt }`, plus de `userId` ni d'en-tête `X-User-Id`) ; le back ne renvoie pas encore `dishType` (D21).

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, resource } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, resource, viewChild } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { AlertController, IonContent, IonIcon, NavController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -31,6 +31,9 @@ export class EditTaskPage {
     const task = this.task.value();
     return task ? createTaskForm(this.fb, task) : undefined;
   });
+
+  private readonly fields = viewChild(TaskFormComponent);
+  protected readonly accent = computed(() => this.fields()?.accent() ?? '');
 
   constructor() {
     addIcons({ chevronBackOutline });

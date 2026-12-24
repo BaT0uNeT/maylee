@@ -15,7 +15,7 @@ button{font-family:inherit;cursor:pointer}
 .hatch{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 10px)}
 </style>
 </helmet>
-<div style="width: 470px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<div style="width: 470px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
 <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">2 · Courses › Recettes</h1>
 <div style="display: flex; gap: 50px">
 <sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
@@ -119,13 +119,13 @@ class Component extends DCLogic {
       segBg: '#E9E4FF', segOn: '#FFFFFF', segOnText: '#4A2FC4', segOffText: '#4A4568', numSize: '38px',
       shadow: '0 24px 60px rgba(27,21,53,.16)',
       cats: { violet: C('#E7E0FF', '#4A2FC4', '#D6CBFF'), green: C('#CFF5E1', '#0E6B45', '#A9EAC8'), blue: C('#D3E8FF', '#0F4C9A', '#B0D4FF'), orange: C('#FFE0C7', '#8F3F00', '#FFC99E'), pink: C('#FFD9E6', '#9C1F4F', '#FFBBD2') } };
-    const dark = { light: false, dark: true, label: 'B · Sombre', sub: 'encre violette, éditoriale',
-      bg: '#120E24', surface: '#1C1734', text: '#F4F1FF', text2: '#B5AED6', text3: '#D3CDEE', border: '#363059',
-      primaryInk: '#B9ABFF', heroBg: 'linear-gradient(140deg,#5A3FE6 0%,#3A24A8 62%,#2B1B80 100%)', heroDeco: 'rgba(176,160,255,.26)', heroText: '#FFFFFF', heroSub: '#DCD5FF',
-      yellow: '#FFD24A', onYellow: '#1B1535', chip: '#120E24', chipText: '#F4F1FF',
-      segBg: '#1C1734', segOn: '#9C88FF', segOnText: '#130E29', segOffText: '#B5AED6', numSize: '50px',
-      shadow: '0 24px 60px rgba(18,14,36,.4)',
-      cats: { violet: C('#2B2257', '#CBC0FF', '#3B2F7A'), green: C('#123529', '#86E4B7', '#1B4C3B'), blue: C('#122A4B', '#96C6FF', '#1B3D6B'), orange: C('#3A2414', '#FFB47D', '#56351D'), pink: C('#3B192C', '#FFA2C6', '#572640') } };
+    const dark = { light: false, dark: true, label: 'B · Sombre', sub: 'encre, éditoriale',
+      bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3', border: '#34465A',
+      primaryInk: '#DCE5EE', heroBg: '#5B3FE8', heroDeco: '#7058F0', heroText: '#FFFFFF', heroSub: '#E4DEFF',
+      yellow: '#FFD24A', onYellow: '#1B1535', chip: '#101922', chipText: '#F4F4F5',
+      segBg: '#1B2733', segOn: '#F4F4F5', segOnText: '#121214', segOffText: '#A3B2C2', numSize: '50px',
+      shadow: '0 24px 60px rgba(16,25,34,.4)',
+      cats: { violet: C('#40338A', '#D3C9FF', '#5546A8'), green: C('#12573F', '#8FF0C0', '#1B7556'), blue: C('#154C86', '#A8D5FF', '#2166AB'), orange: C('#73400F', '#FFC894', '#94571C'), pink: C('#7A2549', '#FFB8D2', '#9A3763') } };
     const recipes = [
       { title: 'Gratin de butternut au chèvre', type: 'Au four', cat: 'orange', time: 50, servings: 4, lp: true,
         promos: [{ name: 'Butternut', price: '1,49 €' }, { name: 'Bûche de chèvre', price: '1,99 €' }, { name: 'Crème fraîche', price: '0,89 €' }] },

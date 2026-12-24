@@ -12,9 +12,9 @@ Particularités du produit :
 - **réutiliser** une tâche existante (la recréer rapidement sur un autre jour) ;
 - **tâches hebdomadaires** (répétition par jours de la semaine), modifiables **occurrence par occurrence uniquement** ;
 - catégories colorées, trois niveaux de priorité, rappel (activable mais inactif en phase 1) ;
-- design **vif et dynamique** (violet / corail / jaune), pas de mode sombre pour les tâches.
+- design **vif et dynamique** (violet / corail / jaune), en thème sombre « Encre ».
 
-L'application est conçue pour **évoluer** en **monolithe modulaire** (un front, un back). Un second module est en cours : **Courses** (liste de courses et recettes de la semaine à partir des promos Lidl), en thème sombre, accessible par un menu. Plan : [shopping/ETAPES.md](shopping/ETAPES.md).
+L'application est conçue pour **évoluer** en **monolithe modulaire** (un front, un back). Un second module est en cours : **Courses** (liste de courses et recettes de la semaine à partir des promos Lidl), accessible par un menu. Plan : [shopping/ETAPES.md](shopping/ETAPES.md).
 
 La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d'origine est un canvas « Maquette Todolist » dans Claude (lien privé : https://claude.ai/artifact/64RnHpmQWpZaxr1Dxkqprb). La maquette de Courses est dans [design/shopping/](../design/shopping/).
 
@@ -53,7 +53,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Élément | Statut |
 |---|---|
 | **Onglet « Terminées »** | Écarté. Les tâches cochées restent dans la liste du jour, grisées et barrées. |
-| **Mode sombre des tâches** | Pas pour l'instant (seul Courses est sombre). |
+| **Choix clair / sombre** | Pas pour l'instant : l'appli est toujours sombre (D8). |
 | **Modification de toute la série** d'une tâche répétée | Écarté : on modifie **une occurrence à la fois**. |
 | **Répétitions quotidienne / mensuelle** | Écarté : **hebdomadaire uniquement** (le modèle peut rester extensible). |
 | **Back-end, authentification, synchronisation** | Phase 2 (voir [ARCHITECTURE.md](ARCHITECTURE.md)). |

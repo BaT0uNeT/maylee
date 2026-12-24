@@ -14,7 +14,7 @@ body{margin:0;font-family:'Figtree',system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
 </style>
 </helmet>
-<div style="width: 470px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<div style="width: 470px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
 <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">4 · Toast de confirmation</h1>
 <div style="display: flex; gap: 50px">
 <sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
@@ -54,9 +54,9 @@ class Component extends DCLogic {
     const light = { label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', border: '#E4DFF5', numBg: '#E9E4FF', numText: '#4A2FC4',
       toastBg: '#1B1535', toastText: '#FFFFFF', toastLink: '#FFD24A', toastShadow: '0 12px 30px rgba(27,21,53,.28)',
       doneBg: '#E9E4FF', doneText: '#4A2FC4', shadow: '0 24px 60px rgba(27,21,53,.16)' };
-    const dark = { label: 'B · Sombre', bg: '#120E24', surface: '#1C1734', text: '#F4F1FF', border: '#363059', numBg: '#2D2558', numText: '#D4CBFF',
-      toastBg: '#F4F1FF', toastText: '#1B1535', toastLink: '#4A2FC4', toastShadow: '0 12px 30px rgba(0,0,0,.45)',
-      doneBg: '#2D2558', doneText: '#D4CBFF', shadow: '0 24px 60px rgba(18,14,36,.4)' };
+    const dark = { label: 'B · Sombre', bg: '#101922', surface: '#1B2733', text: '#F4F4F5', border: '#34465A', numBg: '#293847', numText: '#F4F4F5',
+      toastBg: '#F4F4F5', toastText: '#121214', toastLink: '#154C86', toastShadow: '0 12px 30px rgba(0,0,0,.45)',
+      doneBg: '#293847', doneText: '#F4F4F5', shadow: '0 24px 60px rgba(16,25,34,.4)' };
     const steps = [
       'Préchauffer le four à 200 °C. Éplucher la butternut, retirer les graines et la couper en cubes de 2 cm.',
       'Faire revenir l’oignon émincé et l’ail dans l’huile d’olive pendant 5 minutes, à feu moyen.',

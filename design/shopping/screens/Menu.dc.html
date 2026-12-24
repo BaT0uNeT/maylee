@@ -14,7 +14,7 @@ body{margin:0;font-family:'Figtree',system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
 </style>
 </helmet>
-<div style="width: 910px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E8E5F2; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<div style="width: 910px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
 <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">1 · Menu des modules <span style="font-weight: 600; color: #5D5878">— ion-menu, bouton à gauche du titre</span></h1>
 <div style="display: flex; gap: 50px">
 <sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
@@ -82,9 +82,9 @@ class Component extends DCLogic {
     const light = { label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', surface2: '#F6F4FF', panel: '#FFFFFF', text: '#1B1535', text2: '#5D5878', border: '#E4DFF5',
       primary: '#5B3FE8', onPrimary: '#FFFFFF', coral: '#FF6B4A', heroBg: '#5B3FE8', block1: '#FFE0C7', block2: '#FFD9E6', scrim: 'rgba(27,21,53,.55)',
       activeBg: '#E9E4FF', activeText: '#4A2FC4', activeBadge: '#5B3FE8', activeBadgeText: '#FFFFFF', brandSize: '26px', shadow: '0 24px 60px rgba(27,21,53,.16)' };
-    const dark = { label: 'B · Sombre', bg: '#120E24', surface: '#1C1734', surface2: '#262043', panel: '#1C1734', text: '#F4F1FF', text2: '#B5AED6', border: '#363059',
-      primary: '#9C88FF', onPrimary: '#130E29', coral: '#FF7D5E', heroBg: '#4A32C8', block1: '#3A2414', block2: '#3B192C', scrim: 'rgba(6,4,14,.62)',
-      activeBg: '#9C88FF', activeText: '#130E29', activeBadge: '#130E29', activeBadgeText: '#F4F1FF', brandSize: '34px', shadow: '0 24px 60px rgba(18,14,36,.4)' };
+    const dark = { label: 'B · Sombre', bg: '#101922', surface: '#1B2733', surface2: '#293847', panel: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', border: '#34465A',
+      primary: '#293847', onPrimary: '#DCE5EE', coral: '#FF7D5E', heroBg: '#5B3FE8', block1: '#73400F', block2: '#7A2549', scrim: 'rgba(0,0,0,.62)',
+      activeBg: '#F4F4F5', activeText: '#121214', activeBadge: '#121214', activeBadgeText: '#F4F4F5', brandSize: '34px', shadow: '0 24px 60px rgba(16,25,34,.4)' };
     const rows = [{ t: dark }];
     const variants = [
       { name: 'À gauche du titre', note: '— bouton menu en tête, le reste inchangé', left: true, mid: false, rows }

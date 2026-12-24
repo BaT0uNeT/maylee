@@ -35,13 +35,13 @@ Détail : [front/ETAPES.md](front/ETAPES.md).
 À faire ensuite (demandes de Liam) :
 
 - [ ] **Rappels** : rendre « Me le rappeler » effectif (notifications locales, possibles en APK via Capacitor).
-- [ ] **Couleurs et thèmes** : revoir la palette (thèmes ?).
+- [x] **Couleurs et thèmes** : palette revue, thème sombre « Encre » (D8).
 
 ## Courses
 
 Détail : [shopping/ETAPES.md](shopping/ETAPES.md).
 
-- [ ] **C1 — Navigation et thème** : maquette reportée ; thème sombre, menu Tâches / Courses, onglets Liste / Recettes.
+- [ ] **C1 — Navigation et thème** : maquette reportée ; page Courses, menu Tâches / Courses, onglets Liste / Recettes.
 - [ ] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités, sauvegarde locale.
 - [ ] **C3 — Recettes (données d'exemple)** : cartes, états de l'onglet, détail d'une recette, « Ajouter à la liste ».
 

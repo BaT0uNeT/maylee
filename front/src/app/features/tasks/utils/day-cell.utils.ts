@@ -8,5 +8,5 @@ export function dayAriaLabel(iso: string, locale: string): string {
 }
 
 export function dayDotClass(marked: boolean, selected: boolean): string {
-  return !marked ? 'bg-transparent' : selected ? 'bg-sun' : 'bg-coral';
+  return !marked ? 'bg-transparent' : selected ? 'bg-on-primary' : 'bg-coral';
 }
