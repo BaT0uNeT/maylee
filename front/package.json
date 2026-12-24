@@ -10,7 +10,8 @@
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",
     "apk": "ng build && cap sync android && cd android && set \"JAVA_HOME=C:\\Program Files\\Android\\Android Studio\\jbr\" && .\\gradlew.bat assembleDebug",
-    "apk:release": "ng build && cap sync android && cd android && set \"JAVA_HOME=C:\\Program Files\\Android\\Android Studio\\jbr\" && .\\gradlew.bat assembleRelease"
+    "apk:release": "ng build && cap sync android && cd android && set \"JAVA_HOME=C:\\Program Files\\Android\\Android Studio\\jbr\" && .\\gradlew.bat assembleRelease",
+    "release": "node scripts/release.mjs"
   },
   "private": true,
   "dependencies": {

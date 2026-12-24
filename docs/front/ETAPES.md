@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1, 3 et 4 (APK signé, installé) faites ; étape 5 (mises à jour, `UpdateService`) codée, à tester : le dépôt GitHub doit être accessible sans compte ; reste 2 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1, 3 et 4 (APK signé, installé) faites ; étape 5 (mises à jour, `UpdateService`) codée, publication par `npm run release`, à tester avec la version 1.1 ; reste 2 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).

@@ -107,7 +107,7 @@ npx ng build
 npm run apk:release
 ```
 
-Publier une mise à jour de l'appli : augmenter `versionCode` et `versionName` dans `front/android/app/build.gradle`, lancer `npm run apk:release`, puis créer une release GitHub avec `app-release.apk` et `version.json` (sans les renommer).
+Publier une mise à jour de l'appli : `npm run release` dans `front/` augmente la version, construit l'APK et crée la release GitHub ; Maylee la propose au démarrage suivant. Demande le [GitHub CLI](https://cli.github.com) connecté (`gh auth login`). Committer ensuite `android/app/build.gradle`, qui garde le numéro de version.
 
 ```bash
 cd back
