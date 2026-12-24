@@ -137,6 +137,11 @@ ion-reorder-group > .reorder-selected {
   box-shadow: none;
 }
 
+/* Bouton « Supprimer » des alertes, en rouge comme sur iOS */
+ion-alert .alert-button.alert-button-role-destructive {
+  color: var(--ion-color-danger);
+}
+
 /* Marge ajoutée aux zones sûres (encoche, barre système) : pt-safe-5, pb-safe-6, top-safe-0, bottom-safe-5 */
 @utility pt-safe-* {
   padding-top: calc(var(--ion-safe-area-top, 0px) + --spacing(--value(integer)));

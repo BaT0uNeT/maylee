@@ -227,8 +227,13 @@
   --ion-tab-bar-color: #a3b2c2;
   --ion-tab-bar-color-selected: #f4f4f5;
 
-  /* Alertes : fond et message */
+  /* Alertes : fond, choix, séparateurs, cercles et message */
   --ion-overlay-background-color: #1b2733;
+  --ion-background-color-step-100: #22303d;
+  --ion-background-color-step-150: #34465a;
+  --ion-background-color-step-550: #71849a;
+  --ion-text-color-step-150: #f4f4f5;
+  --ion-text-color-step-300: #cfd9e3;
   --ion-text-color-step-450: #a3b2c2;
 
   /* ---------- Variables propres au projet (--td-*) ---------- */

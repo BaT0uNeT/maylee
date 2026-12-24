@@ -86,9 +86,11 @@ export class CategorySheetComponent implements OnInit {
     const count = (await this.store.taskCounts())[category.id] ?? 0;
     const others = this.store.categories().filter(({ id }) => id !== category.id);
     const alert = await this.alerts.create({
-      header: `Supprimer « ${category.label} » ?`,
+      header: `Supprimer « ${category.label} »\u00a0?`,
       message: count
-        ? `${count === 1 ? '1 tâche utilise' : `${count} tâches utilisent`} cette catégorie. Les déplacer vers :`
+        ? count === 1
+          ? '1 tâche utilise cette catégorie. La déplacer vers :'
+          : `${count} tâches utilisent cette catégorie. Les déplacer vers :`
         : 'Cette action est définitive.',
       inputs: count ? others.map(({ id, label }, index) => ({ type: 'radio', label, value: id, checked: index === 0 })) : [],
       buttons: [
