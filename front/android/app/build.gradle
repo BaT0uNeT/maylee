@@ -56,6 +56,17 @@ dependencies {
 
 apply from: 'capacitor.build.gradle'
 
+// version.json, lu par l'appli pour détecter une mise à jour : à joindre à la release avec l'APK
+tasks.register('writeVersionJson') {
+    def output = layout.buildDirectory.file('outputs/apk/release/version.json')
+    def json = groovy.json.JsonOutput.toJson([
+        versionCode: android.defaultConfig.versionCode,
+        versionName: android.defaultConfig.versionName
+    ])
+    doLast { output.get().asFile.text = json }
+}
+tasks.configureEach { if (name == 'assembleRelease') finalizedBy('writeVersionJson') }
+
 try {
     def servicesJSON = file('google-services.json')
     if (servicesJSON.text) {

@@ -74,7 +74,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Styles | **Tailwind CSS 4** (sans preflight) + variables CSS Ionic | Valeurs dans `src/theme/variables.scss`, exposées à Tailwind dans `src/global.css` (`@theme`). |
 | Police | **Figtree** (400, 500, 600, 700, 800) | `@fontsource/figtree` (sous-ensemble latin), hébergée localement pour le hors-ligne. |
 | PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10. |
-| Natif | **Capacitor** (installé par défaut par le CLI) | **Non utilisé** pour l'instant. Pourrait servir plus tard pour de vraies notifications locales. |
+| Natif | **Capacitor 8** (Android) | APK signé, diffusé par les releases GitHub. |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
 | Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, **Kafka Streams**, Jackson 3 ; API : Spring Web MVC, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |
@@ -102,7 +102,12 @@ npx ng version
 
 # Build de production (nécessaire pour tester le service worker)
 npx ng build
+
+# APK signé + version.json, dans android/app/build/outputs/apk/release/
+npm run apk:release
 ```
+
+Publier une mise à jour de l'appli : augmenter `versionCode` et `versionName` dans `front/android/app/build.gradle`, lancer `npm run apk:release`, puis créer une release GitHub avec `app-release.apk` et `version.json` (sans les renommer).
 
 ```bash
 cd back

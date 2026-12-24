@@ -38,7 +38,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </div>
 
-<div style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex: none; height: 52px">
 <span role="progressbar" aria-label="Actualisation des recettes" style="width: 36px; height: 36px; border-radius: 999px; background: {{t.surface}}; border: 1px solid {{t.border}}; display: grid; place-items: center; color: {{t.primaryInk}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
 </span>
@@ -46,15 +46,9 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 0 20px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column">
 <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: {{t.text2}}; letter-spacing: .04em">2026-W46</span>
 <h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -0.01em">Semaine du 9 novembre</h3>
-</div>
-<button aria-label="Changer d’utilisateur, actuellement Liam" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.surface}}; color: {{t.text}}; font-size: 14px; font-weight: 700">
-<span style="width: 30px; height: 30px; border-radius: 999px; background: {{t.yellow}}; color: {{t.onYellow}}; display: grid; place-items: center; font-weight: 800">L</span>Liam
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-</button>
 </div>
 
 <sc-if value="{{t.light}}" hint-placeholder-val="{{true}}">

@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1 et 3 faites ; étape 4 (APK signé) en cours : config prête, clé à créer et APK à tester par Liam ; mises à jour par `version.json` (option b) ; reste 2, 5 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. M8 terminé, M6 et M9 mis de côté. M10 (APK Android) : étapes 1, 3 et 4 (APK signé, installé) faites ; étape 5 (mises à jour, `UpdateService`) codée, à tester : le dépôt GitHub doit être accessible sans compte ; reste 2 et Q4 (export / import). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
@@ -131,8 +131,8 @@ Q13 tranchée : **APK Android d'abord** avec Capacitor (déjà présent : `@capa
 | 1 | Plateforme Android : `@capacitor/android` (nouvelle dépendance), `npx cap add android` → dossier `front/android/` (versionné), script `build` + `npx cap sync`. README mis à jour | L'appli s'ouvre sur l'émulateur ou le téléphone, les tâches s'enregistrent et restent après fermeture | ✅ |
 | 2 | Intégration native : barre d'état (couleur, icônes sombres, `@capacitor/status-bar`), zones sûres en plein écran (Android 15+), bouton retour (remonte l'historique, quitte l'appli à la racine, ferme d'abord une feuille ouverte), clavier qui ne masque pas les champs | Barre d'état lisible, rien sous l'encoche, retour cohérent, champ visible clavier ouvert | ⬜ |
 | 3 | Icône et écran de démarrage : une image source, déclinées pour Android (`@capacitor/assets`, outil de dev) | Icône sur l'écran d'accueil et écran de démarrage corrects | ✅ |
-| 4 | APK signé : clé de signature (créée par Liam, gardée **hors du dépôt**), `versionCode` / `versionName`, build `release` → fichier `.apk` à installer. Signature lue dans `~/.gradle/gradle.properties` (`MAYLEE_STORE_FILE`, `MAYLEE_STORE_PASSWORD`, `MAYLEE_KEY_ALIAS`, `MAYLEE_KEY_PASSWORD`), `*.jks` ignorés par Git, script `npm run apk:release` | L'APK s'installe sur un téléphone (sources inconnues autorisées) | 🔄 |
-| 5 | Mises à jour : au démarrage, lecture d'un `version.json` hébergé ; `versionCode` plus grand → proposition de télécharger le nouvel APK | Installer une version plus récente : les tâches sont conservées | ⬜ |
+| 4 | APK signé : clé de signature (créée par Liam, gardée **hors du dépôt**), `versionCode` / `versionName`, build `release` → fichier `.apk` à installer. Signature lue dans `~/.gradle/gradle.properties` (`MAYLEE_STORE_FILE`, `MAYLEE_STORE_PASSWORD`, `MAYLEE_KEY_ALIAS`, `MAYLEE_KEY_PASSWORD`), `*.jks` ignorés par Git, script `npm run apk:release` | L'APK s'installe sur un téléphone (sources inconnues autorisées) | ✅ |
+| 5 | Mises à jour : au démarrage, lecture d'un `version.json` hébergé ; `versionCode` plus grand → proposition de télécharger le nouvel APK | Installer une version plus récente : les tâches sont conservées | 🔄 |
 
 Points importants :
 - **Garder la même clé de signature** pour toutes les versions : une mise à jour signée autrement oblige à désinstaller, ce qui **efface les tâches**.
@@ -141,7 +141,7 @@ Points importants :
 
 Questions à trancher :
 1. ~~Identifiant de l'appli~~ → **`fr.liammay.todolist`** (ne peut plus changer).
-2. ~~Mises à jour~~ → **(b)** : au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK (écartées : envoi manuel, Capgo, Play Store). Hébergement : **Releases GitHub** du dépôt public `BaT0uNeT/todolist` (APK + `version.json` joints à chaque release, lus à `…/releases/latest/download/version.json`). Vérification à chaque démarrage, silencieuse sans réseau, via `CapacitorHttp`.
+2. ~~Mises à jour~~ → **(b)** : au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK (écartées : envoi manuel, Capgo, Play Store). Hébergement : **Releases GitHub** du dépôt public `BaT0uNeT/maylee`, adresse dans `src/environments/` (APK + `version.json` joints à chaque release, lus à `…/releases/latest/download/version.json`). Vérification à chaque démarrage, silencieuse sans réseau, via `CapacitorHttp`.
 3. ~~Icône~~ → faite (étape 3).
 4. **Export / import JSON (Q8)** : l'ajouter maintenant en étape 6 ? Avis : oui, avant de partager l'appli.
 

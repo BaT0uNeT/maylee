@@ -13,10 +13,10 @@ Second module de l'appli, à côté des **Tâches** : **Courses**, avec une **li
 Dans ce plan : navigation entre modules, thème sombre de Courses, liste de courses, recettes et leurs états à partir de **données d'exemple** au format de l'API.
 
 Hors de ce plan :
-- **Branchement de l'API Maylee** : fait ensuite par un autre agent. Les écrans lisent les recettes et leur statut dans un store ; il lira l'API à la place des données d'exemple, sans toucher aux écrans. Il ajoutera aussi **tirer pour recharger** et la **pastille « changer d'utilisateur »** (dessinés dans la maquette). À savoir : l'APK tourne sur l'origine `https://localhost` ; ne jamais changer `androidScheme`, l'origine changerait et les tâches seraient perdues.
+- **Branchement de l'API Maylee** : fait ensuite par un autre agent. Les écrans lisent les recettes et leur statut dans un store ; il lira l'API à la place des données d'exemple, sans toucher aux écrans. Il ajoutera aussi **tirer pour recharger** (dessiné dans la maquette). À savoir : l'APK tourne sur l'origine `https://localhost` ; ne jamais changer `androidScheme`, l'origine changerait et les tâches seraient perdues.
 - **Champ `dishType` côté back** : le générateur doit le renvoyer (voir C3) ; le front l'attend déjà dans ses types et ses données d'exemple.
 - Les autres évolutions (sélecteur de semaine, coupons de la semaine, profil, évolutions de la todolist) : traitées ailleurs.
-- Comptes, liste partagée entre téléphones, activation des coupons Lidl Plus.
+- Notion d'utilisateur (reportée, absente de la maquette), comptes, liste partagée entre téléphones, activation des coupons Lidl Plus.
 
 ## Navigation
 
@@ -55,7 +55,7 @@ Expliqué dans le chat à chaque étape, en parallèle avec Angular :
 |---|---|---|---|
 | 1 | Reporter la maquette : planches dans `design/shopping/screens/`, palette sombre et écrans dans `design/shopping/SPECS.md`, construction dans `docs/shopping/SPEC.md` ; décisions dans DECISIONS.md (D8 révisé, D19 à D21) | Les planches s'ouvrent depuis `design/shopping/` ; la doc Maylee n'est plus nécessaire | ✅ |
 | 2 | Thème sombre de Courses : variables sous une classe (`variables.scss` + `@theme`) ; route `/shopping` avec une page sombre vide (en-tête, titre « Courses ») | La page est sombre, Tâches reste clair ; contrastes conformes à la table | ⏭️ |
-| 3 | Menu : `ion-menu` dans la coquille (`app.component`), « Maylee. », entrées Tâches / Courses (liste dans `core/constants`), entrée active marquée, panneau sombre partout (S8), bouton à gauche du titre dans Tâches et dans Courses, glissement désactivé ; le bloc utilisateur du menu attend le branchement de l'API | Aller à Courses et revenir ; le retour Android ferme le menu | ⬜ |
+| 3 | Menu : `ion-menu` dans la coquille (`app.component`), « Maylee. », entrées Tâches / Courses (liste dans `core/constants`), entrée active marquée, panneau sombre partout (S8), bouton à gauche du titre dans Tâches et dans Courses, glissement désactivé  | Aller à Courses et revenir ; le retour Android ferme le menu | ⬜ |
 | 4 | Onglets Liste / Recettes (`ion-segment` + `ion-segment-view`), contenu factice | Toucher ou glisser change d'onglet ; le menu ne s'ouvre pas en glissant | ⬜ |
 
 ## C2 — Liste de courses
@@ -79,5 +79,5 @@ Types miroirs de l'API, qui servent de contrat pour son branchement : `RecipesGe
 |---|---|---|---|
 | 1 | Types, exemple en constante servi par un store des recettes ; onglet Recettes : « Semaine du 9 novembre » (depuis `2026-W46`), carte héro (« 5 recettes », promos, coupons Lidl Plus), une carte par recette (pastille du type, badge Lidl Plus, titre, portions, grand chiffre du temps, puces promo nom + prix) | Cartes fidèles à la maquette | ⬜ |
 | 2 | États de l'onglet : statut dans le store (chargement, prêt, en préparation, erreur, hors ligne), squelettes, « Recettes en préparation » et erreur avec « Réessayer », bandeau « Hors connexion » au-dessus des recettes déjà chargées ; statut réglé à la main pour vérifier | Chaque état conforme à la maquette | ⬜ |
-| 3 | Détail d'une recette (page) : en-tête teinté (type, titre, temps, portions, promos), ingrédients (badge « Promo » en toutes lettres, prix, Lidl Plus), encart « Coupons Lidl Plus à activer », étapes numérotées, bouton collant « Ajouter à la liste » | Ouvrir, revenir (bouton et retour Android) ; étapes lisibles | ⬜ |
+| 3 | Détail d'une recette (page) : en-tête teinté compact (type, titre, temps, portions, promos), ingrédients (badge « Promo » en toutes lettres, prix, Lidl Plus), encart « Coupons Lidl Plus à activer », étapes numérotées, bouton collant « Ajouter à la liste » | Ouvrir, revenir (bouton et retour Android) ; étapes lisibles | ⬜ |
 | 4 | « Ajouter à la liste » : ingrédients fusionnés (règle de C2), chaque article garde ses recettes d'origine (mention sous l'article), toast « N ingrédients ajoutés à la liste » avec « Voir » (ouvre l'onglet Liste) | Deux recettes avec un ingrédient commun : une ligne, quantités additionnées | ⬜ |
