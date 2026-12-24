@@ -1,9 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { App } from '@capacitor/app';
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
-import { BundleInfo, CapacitorUpdater } from '@capgo/capacitor-updater';
-import { AlertController, ModalController } from '@ionic/angular';
+import { CapacitorUpdater } from '@capgo/capacitor-updater';
+import { AlertController, LoadingController } from '@ionic/angular';
 
 import { APK_URL, FAILED_VERSION_KEY, VERSION_URL, WEB_URL } from '../constants/update.constants';
 
@@ -16,11 +15,10 @@ interface AppVersion {
 @Injectable({ providedIn: 'root' })
 export class UpdateService {
   private readonly alerts = inject(AlertController);
-  private readonly modals = inject(ModalController);
-  private readonly router = inject(Router);
+  private readonly loadings = inject(LoadingController);
 
   private checking = false;
-  private apkProposed = false;
+  private proposedVersion = '';
 
   // Vérifie au lancement, puis à chaque retour dans l'appli
   start(): void {
@@ -49,31 +47,40 @@ export class UpdateService {
     const failed = await CapacitorUpdater.getFailedUpdate();
     if (failed?.bundle) localStorage.setItem(FAILED_VERSION_KEY, failed.bundle.version);
 
-    const { bundles } = await CapacitorUpdater.list();
-    let ready = bundles.find((item) => item.status === 'pending' && this.isNewer(item.version, current));
-    if (!ready) {
-      const latest = await this.fetchLatest();
-      if (!latest) return;
-      if (latest.versionCode > Number(build)) return this.propose(latest);
-      if (!this.isNewer(latest.versionName, current)) return;
-      if (latest.versionName === localStorage.getItem(FAILED_VERSION_KEY)) return;
-      ready = await this.download(latest);
-    }
-    // Recharge l'appli ; en pleine saisie, attend le prochain retour dans l'appli
-    if (ready && !(await this.isEditing())) await CapacitorUpdater.set({ id: ready.id });
+    const latest = await this.fetchLatest();
+    if (!latest || latest.versionName === this.proposedVersion) return;
+    const needsApk = latest.versionCode > Number(build);
+    const hasFailed = latest.versionName === localStorage.getItem(FAILED_VERSION_KEY);
+    if (!needsApk && (hasFailed || !this.isNewer(latest.versionName, current))) return;
+
+    // Une seule proposition par version et par lancement
+    this.proposedVersion = latest.versionName;
+    if (!(await this.propose(latest))) return;
+    // Capacitor ouvre les adresses externes dans le navigateur, qui télécharge l'APK
+    if (needsApk) window.location.href = APK_URL;
+    else await this.install(latest);
   }
 
   private isNewer(version: string, current: string): boolean {
     return version.localeCompare(current, undefined, { numeric: true }) > 0;
   }
 
-  private async isEditing(): Promise<boolean> {
-    return this.router.url.startsWith('/tasks/edit') || !!(await this.modals.getTop());
-  }
-
-  // En cas d'échec, nouvel essai à la prochaine vérification
-  private download({ versionName }: AppVersion): Promise<BundleInfo | undefined> {
-    return CapacitorUpdater.download({ url: WEB_URL, version: versionName }).catch(() => undefined);
+  // Télécharge le contenu web, puis recharge l'appli dessus
+  private async install({ versionName }: AppVersion): Promise<void> {
+    const loading = await this.loadings.create({ message: 'Mise à jour en cours…' });
+    await loading.present();
+    try {
+      const { id } = await CapacitorUpdater.download({ url: WEB_URL, version: versionName });
+      await CapacitorUpdater.set({ id });
+    } catch {
+      await loading.dismiss();
+      const alert = await this.alerts.create({
+        header: 'Mise à jour impossible',
+        message: 'Vérifiez la connexion, puis relancez l’application.',
+        buttons: ['OK'],
+      });
+      await alert.present();
+    }
   }
 
   // Sans réseau ou sans release : pas de mise à jour, pas de message
@@ -86,21 +93,17 @@ export class UpdateService {
     }
   }
 
-  // Une seule fois par lancement
-  private async propose(latest: AppVersion): Promise<void> {
-    if (this.apkProposed) return;
-    this.apkProposed = true;
+  private async propose(latest: AppVersion): Promise<boolean> {
     const alert = await this.alerts.create({
       header: 'Mise à jour disponible',
       message: `La version ${latest.versionName} est prête.`,
       buttons: [
         { text: 'Plus tard', role: 'cancel' },
-        { text: 'Télécharger', role: 'confirm' },
+        { text: 'Mettre à jour', role: 'confirm' },
       ],
     });
     await alert.present();
     const { role } = await alert.onDidDismiss();
-    // Capacitor ouvre les adresses externes dans le navigateur, qui télécharge l'APK
-    if (role === 'confirm') window.location.href = APK_URL;
+    return role === 'confirm';
   }
 }

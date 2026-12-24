@@ -43,8 +43,4 @@ try {
   process.exit(1);
 }
 
-console.log(
-  withApk
-    ? `Version ${name} publiée : Maylee proposera l'APK à la prochaine ouverture.`
-    : `Version ${name} publiée : Maylee l'installera toute seule à la prochaine ouverture.`,
-);
+console.log(`Version ${name} publiée : Maylee la proposera à la prochaine ouverture.`);

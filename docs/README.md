@@ -108,7 +108,7 @@ npm run apk:release
 ```
 
 Publier une mise à jour de l'appli (dans `front/`, avec le [GitHub CLI](https://cli.github.com) connecté par `gh auth login`) :
-- `npm run release` : seul le code Angular a changé. Maylee installe la version toute seule à l'ouverture ou au retour dans l'appli.
+- `npm run release` : seul le code Angular a changé. Maylee propose la mise à jour à l'ouverture ou au retour dans l'appli, puis l'installe et se recharge seule.
 - `npm run release:apk` : la partie Android a changé (plugin Capacitor, icône, permission, `capacitor.config.ts`, `android/`). Maylee propose de télécharger l'APK.
 - Numéro de version : le suivant par défaut, ou au choix avec `npm run release 2.0`.
 
