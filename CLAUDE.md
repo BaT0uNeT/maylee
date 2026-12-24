@@ -30,6 +30,8 @@ Ne pas écrire de tests.
 ## Git
 **Aucune commande Git qui modifie le dépôt** : pas de `git add`, `commit`, `push`, `reset`, `rebase`… C'est Liam qui gère Git. Lecture seule autorisée (`status`, `diff`, `log`).
 
+Seule exception : Liam le demande explicitement. Dans ce cas, **aucune mention de Claude** dans le commit ou la PR : ni auteur, ni `Co-Authored-By`, ni « Validated by Claude », ni « Generated with Claude Code ». L'auteur est Liam (config Git du dépôt).
+
 ## Build & exécution
 - Après une série de modifications, lancer un **build rapide** pour vérifier que ça compile : `npx ng build --configuration development` (dans `front/`). Corriger les erreurs avant de rendre la main.
 - Ne pas lancer de serveur (`ionic serve`, `ng serve`) ni de tests : Liam s'en charge.

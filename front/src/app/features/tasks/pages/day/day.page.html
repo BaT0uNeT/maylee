@@ -15,7 +15,7 @@
         <app-progress-card [progress]="store.progress()" />
       }
 
-      <h2 class="m-0 mt-0.5 text-section font-extrabold">Mes tâches</h2>
+      <h2 class="m-0 mt-0.5 text-section font-extrabold">Tâches du jour</h2>
 
       @if (hasItems()) {
         <ion-reorder-group role="list" class="-mt-2 block" [disabled]="false" (ionReorderEnd)="reorder($event)">
