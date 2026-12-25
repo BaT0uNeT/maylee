@@ -32,8 +32,10 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D20 | Liste de courses **dans l'API `maylee-api`**, sans stockage local (le 25/12/2026) | Les recettes y sont déjà et les tâches y passeront en phase 2. |
 | D21 | Recettes colorées par **type de plat** (`dishType`, 5 valeurs) renvoyé par le back | Pas de photo de recette ; couleur liée à une donnée écrite sur la carte. |
 | D22 | **Mises à jour de l'appli** : contenu web remplacé sans réinstallation (`@capgo/capacitor-updater`, sans le service Capgo), APK proposé seulement si la partie Android change ; fichiers dans les releases GitHub | Choix de Liam : ne pas repasser par un APK à chaque version. |
-| D23 | **Rappels par notifications locales** (APK), sans back ; à l'heure de la tâche ou avant (délai au choix), à **9 h** le jour même sans horaire | Le téléphone les programme lui-même. PWA et iPhone : push et back, en phase 2. |
+| D23 | **Rappels par notifications locales** (APK), sans back, réglés une fois pour **toutes les tâches à faire** : délai au choix avant l'horaire ; sans horaire, une seule notification par jour à l'heure choisie | Le téléphone les programme lui-même. Pas de rappel par tâche : plus simple (Liam, 25/12/2026). PWA et iPhone : push et back, en phase 2. |
 | D24 | **Pas de durée ni d'heure de fin** : une tâche a au plus une heure de début | Demande de Liam (25/12/2026). |
+| D25 | **Formulaire de tâche en lignes** (s'écarte de la maquette) : pastilles pour les catégories seulement, une carte à lignes pour les réglages, un seul bouton plein | Trop de rectangles arrondis empilés. Validé par Liam sur un dessin. |
+| D26 | **Page « Réglages »** ouverte par la roue dentée de l'en-tête : rappels et catégories sur la même page, plus de page « Catégories » ; réglages des rappels dans le `localStorage` | Un seul endroit pour les réglages. Demande de Liam. |
 
 ## Front des tâches
 
@@ -43,7 +45,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 |---|---|---|
 | Q4 | État vide d'une journée | Carte de progression masquée + « Rien de prévu ce jour-là » / « Appuie sur + pour ajouter une tâche » |
 | Q5 | Catégorie par défaut | **Aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie ; depuis M19, une catégorie par défaut facultative est présélectionnée |
-| Q6 | Rappel en phase 1 | **Actif dans l'APK** (D23) ; sur le web, la valeur est seulement enregistrée |
+| Q6 | Rappel en phase 1 | **Actif dans l'APK**, réglé dans « Réglages » (D23, D26) |
 | Q7 | Langue des commentaires et des commits | **Français** pour les deux |
 | Q10 | Dexie | **Accepté** (M3). date-fns : encore ouvert, voir [ROADMAP.md](ROADMAP.md) |
 | Q12 | Jour affiché dans l'URL | **Paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) |
@@ -63,7 +65,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 - **Changer de jour par balayage** sur l’écran du jour (gauche : jour suivant, droite : jour précédent), ajout hors maquette demandé par Liam.
 - **Bandeau de la semaine** : chevrons qui changent la semaine affichée sans changer de jour ; jours d'un autre mois que le jour choisi atténués (M18) ; aujourd'hui entouré d'un contour à la couleur principale, comme dans le calendrier.
 - **Calendrier** : sans aperçu des tâches du jour ; grille de 6 rangées fixes ; balayage pour changer de mois (M18).
-- **Catégories personnalisées** (M19) : palette fixe de 8 couleurs (numéro de couleur enregistré, pas de sélecteur libre) ; écran « Catégories » ouvert par l'avatar « L » ; supprimer une catégorie utilisée = choisir celle qui reprend ses tâches ; ordre par poignée (liste, pas de grille : `ion-reorder` est vertical seulement) ; catégorie par défaut facultative, présélectionnée dans « Nouvelle tâche » (sans elle, Q5 s'applique : aucune présélection) ; pas de maquette.
+- **Catégories personnalisées** (M19) : palette fixe de 8 couleurs (numéro de couleur enregistré, pas de sélecteur libre) ; liste dans la page « Réglages » (D26) ; supprimer une catégorie utilisée = choisir celle qui reprend ses tâches ; ordre par poignée (liste, pas de grille : `ion-reorder` est vertical seulement) ; catégorie par défaut facultative, présélectionnée dans « Nouvelle tâche » (sans elle, Q5 s'applique : aucune présélection) ; pas de maquette.
 
 ## Courses (S)
 

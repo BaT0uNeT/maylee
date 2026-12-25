@@ -15,14 +15,16 @@ import { HOURS, MINUTES } from '../../constants/time.constants';
 export class TimeSheetComponent {
   private readonly modals = inject(ModalController);
 
+  readonly heading = input('Horaire');
   readonly startTime = input<string | null>(null);
+  readonly removable = input(true);
 
   protected readonly hours = HOURS;
   protected readonly minutes = MINUTES;
   protected readonly start = linkedSignal(() => this.startTime() ?? '09:00');
   protected readonly hour = computed(() => this.start().slice(0, 2));
   protected readonly minute = computed(() => this.start().slice(3));
-  protected readonly hasTime = computed(() => !!this.startTime());
+  protected readonly canRemove = computed(() => this.removable() && !!this.startTime());
 
   protected setHour(value: unknown): void {
     this.start.set(`${String(value)}:${this.minute()}`);

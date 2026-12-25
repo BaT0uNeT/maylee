@@ -13,6 +13,6 @@ import { ReminderService } from './features/tasks/services/reminder.service';
 export class AppComponent {
   constructor() {
     inject(UpdateService).start();
-    inject(ReminderService).sync();
+    inject(ReminderService).start();
   }
 }

@@ -1,118 +1,77 @@
 <ng-container [formGroup]="form()">
-  <label class="flex flex-col gap-1.5">
-    <span class="text-label font-bold">Titre</span>
-    <input
-      type="text"
-      formControlName="title"
-      placeholder="Ex. Préparer la réunion"
-      class="h-12 rounded-control border border-solid border-border-field bg-surface px-3.5 text-body text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-    />
-  </label>
+  <input
+    type="text"
+    formControlName="title"
+    aria-label="Titre"
+    placeholder="Titre de la tâche"
+    class="h-12 border-0 border-b border-solid border-border-field bg-transparent px-0 text-sheet font-bold text-ink outline-none focus:border-primary"
+  />
 
-  <label class="flex flex-col gap-1.5">
-    <span class="flex justify-between text-label font-bold">
-      <span>Description</span>
-      <span class="font-medium text-muted">{{ descriptionLength() }} / 200</span>
+  <label class="flex flex-col gap-1 rounded-control bg-surface px-3.5 py-2.5">
+    <span class="flex justify-between text-meta text-muted">
+      <span class="font-bold">Description</span>
+      <span>{{ descriptionLength() }} / 200</span>
     </span>
     <textarea
       formControlName="description"
       maxlength="200"
+      rows="2"
       placeholder="Détails utiles (facultatif)"
-      class="h-12 resize-none rounded-control border border-solid border-border-field bg-surface px-3.5 py-2.5 text-body leading-5 text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+      class="resize-none border-0 bg-transparent p-0 text-body leading-5 text-ink outline-none"
     ></textarea>
   </label>
 
-  <div class="flex flex-col gap-1.5">
-    <span class="text-label font-bold">Date</span>
+  <div role="group" aria-label="Catégorie" class="flex flex-wrap gap-1.5">
+    @for (category of categories(); track category.id) {
+      <button
+        type="button"
+        class="h-10 rounded-full border border-solid px-2.25 text-label font-bold whitespace-nowrap"
+        [class]="category.classes"
+        [attr.aria-pressed]="category.selected"
+        (click)="selectCategory(category.id)"
+      >
+        {{ category.label }}
+      </button>
+    }
     <button
       type="button"
-      class="flex h-12 items-center gap-2 rounded-control border border-solid border-border-field bg-surface px-3 text-left text-body whitespace-nowrap text-ink"
-      (click)="openDate()"
+      class="flex h-10 items-center gap-1 bg-transparent px-2.25 text-label font-bold whitespace-nowrap text-primary-dark"
+      (click)="openNewCategory()"
     >
-      <ion-icon name="calendar-outline" aria-hidden="true" class="text-lg text-primary-dark"></ion-icon>
-      <span class="first-letter:uppercase">{{ displayDate() | date: 'EEEE d MMMM' }}</span>
+      <ion-icon name="add" aria-hidden="true" class="text-base"></ion-icon>
+      Nouvelle
     </button>
   </div>
 
-  <div class="flex flex-col gap-1.5">
-    <span class="text-label font-bold">Horaire <span class="font-medium text-muted">(facultatif)</span></span>
-    <div class="flex h-12 items-center rounded-control border border-solid border-border-field bg-surface">
-      <button
-        type="button"
-        class="flex h-full min-w-0 flex-1 items-center gap-2 bg-transparent pl-3 text-left text-body whitespace-nowrap"
-        [class]="startTime() ? 'text-ink' : 'text-muted'"
-        (click)="openTime()"
-      >
-        <ion-icon name="time-outline" aria-hidden="true" class="text-lg text-primary-dark"></ion-icon>
-        {{ startTime() ?? 'Aucun' }}
-      </button>
-      @if (startTime()) {
-        <button
-          type="button"
-          aria-label="Retirer l'horaire"
-          class="flex h-full w-12 items-center justify-center bg-transparent text-muted"
-          (click)="clearTime()"
-        >
-          <ion-icon name="close-outline" aria-hidden="true" class="text-lg"></ion-icon>
-        </button>
-      }
-    </div>
-  </div>
-
-  <div class="flex flex-col gap-1.5">
-    <span class="text-label font-bold">Catégorie</span>
-    <div class="flex flex-wrap gap-1.5">
-      @for (category of categories(); track category.id) {
-        <button
-          type="button"
-          class="h-10 rounded-full border border-solid px-2.25 text-label font-bold whitespace-nowrap"
-          [class]="category.classes"
-          [attr.aria-pressed]="category.selected"
-          (click)="selectCategory(category.id)"
-        >
-          {{ category.label }}
-        </button>
-      }
-      <button
-        type="button"
-        class="flex h-10 items-center gap-1 rounded-full bg-primary-tint px-2.25 text-label font-bold whitespace-nowrap text-primary-dark"
-        (click)="openNewCategory()"
-      >
-        <ion-icon name="add" aria-hidden="true" class="text-base"></ion-icon>
-        Nouvelle
-      </button>
-    </div>
-  </div>
-
-  <div class="flex flex-col gap-1.5">
-    <span class="text-label font-bold">Priorité</span>
-    <div class="flex gap-2">
-      @for (option of priorities(); track option.priority) {
-        <button
-          type="button"
-          class="btn-choice"
-          [attr.aria-pressed]="option.selected"
-          (click)="selectPriority(option.priority)"
-        >
-          {{ option.name }}
-        </button>
-      }
-    </div>
-  </div>
-
-  <ion-toggle
-    formControlName="reminder"
-    mode="ios"
-    justify="space-between"
-    class="min-h-touch"
-    (ionChange)="onReminderChange($event.detail.checked)"
-  >
-    <span class="flex items-center gap-2.5">
-      <ion-icon name="notifications-outline" aria-hidden="true" class="text-xl text-primary-dark"></ion-icon>
-      <span class="flex flex-col">
-        <span class="text-body font-semibold">Me le rappeler</span>
-        <span class="text-meta text-muted">À l'heure de la tâche, ou à 9 h sans horaire</span>
+  <div class="flex flex-col divide-x-0 divide-y divide-solid divide-border-soft overflow-hidden rounded-card bg-surface">
+    <button type="button" class="flex min-h-13 w-full items-center gap-3 bg-transparent px-3.5 py-2 text-left text-body text-ink" (click)="openDate()">
+      <ion-icon name="calendar-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
+      <span class="font-semibold">Date</span>
+      <span class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-muted">
+        <span class="first-letter:uppercase">{{ displayDate() | date: 'EEE d MMMM' }}</span>
+        <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-base"></ion-icon>
       </span>
-    </span>
-  </ion-toggle>
+    </button>
+    <button type="button" class="flex min-h-13 w-full items-center gap-3 bg-transparent px-3.5 py-2 text-left text-body text-ink" (click)="openTime()">
+      <ion-icon name="time-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
+      <span class="font-semibold">Horaire</span>
+      <span class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-muted">
+        {{ startTime() ?? 'Aucun' }}
+        <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-base"></ion-icon>
+      </span>
+    </button>
+    <button type="button" class="flex min-h-13 w-full items-center gap-3 bg-transparent px-3.5 py-2 text-left text-body text-ink" (click)="openPriority()">
+      <ion-icon name="flag-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
+      <span class="font-semibold">Priorité</span>
+      <span class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-muted">
+        <span aria-hidden="true" class="flex gap-0.75">
+          @for (dot of [1, 2, 3]; track dot) {
+            <span class="size-1.75 rounded-full" [class]="dot <= priority().dots ? 'bg-primary' : 'bg-border-field'"></span>
+          }
+        </span>
+        {{ priority().name }}
+        <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-base"></ion-icon>
+      </span>
+    </button>
+  </div>
 </ng-container>

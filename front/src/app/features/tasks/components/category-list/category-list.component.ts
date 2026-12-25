@@ -1,8 +1,8 @@
 import { I18nPluralPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
-import { IonContent, IonIcon, IonReorder, IonReorderGroup, NavController, ReorderEndCustomEvent } from '@ionic/angular';
+import { IonIcon, IonReorder, IonReorderGroup, ReorderEndCustomEvent } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, chevronBackOutline, chevronForwardOutline, reorderTwoOutline } from 'ionicons/icons';
+import { add, chevronForwardOutline, reorderTwoOutline } from 'ionicons/icons';
 
 import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
 import { SheetService } from '../../../../core/services/sheet.service';
@@ -11,15 +11,16 @@ import { Category } from '../../model/task.model';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { CategoryStore } from '../../state/category.store';
 
+// Catégories à créer, modifier et réordonner
 @Component({
-  selector: 'app-categories',
-  templateUrl: 'categories.page.html',
-  imports: [I18nPluralPipe, IonContent, IonIcon, IonReorder, IonReorderGroup],
+  selector: 'app-category-list',
+  templateUrl: 'category-list.component.html',
+  imports: [I18nPluralPipe, IonIcon, IonReorder, IonReorderGroup],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'flex flex-col gap-1' },
 })
-export class CategoriesPage {
+export class CategoryListComponent {
   private readonly store = inject(CategoryStore);
-  private readonly nav = inject(NavController);
   private readonly sheets = inject(SheetService);
 
   private readonly counts = resource({
@@ -36,11 +37,7 @@ export class CategoriesPage {
   );
 
   constructor() {
-    addIcons({ add, chevronBackOutline, chevronForwardOutline, reorderTwoOutline });
-  }
-
-  protected back(): void {
-    void this.nav.navigateBack('/tasks/day');
+    addIcons({ add, chevronForwardOutline, reorderTwoOutline });
   }
 
   // Après une suppression, la catégorie qui reprend les tâches change de total

@@ -32,7 +32,7 @@ Détail : [front/ETAPES.md](front/ETAPES.md).
 - [x] **M18 — Navigation entre les jours** : balayage sur toute la page, flèches de semaine, jours d'un autre mois atténués, calendrier en un toucher, balayage des mois.
 - [x] **M19 — Catégories personnalisées** : catégories en base, palette fixe de 8 couleurs, création depuis le formulaire, écran « Catégories » (avatar « L »), suppression avec réaffectation, réorganisation, catégorie par défaut.
 
-- [ ] **M20 — Rappels** : notifications locales de l'APK, délai au choix, ouverture du bon jour.
+- [ ] **M20 — Rappels** : notifications locales de l'APK, page « Réglages » (rappels et catégories), ouverture du bon jour.
 
 À faire ensuite (demandes de Liam) :
 

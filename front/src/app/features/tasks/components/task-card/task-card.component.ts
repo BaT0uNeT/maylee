@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { IonIcon, IonReorder } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { checkmarkOutline, notificationsOutline, reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
+import { checkmarkOutline, reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
 
 import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
@@ -32,6 +32,6 @@ export class TaskCardComponent {
   protected readonly dotOn = computed(() => (this.item().done ? 'bg-done-bars' : 'bg-priority-on'));
 
   constructor() {
-    addIcons({ checkmarkOutline, reorderTwoOutline, timeOutline, repeatOutline, notificationsOutline });
+    addIcons({ checkmarkOutline, reorderTwoOutline, timeOutline, repeatOutline });
   }
 }

@@ -41,7 +41,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 
 - Écran **Aujourd'hui** : bandeau de semaine, carte de progression, liste des tâches du jour, cocher / décocher, mode réorganisation, bouton d'ajout.
 - **Calendrier** (feuille du bas) pour choisir un jour précis.
-- **Création** d'une tâche (feuille du bas) : titre, description, date, horaire facultatif, catégorie, priorité, répétition hebdomadaire, rappel.
+- **Création** d'une tâche (feuille du bas) : titre, description, date, horaire facultatif, catégorie, priorité, répétition hebdomadaire.
 - **Réutiliser une tâche** (feuille du bas) : choisir une tâche passée et le jour cible.
 - **Modification d'une occurrence** (page) : y compris pour une tâche répétée, avec **portée « cette occurrence seulement »**.
 - **Duplication** d'une tâche depuis l'écran de modification.

@@ -1,14 +1,14 @@
-// Interrupteurs (ion-toggle) de la maquette : 48 × 28, poignée de 22
+// Interrupteurs (ion-toggle) : 40 × 24, poignée de 18
 ion-toggle {
   --track-background: var(--td-switch-off);
   --track-background-checked: var(--ion-color-primary);
   --handle-background-checked: var(--ion-color-primary-contrast);
-  --handle-width: 22px;
-  --handle-height: 22px;
+  --handle-width: 18px;
+  --handle-height: 18px;
   --handle-spacing: 3px;
 
   &::part(track) {
-    width: 48px;
-    height: 28px;
+    width: 40px;
+    height: 24px;
   }
 }

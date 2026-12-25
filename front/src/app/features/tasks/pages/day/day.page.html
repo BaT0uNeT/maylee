@@ -1,6 +1,6 @@
 <ion-content>
   <div class="flex min-h-full flex-col gap-4 overflow-x-clip px-screen pt-safe-5">
-    <app-day-header [day]="store.selectedDay()" (openCalendar)="openCalendar()" (openCategories)="openCategories()" />
+    <app-day-header [day]="store.selectedDay()" (openCalendar)="openCalendar()" (openSettings)="openSettings()" />
     <app-week-strip
       class="sticky top-safe-0 z-10 -mx-screen -my-2 bg-bg px-screen py-2"
       [week]="store.shownWeek()"

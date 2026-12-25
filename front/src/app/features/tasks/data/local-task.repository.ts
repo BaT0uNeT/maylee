@@ -18,11 +18,11 @@ export class LocalTaskRepository extends TaskRepository {
     return (await this.db.tasks.where('date').between(from, to, true, true).uniqueKeys()) as string[];
   }
 
-  async listReminders(from: string): Promise<Task[]> {
+  async listPending(from: string): Promise<Task[]> {
     return this.db.tasks
       .where('date')
       .aboveOrEqual(from)
-      .filter((task) => task.reminder && !task.done)
+      .filter((task) => !task.done)
       .toArray();
   }
 

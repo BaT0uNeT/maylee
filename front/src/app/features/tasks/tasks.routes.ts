@@ -10,8 +10,8 @@ export const TASKS_ROUTES: Routes = [
     loadComponent: () => import('./pages/edit-task/edit-task.page').then((m) => m.EditTaskPage),
   },
   {
-    path: 'categories',
-    loadComponent: () => import('./pages/categories/categories.page').then((m) => m.CategoriesPage),
+    path: 'settings',
+    loadComponent: () => import('./pages/settings/settings.page').then((m) => m.SettingsPage),
   },
   { path: '', redirectTo: 'day', pathMatch: 'full' },
 ];

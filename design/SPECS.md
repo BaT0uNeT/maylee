@@ -133,7 +133,7 @@ Format de référence : **mobile 390 × 844**. Tous les textes visibles sont en 
 - Fond = fond teinté de la catégorie (ou `#ECEAF4` si terminée), rayon 20.
 - **Case à cocher ronde** (26 px, zone 44×44) : non cochée = fond blanc + contour 2 px à la couleur d'accent de la catégorie ; cochée = fond violet + coche blanche.
 - **Titre** (16/700) ; terminé = barré, `#6B6785`.
-- Ligne de méta : pastille de catégorie (fond blanc) · **horaire** avec icône horloge (**uniquement s'il existe**) · icône **boucle** si la tâche est répétée · icône **cloche** si le rappel est activé.
+- Ligne de méta : pastille de catégorie (fond blanc) · **horaire** avec icône horloge (**uniquement s'il existe**) · icône **boucle** si la tâche est répétée.
 - À droite : indicateur de **priorité** (3 barres).
 - **Mode réorganisation** : bouton « Réorganiser » devient « Terminé » (fond sombre `#1B1535`). L'indicateur de priorité est remplacé par des commandes de déplacement. Dans la maquette interactive : deux boutons ronds 44 px (↑ ↓), désactivés aux extrémités. **En vrai : glisser-déposer** avec `ion-reorder-group` ; prévoir une alternative **accessible au clavier / lecteur d'écran** (par exemple les mêmes boutons ↑ ↓).
 - Toucher la **carte** (hors case) ouvre l'écran de **modification** (9.5).
@@ -157,6 +157,8 @@ Format de référence : **mobile 390 × 844**. Tous les textes visibles sont en 
 
 En-tête : titre « Nouvelle tâche », bouton **« Réutiliser »** (pastille `#E9E4FF`, icône d'historique) qui ouvre 9.4, bouton fermer.
 
+Présentation revue (D25 dans [DECISIONS.md](../docs/DECISIONS.md)) : date, horaire et priorité sont des lignes d'une même carte ; le rappel se règle dans la page « Réglages » (D23, D26).
+
 Champs, dans l'ordre :
 
 1. **Titre** (obligatoire) — placeholder « Ex. Préparer la réunion ».
@@ -165,7 +167,7 @@ Champs, dans l'ordre :
 4. **Catégorie** — 5 pastilles sur une ligne (Éducation, Santé, Travail, Perso, Famille). Une sélection obligatoire (valeur par défaut à définir, Q5).
 5. **Priorité** — 3 boutons : Haute / Moyenne / Basse (valeur par défaut : Moyenne).
 6. **Répéter** — 2 boutons : **Jamais** / **Chaque semaine**. Si « Chaque semaine » est choisi, une rangée de **7 pastilles rondes** (L M M J V S D, 44 px) apparaît ; **au moins un jour** doit être sélectionné ; par défaut, le jour de la semaine de la date choisie est présélectionné.
-7. **Me le rappeler** — interrupteur (`role="switch"`). Actif dans l'APK (D23 dans [DECISIONS.md](../docs/DECISIONS.md)).
+7. *Rappel : retiré du formulaire (D23).*
 8. Bouton principal **« Créer la tâche »** (violet, 52 px).
 
 Validation : le titre est obligatoire ; la description ≤ 200 caractères ; si un horaire de fin existe, il est postérieur à l'horaire de début ; au moins un jour si répétition.
@@ -184,7 +186,7 @@ Validation : le titre est obligatoire ; la description ≤ 200 caractères ; si 
 
 - En-tête : bouton **retour** (rond, 44), titre « Modifier la tâche », bouton **dupliquer** (rond, 44, teinte violette) qui lance la duplication vers un autre jour.
 - Si la tâche est **répétée** : **bandeau d'information** violet clair en haut : « **Tâche répétée : lun., mer. et sam.** » et « **Seule cette occurrence est modifiée.** ». **Aucun contrôle de répétition** dans cet écran.
-- Champs : Titre, Description (compteur), Date, Horaire (facultatif), Catégorie (2 lignes possibles), Priorité, Rappel.
+- Champs : Titre, Description (compteur), Date, Horaire (facultatif), Catégorie (2 lignes possibles), Priorité.
 - Boutons : **« Enregistrer »** (violet) et **« Supprimer cette occurrence »** (texte rouge `#B42318`, sans fond). Pour une tâche non répétée, le libellé est « Supprimer la tâche ». **Demander confirmation** avant suppression.
 - Modifier l'**horaire, la date, le titre…** d'une occurrence crée/met à jour un `OccurrenceOverride` (voir [front/SPEC.md](../docs/front/SPEC.md)). Déplacer l'occurrence à une autre date est **à valider** (jalon M7).
 
@@ -201,7 +203,7 @@ Validation : le titre est obligatoire ; la description ≤ 200 caractères ; si 
 | Choix de l'horaire | `ion-datetime` (`presentation="time"`) dans un `ion-modal`/popover |
 | Boutons de choix (priorité, répétition, jours de la semaine, jour cible) | `ion-segment` pour les groupes exclusifs ; boutons-pastilles maison (avec `aria-pressed`) pour les jours de la semaine |
 | Pastilles de catégorie | `ion-chip` ou boutons stylés |
-| Interrupteur « Me le rappeler » | `ion-toggle` |
+| Interrupteur « Rappels » (Réglages) | `ion-toggle` |
 | Liste des tâches + réorganisation | `ion-list` + `ion-reorder-group` / `ion-reorder` (vérifier l'événement de fin de réorganisation de la version installée : `ionReorderEnd` ou `ionItemReorder`) |
 | Cases à cocher | `ion-checkbox` (stylée en rond) ou bouton maison avec `aria-pressed` |
 | Barre d'onglets | `ion-tabs` + `ion-tab-bar` |

@@ -18,7 +18,6 @@ export interface Task {
   startTime?: string;
   categoryId: string;
   priority: Priority;
-  reminder: boolean;
   done: boolean;
   // Position dans la journée
   order: number;

@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-8 px-screen pt-6 pb-safe-6">
-  <app-sheet-header heading="Horaire" />
+  <app-sheet-header [heading]="heading()" />
 
   <div class="rounded-card bg-surface py-3">
     <div class="overflow-hidden">
@@ -22,7 +22,7 @@
     <button type="button" class="btn-primary" (click)="confirm()">
       Valider
     </button>
-    @if (hasTime()) {
+    @if (canRemove()) {
       <button type="button" class="h-touch bg-transparent text-sm font-bold text-danger" (click)="remove()">
         Retirer l'horaire
       </button>

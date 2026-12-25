@@ -5,8 +5,8 @@ export abstract class TaskRepository {
   abstract listForDay(day: string): Promise<DayItem[]>;
   // Jours de l'intervalle [from, to] qui ont au moins un élément
   abstract datesWithItems(from: string, to: string): Promise<string[]>;
-  // Tâches non terminées, à partir du jour `from`, dont le rappel est activé
-  abstract listReminders(from: string): Promise<Task[]>;
+  // Tâches non terminées, à partir du jour `from`
+  abstract listPending(from: string): Promise<Task[]>;
   abstract getTask(id: string): Promise<Task | undefined>;
   // Ajoute la tâche en fin de journée
   abstract createTask(task: NewTask): Promise<void>;

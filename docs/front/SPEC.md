@@ -55,7 +55,7 @@ front/src/
    ├─ core/                   transverse : constants/, utils/, services/ (SheetService), components/ (sheet-header)
    └─ features/tasks/         tout ce qui est propre à la todolist
       ├─ tasks.routes.ts      /tasks/day
-      ├─ pages/               day ; edit-task
+      ├─ pages/               day ; edit-task ; settings
       ├─ components/          day-header, week-strip, progress-card, task-card, task-form
       ├─ directives/          day-swipe (balayage entre les jours)
       ├─ model/               types (M2, complétés en M3)
@@ -129,7 +129,6 @@ export interface Task {
   startTime?: Time;              // facultatif
   categoryId: string;
   priority: Priority;
-  reminder: boolean;             // notification dans l'APK seulement
   done: boolean;
   order: number;                 // position dans la journée
   createdAt: string;             // ISO datetime
@@ -145,7 +144,6 @@ export interface RecurringTemplate {
   startTime?: Time;
   categoryId: string;
   priority: Priority;
-  reminder: boolean;
   createdAt: string;
 }
 
@@ -162,7 +160,6 @@ export interface OccurrenceOverride {
   startTime?: Time | null;       // null = « retirer l'horaire » pour cette occurrence
   categoryId?: string;
   priority?: Priority;
-  reminder?: boolean;
   movedToDate?: IsoDate;         // si l'occurrence est déplacée à un autre jour (à valider au jalon M7)
 }
 
@@ -175,7 +172,6 @@ export interface DayItem {
   startTime?: Time;
   categoryId: string;
   priority: Priority;
-  reminder: boolean;
   repeats: boolean;              // true si issu d'un modèle (icône « boucle »)
   done: boolean;
   order: number;
@@ -202,7 +198,7 @@ Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (cl
 6. **Réorganisation** : l'ordre est manuel, propre à chaque jour, et persistant.
 7. **Pas de tri automatique** par heure, priorité ou catégorie.
 8. **Réutiliser** copie les valeurs ; la copie est indépendante.
-9. **Rappel** : dans l'APK, notification à l'heure de la tâche, ou à 9 h sans horaire ; aucune si la tâche est cochée ou l'heure passée.
+9. **Rappel** (APK) : réglé dans « Réglages » pour toutes les tâches. Avec horaire : une notification par tâche, à l'heure ou 10 min, 30 min, 1 h avant. Sans horaire : une seule par jour, à l'heure choisie. Aucune pour une tâche cochée ou une heure passée.
 10. **Dates** : toujours des **dates calendaires locales** (`YYYY-MM-DD`), jamais des instants UTC pour les tâches, afin d'éviter les décalages de fuseau/heure d'été.
 11. **Texte** : titre obligatoire, description ≤ 200 caractères.
 
@@ -233,7 +229,7 @@ Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (cl
 ### Notifications et rappels
 
 - Une PWA **ne peut pas programmer de notifications locales** quand elle est fermée. Pour notifier une appli fermée, il faut du **push web** envoyé **par un serveur**.
-- **Dans l'APK**, le téléphone programme les rappels lui-même (D23). Sur le web, « Me le rappeler » est **stocké mais sans effet** : en phase 2, un back enverra un push à l'heure voulue.
+- **Dans l'APK**, le téléphone programme les rappels lui-même (D23). Sur le web, les réglages sont enregistrés mais **sans effet** : en phase 2, un back enverra un push à l'heure voulue.
 - **iPhone** : le push web ne fonctionne que si l'appli est **installée sur l'écran d'accueil** et que l'utilisateur **accepte les notifications** (à confirmer au moment de l'implémenter).
 
 ### Données en phase 1

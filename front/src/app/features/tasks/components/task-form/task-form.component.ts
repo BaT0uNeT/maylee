@@ -2,9 +2,9 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import { AlertController, IonIcon, IonToggle } from '@ionic/angular';
+import { ActionSheetController, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, calendarOutline, closeOutline, notificationsOutline, timeOutline } from 'ionicons/icons';
+import { add, calendarOutline, chevronForwardOutline, flagOutline, timeOutline } from 'ionicons/icons';
 import { startWith, switchMap } from 'rxjs';
 
 import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
@@ -13,18 +13,17 @@ import { parseIsoDate } from '../../../../core/utils/date.utils';
 import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { Priority } from '../../model/task.model';
-import { ReminderService } from '../../services/reminder.service';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
 import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
 import { CategoryStore } from '../../state/category.store';
 import { TaskForm } from '../../utils/task-form.utils';
 
-// Champs d'une tâche, partagés par la feuille « Nouvelle tâche » et la page « Modifier »
+// Champs d'une tâche, affichés par la feuille de création et de modification
 @Component({
   selector: 'app-task-form',
   templateUrl: 'task-form.component.html',
-  imports: [DatePipe, IonIcon, IonToggle, ReactiveFormsModule],
+  imports: [DatePipe, IonIcon, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
 })
@@ -33,8 +32,7 @@ export class TaskFormComponent {
 
   private readonly sheets = inject(SheetService);
   private readonly categoryStore = inject(CategoryStore);
-  private readonly reminders = inject(ReminderService);
-  private readonly alerts = inject(AlertController);
+  private readonly actionSheets = inject(ActionSheetController);
 
   private readonly value = toSignal(
     toObservable(this.form).pipe(switchMap((form) => form.valueChanges.pipe(startWith(form.getRawValue())))),
@@ -50,21 +48,15 @@ export class TaskFormComponent {
       return { ...category, selected, classes: selected ? `${colors.accent} border-primary bg-primary text-on-primary` : `${colors.bg} ${colors.fg} border-transparent` };
     }),
   );
-  // Classe de la catégorie choisie, posée par la feuille et la page qui contiennent le formulaire
+  // Classe de la catégorie choisie, posée par la feuille qui contient le formulaire
   readonly accent = computed(() => {
     const id = this.value()?.categoryId;
     return id ? CATEGORY_COLOR_CLASSES[this.categoryStore.categoryById(id).color].accent : '';
   });
-  protected readonly priorities = computed(() =>
-    (Object.keys(PRIORITIES) as Priority[]).map((priority) => ({
-      priority,
-      name: PRIORITIES[priority].name,
-      selected: priority === this.value()?.priority,
-    })),
-  );
+  protected readonly priority = computed(() => PRIORITIES[this.value()?.priority ?? 'medium']);
 
   constructor() {
-    addIcons({ add, calendarOutline, closeOutline, notificationsOutline, timeOutline });
+    addIcons({ add, calendarOutline, chevronForwardOutline, flagOutline, timeOutline });
   }
 
   protected async openDate(): Promise<void> {
@@ -100,19 +92,18 @@ export class TaskFormComponent {
     if (role === SHEET_ROLES.confirm && data) this.selectCategory(data);
   }
 
-  protected selectPriority(priority: Priority): void {
-    this.form().controls.priority.setValue(priority);
-  }
-
-  // Sans l'autorisation d'Android, l'interrupteur revient à l'arrêt
-  protected async onReminderChange(checked: boolean): Promise<void> {
-    if (!checked || (await this.reminders.requestPermission())) return;
-    this.form().controls.reminder.setValue(false);
-    const alert = await this.alerts.create({
-      header: 'Notifications bloquées',
-      message: 'Pour recevoir des rappels, autorise les notifications de Maylee dans les réglages du téléphone.',
-      buttons: ['OK'],
+  protected async openPriority(): Promise<void> {
+    const { priority } = this.form().controls;
+    const sheet = await this.actionSheets.create({
+      header: 'Priorité',
+      buttons: (Object.keys(PRIORITIES) as Priority[]).map((data) => ({
+        text: PRIORITIES[data].name,
+        role: data === priority.value ? 'selected' : undefined,
+        data,
+      })),
     });
-    await alert.present();
+    await sheet.present();
+    const { data } = await sheet.onDidDismiss<Priority>();
+    if (data) priority.setValue(data);
   }
 }

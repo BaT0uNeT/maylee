@@ -1,0 +1,69 @@
+<ion-content>
+  <div class="flex flex-col gap-3 px-screen pt-safe-5 pb-safe-6">
+    <div class="mb-1 flex items-center justify-between">
+      <button type="button" aria-label="Retour" class="btn-icon" (click)="back()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true" class="text-xl"></ion-icon>
+      </button>
+      <h1 class="m-0 text-section font-extrabold">Réglages</h1>
+      <span class="size-touch"></span>
+    </div>
+
+    <details open class="group">
+      <summary class="flex min-h-touch cursor-pointer list-none items-center justify-between text-muted">
+        <h2 class="m-0 text-label font-bold">Notifications</h2>
+        <ion-icon name="chevron-down-outline" aria-hidden="true" class="text-lg transition-transform group-open:rotate-180"></ion-icon>
+      </summary>
+      <div class="flex flex-col divide-x-0 divide-y divide-solid divide-border-soft overflow-hidden rounded-card bg-surface">
+        <ion-toggle
+          mode="ios"
+          justify="space-between"
+          class="px-3.5 py-3"
+          [checked]="settings().enabled"
+          (ionChange)="toggleReminders($event)"
+        >
+          <span class="flex items-center gap-3">
+            <ion-icon name="notifications-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
+            <span class="flex flex-col">
+              <span class="text-body font-semibold">Rappels</span>
+              <span class="text-meta text-muted">Pour toutes les tâches à faire</span>
+            </span>
+          </span>
+        </ion-toggle>
+        @if (settings().enabled) {
+          <button
+            type="button"
+            class="flex min-h-13 w-full items-center gap-3 bg-transparent px-3.5 py-2 text-left text-body text-ink"
+            (click)="openDelay()"
+          >
+            <ion-icon name="time-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
+            <span class="font-semibold">Avec horaire</span>
+            <span class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-muted">
+              {{ delayName() }}
+              <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-base"></ion-icon>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="flex min-h-13 w-full items-center gap-3 bg-transparent px-3.5 py-2 text-left text-body text-ink"
+            (click)="openUntimedAt()"
+          >
+            <ion-icon name="today-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
+            <span class="font-semibold">Sans horaire</span>
+            <span class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-muted">
+              À {{ settings().untimedAt }}
+              <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-base"></ion-icon>
+            </span>
+          </button>
+        }
+      </div>
+    </details>
+
+    <details open class="group">
+      <summary class="flex min-h-touch cursor-pointer list-none items-center justify-between text-muted">
+        <h2 class="m-0 text-label font-bold">Catégories</h2>
+        <ion-icon name="chevron-down-outline" aria-hidden="true" class="text-lg transition-transform group-open:rotate-180"></ion-icon>
+      </summary>
+      <app-category-list />
+    </details>
+  </div>
+</ion-content>

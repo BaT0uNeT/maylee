@@ -45,7 +45,7 @@ export class DayPage {
   constructor() {
     addIcons({ add });
 
-    // L'URL fait foi ; sans date valide (ouverture, retour de « Modifier », saisie à la main), on y inscrit le jour du store
+    // L'URL fait foi ; sans date valide (ouverture, retour de « Modifier » ou des « Réglages », saisie à la main), on y inscrit le jour du store
     effect(() => {
       const date = this.date();
       if (date && isIsoDate(date)) this.store.selectDay(date);
@@ -81,8 +81,8 @@ export class DayPage {
     void this.nav.navigateForward(['/tasks/edit', id]);
   }
 
-  protected openCategories(): void {
-    void this.nav.navigateForward('/tasks/categories');
+  protected openSettings(): void {
+    void this.nav.navigateForward('/tasks/settings');
   }
 
   protected openNewTask(): void {

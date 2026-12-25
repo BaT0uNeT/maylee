@@ -11,14 +11,13 @@ export function createTaskForm(fb: NonNullableFormBuilder, task: Partial<Task> &
     startTime: fb.control<string | null>(task.startTime ?? null),
     categoryId: fb.control<string | null>(task.categoryId ?? null, Validators.required),
     priority: fb.control<Priority>(task.priority ?? 'medium'),
-    reminder: task.reminder ?? false,
   });
 }
 
 export type TaskForm = ReturnType<typeof createTaskForm>;
 
 export function toTaskInput(form: TaskForm): NewTask {
-  const { title, description, date, startTime, categoryId, priority, reminder } = form.getRawValue();
+  const { title, description, date, startTime, categoryId, priority } = form.getRawValue();
   return {
     title: title.trim(),
     description: description.trim() || undefined,
@@ -26,6 +25,5 @@ export function toTaskInput(form: TaskForm): NewTask {
     startTime: startTime ?? undefined,
     categoryId: categoryId!,
     priority,
-    reminder,
   };
 }

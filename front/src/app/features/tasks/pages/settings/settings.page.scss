@@ -1,0 +1,22 @@
+// Pliage animé ; sur un navigateur trop ancien, la section s'ouvre d'un coup
+details {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 250ms ease,
+    content-visibility 250ms allow-discrete;
+}
+
+details[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details::details-content {
+    transition: none;
+  }
+}
