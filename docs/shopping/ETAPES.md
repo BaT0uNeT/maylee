@@ -8,12 +8,13 @@ Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 
 ## Périmètre
 
-Second module de l'appli, à côté des **Tâches** : **Courses**, avec une **liste de courses** (locale) et les **recettes de la semaine** proposées par Maylee (back qui génère chaque semaine des recettes à partir des promos Lidl).
+Second module de l'appli, à côté des **Tâches** : **Courses**, avec une **liste de courses** et les **recettes de la semaine** proposées par Maylee (back qui génère chaque semaine des recettes à partir des promos Lidl).
 
-Dans ce plan : navigation entre modules, liste de courses, recettes et leurs états à partir de **données d'exemple** au format de l'API.
+Dans ce plan : navigation entre modules, liste de courses **en mémoire**, recettes et leurs états à partir de **données d'exemple** au format de l'API.
 
 Hors de ce plan :
 - **Branchement de l'API Maylee** : fait ensuite par un autre agent. Les écrans lisent les recettes et leur statut dans un store ; il lira l'API à la place des données d'exemple, sans toucher aux écrans. Il ajoutera aussi **tirer pour recharger** (dessiné dans la maquette). À savoir : l'APK tourne sur l'origine `https://localhost` ; ne jamais changer `androidScheme`, l'origine changerait et les tâches seraient perdues.
+- **API de la liste de courses** (D20) : table et endpoints à créer dans `maylee-api`, puis à brancher dans `ShoppingListStore` sans toucher aux écrans. Questions à trancher avant : S9 et S10.
 - **Champ `dishType` côté back** : le générateur doit le renvoyer (voir C3) ; le front l'attend déjà dans ses types et ses données d'exemple.
 - Les autres évolutions (sélecteur de semaine, coupons de la semaine, profil, évolutions de la todolist) : traitées ailleurs.
 - Notion d'utilisateur (reportée, absente de la maquette), comptes, liste partagée entre téléphones, activation des coupons Lidl Plus.
@@ -35,7 +36,7 @@ Pas de balayage pour changer de module : le balayage horizontal change déjà de
 
 - **Maquette** : [design/shopping/](../../design/shopping/) fait foi (planches + [SPECS.md](../../design/shopping/SPECS.md)), séparée de celle des Tâches.
 - **Thème** : sombre « Encre », commun à toute l'appli (D8), déjà en place : classe `theme-dark` sur `<html>`. Courses y ajoute ses variables (`surface-2`, `hero-deco`, `tertiary-tint`, `danger-tint`, `toast-bg`, `skeleton`, `cat-N-deco`).
-- **Stockage** : une table ajoutée à la base Dexie des tâches (S3), avec une nouvelle version du schéma qui ne touche pas aux tâches existantes.
+- **Stockage** : rien sur le téléphone ; la liste ira dans l'API (D20). La base Dexie des tâches ne change pas.
 - **Prix et quantités** : pipes `currency` et `number` d'Angular en `fr-FR` (« 4,99 € », « 1,5 kg »), pas de pipe maison.
 - **Pas de tests** ; la logique (saisie libre, fusion, statut) reste en fonctions pures dans `utils/` ou dans les stores.
 - **Dossier** `features/shopping/`, mêmes conventions que `features/tasks`.
@@ -44,7 +45,7 @@ Pas de balayage pour changer de module : le balayage horizontal change déjà de
 
 Expliqué dans le chat à chaque étape, en parallèle avec Angular :
 - C1 : `ion-menu` et `MenuController` (≈ `mat-sidenav`), navigation racine d'Ionic (`navigateRoot`), thème par variables CSS posé par une classe (≈ un thème Material), `ion-segment` + `ion-segment-view` (≈ `mat-tab-group` qui glisse).
-- C2 : `ion-input`, un second store à signaux, une montée de version du schéma Dexie.
+- C2 : `ion-input`, un second store à signaux.
 - C3 : pipes `currency` et `number` en `fr-FR`, `ion-skeleton-text`, page routée, `ToastController` (≈ `MatSnackBar`).
 
 ---
@@ -60,14 +61,13 @@ Expliqué dans le chat à chaque étape, en parallèle avec Angular :
 
 ## C2 — Liste de courses
 
-Un article : nom, quantité et unité facultatives, coché ou non, recettes d'origine (remplies en C3). La liste marche hors ligne et n'attend jamais le réseau.
+Un article : nom, quantité et unité facultatives, coché ou non, recettes d'origine (remplies en C3). La liste vit en mémoire dans le store jusqu'au branchement de l'API : elle se vide au rechargement.
 
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
 | 1 | Champ « Ajouter un article » + bouton corail (Entrée ou bouton), store à signaux, lignes sur surface (nom · quantité), état vide (phrase + lien « Voir les recettes ») | Ajouter « pain », « 2 kg pommes » ; liste vide conforme | ⬜ |
 | 2 | Cocher (case ronde des tâches) → section « Dans le panier » (grisé, barré) ; corbeille par ligne (pas de suppression en glissant : le geste sert aux onglets) ; « Vider le panier » | Cocher, décocher, supprimer, vider | ⬜ |
 | 3 | Saisie libre et fusion (fonctions pures) : « 2 kg pommes » → quantité, unité, nom ; même nom (sans accents ni majuscules) et unités compatibles → quantités additionnées (500 g + 1 kg = 1,5 kg ; pareil pour ml, cl, l) ; unités incompatibles ou article coché → nouvelle ligne | « 500 g Pommes » puis « 1 kg pommes » : une ligne « 1,5 kg » | ⬜ |
-| 4 | Sauvegarde locale : table de la liste ajoutée à la base des tâches (S3, nouvelle version du schéma) ; écran mis à jour tout de suite, puis enregistrement | Recharger, fermer l'appli, mode avion : la liste reste ; les tâches existantes sont intactes | ⬜ |
 
 ## C3 — Recettes (données d'exemple)
 

@@ -29,7 +29,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D17 | Écran des modules **retiré de la maquette** ; remplacé par un menu (D19) | Réponse de Liam. |
 | D18 | **Back des recettes** (Courses), le 14/11/2026 : une API `maylee-api` et des workers reliés par **Kafka**, dans `back/` | Exception à D5, assumée pour apprendre Kafka : les traitements lents (IA) tournent dans des programmes séparés. L'API reste un monolithe modulaire (module `recipes`, puis `tasks`). Plan : [back/ETAPES.md](back/ETAPES.md). |
 | D19 | **Changer de module** (Tâches / Courses) par un `ion-menu` ouvert par un bouton à gauche du titre, jamais en glissant ; panneau sombre partout | Le balayage sert déjà aux jours, aux onglets et au retour Android. Décidé le 05/12/2026. |
-| D20 | Liste de courses dans **une table de la base Dexie des tâches** | Réponse de Liam (S3). |
+| D20 | Liste de courses **dans l'API `maylee-api`**, sans stockage local (le 25/12/2026) | Les recettes y sont déjà et les tâches y passeront en phase 2. |
 | D21 | Recettes colorées par **type de plat** (`dishType`, 5 valeurs) renvoyé par le back | Pas de photo de recette ; couleur liée à une donnée écrite sur la carte. |
 | D22 | **Mises à jour de l'appli** : contenu web remplacé sans réinstallation (`@capgo/capacitor-updater`, sans le service Capgo), APK proposé seulement si la partie Android change ; fichiers dans les releases GitHub | Choix de Liam : ne pas repasser par un APK à chaque version. |
 | D23 | **Rappels par notifications locales** (APK), sans back ; à l'heure de la tâche ou avant (délai au choix), à **9 h** le jour même sans horaire | Le téléphone les programme lui-même. PWA et iPhone : push et back, en phase 2. |
@@ -71,7 +71,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 |---|---|---|
 | S1 | Changer de module | Menu ouvert par un bouton de l'en-tête |
 | S2 | Place du bouton du menu | À gauche du titre, dans Tâches comme dans Courses |
-| S3 | Stockage de la liste | Table ajoutée à la base Dexie des tâches |
+| S3 | Stockage de la liste | Dans l'API (D20) ; en mémoire dans le store tant qu'elle n'est pas branchée |
 | S4 | Détail d'une recette | Page plein écran avec retour |
 | S5 | Thème | Sombre (Encre), le même que les Tâches (D8) |
 | S6 | Couleur des cartes de recette | Champ `dishType` renvoyé par le back |

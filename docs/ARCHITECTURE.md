@@ -16,9 +16,9 @@ Vue d'ensemble du projet. Le détail de chaque partie est dans sa spec : front d
 │       ├── LocalTaskRepository   (IndexedDB)   <- phase 1                              │
 │       └── HttpTaskRepository    (API REST)    <- phase 2                              │
 │                                                                                        │
-│  features/shopping        ->  liste de courses (locale) et recettes de la semaine     │
+│  features/shopping        ->  liste de courses et recettes de la semaine (API)        │
 └────────────────────────────────────────────────────────────────────────────────────────┘
-                                         │ (recettes, puis phase 2)
+                                         │ (recettes, liste de courses, puis phase 2)
                                          ▼
                         Back Spring Boot : maylee-api (monolithe modulaire)
                            module recipes | (tasks) | (chat)

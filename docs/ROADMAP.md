@@ -43,7 +43,7 @@ Détail : [front/ETAPES.md](front/ETAPES.md).
 Détail : [shopping/ETAPES.md](shopping/ETAPES.md).
 
 - [ ] **C1 — Navigation et thème** : maquette reportée ; page Courses, menu Tâches / Courses, onglets Liste / Recettes.
-- [ ] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités, sauvegarde locale.
+- [ ] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités (en mémoire, en attendant l'API).
 - [ ] **C3 — Recettes (données d'exemple)** : cartes, états de l'onglet, détail d'une recette, « Ajouter à la liste ».
 
 ## Back des recettes (Kafka)
@@ -91,4 +91,9 @@ Ce que chaque étape du back débloque côté Courses :
 | Q11 | **Hébergement** de la PWA | M10 bis |
 | K8 | Tables enrichies à partir de `recipe_suggestion` : options dans [DECISIONS.md](DECISIONS.md) | Back, au premier besoin |
 
-Courses : aucune pour l'instant.
+Courses, à trancher avant de créer l'API de la liste (D20) :
+
+| # | Question | Impact |
+|---|---|---|
+| S9 | **Sans réseau** (au magasin) : que peut-on faire sur la liste ? | API de la liste |
+| S10 | Sans notion d'utilisateur, la liste est **commune à tous** : est-ce voulu ? | API de la liste |
