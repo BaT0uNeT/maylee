@@ -13,7 +13,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D1 | Techno : **Ionic + Angular** | Choix de Liam : techno en vogue, il connaît Angular, il veut apprendre Ionic. |
 | D2 | Appli **individuelle**, partagée avec quelques personnes | Pas de grand public : pas de store nécessaire. |
 | D3 | Diffusion **APK Android** d'abord (Capacitor, sans store), PWA ensuite *(révisé, Q13)* | Choix de Liam. Au départ : PWA d'abord, pour des mises à jour instantanées. |
-| D4 | **Pas de back-end en phase 1** | Données locales ; le back vient ensuite. La conséquence assumée : pas de rappels quand l'appli est fermée, pas de synchro. |
+| D4 | **Pas de back-end en phase 1** | Données locales ; le back vient ensuite. La conséquence assumée : pas de synchro, et pas de rappels appli fermée hors APK (D23). |
 | D5 | **Monolithe modulaire** (un front, un back) à terme | Ni applis séparées à fusionner, ni microservices (disproportionné pour un développeur seul avec peu d'utilisateurs). |
 | D6 | Back futur : **Spring Boot** (probable) | Stack maîtrisée par Liam. À confirmer au moment de la phase 2. |
 | D7 | Design **vif et dynamique**, pas sobre | Demande de Liam après la première maquette (qui était plus sobre). |
@@ -32,6 +32,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D20 | Liste de courses dans **une table de la base Dexie des tâches** | Réponse de Liam (S3). |
 | D21 | Recettes colorées par **type de plat** (`dishType`, 5 valeurs) renvoyé par le back | Pas de photo de recette ; couleur liée à une donnée écrite sur la carte. |
 | D22 | **Mises à jour de l'appli** : contenu web remplacé sans réinstallation (`@capgo/capacitor-updater`, sans le service Capgo), APK proposé seulement si la partie Android change ; fichiers dans les releases GitHub | Choix de Liam : ne pas repasser par un APK à chaque version. |
+| D23 | **Rappels par notifications locales** (APK), sans back ; à l'heure de la tâche ou avant (délai au choix), à **9 h** le jour même sans horaire | Le téléphone les programme lui-même. PWA et iPhone : push et back, en phase 2. |
 
 ## Front des tâches
 
@@ -41,7 +42,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 |---|---|---|
 | Q4 | État vide d'une journée | Carte de progression masquée + « Rien de prévu ce jour-là » / « Appuie sur + pour ajouter une tâche » |
 | Q5 | Catégorie par défaut | **Aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie ; depuis M19, une catégorie par défaut facultative est présélectionnée |
-| Q6 | Rappel inactif en phase 1 | **Interrupteur actif** (valeur enregistrée) avec la mention « Notifications bientôt disponibles » |
+| Q6 | Rappel en phase 1 | **Actif dans l'APK** (D23) ; sur le web, la valeur est seulement enregistrée |
 | Q7 | Langue des commentaires et des commits | **Français** pour les deux |
 | Q10 | Dexie | **Accepté** (M3). date-fns : encore ouvert, voir [ROADMAP.md](ROADMAP.md) |
 | Q12 | Jour affiché dans l'URL | **Paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) |

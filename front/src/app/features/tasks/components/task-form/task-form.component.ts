@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import { IonIcon, IonToggle } from '@ionic/angular';
+import { AlertController, IonIcon, IonToggle } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add, calendarOutline, closeOutline, notificationsOutline, timeOutline } from 'ionicons/icons';
 import { startWith, switchMap } from 'rxjs';
@@ -13,6 +13,7 @@ import { parseIsoDate, timeRangeLabel } from '../../../../core/utils/date.utils'
 import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { Priority, TimeRange } from '../../model/task.model';
+import { ReminderService } from '../../services/reminder.service';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
 import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
@@ -32,6 +33,8 @@ export class TaskFormComponent {
 
   private readonly sheets = inject(SheetService);
   private readonly categoryStore = inject(CategoryStore);
+  private readonly reminders = inject(ReminderService);
+  private readonly alerts = inject(AlertController);
 
   private readonly value = toSignal(
     toObservable(this.form).pipe(switchMap((form) => form.valueChanges.pipe(startWith(form.getRawValue())))),
@@ -98,5 +101,17 @@ export class TaskFormComponent {
 
   protected selectPriority(priority: Priority): void {
     this.form().controls.priority.setValue(priority);
+  }
+
+  // Sans l'autorisation d'Android, l'interrupteur revient à l'arrêt
+  protected async onReminderChange(checked: boolean): Promise<void> {
+    if (!checked || (await this.reminders.requestPermission())) return;
+    this.form().controls.reminder.setValue(false);
+    const alert = await this.alerts.create({
+      header: 'Notifications bloquées',
+      message: 'Pour recevoir des rappels, autorise les notifications de Maylee dans les réglages du téléphone.',
+      buttons: ['OK'],
+    });
+    await alert.present();
   }
 }

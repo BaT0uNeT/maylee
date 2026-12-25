@@ -3,10 +3,12 @@ import { Injectable, computed, inject, linkedSignal, resource, signal } from '@a
 import { addDays, todayIso, weekDays } from '../../../core/utils/date.utils';
 import { TaskRepository } from '../data/task.repository';
 import { DayItem, DayProgress, NewTask, Task } from '../model/task.model';
+import { ReminderService } from '../services/reminder.service';
 
 @Injectable({ providedIn: 'root' })
 export class TaskStore {
   private readonly repository = inject(TaskRepository);
+  private readonly reminders = inject(ReminderService);
   private readonly day = signal(todayIso());
   private readonly weekStart = linkedSignal(() => weekDays(this.day())[0]);
   private readonly week = computed(() => weekDays(this.weekStart()));
@@ -79,7 +81,7 @@ export class TaskStore {
     const item = this.dayItems().find((dayItem) => dayItem.id === id);
     if (!item) return;
     this.items.update((items) => items.map((dayItem) => (dayItem.id === id ? { ...dayItem, done: !item.done } : dayItem)));
-    void this.repository.setDone(id, !item.done);
+    void this.repository.setDone(id, !item.done).then(() => this.reminders.sync());
   }
 
   // Mise à jour immédiate de l'écran ; la base est déjà à jour (suppression d'une catégorie)
@@ -90,5 +92,6 @@ export class TaskStore {
   private reload(): void {
     this.items.reload();
     this.markedDays.reload();
+    this.reminders.sync();
   }
 }

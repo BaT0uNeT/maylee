@@ -100,12 +100,18 @@
     </div>
   </div>
 
-  <ion-toggle formControlName="reminder" mode="ios" justify="space-between" class="min-h-touch">
+  <ion-toggle
+    formControlName="reminder"
+    mode="ios"
+    justify="space-between"
+    class="min-h-touch"
+    (ionChange)="onReminderChange($event.detail.checked)"
+  >
     <span class="flex items-center gap-2.5">
       <ion-icon name="notifications-outline" aria-hidden="true" class="text-xl text-primary-dark"></ion-icon>
       <span class="flex flex-col">
         <span class="text-body font-semibold">Me le rappeler</span>
-        <span class="text-meta text-muted">Notifications bientôt disponibles</span>
+        <span class="text-meta text-muted">À l'heure de la tâche, ou à 9 h sans horaire</span>
       </span>
     </span>
   </ion-toggle>

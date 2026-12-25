@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). **M20 (rappels) en cours** : étape 1 codée, à tester sur le téléphone. Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
@@ -14,6 +14,7 @@ Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au b
 - **Routes** : `/` → `/tasks/day?date=YYYY-MM-DD` (`DayPage`) ; `/tasks/edit/:id` (`EditTaskPage`) ; `/tasks/categories` (`CategoriesPage`). Paramètres reçus en `input()` (`withComponentInputBinding`).
 - **Core** : `utils/date.utils.ts` (dates `YYYY-MM-DD` : `todayIso`, `isIsoDate`, `addDays`, `weekDays`, `monthDays`…, heures `HH:mm`, `timeRangeLabel`) ; `services/sheet.service.ts` (`SheetService.open(component, props)` → `{ data, role }`) ; `constants/sheet.constants.ts` (`SHEET_OPTIONS`, `SHEET_ROLES`) ; `components/sheet-header` (titre + croix qui ferme la feuille).
 - **Données** : `model/task.model.ts` ; `TaskRepository` (classe abstraite = clé d'injection) et `LocalTaskRepository` (Dexie, base `todolist` v2 : tables `tasks` et `categories` ; tâches fictives et catégories de départ `DEFAULT_CATEGORIES` au premier lancement, catégories ajoutées par `upgrade` sur une base v1), fourni dans `main.ts`. `CategoryStore` (`categories`, `categoryById`) chargé avant le premier écran par `provideAppInitializer`. `TaskStore` : jour sélectionné, éléments du jour et jours marqués par `resource()`, `dayLoading`, `progress`, mises à jour optimistes (`toggle`, `moveItem`).
+- **Rappels** : `services/reminder.service.ts` (`ReminderService`, APK seulement) ; `sync()` remplace tous les rappels programmés par ceux de la base (`listReminders`), appelé au démarrage et par `TaskStore` après chaque changement ; `utils/reminder.utils.ts` (heure du rappel, id Android).
 - **Écran du jour** (`pages/day`) : en-tête (`day-header` : bouton calendrier et bouton « Catégories » `pricetags-outline` en `primary-tint`), bandeau de la semaine collant (`week-strip`), progression (`progress-card`), « Mes tâches » (titre seul), cartes (`task-card`, poignée de réorganisation), état vide masqué pendant le chargement, bouton + (feuille « Nouvelle tâche »). Le jour vient de l'URL : bandeau, balayage et calendrier font `goToDay` (une entrée d'historique par jour ; sans date valide, `replaceUrl` avec le jour du store). Balayage : directive partagée `core/directives/swipe` (contenu qui suit le doigt, seuil 60 px, sortie puis entrée animées, priorité 50 pour passer devant le glissement des feuilles). Bandeau : chevrons qui changent la semaine affichée (`TaskStore.shownWeek`) sans changer de jour, jours d'un autre mois atténués, aujourd'hui entouré (contour violet, comme le calendrier) quand il n'est pas le jour choisi, 4 px entre les jours.
 - **Formulaire** partagé `components/task-form` + `utils/task-form.utils.ts` (`createTaskForm`, `toTaskInput`) : feuille `sheets/new-task` et page `pages/edit-task` (enregistrer, supprimer après `ion-alert`). Changer la date place la tâche en fin du nouveau jour.
 - **Feuilles** (`sheets/`, `ion-modal` classe `sheet`, `expandToScroll: false`) : `day-picker` (grille maison de 6 rangées fixes, points des jours, balayage pour changer de mois, sans aperçu ; `fromForm` : « Choisir ce jour » au lieu de « Voir ce jour »), `time` (`ion-picker` heures/minutes + durées, fin plafonnée à 23:59). Libellés et points des jours partagés : `utils/day-cell.utils.ts`.
@@ -188,3 +189,16 @@ Les 5 catégories en dur deviennent des données : on peut en créer, renommer, 
 
 Décisions : accès par l'avatar « L » (puis entrée du menu en M12) ; suppression avec réaffectation des tâches ; ordre par poignée ; pas de maquette.
 
+---
+
+## M20 — Rappels
+
+Notifications locales programmées par le téléphone (`@capacitor/local-notifications` 8), appli fermée comprise. APK seulement ; hors maquette. Publier avec `npm run release:apk` (la partie Android change).
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Plugin, permission demandée à l'activation de l'interrupteur, heure exacte (`USE_EXACT_ALARM`), icône cloche, canal « Rappels » ; rappel à l'heure de la tâche, 9 h sans horaire | Appli fermée, écran éteint : la notification arrive à l'heure ; tâche cochée, supprimée ou déplacée : le rappel suit ; il survit à un redémarrage | 🔄 |
+| 2 | Formulaire : délai au choix (à l'heure, 10 min, 30 min, 1 h avant) pour une tâche avec horaire ; heure réelle du rappel sous l'interrupteur, ou « Heure déjà passée » | L'heure affichée est celle de la notification | ⬜ |
+| 3 | Toucher la notification ouvre le jour de la tâche | Appli fermée comme ouverte, le bon jour s'affiche | ⬜ |
+
+Plus tard : bouton « Terminé » dans la notification, résumé du matin. Avec M7 : programmer les occurrences des 2 prochaines semaines.

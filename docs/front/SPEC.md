@@ -130,7 +130,7 @@ export interface Task {
   endTime?: Time;                // facultatif (n'existe pas sans startTime)
   categoryId: string;
   priority: Priority;
-  reminder: boolean;             // stocké, mais inactif en phase 1
+  reminder: boolean;             // notification dans l'APK seulement
   done: boolean;
   order: number;                 // position dans la journée
   createdAt: string;             // ISO datetime
@@ -206,7 +206,7 @@ Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (cl
 6. **Réorganisation** : l'ordre est manuel, propre à chaque jour, et persistant.
 7. **Pas de tri automatique** par heure, priorité ou catégorie.
 8. **Réutiliser** copie les valeurs ; la copie est indépendante.
-9. **Rappel** : booléen stocké ; l'effet réel (notification) n'existe qu'en phase 2.
+9. **Rappel** : dans l'APK, notification à l'heure de la tâche, ou à 9 h sans horaire ; aucune si la tâche est cochée ou l'heure passée.
 10. **Dates** : toujours des **dates calendaires locales** (`YYYY-MM-DD`), jamais des instants UTC pour les tâches, afin d'éviter les décalages de fuseau/heure d'été.
 11. **Texte** : titre obligatoire, description ≤ 200 caractères.
 
@@ -237,9 +237,8 @@ Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (cl
 ### Notifications et rappels
 
 - Une PWA **ne peut pas programmer de notifications locales** quand elle est fermée. Pour notifier une appli fermée, il faut du **push web** envoyé **par un serveur**.
-- **Conséquence en phase 1** : le bouton « Me le rappeler » est **stocké mais sans effet**. En phase 2, un back stockera les rappels et enverra un push à l'heure voulue.
+- **Dans l'APK**, le téléphone programme les rappels lui-même (D23). Sur le web, « Me le rappeler » est **stocké mais sans effet** : en phase 2, un back enverra un push à l'heure voulue.
 - **iPhone** : le push web ne fonctionne que si l'appli est **installée sur l'écran d'accueil** et que l'utilisateur **accepte les notifications** (à confirmer au moment de l'implémenter).
-- Si les rappels deviennent critiques et peu fiables en PWA, l'option de repli est **Capacitor** (déjà installé par défaut) pour emballer le même code en application native avec notifications locales.
 
 ### Données en phase 1
 

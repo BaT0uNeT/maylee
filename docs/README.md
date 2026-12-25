@@ -11,7 +11,7 @@ Particularités du produit :
 - **réorganisation** manuelle de l'ordre des tâches d'une journée ;
 - **réutiliser** une tâche existante (la recréer rapidement sur un autre jour) ;
 - **tâches hebdomadaires** (répétition par jours de la semaine), modifiables **occurrence par occurrence uniquement** ;
-- catégories colorées, trois niveaux de priorité, rappel (activable mais inactif en phase 1) ;
+- catégories colorées, trois niveaux de priorité, rappel par notification (APK) ;
 - design **vif et dynamique** (violet / corail / jaune), en thème sombre « Encre ».
 
 L'application est conçue pour **évoluer** en **monolithe modulaire** (un front, un back). Un second module est en cours : **Courses** (liste de courses et recettes de la semaine à partir des promos Lidl), accessible par un menu. Plan : [shopping/ETAPES.md](shopping/ETAPES.md).
@@ -57,7 +57,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | **Modification de toute la série** d'une tâche répétée | Écarté : on modifie **une occurrence à la fois**. |
 | **Répétitions quotidienne / mensuelle** | Écarté : **hebdomadaire uniquement** (le modèle peut rester extensible). |
 | **Back-end, authentification, synchronisation** | Phase 2 (voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
-| **Rappels / notifications effectifs** | Phase 2 (nécessitent un serveur, voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
+| **Rappels sur le web (PWA)** | Phase 2 (nécessitent un serveur, voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
 | **Autres modules (chat…)** | Plus tard. Un projet voisin (MayMeal, Angular + NestJS) existe séparément : **ne pas le mélanger à ce dépôt**. |
 
 ---
@@ -75,6 +75,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Police | **Figtree** (400, 500, 600, 700, 800) | `@fontsource/figtree` (sous-ensemble latin), hébergée localement pour le hors-ligne. |
 | PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10 bis. |
 | Natif | **Capacitor 8** (Android) | APK signé, diffusé par les releases GitHub ; contenu web mis à jour sans réinstallation par `@capgo/capacitor-updater` 8 (sans le service Capgo). |
+| Rappels | `@capacitor/local-notifications` 8 | Notifications locales, dans l'APK seulement. |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
 | Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, **Kafka Streams**, Jackson 3 ; API : Spring Web MVC, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |

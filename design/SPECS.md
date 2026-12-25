@@ -165,7 +165,7 @@ Champs, dans l'ordre :
 4. **Catégorie** — 5 pastilles sur une ligne (Éducation, Santé, Travail, Perso, Famille). Une sélection obligatoire (valeur par défaut à définir, Q5).
 5. **Priorité** — 3 boutons : Haute / Moyenne / Basse (valeur par défaut : Moyenne).
 6. **Répéter** — 2 boutons : **Jamais** / **Chaque semaine**. Si « Chaque semaine » est choisi, une rangée de **7 pastilles rondes** (L M M J V S D, 44 px) apparaît ; **au moins un jour** doit être sélectionné ; par défaut, le jour de la semaine de la date choisie est présélectionné.
-7. **Me le rappeler** — interrupteur (`role="switch"`). Stocké mais **sans effet en phase 1** (voir PWA dans [front/SPEC.md](../docs/front/SPEC.md)). *(À décider : le griser ou l'afficher avec une mention, Q6.)*
+7. **Me le rappeler** — interrupteur (`role="switch"`). Actif dans l'APK (D23 dans [DECISIONS.md](../docs/DECISIONS.md)).
 8. Bouton principal **« Créer la tâche »** (violet, 52 px).
 
 Validation : le titre est obligatoire ; la description ≤ 200 caractères ; si un horaire de fin existe, il est postérieur à l'horaire de début ; au moins un jour si répétition.
