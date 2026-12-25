@@ -12,8 +12,9 @@ import { DayHeaderComponent } from '../../components/day-header/day-header.compo
 import { ProgressCardComponent } from '../../components/progress-card/progress-card.component';
 import { TaskCardComponent } from '../../components/task-card/task-card.component';
 import { WeekStripComponent } from '../../components/week-strip/week-strip.component';
+import { Task } from '../../model/task.model';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
-import { NewTaskSheetComponent } from '../../sheets/new-task/new-task-sheet.component';
+import { TaskSheetComponent } from '../../sheets/task/task-sheet.component';
 import { TaskStore } from '../../state/task.store';
 
 @Component({
@@ -45,7 +46,7 @@ export class DayPage {
   constructor() {
     addIcons({ add });
 
-    // L'URL fait foi ; sans date valide (ouverture, retour de « Modifier » ou des « Réglages », saisie à la main), on y inscrit le jour du store
+    // L'URL fait foi ; sans date valide (ouverture, retour des « Réglages », saisie à la main), on y inscrit le jour du store
     effect(() => {
       const date = this.date();
       if (date && isIsoDate(date)) this.store.selectDay(date);
@@ -77,8 +78,8 @@ export class DayPage {
     this.store.toggle(id);
   }
 
-  protected openTask(id: string): void {
-    void this.nav.navigateForward(['/tasks/edit', id]);
+  protected openTask(task: Task): void {
+    void this.sheets.open(TaskSheetComponent, { task });
   }
 
   protected openSettings(): void {
@@ -86,7 +87,7 @@ export class DayPage {
   }
 
   protected openNewTask(): void {
-    void this.sheets.open(NewTaskSheetComponent);
+    void this.sheets.open(TaskSheetComponent);
   }
 
   protected async openCalendar(): Promise<void> {

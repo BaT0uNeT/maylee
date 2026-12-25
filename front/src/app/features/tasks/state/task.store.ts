@@ -2,7 +2,7 @@ import { Injectable, computed, inject, linkedSignal, resource, signal } from '@a
 
 import { addDays, todayIso, weekDays } from '../../../core/utils/date.utils';
 import { TaskRepository } from '../data/task.repository';
-import { DayItem, DayProgress, NewTask, Task } from '../model/task.model';
+import { DayItem, DayProgress, NewTask } from '../model/task.model';
 import { ReminderService } from '../services/reminder.service';
 
 @Injectable({ providedIn: 'root' })
@@ -41,10 +41,6 @@ export class TaskStore {
 
   changeWeek(weeks: number): void {
     this.weekStart.update((start) => addDays(start, weeks * 7));
-  }
-
-  getTask(id: string): Promise<Task | undefined> {
-    return this.repository.getTask(id);
   }
 
   datesWithItems(from: string, to: string): Promise<string[]> {

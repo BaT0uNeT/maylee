@@ -7,7 +7,6 @@ export abstract class TaskRepository {
   abstract datesWithItems(from: string, to: string): Promise<string[]>;
   // Tâches non terminées, à partir du jour `from`
   abstract listPending(from: string): Promise<Task[]>;
-  abstract getTask(id: string): Promise<Task | undefined>;
   // Ajoute la tâche en fin de journée
   abstract createTask(task: NewTask): Promise<void>;
   abstract updateTask(id: string, task: NewTask): Promise<void>;

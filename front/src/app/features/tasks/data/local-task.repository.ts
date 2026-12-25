@@ -26,10 +26,6 @@ export class LocalTaskRepository extends TaskRepository {
       .toArray();
   }
 
-  async getTask(id: string): Promise<Task | undefined> {
-    return this.db.tasks.get(id);
-  }
-
   async createTask(task: NewTask): Promise<void> {
     const order = await this.nextOrder(task.date);
     await this.db.tasks.add({ ...task, id: crypto.randomUUID(), done: false, order, createdAt: new Date().toISOString() });

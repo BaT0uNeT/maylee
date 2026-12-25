@@ -36,6 +36,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D24 | **Pas de durée ni d'heure de fin** : une tâche a au plus une heure de début | Demande de Liam (25/12/2026). |
 | D25 | **Formulaire de tâche en lignes** (s'écarte de la maquette) : pastilles pour les catégories seulement, une carte à lignes pour les réglages, un seul bouton plein | Trop de rectangles arrondis empilés. Validé par Liam sur un dessin. |
 | D26 | **Page « Réglages »** ouverte par la roue dentée de l'en-tête : rappels et catégories sur la même page, plus de page « Catégories » ; réglages des rappels dans le `localStorage` | Un seul endroit pour les réglages. Demande de Liam. |
+| D27 | **Une seule feuille du bas pour créer et modifier une tâche** (s'écarte de la maquette, qui prévoit une page pour la modification) | Même formulaire, trop court pour un écran entier ; même fonctionnement que les catégories. Validé par Liam (25/12/2026). |
 
 ## Front des tâches
 

@@ -21,7 +21,7 @@
         <ion-reorder-group role="list" class="-mt-2 block" [disabled]="false" (ionReorderEnd)="reorder($event)">
           @for (item of store.dayItems(); track item.id) {
             <div role="listitem" class="pb-2">
-              <app-task-card [item]="item" (toggleDone)="toggle(item.id)" (open)="openTask(item.id)" />
+              <app-task-card [item]="item" (toggleDone)="toggle(item.id)" (open)="openTask(item)" />
             </div>
           }
         </ion-reorder-group>

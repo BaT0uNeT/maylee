@@ -1,0 +1,19 @@
+<form
+  class="ion-content-scroll-host max-h-[calc(100dvh-var(--ion-safe-area-top,0px)-40px)] overflow-y-auto"
+  [class]="accent()"
+  [formGroup]="form()"
+  (ngSubmit)="save()"
+>
+  <div class="flex flex-col gap-5 px-screen pt-6 pb-safe-6">
+    <app-sheet-header [heading]="heading()" class="accent-banner -mt-6 pt-6 pb-2" />
+
+    <app-task-form [form]="form()" />
+
+    <button type="submit" class="btn-primary" [disabled]="form().invalid">{{ submitLabel() }}</button>
+    @if (task()) {
+      <button type="button" class="-mt-2 h-12 rounded-button bg-transparent text-body font-bold text-danger" (click)="delete()">
+        Supprimer la tâche
+      </button>
+    }
+  </div>
+</form>

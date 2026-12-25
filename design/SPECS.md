@@ -184,6 +184,8 @@ Validation : le titre est obligatoire ; la description ≤ 200 caractères ; si 
 
 ### 9.5 Page « Modifier la tâche » (une occurrence)
 
+Devenue une feuille, commune avec la création (D27 dans [DECISIONS.md](../docs/DECISIONS.md)) : croix de fermeture au lieu du bouton retour.
+
 - En-tête : bouton **retour** (rond, 44), titre « Modifier la tâche », bouton **dupliquer** (rond, 44, teinte violette) qui lance la duplication vers un autre jour.
 - Si la tâche est **répétée** : **bandeau d'information** violet clair en haut : « **Tâche répétée : lun., mer. et sam.** » et « **Seule cette occurrence est modifiée.** ». **Aucun contrôle de répétition** dans cet écran.
 - Champs : Titre, Description (compteur), Date, Horaire (facultatif), Catégorie (2 lignes possibles), Priorité.

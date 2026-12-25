@@ -55,14 +55,14 @@ front/src/
    ├─ core/                   transverse : constants/, utils/, services/ (SheetService), components/ (sheet-header)
    └─ features/tasks/         tout ce qui est propre à la todolist
       ├─ tasks.routes.ts      /tasks/day
-      ├─ pages/               day ; edit-task ; settings
+      ├─ pages/               day ; settings
       ├─ components/          day-header, week-strip, progress-card, task-card, task-form
       ├─ directives/          day-swipe (balayage entre les jours)
       ├─ model/               types (M2, complétés en M3)
       ├─ constants/           catégories, priorités…
       ├─ state/               TaskStore (M2)
       ├─ data/                TaskRepository + implémentations (M3)
-      ├─ sheets/              nouvelle tâche (M4), calendrier (M5), réutiliser (M6)
+      ├─ sheets/              tâche : création et modification (M4, D27), calendrier (M5), réutiliser (M6)
       └─ utils/               fonctions pures : occurrences du jour, progression…
 ```
 
