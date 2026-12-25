@@ -16,7 +16,6 @@ export interface Task {
   description?: string;
   date: string;
   startTime?: string;
-  endTime?: string;
   categoryId: string;
   priority: Priority;
   reminder: boolean;
@@ -32,11 +31,6 @@ export type NewTask = Omit<Task, 'id' | 'done' | 'order' | 'createdAt'>;
 // Élément affiché dans la liste d'un jour (tâche ponctuelle ou occurrence)
 export interface DayItem extends Task {
   repeats: boolean;
-}
-
-export interface TimeRange {
-  startTime: string;
-  endTime: string | null;
 }
 
 export interface DayProgress {

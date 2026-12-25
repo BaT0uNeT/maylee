@@ -3,7 +3,6 @@ import { IonIcon, IonReorder } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, notificationsOutline, reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
 
-import { timeRangeLabel } from '../../../../core/utils/date.utils';
 import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { DayItem } from '../../model/task.model';
@@ -25,7 +24,6 @@ export class TaskCardComponent {
   protected readonly category = computed(() => this.categoryStore.categoryById(this.item().categoryId));
   protected readonly colors = computed(() => CATEGORY_COLOR_CLASSES[this.category().color]);
   protected readonly priority = computed(() => PRIORITIES[this.item().priority]);
-  protected readonly time = computed(() => timeRangeLabel(this.item().startTime, this.item().endTime));
   protected readonly reorderLabel = computed(() => `Déplacer « ${this.item().title} »`);
   protected readonly checkLabel = computed(() => {
     const { title, done } = this.item();

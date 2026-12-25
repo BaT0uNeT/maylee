@@ -127,7 +127,6 @@ export interface Task {
   description?: string;          // max 200 caractères
   date: IsoDate;                 // obligatoire (par défaut : le jour affiché)
   startTime?: Time;              // facultatif
-  endTime?: Time;                // facultatif (n'existe pas sans startTime)
   categoryId: string;
   priority: Priority;
   reminder: boolean;             // notification dans l'APK seulement
@@ -144,7 +143,6 @@ export interface RecurringTemplate {
   startDate: IsoDate;            // première date possible
   weekdays: number[];            // 1 = lundi … 7 = dimanche, au moins un
   startTime?: Time;
-  endTime?: Time;
   categoryId: string;
   priority: Priority;
   reminder: boolean;
@@ -162,7 +160,6 @@ export interface OccurrenceOverride {
   title?: string;
   description?: string;
   startTime?: Time | null;       // null = « retirer l'horaire » pour cette occurrence
-  endTime?: Time | null;
   categoryId?: string;
   priority?: Priority;
   reminder?: boolean;
@@ -176,7 +173,6 @@ export interface DayItem {
   description?: string;
   date: IsoDate;
   startTime?: Time;
-  endTime?: Time;
   categoryId: string;
   priority: Priority;
   reminder: boolean;

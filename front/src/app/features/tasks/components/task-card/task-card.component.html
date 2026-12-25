@@ -37,10 +37,10 @@
         >
           {{ category().label }}
         </span>
-        @if (time()) {
+        @if (item().startTime) {
           <span class="flex items-center gap-1 text-meta font-semibold">
             <ion-icon name="time-outline" aria-hidden="true" class="text-sm"></ion-icon>
-            {{ time() }}
+            {{ item().startTime }}
           </span>
         }
         @if (item().repeats) {

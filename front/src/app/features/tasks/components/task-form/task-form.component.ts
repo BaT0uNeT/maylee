@@ -9,10 +9,10 @@ import { startWith, switchMap } from 'rxjs';
 
 import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
 import { SheetService } from '../../../../core/services/sheet.service';
-import { parseIsoDate, timeRangeLabel } from '../../../../core/utils/date.utils';
+import { parseIsoDate } from '../../../../core/utils/date.utils';
 import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
-import { Priority, TimeRange } from '../../model/task.model';
+import { Priority } from '../../model/task.model';
 import { ReminderService } from '../../services/reminder.service';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
@@ -41,7 +41,7 @@ export class TaskFormComponent {
   );
 
   protected readonly displayDate = computed(() => parseIsoDate(this.value()?.date ?? this.form().controls.date.value));
-  protected readonly timeLabel = computed(() => timeRangeLabel(this.value()?.startTime, this.value()?.endTime));
+  protected readonly startTime = computed(() => this.value()?.startTime);
   protected readonly descriptionLength = computed(() => this.value()?.description?.length ?? 0);
   protected readonly categories = computed(() =>
     this.categoryStore.categories().map((category) => {
@@ -76,17 +76,18 @@ export class TaskFormComponent {
   }
 
   protected async openTime(): Promise<void> {
-    const { startTime, endTime } = this.form().getRawValue();
-    const { data, role } = await this.sheets.open<TimeRange>(TimeSheetComponent, { startTime, endTime });
+    const { data, role } = await this.sheets.open<string>(TimeSheetComponent, {
+      startTime: this.form().controls.startTime.value,
+    });
     if (role === SHEET_ROLES.confirm && data) {
-      this.form().patchValue(data);
+      this.form().controls.startTime.setValue(data);
     } else if (role === SHEET_ROLES.remove) {
       this.clearTime();
     }
   }
 
   protected clearTime(): void {
-    this.form().patchValue({ startTime: null, endTime: null });
+    this.form().controls.startTime.setValue(null);
   }
 
   protected selectCategory(categoryId: string): void {

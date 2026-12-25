@@ -40,13 +40,13 @@
       <button
         type="button"
         class="flex h-full min-w-0 flex-1 items-center gap-2 bg-transparent pl-3 text-left text-body whitespace-nowrap"
-        [class]="timeLabel() ? 'text-ink' : 'text-muted'"
+        [class]="startTime() ? 'text-ink' : 'text-muted'"
         (click)="openTime()"
       >
         <ion-icon name="time-outline" aria-hidden="true" class="text-lg text-primary-dark"></ion-icon>
-        {{ timeLabel() ?? 'Aucun' }}
+        {{ startTime() ?? 'Aucun' }}
       </button>
-      @if (timeLabel()) {
+      @if (startTime()) {
         <button
           type="button"
           aria-label="Retirer l'horaire"

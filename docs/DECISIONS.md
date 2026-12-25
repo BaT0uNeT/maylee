@@ -33,6 +33,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D21 | Recettes colorées par **type de plat** (`dishType`, 5 valeurs) renvoyé par le back | Pas de photo de recette ; couleur liée à une donnée écrite sur la carte. |
 | D22 | **Mises à jour de l'appli** : contenu web remplacé sans réinstallation (`@capgo/capacitor-updater`, sans le service Capgo), APK proposé seulement si la partie Android change ; fichiers dans les releases GitHub | Choix de Liam : ne pas repasser par un APK à chaque version. |
 | D23 | **Rappels par notifications locales** (APK), sans back ; à l'heure de la tâche ou avant (délai au choix), à **9 h** le jour même sans horaire | Le téléphone les programme lui-même. PWA et iPhone : push et back, en phase 2. |
+| D24 | **Pas de durée ni d'heure de fin** : une tâche a au plus une heure de début | Demande de Liam (25/12/2026). |
 
 ## Front des tâches
 

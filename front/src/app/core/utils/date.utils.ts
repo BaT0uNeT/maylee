@@ -42,23 +42,3 @@ export function monthDays(iso: string): string[] {
   for (let day = weekDays(startOfMonth(iso))[0]; day <= end; day = addDays(day, 1)) days.push(day);
   return days;
 }
-
-function toMinutes(time: string): number {
-  const [hours, minutes] = time.split(':').map(Number);
-  return hours * 60 + minutes;
-}
-
-export function minutesBetween(start: string, end: string): number {
-  return toMinutes(end) - toMinutes(start);
-}
-
-// Heure HH:mm décalée de `minutes`, plafonnée à 23:59 (pas de passage au lendemain)
-export function addMinutes(time: string, minutes: number): string {
-  const total = Math.min(toMinutes(time) + minutes, 23 * 60 + 59);
-  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-}
-
-// « 09:35 – 10:15 », ou l'heure de début seule
-export function timeRangeLabel(start?: string | null, end?: string | null): string | undefined {
-  return end ? `${start} – ${end}` : (start ?? undefined);
-}
