@@ -11,7 +11,7 @@
       formControlName="label"
       maxlength="20"
       placeholder="Ex. Sport"
-      class="h-12 rounded-control border border-solid border-border-field bg-surface px-3.5 text-body text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+      class="input-field"
     />
     @if (taken()) {
       <span class="text-meta font-semibold text-danger">Cette catégorie existe déjà</span>
@@ -50,7 +50,7 @@
 
   <button type="submit" class="btn-primary" [disabled]="form.invalid || taken()">{{ submitLabel() }}</button>
   @if (canDelete()) {
-    <button type="button" class="-mt-2 h-12 rounded-button bg-transparent text-body font-bold text-danger" (click)="delete()">
+    <button type="button" class="btn-danger -mt-2" (click)="delete()">
       Supprimer la catégorie
     </button>
   }

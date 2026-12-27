@@ -1,0 +1,26 @@
+// Planche pixel-dancer.png : 54 images de 72 × 48 px côte à côte, affichées en ×3
+$frames: 54;
+$width: 72px * 3;
+$height: 48px * 3;
+
+.dancer {
+  width: $width;
+  height: $height;
+  background: url('../../../../../assets/pixel-dancer.png') no-repeat;
+  background-size: auto $height;
+  image-rendering: pixelated;
+  animation: dance 4.8s step-end infinite;
+}
+
+// Première image (la pose) tenue un instant, puis une image toutes les 80 ms
+@keyframes dance {
+  0% { background-position-x: 0; }
+  11% { background-position-x: -$width; animation-timing-function: steps($frames - 1); }
+  100% { background-position-x: -$width * $frames; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dancer {
+    animation: none;
+  }
+}

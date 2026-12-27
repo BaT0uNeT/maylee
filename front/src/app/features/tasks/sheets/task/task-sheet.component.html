@@ -11,7 +11,7 @@
 
     <button type="submit" class="btn-primary" [disabled]="form().invalid">{{ submitLabel() }}</button>
     @if (task()) {
-      <button type="button" class="-mt-2 h-12 rounded-button bg-transparent text-body font-bold text-danger" (click)="delete()">
+      <button type="button" class="btn-danger -mt-2" (click)="delete()">
         Supprimer la tâche
       </button>
     }

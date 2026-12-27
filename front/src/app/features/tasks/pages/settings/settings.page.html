@@ -30,30 +30,8 @@
           </span>
         </ion-toggle>
         @if (settings().enabled) {
-          <button
-            type="button"
-            class="flex min-h-13 w-full items-center gap-3 bg-transparent px-3.5 py-2 text-left text-body text-ink"
-            (click)="openDelay()"
-          >
-            <ion-icon name="time-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
-            <span class="font-semibold">Avec horaire</span>
-            <span class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-muted">
-              {{ delayName() }}
-              <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-base"></ion-icon>
-            </span>
-          </button>
-          <button
-            type="button"
-            class="flex min-h-13 w-full items-center gap-3 bg-transparent px-3.5 py-2 text-left text-body text-ink"
-            (click)="openUntimedAt()"
-          >
-            <ion-icon name="today-outline" aria-hidden="true" class="flex-none text-xl text-primary-dark"></ion-icon>
-            <span class="font-semibold">Sans horaire</span>
-            <span class="ml-auto flex items-center gap-1.5 whitespace-nowrap text-muted">
-              À {{ settings().untimedAt }}
-              <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-base"></ion-icon>
-            </span>
-          </button>
+          <app-field-row icon="time-outline" label="Avec horaire" (open)="openDelay()">{{ delayName() }}</app-field-row>
+          <app-field-row icon="today-outline" label="Sans horaire" (open)="openUntimedAt()">À {{ settings().untimedAt }}</app-field-row>
         }
       </div>
     </details>

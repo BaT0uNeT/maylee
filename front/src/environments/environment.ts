@@ -5,6 +5,7 @@
 export const environment = {
   production: false,
   repositoryUrl: 'https://github.com/BaT0uNeT/maylee',
+  apiUrl: 'http://localhost:8080',
 };
 
 /*

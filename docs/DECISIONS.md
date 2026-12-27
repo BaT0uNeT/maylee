@@ -40,6 +40,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D28 | **Tâches et catégories dans `maylee-api`** (module `tasks`, REST, sans Kafka) ; **connexion obligatoire**, pas de hors ligne ; Dexie retiré à la fin de M11 | Validé par Liam (27/12/2026). Pas de file d'attente ni de conflits à gérer. |
 | D29 | **Comptes** : identifiant + mot de passe, inscription avec un **code d'invitation**, sans e-mail (oubli : mot de passe réinitialisé en base) ; jeton aléatoire par appareil, sans expiration, enregistré haché en base, envoyé dans l'en-tête `Authorization` ; Spring Security | Quelques proches, mais une API publique. Un jeton en base se révoque en supprimant une ligne, contrairement à un JWT. Validé par Liam (27/12/2026). |
 | D30 | **Trois catégories de départ** pour un nouveau compte : Santé, Travail, Sport | Une tâche exige une catégorie : le compte est utilisable tout de suite. Demande de Liam (27/12/2026). |
+| D31 | **Connexion et inscription sur un seul écran** : bandeau neutre (`primary-tint`) dont la teinte évolue lentement, avec des bulles colorées animées en continu, feuille avec deux onglets | Choisi par Liam entre trois pistes (27/12/2026). Planche : `design/screens/Connexion.dc.html`. |
 
 ## Front des tâches
 

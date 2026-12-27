@@ -1,5 +1,7 @@
 import { Injectable, computed, inject, linkedSignal, resource, signal } from '@angular/core';
 
+import { AuthService } from '@core/services/auth.service';
+import { moveInArray } from '@core/utils/array.utils';
 import { addDays, todayIso, weekDays } from '@core/utils/date.utils';
 import { TaskRepository } from '../data/task.repository';
 import { DayItem, DayProgress, NewTask } from '../model/task.model';
@@ -7,19 +9,21 @@ import { ReminderService } from '../services/reminder.service';
 
 @Injectable({ providedIn: 'root' })
 export class TaskStore {
+  private readonly auth = inject(AuthService);
   private readonly repository = inject(TaskRepository);
   private readonly reminders = inject(ReminderService);
   private readonly day = signal(todayIso());
   private readonly weekStart = linkedSignal(() => weekDays(this.day())[0]);
   private readonly week = computed(() => weekDays(this.weekStart()));
 
+  // Sans compte connecté, rien n'est chargé et les tâches du compte précédent sont oubliées
   private readonly items = resource({
-    params: () => this.day(),
+    params: () => (this.auth.token() ? this.day() : undefined),
     loader: ({ params }) => this.repository.listForDay(params),
     defaultValue: [] as DayItem[],
   });
   private readonly markedDays = resource({
-    params: () => this.week(),
+    params: () => (this.auth.token() ? this.week() : undefined),
     loader: ({ params }) => this.repository.datesWithItems(params[0], params[6]),
     defaultValue: [] as string[],
   });
@@ -64,11 +68,7 @@ export class TaskStore {
 
   // Mise à jour immédiate de l'écran, puis enregistrement de l'ordre du jour
   moveItem(from: number, to: number): void {
-    this.items.update((items) => {
-      const next = [...items];
-      next.splice(to, 0, ...next.splice(from, 1));
-      return next;
-    });
+    this.items.update((items) => moveInArray(items, from, to));
     void this.repository.reorderDay(this.dayItems().map((item) => item.id));
   }
 

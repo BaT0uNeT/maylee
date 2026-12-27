@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion et inscription</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mêmes valeurs que front/src/theme/variables.scss (.theme-dark) */
+:root {
+  --bg: #101922; --surface: #1b2733; --ink: #f4f4f5; --muted: #a3b2c2; --border-field: #71849a;
+  --primary: #f4f4f5; --on-primary: #121214; --coral: #ff7d5e; --sun: #ffd24a; --cat-2-fg: #8ff0c0; --cat-5-fg: #ffb8d2;
+  --cat-4-bg: #73400f; --cat-5-bg: #7a2549; --cat-7-bg: #0d5358; --danger: #ff8b7b;
+  --primary-tint: #293847; --on-tint: #cfd9e3;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+body { margin: 0; background: #e9e9ec; color: #1b1535; font-family: 'Figtree', system-ui, sans-serif; }
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+x-dc { display: block; padding: 40px; }
+h1 { margin: 0 0 24px; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -.02em; }
+.board { display: flex; flex-wrap: wrap; gap: 32px; }
+.caption { margin: 0 0 12px; font-size: 14px; line-height: 20px; font-weight: 800; }
+.controls { display: flex; gap: 8px; margin-top: 16px; }
+.controls button { height: 44px; padding: 0 14px; border: 1px solid #8f89ad; border-radius: 14px; background: #fff; color: #1b1535; font-size: 14px; font-weight: 700; }
+
+/* ---------- Écran ---------- */
+.phone { position: relative; display: flex; flex-direction: column; width: 390px; height: 844px; overflow: hidden; border-radius: 44px; background: var(--primary-tint); animation: tint 32s ease-in-out infinite; color: var(--ink); }
+
+/* Bandeau : même hauteur dans les deux onglets, pour que rien ne bouge en passant de l'un à l'autre */
+.banner { position: relative; flex: none; box-sizing: border-box; height: 242px; padding: 60px 20px 0; }
+.brand { position: relative; margin: 0; font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+.slogan { position: relative; margin: 8px 0 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--on-tint); }
+
+/* Cercles toujours en mouvement ; ils passent à côté du texte pour qu'il reste lisible */
+.decor { position: absolute; inset: 0; transform-origin: 85% 15%; }
+.decor i { position: absolute; border-radius: 50%; background: var(--primary); }
+.decor .big { top: -44px; right: -18px; width: 152px; height: 152px; opacity: .08; animation: float 9s ease-in-out infinite; }
+.decor .low { top: 146px; left: -30px; width: 120px; height: 120px; opacity: .05; animation: slide 12s ease-in-out infinite; }
+.decor .bubble { top: 210px; opacity: 0; animation: bubble 7s linear infinite; }
+.decor .bubble:nth-child(3) { right: 112px; width: 20px; height: 20px; background: var(--sun); }
+.decor .bubble:nth-child(4) { right: 40px; width: 32px; height: 32px; background: var(--coral); animation-duration: 9s; animation-delay: -3s; }
+.decor .bubble:nth-child(5) { right: 80px; width: 14px; height: 14px; background: var(--cat-2-fg); animation-duration: 6s; animation-delay: -4.5s; }
+.decor .bubble:nth-child(6) { right: 12px; width: 18px; height: 18px; background: var(--ink); animation-duration: 8s; animation-delay: -6s; }
+.decor .bubble:nth-child(7) { right: 96px; width: 10px; height: 10px; background: var(--cat-5-fg); animation-duration: 5s; animation-delay: -2s; }
+
+.sheet { position: relative; z-index: 1; flex: 1; margin-top: -42px; padding: 20px 20px 32px; border-radius: 28px 28px 0 0; background: var(--bg); }
+
+/* Onglets : la pastille glisse d'un côté à l'autre */
+.tabs { position: relative; display: flex; padding: 4px; border-radius: 16px; background: var(--surface); }
+.tabs::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 12px; background: var(--primary); transition: transform .32s var(--ease); }
+.tabs button { position: relative; flex: 1; height: 44px; border: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 700; transition: color .2s ease; }
+.tabs button[aria-pressed='true'] { color: var(--on-primary); }
+
+.field { display: block; padding-top: 16px; }
+.field > span:first-child { display: block; margin-bottom: 6px; font-size: 13px; line-height: 16px; font-weight: 700; }
+.box { position: relative; display: block; }
+.box input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px 0 44px; border: 1px solid var(--border-field); border-radius: 14px; outline: 0; background: var(--surface); color: var(--ink); font-size: 15px; transition: border-color .2s ease, box-shadow .2s ease; }
+.box input::placeholder { color: var(--muted); }
+.box input:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.box .icon { position: absolute; top: 14px; left: 14px; color: var(--muted); }
+.box.eye input { padding-right: 52px; }
+.box button { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); }
+.error { display: block; padding-top: 6px; font-size: 12px; line-height: 16px; }
+.error { color: var(--danger); font-weight: 600; }
+
+/* Message d'erreur qui se déplie */
+.fold { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .32s var(--ease), opacity .2s ease, visibility .32s; }
+.fold > * { min-height: 0; overflow: hidden; }
+
+.submit { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 20px; border: 0; border-radius: 16px; background: var(--primary); color: var(--on-primary); font-size: 16px; font-weight: 800; transition: transform .12s ease; }
+.submit:active { transform: scale(.98); }
+.submit svg { display: none; }
+
+/* ---------- Inscription ---------- */
+.register .tabs::before { transform: translateX(100%); }
+.only-register { display: none; }
+.register .only-register { display: block; animation: appear .25s ease; }
+/* Le bouton change de place en fondu, sans glisser */
+.submit { animation: appear .25s ease; }
+.register .submit { animation-name: appear-register; }
+
+/* ---------- Erreurs ---------- */
+.fold.shown { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.box.invalid input { border-color: var(--danger); }
+.box.invalid { animation: shake .32s ease; }
+
+/* ---------- Envoi puis réussite ---------- */
+.loading .submit span, .success .submit span { display: none; }
+.loading .submit { pointer-events: none; }
+.loading .spinner { display: block; animation: spin .8s linear infinite; }
+.success .check { display: block; }
+.success .check path { stroke-dasharray: 24; animation: draw .3s ease-out both; }
+/* La feuille monte et recouvre l'écran ; l'écran du jour, de même fond, apparaît ensuite dessus en fondu */
+.success .sheet { animation: cover .3s ease-in-out .4s both; }
+.success .sheet > * { animation: disappear .2s ease .4s both; }
+.success .sheet::after { content: ''; position: absolute; inset: 100% 0 auto; height: 240px; background: inherit; }
+
+/* ---------- Arrivée ---------- */
+.enter .decor { animation: pop .7s var(--ease) both; }
+.enter .brand { animation: rise .5s var(--ease) .15s both; }
+.enter .slogan { animation: rise .5s var(--ease) .25s both; }
+.enter .sheet { animation: slide-up .55s var(--ease) .1s both; }
+
+/* ---------- En continu ---------- */
+/* Le fond neutre se teinte lentement, sans devenir vif */
+@keyframes tint {
+  25% { background-color: color-mix(in srgb, var(--primary-tint), var(--cat-5-bg) 40%); }
+  50% { background-color: color-mix(in srgb, var(--primary-tint), var(--cat-4-bg) 40%); }
+  75% { background-color: color-mix(in srgb, var(--primary-tint), var(--cat-7-bg) 40%); }
+}
+@keyframes float { 0%, 100% { transform: none; } 30% { transform: translate(-10px, 22px) scale(1.1); } 65% { transform: translate(6px, 40px) scale(.92); } }
+@keyframes slide { 0%, 100% { transform: none; } 50% { transform: translate(120px, 10px) scale(1.2); } }
+@keyframes bubble { 0% { opacity: 0; transform: none; } 20%, 70% { opacity: .85; } 50% { transform: translate(12px, -105px); } 100% { opacity: 0; transform: translate(-4px, -210px); } }
+
+@keyframes pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes slide-up { from { transform: translateY(100%); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes appear-register { from { opacity: 0; } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { from { stroke-dashoffset: 24; } }
+@keyframes cover { to { transform: translateY(-240px); } }
+@keyframes disappear { to { opacity: 0; } }
+
+/* États de la planche : seul le bandeau bouge */
+.still *, .still *::before { transition: none !important; }
+.still .box { animation: none; }
+
+/* Téléphone réglé sur « réduire les animations » : tout est immédiat, sauf l'indicateur d'envoi */
+@media (prefers-reduced-motion: reduce) {
+  .phone { animation: none; }
+  .phone *, .phone *::before, .phone *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .loading .spinner { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
+}
+</style>
+</helmet>
+
+<h1>Connexion et inscription</h1>
+<div class="board">
+  <section>
+    <p class="caption">Interactif : change d'onglet, envoie le formulaire</p>
+    <form class="phone" id="live" novalidate>
+      <div class="banner">
+        <div class="decor" aria-hidden="true"><i class="big"></i><i class="low"></i><i class="bubble"></i><i class="bubble"></i><i class="bubble"></i><i class="bubble"></i><i class="bubble"></i></div>
+        <p class="brand">Maylee</p>
+        <p class="slogan">On fait quoi aujourd'hui&nbsp;?</p>
+      </div>
+      <div class="sheet">
+        <div class="tabs" role="group" aria-label="Connexion ou inscription">
+          <button type="button" data-mode="login" aria-pressed="true">Connexion</button>
+          <button type="button" data-mode="register" aria-pressed="false">Inscription</button>
+        </div>
+
+        <label class="field">
+          <span>Identifiant</span>
+          <span class="box" data-field="username"><input name="username" autocomplete="username" autocapitalize="none" maxlength="30" placeholder="Ex. liam"><svg class="icon" width="20" height="20" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M344 144c-3.92 52.87-44 96-88 96s-84.15-43.12-88-96c-4-55 35-96 88-96s92 42 88 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32px"/><path d="M256 304c-87 0-175.3 48-191.64 138.6C62.39 453.52 68.57 464 80 464h352c11.44 0 17.62-10.48 15.65-21.4C431.3 352 343 304 256 304Z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32px"/></svg></span>
+          <span class="fold" data-error="username"><span><span class="error">Cet identifiant est déjà pris</span></span></span>
+        </label>
+
+        <div class="field">
+          <span><label for="password">Mot de passe</label></span>
+          <span class="box eye" data-field="password">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••"><svg class="icon" width="20" height="20" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M336 208v-95a80 80 0 0 0-160 0v95" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32px"/><rect width="320" height="272" x="96" y="208" rx="48" ry="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32px"/></svg>
+            <button type="button" aria-label="Afficher le mot de passe" aria-pressed="false" data-eye><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </span>
+          <span class="fold" data-error="password"><span><span class="error">Identifiant ou mot de passe incorrect</span></span></span>
+        </div>
+
+        <div class="only-register">
+          <label class="field">
+            <span>Code d'invitation</span>
+            <span class="box" data-field="code"><input name="code" autocomplete="off" placeholder="Ton code"><svg class="icon" width="20" height="20" viewBox="0 0 512 512" aria-hidden="true"><path d="M218.1 167.17c0 13 0 25.6 4.1 37.4-43.1 50.6-156.9 184.3-167.5 194.5a20.17 20.17 0 0 0-6.7 15c0 8.5 5.2 16.7 9.6 21.3 6.6 6.9 34.8 33 40 28 15.4-15 18.5-19 24.8-25.2 9.5-9.3-1-28.3 2.3-36s6.8-9.2 12.5-10.4 15.8 2.9 23.7 3c8.3.1 12.8-3.4 19-9.2 5-4.6 8.6-8.9 8.7-15.6.2-9-12.8-20.9-3.1-30.4s23.7 6.2 34 5 22.8-15.5 24.1-21.6-11.7-21.8-9.7-30.7c.7-3 6.8-10 11.4-11s25 6.9 29.6 5.9c5.6-1.2 12.1-7.1 17.4-10.4 15.5 6.7 29.6 9.4 47.7 9.4 68.5 0 124-53.4 124-119.2S408.5 48 340 48s-121.9 53.37-121.9 119.17ZM400 144a32 32 0 1 1-32-32 32 32 0 0 1 32 32Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32px"/></svg></span>
+            <span class="fold" data-error="code"><span><span class="error">Code d'invitation incorrect</span></span></span>
+          </label>
+        </div>
+
+        <div class="fold" data-error="network"><div role="alert"><span class="error" style="padding-top: 16px; text-align: center">Serveur injoignable. Vérifie ta connexion, puis réessaie.</span></div></div>
+
+        <button type="submit" class="submit">
+          <span data-label>Se connecter</span>
+          <svg class="spinner" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+          <svg class="check" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </button>
+      </div>
+    </form>
+    <div class="controls">
+      <button type="button" data-demo="enter">Rejouer l'arrivée</button>
+      <button type="button" data-demo="error">Erreur</button>
+      <button type="button" data-demo="success">Réussite</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const live = document.getElementById('live');
+const board = document.querySelector('.board');
+let timers = [];
+
+function setMode(phone, mode) {
+  phone.classList.toggle('register', mode === 'register');
+  phone.querySelectorAll('[data-mode]').forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.mode === mode)));
+  phone.querySelector('[data-label]').textContent = mode === 'register' ? 'Créer mon compte' : 'Se connecter';
+  phone.querySelector('[name=password]').placeholder = mode === 'register' ? '8 caractères minimum' : '••••••••';
+  clearErrors(phone);
+}
+function clearErrors(phone) {
+  phone.querySelectorAll('[data-error]').forEach((error) => error.classList.remove('shown'));
+  phone.querySelectorAll('.box').forEach((box) => box.classList.remove('invalid'));
+}
+function showErrors(phone, names, boxes = names) {
+  names.forEach((name) => phone.querySelector(`[data-error='${name}']`).classList.add('shown'));
+  boxes.forEach((name) => phone.querySelector(`[data-field='${name}']`)?.classList.add('invalid'));
+}
+function reset() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  live.classList.remove('loading', 'success', 'enter');
+  clearErrors(live);
+}
+function enter() {
+  reset();
+  void live.offsetWidth;
+  live.classList.add('enter');
+}
+function send(success) {
+  reset();
+  live.classList.add('loading');
+  timers.push(setTimeout(() => {
+    live.classList.remove('loading');
+    if (success) {
+      live.classList.add('success');
+      timers.push(setTimeout(enter, 2200));
+    } else if (live.classList.contains('register')) {
+      showErrors(live, ['code']);
+    } else {
+      showErrors(live, ['password'], ['username', 'password']);
+    }
+  }, 900));
+}
+
+live.addEventListener('submit', (event) => { event.preventDefault(); send(true); });
+live.addEventListener('input', () => clearErrors(live));
+live.querySelectorAll('[data-mode]').forEach((tab) => tab.addEventListener('click', () => setMode(live, tab.dataset.mode)));
+live.querySelector('[data-eye]').addEventListener('click', ({ currentTarget }) => {
+  const input = live.querySelector('#password');
+  const visible = input.type === 'password';
+  input.type = visible ? 'text' : 'password';
+  currentTarget.setAttribute('aria-pressed', String(visible));
+});
+document.querySelector('[data-demo=enter]').addEventListener('click', enter);
+document.querySelector('[data-demo=error]').addEventListener('click', () => send(false));
+document.querySelector('[data-demo=success]').addEventListener('click', () => send(true));
+
+/* Autres états : copies du téléphone interactif */
+[
+  { caption: 'Inscription', mode: 'register' },
+  { caption: 'Connexion refusée', mode: 'login', errors: ['password'], boxes: ['username', 'password'], username: 'liam' },
+  { caption: 'Inscription refusée (ou « Code d\'invitation incorrect »)', mode: 'register', errors: ['username'], username: 'liam' },
+  { caption: 'Serveur injoignable', mode: 'login', errors: ['network'], username: 'liam' },
+].forEach(({ caption, mode, errors = [], boxes, username = '' }) => {
+  const section = document.createElement('section');
+  const phone = live.cloneNode(true);
+  phone.removeAttribute('id');
+  phone.classList.add('still');
+  phone.inert = true;
+  phone.querySelector('#password').removeAttribute('id');
+  setMode(phone, mode);
+  showErrors(phone, errors, boxes);
+  phone.querySelector('[name=username]').value = username;
+  const title = document.createElement('p');
+  title.className = 'caption';
+  title.textContent = caption;
+  section.append(title, phone);
+  board.append(section);
+});
+enter();
+</script>
+</x-dc>
+</body>
+</html>

@@ -1,6 +1,6 @@
 import { Category } from '../model/task.model';
 
-// Catégories de départ, enregistrées dans la base à sa création
+// Catégories des tâches enregistrées sur l'appareil avant la version 2 de la base
 export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'education', label: 'Éducation', color: 1, order: 0 },
   { id: 'health', label: 'Santé', color: 2, order: 1 },

@@ -13,8 +13,7 @@ Vue d'ensemble du projet. Le détail de chaque partie est dans sa spec : front d
 │       │                                                                                │
 │       ▼                                                                                │
 │  TaskRepository (interface)                                                            │
-│       ├── LocalTaskRepository   (IndexedDB)   <- phase 1                              │
-│       └── HttpTaskRepository    (API REST)    <- phase 2                              │
+│       └── HttpTaskRepository    (API REST)                                             │
 │                                                                                        │
 │  features/shopping        ->  liste de courses et recettes de la semaine (API)        │
 └────────────────────────────────────────────────────────────────────────────────────────┘
@@ -31,7 +30,7 @@ Vue d'ensemble du projet. Le détail de chaque partie est dans sa spec : front d
 
 1. **Un seul front, un seul back**, découpés en **modules** (monolithe modulaire). Pas de microservices, sauf les workers Kafka des recettes (D18).
 2. Côté front, chaque module est un **dossier `features/<nom>`** avec ses routes **chargées à la demande** (lazy loading) et sa propre navigation. Modules : `tasks`, et `shopping` en cours ([shopping/SPEC.md](shopping/SPEC.md)).
-3. **Le `TaskRepository` est la seule couture** entre l'UI et les données. Les composants et le store **ne connaissent jamais** IndexedDB ni HTTP. C'est ce qui permettra de brancher l'API Spring Boot sans réécrire les écrans.
+3. **Le `TaskRepository` est la seule couture** entre l'UI et les données. Les composants et le store **ne connaissent jamais** HTTP.
 4. **Un store à signaux** (`TaskStore`, service `providedIn: 'root'` ou fourni par la feature) expose l'état aux composants : tâches du jour sélectionné, jour sélectionné, mode réorganisation, progression, etc. Les composants lisent des `computed`, ils n'appellent pas le repository directement.
 5. **Les modules ne communiquent que par des interfaces** (et jamais en important les internes d'un autre module). Cette règle vaut déjà pour le front et vaudra pour le back.
 
@@ -65,7 +64,7 @@ todo-list/
 > En cours pour les tâches : M11 dans [front/ETAPES.md](front/ETAPES.md). Le back des recettes existe déjà (D18, [back/SPEC.md](back/SPEC.md)).
 
 - **Technologie** : **Spring Boot** (stack maîtrisée par Liam). Monolithe **modulaire** : un package par domaine (`recipes`, `security`, `authentication`, `users` et `tasks` déjà, `chat` plus tard), **une seule base**, **une seule authentification**.
-- **Contrat** : API REST. L'implémentation `HttpTaskRepository` remplace `LocalTaskRepository` derrière la même interface `TaskRepository`.
+- **Contrat** : API REST. Le front y accède par `HttpTaskRepository`, derrière l'interface `TaskRepository`.
 - **Fonctions attendues** : authentification (les utilisateurs sont quelques personnes de confiance), **synchronisation** entre appareils, **rappels par push web**, sauvegarde des données.
 - **Tranché** : connexion obligatoire, pas de hors ligne (D28) ; identifiant, mot de passe et code d'invitation (D29).
 

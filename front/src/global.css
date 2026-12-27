@@ -44,9 +44,6 @@
   --color-on-coral: var(--ion-color-secondary-contrast);
   --color-sun: var(--ion-color-tertiary);
   --color-danger: var(--ion-color-danger);
-  --color-switch-off: var(--td-switch-off);
-  --color-sheet-handle: var(--td-sheet-handle);
-  --color-overlay: var(--td-overlay);
 
   --color-done-bg: var(--td-done-bg);
   --color-done-text: var(--td-done-text);
@@ -115,7 +112,7 @@
   --text-fab: 26px;
 }
 
-/* Boutons partagés ; btn-choice est sélectionné quand aria-pressed="true" */
+/* Boutons partagés */
 @utility btn-primary {
   @apply h-13 rounded-button bg-primary text-task font-extrabold text-on-primary disabled:opacity-50;
 }
@@ -126,8 +123,16 @@
 @utility btn-icon {
   @apply flex size-touch items-center justify-center rounded-full border border-solid border-border-soft bg-surface text-ink;
 }
-@utility btn-choice {
-  @apply h-touch flex-1 rounded-control border border-solid border-border-field bg-surface text-sm font-bold whitespace-nowrap text-ink aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary;
+@utility btn-icon-tint {
+  @apply flex size-touch items-center justify-center rounded-full bg-primary-tint text-primary-dark;
+}
+@utility btn-danger {
+  @apply h-12 rounded-button bg-transparent text-body font-bold text-danger;
+}
+
+/* Champ de saisie sur une ligne */
+@utility input-field {
+  @apply h-12 rounded-control border border-solid border-border-field bg-surface px-3.5 text-body text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary;
 }
 
 /* Bandeau pleine largeur à la couleur de la catégorie, avec un cercle décoratif */

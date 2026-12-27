@@ -79,7 +79,7 @@ export class UpdateService {
       await loading.dismiss();
       const alert = await this.alerts.create({
         header: 'Mise à jour impossible',
-        subHeader: 'Vérifiez la connexion, puis relancez l’application.',
+        subHeader: 'Vérifie ta connexion, puis relance l’application.',
         message: error instanceof Error ? error.message : String(error),
         buttons: ['OK'],
       });

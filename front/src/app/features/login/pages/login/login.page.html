@@ -1,0 +1,150 @@
+<ion-content>
+  <div class="backdrop flex min-h-full flex-col overflow-hidden bg-primary-tint" [class.leaving]="status() === 'done'">
+    <header class="relative px-screen pt-safe-8 pb-10.5">
+      <div aria-hidden="true" class="decor absolute inset-0">
+        <span class="float absolute -top-11 -right-4.5 size-38 rounded-full bg-primary opacity-8"></span>
+        <span class="slide absolute -bottom-6 -left-7.5 size-30 rounded-full bg-primary opacity-5"></span>
+        <span class="bubble absolute right-28 bottom-0 size-5 rounded-full bg-sun"></span>
+        <span class="bubble absolute right-10 bottom-0 size-8 rounded-full bg-coral"></span>
+        <span class="bubble absolute right-20 bottom-0 size-3.5 rounded-full bg-cat-2-fg"></span>
+        <span class="bubble absolute right-3 bottom-0 size-4.5 rounded-full bg-ink"></span>
+        <span class="bubble absolute right-24 bottom-0 size-2.5 rounded-full bg-cat-5-fg"></span>
+      </div>
+      <h1 class="rise relative m-0 text-brand font-extrabold text-ink">Maylee</h1>
+      <app-pixel-dancer class="rise relative mx-auto mt-0.5 block w-30"></app-pixel-dancer>
+    </header>
+
+    <form
+      class="sheet relative -mt-10.5 flex flex-1 flex-col gap-4 rounded-t-sheet bg-bg px-screen pt-5 pb-safe-8"
+      [formGroup]="form"
+      [attr.inert]="status() === 'idle' ? null : ''"
+      (ngSubmit)="submit()"
+    >
+      <div role="group" aria-label="Connexion ou inscription" class="relative flex rounded-button bg-surface p-1">
+        <span
+          aria-hidden="true"
+          class="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-xl bg-primary transition-transform duration-300 ease-out motion-reduce:transition-none"
+          [class.translate-x-full]="registering()"
+        ></span>
+        <button
+          type="button"
+          class="relative h-touch flex-1 bg-transparent text-body font-bold text-muted transition-colors aria-pressed:text-on-primary"
+          [attr.aria-pressed]="!registering()"
+          (click)="showLogin()"
+        >
+          Connexion
+        </button>
+        <button
+          type="button"
+          class="relative h-touch flex-1 bg-transparent text-body font-bold text-muted transition-colors aria-pressed:text-on-primary"
+          [attr.aria-pressed]="registering()"
+          (click)="showRegister()"
+        >
+          Inscription
+        </button>
+      </div>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label font-bold">Identifiant</span>
+        <span class="relative flex items-center" [class.invalid]="usernameInvalid()">
+          <input
+            type="text"
+            formControlName="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="30"
+            placeholder="Ex. liam"
+            class="input-field min-w-0 flex-1 pl-11"
+            [class.border-danger]="usernameInvalid()"
+            [attr.aria-invalid]="usernameInvalid()"
+          />
+          <ion-icon name="person-outline" aria-hidden="true" class="pointer-events-none absolute left-3.5 text-xl text-muted"></ion-icon>
+        </span>
+        @if (errorField() === 'username') {
+          <span role="alert" class="unfold text-meta font-semibold text-danger">{{ error()?.message }}</span>
+        }
+      </label>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="password" class="text-label font-bold">Mot de passe</label>
+        <div class="relative flex items-center" [class.invalid]="errorField() === 'password'">
+          <input
+            id="password"
+            formControlName="password"
+            maxlength="72"
+            class="input-field min-w-0 flex-1 pr-13 pl-11"
+            [class.border-danger]="errorField() === 'password'"
+            [attr.aria-invalid]="errorField() === 'password'"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            [placeholder]="registering() ? '8 caractères minimum' : '••••••••'"
+            [attr.autocomplete]="registering() ? 'new-password' : 'current-password'"
+          />
+          <ion-icon name="lock-closed-outline" aria-hidden="true" class="pointer-events-none absolute left-3.5 text-xl text-muted"></ion-icon>
+          <button
+            type="button"
+            aria-label="Afficher le mot de passe"
+            class="absolute top-0.5 right-0.5 flex size-touch items-center justify-center bg-transparent text-muted"
+            [attr.aria-pressed]="passwordVisible()"
+            (click)="togglePassword()"
+          >
+            <ion-icon [name]="passwordVisible() ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true" class="text-close"></ion-icon>
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+          <span class="text-meta font-semibold text-danger">8 caractères minimum</span>
+        }
+        @if (errorField() === 'password') {
+          <span role="alert" class="unfold text-meta font-semibold text-danger">{{ error()?.message }}</span>
+        }
+      </div>
+
+      @if (registering()) {
+        <label class="appear flex flex-col gap-1.5">
+          <span class="text-label font-bold">Code d'invitation</span>
+          <span class="relative flex items-center" [class.invalid]="errorField() === 'invitationCode'">
+            <input
+              type="text"
+              formControlName="invitationCode"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="Ton code"
+              class="input-field min-w-0 flex-1 pl-11"
+              [class.border-danger]="errorField() === 'invitationCode'"
+              [attr.aria-invalid]="errorField() === 'invitationCode'"
+            />
+            <ion-icon name="key-outline" aria-hidden="true" class="pointer-events-none absolute left-3.5 text-xl text-muted"></ion-icon>
+          </span>
+          @if (errorField() === 'invitationCode') {
+            <span role="alert" class="unfold text-meta font-semibold text-danger">{{ error()?.message }}</span>
+          }
+        </label>
+      }
+
+      @if (error() && !errorField()) {
+        <p role="alert" class="unfold m-0 text-center text-meta font-semibold text-danger">{{ error()?.message }}</p>
+      }
+
+      <button
+        type="submit"
+        class="submit btn-primary mt-1 flex flex-none items-center justify-center transition-transform active:scale-97"
+        [class.registering]="registering()"
+        [attr.aria-label]="submitLabel()"
+        [disabled]="form.invalid"
+      >
+        @switch (status()) {
+          @case ('sending') {
+            <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+          }
+          @case ('done') {
+            <ion-icon name="checkmark-outline" aria-hidden="true" class="check text-fab"></ion-icon>
+          }
+          @default {
+            {{ submitLabel() }}
+          }
+        }
+      </button>
+    </form>
+  </div>
+</ion-content>

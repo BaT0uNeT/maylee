@@ -1,10 +1,9 @@
 import Dexie, { EntityTable } from 'dexie';
 
 import { DEFAULT_CATEGORIES } from '../constants/categories.constants';
-import { MOCK_TASKS } from '../constants/mock-tasks.constants';
 import { Category, Task } from '../model/task.model';
 
-// Base IndexedDB de l'appli : schéma, versions et données de départ
+// Anciennes données de l'appareil (IndexedDB), gardées pour les importer dans le compte
 export class TaskDatabase extends Dexie {
   tasks!: EntityTable<Task, 'id'>;
   categories!: EntityTable<Category, 'id'>;
@@ -17,10 +16,5 @@ export class TaskDatabase extends Dexie {
     this.version(2)
       .stores({ categories: 'id' })
       .upgrade((tx) => tx.table('categories').bulkAdd(DEFAULT_CATEGORIES));
-    // Données de départ, à la création de la base uniquement
-    this.on('populate', async (tx) => {
-      await tx.table('tasks').bulkAdd(MOCK_TASKS);
-      await tx.table('categories').bulkAdd(DEFAULT_CATEGORIES);
-    });
   }
 }

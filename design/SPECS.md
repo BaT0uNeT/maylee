@@ -192,6 +192,25 @@ Devenue une feuille, commune avec la création (D27 dans [DECISIONS.md](../docs/
 - Boutons : **« Enregistrer »** (violet) et **« Supprimer cette occurrence »** (texte rouge `#B42318`, sans fond). Pour une tâche non répétée, le libellé est « Supprimer la tâche ». **Demander confirmation** avant suppression.
 - Modifier l'**horaire, la date, le titre…** d'une occurrence crée/met à jour un `OccurrenceOverride` (voir [front/SPEC.md](../docs/front/SPEC.md)). Déplacer l'occurrence à une autre date est **à valider** (jalon M7).
 
+### 9.6 Écran « Connexion et inscription »
+
+Planche : [screens/Connexion.dc.html](screens/Connexion.dc.html), interactive, à ouvrir dans un navigateur. Un seul écran, deux onglets (D31).
+
+- **Bandeau** neutre (`primary-tint`), couleur posée sur tout le fond de l'écran pour que la feuille glisse dessus sans bord visible : « Maylee » (34 px), un guerrier en pixel art qui lance ses haches, danse (« floss » puis « Take the L ») et les rattrape (`PixelDancerComponent`, planche de sprites `pixel-dancer.png`, remplace le slogan de la planche) et des cercles décoratifs (`aria-hidden`) à côté du texte : deux grands blancs très transparents, cinq petites bulles jaune, corail, vert clair, blanche et rose. 242 px de haut dans les deux onglets.
+- **Feuille** (rayon 28) qui recouvre le bandeau de 42 px et remplit le reste : onglets, champs avec une icône à gauche (`person-outline`, `lock-closed-outline`, `key-outline`), bouton. Onglet actif et bouton en blanc (`primary`), icônes en `muted`. L'inscription ajoute le code d'invitation en dernier et « 8 caractères minimum » dans le champ du mot de passe.
+- **Erreurs** sous le champ concerné, effacées dès qu'on modifie un champ : « Identifiant ou mot de passe incorrect » (les deux champs en rouge), « Code d'invitation incorrect », « Cet identifiant est déjà pris » ; « Serveur injoignable. Vérifie ta connexion, puis réessaie. » au-dessus du bouton.
+
+| Moment | Animation |
+|---|---|
+| Arrivée | La feuille monte (0,55 s), les cercles grandissent, le titre apparaît |
+| En continu | Le fond passe lentement de l'ardoise à des teintes sourdes, prune, brun puis pétrole (`primary-tint` mêlé à 40 % de `cat-5`, `cat-4`, `cat-7`, boucle de 32 s) ; les deux grands cercles flottent (boucles de 9 et 12 s), les cinq petites bulles montent sans arrêt (5 à 9 s) |
+| Changement d'onglet | La pastille blanche glisse ; le code d'invitation et le bouton apparaissent en fondu, rien ne monte ni ne descend |
+| Envoi | Indicateur qui tourne à la place du libellé du bouton |
+| Erreur | Le champ tremble (0,32 s), le message se déplie |
+| Réussite | Le bouton affiche une coche, la feuille monte et recouvre l'écran pendant que son contenu s'efface, puis l'écran du jour apparaît en fondu (0,3 s) |
+
+Avec « réduire les animations » activé sur le téléphone, tout est immédiat, sauf l'indicateur d'envoi.
+
 ---
 
 ## Correspondance maquette → composants Ionic

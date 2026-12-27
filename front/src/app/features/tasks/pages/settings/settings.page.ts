@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import {
-  ActionSheetController,
   AlertController,
   IonContent,
   IonIcon,
@@ -12,7 +11,6 @@ import { addIcons } from 'ionicons';
 import {
   chevronBackOutline,
   chevronDownOutline,
-  chevronForwardOutline,
   notificationsOutline,
   timeOutline,
   todayOutline,
@@ -21,6 +19,7 @@ import {
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetService } from '@core/services/sheet.service';
 import { CategoryListComponent } from '../../components/category-list/category-list.component';
+import { FieldRowComponent } from '../../components/field-row/field-row.component';
 import { REMINDER_DELAYS } from '../../constants/reminder.constants';
 import { ReminderService } from '../../services/reminder.service';
 import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
@@ -29,23 +28,22 @@ import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
   selector: 'app-settings',
   templateUrl: 'settings.page.html',
   styleUrl: 'settings.page.scss',
-  imports: [CategoryListComponent, IonContent, IonIcon, IonToggle],
+  imports: [CategoryListComponent, FieldRowComponent, IonContent, IonIcon, IonToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsPage {
   private readonly reminders = inject(ReminderService);
   private readonly nav = inject(NavController);
   private readonly sheets = inject(SheetService);
-  private readonly actionSheets = inject(ActionSheetController);
   private readonly alerts = inject(AlertController);
 
   protected readonly settings = this.reminders.settings;
   protected readonly delayName = computed(
-    () => REMINDER_DELAYS.find(({ minutes }) => minutes === this.settings().minutesBefore)?.name,
+    () => REMINDER_DELAYS.find(({ value }) => value === this.settings().minutesBefore)?.name,
   );
 
   constructor() {
-    addIcons({ chevronBackOutline, chevronDownOutline, chevronForwardOutline, notificationsOutline, timeOutline, todayOutline });
+    addIcons({ chevronBackOutline, chevronDownOutline, notificationsOutline, timeOutline, todayOutline });
   }
 
   protected back(): void {
@@ -68,17 +66,8 @@ export class SettingsPage {
   }
 
   protected async openDelay(): Promise<void> {
-    const sheet = await this.actionSheets.create({
-      header: 'Tâches avec horaire',
-      buttons: REMINDER_DELAYS.map(({ minutes, name }) => ({
-        text: name,
-        role: minutes === this.settings().minutesBefore ? 'selected' : undefined,
-        data: minutes,
-      })),
-    });
-    await sheet.present();
-    const { data } = await sheet.onDidDismiss<number>();
-    if (data !== undefined) this.reminders.updateSettings({ minutesBefore: data });
+    const minutesBefore = await this.sheets.choose('Tâches avec horaire', REMINDER_DELAYS, this.settings().minutesBefore);
+    if (minutesBefore !== undefined) this.reminders.updateSettings({ minutesBefore });
   }
 
   protected async openUntimedAt(): Promise<void> {

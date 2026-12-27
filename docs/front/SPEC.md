@@ -18,16 +18,14 @@ TaskStore (signals)      jour sélectionné, éléments du jour, progression, mo
    │                     la logique métier vit ici ou dans des fonctions pures (utils/)
    │
 TaskRepository           interface : la seule couture avec les données
-   ├─ données fictives       M2
-   ├─ LocalTaskRepository    IndexedDB, M3
-   └─ HttpTaskRepository     back Spring Boot, phase 2
+   └─ HttpTaskRepository     API `maylee-api` (M11)
 ```
 
 | Couche | Fait | Ne fait pas |
 |---|---|---|
 | Page | Branche le store sur les composants | De la logique métier |
 | Composant | Affiche ses inputs, formate (pipe `date`…), émet des événements | Appeler le store ou le repository directement* |
-| Store | Garde l'état, l'expose en `computed`, appelle le repository | Connaître IndexedDB ou HTTP |
+| Store | Garde l'état, l'expose en `computed`, appelle le repository | Connaître HTTP |
 | Repository | Lit et écrit les données | Connaître l'UI |
 
 \* Exception possible pour les feuilles (`ion-modal`), qui sont des mini-pages.
@@ -56,7 +54,7 @@ front/src/
    └─ features/tasks/         tout ce qui est propre à la todolist
       ├─ tasks.routes.ts      /tasks/day
       ├─ pages/               day ; settings
-      ├─ components/          day-header, week-strip, progress-card, task-card, task-form
+      ├─ components/          day-header, week-strip, progress-card, task-card, task-form, field-row, category-list
       ├─ directives/          day-swipe (balayage entre les jours)
       ├─ model/               types (M2, complétés en M3)
       ├─ constants/           catégories, priorités…
@@ -184,10 +182,6 @@ export interface DayItem {
 - Quand l'utilisateur réorganise, on **réécrit l'ordre de tous les éléments du jour** : pour les occurrences sans override, on **crée** l'override avec le nouvel `order`.
 - Pour une occurrence sans `order`, la valeur par défaut est à définir au jalon M7 (proposition : après les tâches ponctuelles, dans l'ordre de création du modèle).
 
-### Persistance (IndexedDB)
-
-Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (clé `id`), `overrides` (clé `[templateId, date]`, index `date`). Prévoir un **numéro de version de schéma** et un chemin de migration dès le départ.
-
 ## Règles métier
 
 1. **Une tâche appartient à un jour.** La date est obligatoire (par défaut le jour affiché). L'horaire est **facultatif**.
@@ -232,6 +226,6 @@ Magasins (stores) proposés : `tasks` (clé `id`, index `date`), `templates` (cl
 - **Dans l'APK**, le téléphone programme les rappels lui-même (D23). Sur le web, les réglages sont enregistrés mais **sans effet** : en phase 2, un back enverra un push à l'heure voulue.
 - **iPhone** : le push web ne fonctionne que si l'appli est **installée sur l'écran d'accueil** et que l'utilisateur **accepte les notifications** (à confirmer au moment de l'implémenter).
 
-### Données en phase 1
+### Données
 
-- Les données restent **sur l'appareil** de chaque personne (IndexedDB). **Pas de synchronisation** entre appareils. Prévenir les utilisateurs que vider les données du navigateur efface leurs tâches.
+- Les tâches et les catégories sont **dans le compte** (API, D28), donc les mêmes sur tous les appareils. Seuls le jeton et les réglages des rappels restent sur l'appareil.

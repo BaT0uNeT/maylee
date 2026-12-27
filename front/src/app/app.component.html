@@ -5,14 +5,14 @@
     [swipeGesture]="false"
     class="[--background:var(--td-surface)] [&::part(container)]:rounded-r-sheet"
   >
-    <div class="flex flex-col gap-6 px-4 pt-safe-6">
+    <div class="flex h-full flex-col gap-6 px-4 pt-safe-6 pb-safe-6">
       <div class="flex items-center justify-between px-1">
         <span class="text-brand font-extrabold">Maylee</span>
         <ion-menu-toggle [autoHide]="false">
           <button
             type="button"
             aria-label="Fermer le menu"
-            class="flex size-touch items-center justify-center rounded-full bg-primary-tint text-ink"
+            class="btn-icon-tint text-ink"
           >
             <ion-icon name="close-outline" aria-hidden="true" class="text-close"></ion-icon>
           </button>
@@ -32,14 +32,22 @@
               [routerLink]="module.path"
             >
               <ion-icon [name]="module.icon" aria-hidden="true" class="text-close"></ion-icon>
-              <span class="flex-1">{{ module.label }}</span>
-              @if (active.isActive) {
-                <span class="flex h-6 items-center rounded-full bg-bg px-2 text-meta font-extrabold text-ink">Actif</span>
-              }
+              {{ module.label }}
             </a>
           </ion-menu-toggle>
         }
       </div>
+
+      <ion-menu-toggle [autoHide]="false" class="mt-auto">
+        <button
+          type="button"
+          class="flex h-14 w-full items-center gap-3.5 rounded-button bg-transparent px-3 text-month font-bold text-danger"
+          (click)="logout()"
+        >
+          <ion-icon name="log-out-outline" aria-hidden="true" class="text-close"></ion-icon>
+          Se déconnecter
+        </button>
+      </ion-menu-toggle>
     </div>
   </ion-menu>
   <ion-router-outlet id="main"></ion-router-outlet>

@@ -13,12 +13,13 @@ design/
 │  ├─ variables.scss          ← thème Ionic + variables --td-* (à fusionner dans src/theme/variables.scss)
 │  ├─ design-tokens.json      ← mêmes valeurs en JSON (référence, outillage)
 │  └─ category.ts             ← catégories et priorités (libellés + variables CSS)
-├─ screens/                   ← sources des 5 écrans de la maquette (référence de lecture)
+├─ screens/                   ← sources des écrans de la maquette (référence de lecture)
 │  ├─ Main.dc.html            ← Aujourd'hui (le seul écran interactif)
 │  ├─ Calendrier.dc.html      ← feuille « Choisir un jour »
 │  ├─ Nouvelle.dc.html        ← feuille « Nouvelle tâche » (avec répétition hebdomadaire)
 │  ├─ Reutiliser.dc.html      ← feuille « Réutiliser une tâche »
-│  └─ Modifier.dc.html        ← page « Modifier la tâche » (occurrence d'une tâche répétée)
+│  ├─ Modifier.dc.html        ← page « Modifier la tâche » (occurrence d'une tâche répétée)
+│  └─ Connexion.dc.html       ← connexion et inscription, animée (s'ouvre dans un navigateur)
 └─ shopping/                  ← module Courses
    ├─ SPECS.md                ← palette sombre, écrans, Ionic, icônes
    └─ screens/                ← menu, Recettes, détail, toast, états, Liste, tokens
@@ -33,7 +34,7 @@ design/
 
 ## Lire les fichiers `screens/*.dc.html`
 
-- Ce sont des pages **statiques en HTML avec styles en ligne** (outil de maquettage). Elles **ne s'affichent pas telles quelles** dans un navigateur : elles dépendent d'un script d'exécution (`support.js`) qui n'est pas fourni, et de balises propres à l'outil.
+- Ce sont des pages **statiques en HTML avec styles en ligne** (outil de maquettage). Sauf `Connexion.dc.html`, elles **ne s'affichent pas telles quelles** dans un navigateur : elles dépendent d'un script d'exécution (`support.js`) qui n'est pas fourni, et de balises propres à l'outil.
 - Ce qui est **utile** : les **valeurs exactes** de chaque élément (tailles, marges, rayons, couleurs, graisses, ordre des éléments, libellés d'accessibilité), toutes lisibles dans l'attribut `style` et dans les `aria-label`.
 - Balises à ignorer / à traduire :
   - `<x-dc>`, `<helmet>`, `<script type="text/x-dc">` : enveloppe de l'outil ;

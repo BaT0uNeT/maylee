@@ -1,11 +1,12 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 
 import { CATEGORY_COLORS } from '@core/constants/category-colors.constants';
+import { moveInArray } from '@core/utils/array.utils';
 import { TaskRepository } from '../data/task.repository';
 import { Category } from '../model/task.model';
 import { TaskStore } from './task.store';
 
-// Chargé une fois avant le premier écran (main.ts) : les catégories sont toujours disponibles
+// Chargé avant l'ouverture des tâches (app.routes.ts) : les catégories y sont toujours disponibles
 @Injectable({ providedIn: 'root' })
 export class CategoryStore {
   private readonly repository = inject(TaskRepository);
@@ -49,11 +50,7 @@ export class CategoryStore {
 
   // Mise à jour immédiate de l'écran, puis enregistrement de l'ordre
   move(from: number, to: number): void {
-    this.list.update((list) => {
-      const next = [...list];
-      next.splice(to, 0, ...next.splice(from, 1));
-      return next.map((category, order) => ({ ...category, order }));
-    });
+    this.list.update((list) => moveInArray(list, from, to).map((category, order) => ({ ...category, order })));
     void this.repository.reorderCategories(this.list().map((category) => category.id));
   }
 

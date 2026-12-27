@@ -2,9 +2,9 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ActionSheetController, IonIcon } from '@ionic/angular';
+import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, calendarOutline, chevronForwardOutline, flagOutline, timeOutline } from 'ionicons/icons';
+import { add, calendarOutline, flagOutline, timeOutline } from 'ionicons/icons';
 import { startWith, switchMap } from 'rxjs';
 
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
@@ -18,12 +18,13 @@ import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-shee
 import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
 import { CategoryStore } from '../../state/category.store';
 import { TaskForm } from '../../utils/task-form.utils';
+import { FieldRowComponent } from '../field-row/field-row.component';
 
 // Champs d'une tâche, affichés par la feuille de création et de modification
 @Component({
   selector: 'app-task-form',
   templateUrl: 'task-form.component.html',
-  imports: [DatePipe, IonIcon, ReactiveFormsModule],
+  imports: [DatePipe, FieldRowComponent, IonIcon, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
 })
@@ -32,7 +33,6 @@ export class TaskFormComponent {
 
   private readonly sheets = inject(SheetService);
   private readonly categoryStore = inject(CategoryStore);
-  private readonly actionSheets = inject(ActionSheetController);
 
   private readonly value = toSignal(
     toObservable(this.form).pipe(switchMap((form) => form.valueChanges.pipe(startWith(form.getRawValue())))),
@@ -56,7 +56,7 @@ export class TaskFormComponent {
   protected readonly priority = computed(() => PRIORITIES[this.value()?.priority ?? 'medium']);
 
   constructor() {
-    addIcons({ add, calendarOutline, chevronForwardOutline, flagOutline, timeOutline });
+    addIcons({ add, calendarOutline, flagOutline, timeOutline });
   }
 
   protected async openDate(): Promise<void> {
@@ -94,16 +94,8 @@ export class TaskFormComponent {
 
   protected async openPriority(): Promise<void> {
     const { priority } = this.form().controls;
-    const sheet = await this.actionSheets.create({
-      header: 'Priorité',
-      buttons: (Object.keys(PRIORITIES) as Priority[]).map((data) => ({
-        text: PRIORITIES[data].name,
-        role: data === priority.value ? 'selected' : undefined,
-        data,
-      })),
-    });
-    await sheet.present();
-    const { data } = await sheet.onDidDismiss<Priority>();
-    if (data) priority.setValue(data);
+    const options = (Object.keys(PRIORITIES) as Priority[]).map((value) => ({ name: PRIORITIES[value].name, value }));
+    const choice = await this.sheets.choose('Priorité', options, priority.value);
+    if (choice) priority.setValue(choice);
   }
 }
