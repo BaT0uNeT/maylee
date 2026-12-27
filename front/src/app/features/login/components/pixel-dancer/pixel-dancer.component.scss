@@ -1,7 +1,24 @@
-// Planche pixel-dancer.png : 54 images de 72 × 48 px côte à côte, affichées en ×3
+// Planche pixel-dancer.png : 54 images de 72 × 48 px côte à côte, agrandies d'un facteur entier pour rester nettes
 $frames: 54;
-$width: 72px * 3;
-$height: 48px * 3;
+$width: calc(72px * var(--scale));
+$height: calc(48px * var(--scale));
+
+:host {
+  --scale: 3;
+
+  @media (min-height: 750px) {
+    --scale: 4;
+  }
+
+  @media (min-height: 850px) and (min-width: 380px) {
+    --scale: 5;
+  }
+}
+
+// Le haut de l'image, presque vide, dépasse
+.stage {
+  height: calc(34px * var(--scale));
+}
 
 .dancer {
   width: $width;
@@ -15,8 +32,8 @@ $height: 48px * 3;
 // Première image (la pose) tenue un instant, puis une image toutes les 80 ms
 @keyframes dance {
   0% { background-position-x: 0; }
-  11% { background-position-x: -$width; animation-timing-function: steps($frames - 1); }
-  100% { background-position-x: -$width * $frames; }
+  11% { background-position-x: calc(-1 * #{$width}); animation-timing-function: steps($frames - 1); }
+  100% { background-position-x: calc(-1 * #{$frames} * #{$width}); }
 }
 
 @media (prefers-reduced-motion: reduce) {

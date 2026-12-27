@@ -1,4 +1,24 @@
 $ease: cubic-bezier(0.22, 1, 0.36, 1);
+// La place que l'onglet Inscription, le plus haut, laisse au bandeau : la feuille ne bouge pas d'un onglet à l'autre
+$banner: max(15rem, 100dvh - var(--form-height) - var(--ion-safe-area-bottom, 0px));
+
+.banner {
+  min-height: $banner;
+}
+
+// Hauteur du formulaire d'inscription, plus aéré quand l'écran est assez haut
+.backdrop {
+  --form-height: 25rem;
+
+  @media (min-height: 750px) {
+    --form-height: 27.25rem;
+
+    .sheet {
+      gap: 1.75rem;
+      padding-top: 1.75rem;
+    }
+  }
+}
 
 // Arrivée sur l'écran
 .decor {
@@ -93,7 +113,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     content: '';
     position: absolute;
     inset: 100% 0 auto;
-    height: 15rem;
+    height: $banner;
     background: inherit;
   }
 }
@@ -144,7 +164,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes cover {
-  to { transform: translateY(-15rem); }
+  to { transform: translateY(calc(-1 * #{$banner})); }
 }
 
 @keyframes disappear {
