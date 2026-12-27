@@ -28,7 +28,7 @@ Détail : [front/ETAPES.md](front/ETAPES.md).
 - [ ] **M9 — Recherche et filtre** *(Mis de côté par Liam, code retiré ; boutons loupe et filtre retirés de l'écran. Découpage et choix de Q3 gardés dans ETAPES.md pour plus tard.)*
 - [x] **M10 — APK Android** (Q13) : plateforme Android Capacitor, icône, APK signé, mises à jour.
 - [ ] **M10 bis — PWA** (reportée) : `@angular/pwa`, manifeste, service worker, message « nouvelle version disponible », hébergement HTTPS.
-- [ ] **M11 — Phase 2 : back-end** ([ARCHITECTURE.md](ARCHITECTURE.md)).
+- [ ] **M11 — Comptes et tâches dans l'API** (D28, D29) : en cours, découpage dans [front/ETAPES.md](front/ETAPES.md).
 - [x] **M18 — Navigation entre les jours** : balayage sur toute la page, flèches de semaine, jours d'un autre mois atténués, calendrier en un toucher, balayage des mois.
 - [x] **M19 — Catégories personnalisées** : catégories en base, palette fixe de 8 couleurs, création depuis le formulaire, écran « Catégories » (avatar « L »), suppression avec réaffectation, réorganisation, catégorie par défaut.
 
@@ -96,4 +96,4 @@ Courses, à trancher avant de créer l'API de la liste (D20) :
 | # | Question | Impact |
 |---|---|---|
 | S9 | **Sans réseau** (au magasin) : que peut-on faire sur la liste ? | API de la liste |
-| S10 | Sans notion d'utilisateur, la liste est **commune à tous** : est-ce voulu ? | API de la liste |
+| S10 | Avec les comptes (D29) : une liste **par personne** ou **commune à tous** ? | API de la liste |

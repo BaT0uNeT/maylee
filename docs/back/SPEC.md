@@ -53,6 +53,50 @@ Conventions :
 - **Consumers** : idempotents (un message peut arriver deux fois, jamais zéro) ; on n'avale jamais une exception dans un listener ; `NonRetryableException` pour une donnée invalide.
 - **Configuration** : variables d'environnement, toutes listées dans `back/.env` (jamais commité, secrets compris) ; les `.yml` et `docker-compose.yml` y font référence par `${VARIABLE:défaut}`. Sur Railway : variables scellées.
 
+## API : sécurité et comptes
+
+Trois packages, chacun ne dépend que du suivant :
+- `security` : règles d'accès, lecture du jeton, CORS ;
+- `authentication` : inscription, connexion, déconnexion, sessions, `CurrentUser` et l'événement Spring `UserRegistered` (seules classes à utiliser depuis les autres modules) ;
+- `users` : le compte.
+
+Requêtes et réponses REST : records `public` dans le sous-package `dto/` du module (`XxxRequest`, `XxxResponse`) ; le reste du module à plat, package-private sauf besoin d'un autre module.
+
+Toute l'API demande un jeton (`Authorization: Bearer <jeton>`), sauf `login`, `register` et `/actuator/health` ; sans jeton valable : 401.
+
+| Requête | Corps | Réponse |
+|---|---|---|
+| `POST /api/auth/register` | `username`, `password` (8 à 72), `invitationCode` | 201 `{ token, username }` ; 403 code faux ; 409 identifiant pris |
+| `POST /api/auth/login` | `username`, `password` | 200 `{ token, username }` ; 401 |
+| `POST /api/auth/logout` | — | 204, cet appareil seulement |
+
+- Dans un controller, l'utilisateur vient de `@AuthenticationPrincipal CurrentUser`, jamais d'un paramètre envoyé par le front.
+- `INVITATION_CODE` vide : inscriptions fermées.
+
+## API : tâches et catégories (module `tasks`)
+
+Sous-packages `task` et `category`, chacun avec son `dto/` (`tasks/dto/` pour ce qui sert aux deux) ; chacun n'utilise de l'autre que son repository. Chacun ne voit que ses données : celles d'un autre compte répondent 404.
+
+| Requête | Rôle |
+|---|---|
+| `GET /api/tasks?day=` | Tâches d'un jour, dans l'ordre |
+| `GET /api/tasks/dates?from=&to=` | Jours qui ont au moins une tâche (calendrier) |
+| `GET /api/tasks/pending?from=` | Tâches non cochées à partir d'un jour (rappels) |
+| `POST /api/tasks` | Créer, en fin de journée |
+| `PUT /api/tasks/{id}` | Modifier ; un changement de jour la met en fin de journée |
+| `PUT /api/tasks/{id}/done` | Cocher ou décocher : `{ done }` |
+| `PUT /api/tasks/order`, `PUT /api/categories/order` | Réordonner : `{ ids }` dans le nouvel ordre |
+| `DELETE /api/tasks/{id}` | Supprimer |
+| `GET /api/categories` | Catégories, dans l'ordre |
+| `POST /api/categories`, `PUT /api/categories/{id}` | Créer, modifier : `{ label, color }` |
+| `PUT /api/categories/default` | Catégorie par défaut : `{ id }`, ou `{}` pour aucune |
+| `GET /api/categories/task-counts` | Nombre de tâches par id de catégorie |
+| `DELETE /api/categories/{id}?replacementId=` | Supprimer ; ses tâches passent dans la remplaçante |
+
+Catégories de départ (Santé, Travail, Sport) : créées par `CategoryService` à la réception de `UserRegistered`, dans la transaction de l'inscription.
+
+Tables au singulier ; `app_user` car `user` est réservé par Postgres.
+
 ## Modules et dépendances
 
 Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev.maylee`, la même version de Spring Boot partout (la stable par défaut). Dézippe dans `back/<module>`, puis remplace le `<parent>` du pom par `maylee-parent` (`<relativePath>../pom.xml</relativePath>`). Retire `src/test` et les starters `*-test` (K4). Lombok inutile : les records suffisent.
@@ -65,7 +109,7 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 | `worker-extractor` | 2 | appli sans web | Spring for Apache Kafka | `maylee-common` ; `maylee-llm` (étape 3) |
 | `maylee-llm` | 3 | bibliothèque, écrite à la main | — | `maylee-common` ; `spring-boot-starter-restclient` (étape 8) |
 | `worker-recipe-generator` | 4 | appli sans web | Spring for Apache Kafka | `maylee-common`, `maylee-llm` |
-| `maylee-api` | 5 | appli web | Spring Web, Spring for Apache Kafka, Spring Data JPA, PostgreSQL Driver, Flyway Migration, Validation, Spring Boot Actuator | `maylee-common` ; `flyway-database-postgresql` si Initializr ne l'a pas mis |
+| `maylee-api` | 5 | appli web | Spring Web, Spring for Apache Kafka, Spring Data JPA, PostgreSQL Driver, Flyway Migration, Validation, Spring Boot Actuator, Spring Security | `maylee-common` ; `flyway-database-postgresql` si Initializr ne l'a pas mis |
 | `worker-price-history` | 10 | appli sans web | Spring for Apache Kafka Streams | `maylee-common` ; `org.apache.kafka:kafka-streams` (version gérée par Spring Boot) |
 
 ## Poste de travail (vérifié le 14/11/2026)

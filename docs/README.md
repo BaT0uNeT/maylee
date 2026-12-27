@@ -56,7 +56,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | **Choix clair / sombre** | Pas pour l'instant : l'appli est toujours sombre (D8). |
 | **Modification de toute la série** d'une tâche répétée | Écarté : on modifie **une occurrence à la fois**. |
 | **Répétitions quotidienne / mensuelle** | Écarté : **hebdomadaire uniquement** (le modèle peut rester extensible). |
-| **Back-end, authentification, synchronisation** | Phase 2 (voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
+| **Back-end et comptes** | En cours : M11 dans [front/ETAPES.md](front/ETAPES.md). |
 | **Rappels sur le web (PWA)** | Phase 2 (nécessitent un serveur, voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
 | **Autres modules (chat…)** | Plus tard. Un projet voisin (MayMeal, Angular + NestJS) existe séparément : **ne pas le mélanger à ce dépôt**. |
 
@@ -78,7 +78,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Rappels | `@capacitor/local-notifications` 8 | Notifications locales, dans l'APK seulement. |
 | Stockage local | **IndexedDB** via **Dexie 4** | Schéma versionné dans `features/tasks/data/task.database.ts`. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
-| Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, **Kafka Streams**, Jackson 3 ; API : Spring Web MVC, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |
+| Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, **Kafka Streams**, Jackson 3 ; API : Spring Web MVC, **Spring Security**, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |
 
 ### Environnement
 

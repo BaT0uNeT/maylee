@@ -1,0 +1,15 @@
+package dev.maylee.api.authentication;
+
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+interface SessionRepository extends JpaRepository<SessionEntity, String> {
+
+    @Query("""
+            select new dev.maylee.api.authentication.CurrentUser(u.id, u.username)
+            from SessionEntity s join s.user u
+            where s.tokenHash = :tokenHash
+            """)
+    Optional<CurrentUser> findUser(String tokenHash);
+}

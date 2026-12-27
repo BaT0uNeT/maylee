@@ -21,7 +21,7 @@ Vue d'ensemble du projet. Le détail de chaque partie est dans sa spec : front d
                                          │ (recettes, liste de courses, puis phase 2)
                                          ▼
                         Back Spring Boot : maylee-api (monolithe modulaire)
-                           module recipes | (tasks) | (chat)
+                           module recipes | security | authentication | users | tasks | (chat)
                                          ▲
                                          │ Kafka (D18)
                         workers des recettes : fetcher, extractor, generator, price-history
@@ -62,12 +62,12 @@ todo-list/
 
 ## Phase 2 : le back-end
 
-> Hors périmètre actuel pour les tâches ; documenté pour que la phase 1 ne l'empêche pas. Le back des recettes, lui, existe déjà (D18, [back/SPEC.md](back/SPEC.md)).
+> En cours pour les tâches : M11 dans [front/ETAPES.md](front/ETAPES.md). Le back des recettes existe déjà (D18, [back/SPEC.md](back/SPEC.md)).
 
-- **Technologie** : **Spring Boot** (stack maîtrisée par Liam). Monolithe **modulaire** : un package par domaine (`recipes` déjà, `tasks` ensuite, `chat` plus tard), **une seule base**, **une seule authentification**.
+- **Technologie** : **Spring Boot** (stack maîtrisée par Liam). Monolithe **modulaire** : un package par domaine (`recipes`, `security`, `authentication`, `users` et `tasks` déjà, `chat` plus tard), **une seule base**, **une seule authentification**.
 - **Contrat** : API REST. L'implémentation `HttpTaskRepository` remplace `LocalTaskRepository` derrière la même interface `TaskRepository`.
 - **Fonctions attendues** : authentification (les utilisateurs sont quelques personnes de confiance), **synchronisation** entre appareils, **rappels par push web**, sauvegarde des données.
-- **À trancher le moment venu** : modèle d'authentification (un autre projet de Liam utilise « choisir son nom au lancement », sans mot de passe ; pour la todolist partagée entre quelques personnes, ce modèle est-il acceptable ?), stratégie de synchronisation (hors-ligne d'abord, résolution de conflits), hébergement.
+- **Tranché** : connexion obligatoire, pas de hors ligne (D28) ; identifiant, mot de passe et code d'invitation (D29).
 
 ## Glossaire
 

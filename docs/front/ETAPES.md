@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). **M20 (rappels) en cours** : étape 1 validée sur le téléphone, étapes 2 (page « Réglages ») et 3 (toucher une notification) codées, à vérifier. **Modification d'une tâche dans la même feuille que la création** (D27, remplace la page), à vérifier. Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). **M20 (rappels) en cours** : étape 1 validée sur le téléphone, étapes 2 (page « Réglages ») et 3 (toucher une notification) codées, à vérifier. **Modification d'une tâche dans la même feuille que la création** (D27, remplace la page), à vérifier. **M11 (comptes et tâches dans l'API) en cours** : dans `back/maylee-api`, étape 1 (comptes) faite, étape 2 (tâches et catégories) codée, 2c à vérifier ; le front utilise encore Dexie. Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
@@ -149,6 +149,22 @@ Questions tranchées :
 PWA (ancien découpage de M10) : reportée, à reprendre après l'APK.
 
 ---
+
+## M11 — Comptes et tâches dans l'API
+
+Décisions D28 et D29. Tout se passe en local jusqu'à l'étape 6 : **ne pas publier de version entre les étapes 3 et 7**, l'APK installé reste sur Dexie.
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Back, packages `security`, `authentication` et `users` : `V3__users.sql` (`app_user`, `user_session`), inscription, connexion, déconnexion, API protégée par jeton (Spring Security), CORS pour `PUT`, `PATCH` et `DELETE` | Sans jeton : 401 ; inscription puis `/api/recipes/weeks` avec le jeton : 200 ; après déconnexion : 401 | 🔄 |
+| 2a | Back, sous-package `tasks/task` : table `task` liée à l'utilisateur ; lire un jour, créer, modifier, cocher, supprimer | Deux comptes ne voient pas les tâches l'un de l'autre | 🔄 |
+| 2b | Back, sous-package `tasks/category` : table `category`, trois catégories de départ créées avec le compte (D30), catégorie obligatoire sur une tâche | Un nouveau compte a trois catégories ; supprimer une catégorie déplace ses tâches | 🔄 |
+| 2c | Back : le reste de `TaskRepository` (ordre, catégorie par défaut, jours qui ont des tâches, tâches à faire pour les rappels, nombre par catégorie) | Chaque opération du front a son équivalent | 🔄 |
+| 3 | Front : écrans de connexion et d'inscription (hors maquette, dessin à valider avant), intercepteur, guard, « Se déconnecter » dans « Réglages » | Sans compte : `/login` ; on reste connecté au rechargement | ⬜ |
+| 4 | Front : `HttpTaskRepository` à la place de `LocalTaskRepository`, URL de l'API dans `environment`, catégories chargées après la connexion et non au démarrage | Tout l'écran du jour et « Réglages » marchent avec l'API | ⬜ |
+| 5 | Erreurs et rappels : message et retour en arrière si l'enregistrement échoue ; rappels lus avant d'être annulés, effacés à la déconnexion | API arrêtée : message clair, rappels conservés | ⬜ |
+| 6 | Déploiement de l'API et de Postgres en HTTPS, sans Kafka | L'APK se connecte depuis le téléphone | ⬜ |
+| 7 | Import des tâches du téléphone dans le compte, une seule fois, avec de nouveaux identifiants (ceux de départ, `math`, `work`…, sont les mêmes partout) ; puis retrait de Dexie | Les tâches du téléphone sont dans le compte, sans doublon | ⬜ |
 
 ## M18 — Navigation entre les jours ✅
 
