@@ -5,9 +5,9 @@ import { AlertController, IonIcon, IonToggle, ModalController } from '@ionic/ang
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, starOutline } from 'ionicons/icons';
 
-import { SheetHeaderComponent } from '../../../../core/components/sheet-header/sheet-header.component';
-import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { CATEGORY_COLOR_CLASSES, CATEGORY_COLOR_NAMES, CATEGORY_COLORS } from '../../constants/category-colors.constants';
+import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { CATEGORY_COLOR_CLASSES, CATEGORY_COLOR_NAMES, CATEGORY_COLORS } from '@core/constants/category-colors.constants';
 import { Category } from '../../model/task.model';
 import { CategoryStore } from '../../state/category.store';
 

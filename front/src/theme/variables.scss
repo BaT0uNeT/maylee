@@ -159,9 +159,17 @@
   --td-tabbar-height: 84px;
   --td-hero-height: 88px;
   --td-checkbox-size: 26px;
+  --td-screen-title-size: 30px;
 
   /* Ombres */
   --td-fab-shadow: 0 10px 22px rgba(255, 107, 74, 0.42);
+}
+
+// Petits téléphones : le titre d'écran tient à côté de trois boutons
+@media (max-width: 389px) {
+  :root {
+    --td-screen-title-size: 26px;
+  }
 }
 
 .theme-dark {

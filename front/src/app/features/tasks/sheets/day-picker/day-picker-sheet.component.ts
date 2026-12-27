@@ -4,10 +4,10 @@ import { IonIcon, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
 
-import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { SwipeDirective } from '../../../../core/directives/swipe.directive';
-import { monthDays, parseIsoDate, startOfMonth, todayIso, weekDays } from '../../../../core/utils/date.utils';
-import { SheetHeaderComponent } from '../../../../core/components/sheet-header/sheet-header.component';
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SwipeDirective } from '@core/directives/swipe.directive';
+import { monthDays, parseIsoDate, startOfMonth, todayIso, weekDays } from '@core/utils/date.utils';
+import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { TaskStore } from '../../state/task.store';
 import { dayAriaLabel, dayDotClass } from '../../utils/day-cell.utils';
 

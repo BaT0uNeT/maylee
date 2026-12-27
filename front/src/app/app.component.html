@@ -1,3 +1,46 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-menu
+    contentId="main"
+    aria-label="Modules"
+    [swipeGesture]="false"
+    class="[--background:var(--td-surface)] [&::part(container)]:rounded-r-sheet"
+  >
+    <div class="flex flex-col gap-6 px-4 pt-safe-6">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-brand font-extrabold">Maylee</span>
+        <ion-menu-toggle [autoHide]="false">
+          <button
+            type="button"
+            aria-label="Fermer le menu"
+            class="flex size-touch items-center justify-center rounded-full bg-primary-tint text-ink"
+          >
+            <ion-icon name="close-outline" aria-hidden="true" class="text-close"></ion-icon>
+          </button>
+        </ion-menu-toggle>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        @for (module of modules; track module.path) {
+          <ion-menu-toggle [autoHide]="false">
+            <a
+              routerDirection="root"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              #active="routerLinkActive"
+              class="flex h-14 items-center gap-3.5 rounded-button px-3 text-month no-underline"
+              [class]="active.isActive ? 'bg-primary font-extrabold text-on-primary' : 'font-bold text-ink'"
+              [routerLink]="module.path"
+            >
+              <ion-icon [name]="module.icon" aria-hidden="true" class="text-close"></ion-icon>
+              <span class="flex-1">{{ module.label }}</span>
+              @if (active.isActive) {
+                <span class="flex h-6 items-center rounded-full bg-bg px-2 text-meta font-extrabold text-ink">Actif</span>
+              }
+            </a>
+          </ion-menu-toggle>
+        }
+      </div>
+    </div>
+  </ion-menu>
+  <ion-router-outlet id="main"></ion-router-outlet>
 </ion-app>

@@ -1,9 +1,11 @@
+import { CategoryColor } from '@core/model/category-color.model';
+
 export type Priority = 'high' | 'medium' | 'low';
 
 export interface Category {
   id: string;
   label: string;
-  color: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  color: CategoryColor;
   order: number;
   // Présélectionnée dans « Nouvelle tâche » ; une seule à la fois
   isDefault?: boolean;

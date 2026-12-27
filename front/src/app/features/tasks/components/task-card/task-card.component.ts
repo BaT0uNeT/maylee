@@ -3,7 +3,7 @@ import { IonIcon, IonReorder } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
 
-import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
+import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { DayItem } from '../../model/task.model';
 import { CategoryStore } from '../../state/category.store';

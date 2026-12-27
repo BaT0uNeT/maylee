@@ -4,7 +4,7 @@ import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
 
-import { parseIsoDate, todayIso } from '../../../../core/utils/date.utils';
+import { parseIsoDate, todayIso } from '@core/utils/date.utils';
 import { dayAriaLabel, dayDotClass } from '../../utils/day-cell.utils';
 
 @Component({

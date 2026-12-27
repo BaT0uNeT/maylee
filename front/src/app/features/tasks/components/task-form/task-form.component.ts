@@ -7,10 +7,10 @@ import { addIcons } from 'ionicons';
 import { add, calendarOutline, chevronForwardOutline, flagOutline, timeOutline } from 'ionicons/icons';
 import { startWith, switchMap } from 'rxjs';
 
-import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { SheetService } from '../../../../core/services/sheet.service';
-import { parseIsoDate } from '../../../../core/utils/date.utils';
-import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SheetService } from '@core/services/sheet.service';
+import { parseIsoDate } from '@core/utils/date.utils';
+import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { Priority } from '../../model/task.model';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';

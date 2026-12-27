@@ -77,7 +77,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | S3 | Stockage de la liste | Dans l'API (D20) ; en mémoire dans le store tant qu'elle n'est pas branchée |
 | S4 | Détail d'une recette | Page plein écran avec retour |
 | S5 | Thème | Sombre (Encre), le même que les Tâches (D8) |
-| S6 | Couleur des cartes de recette | Champ `dishType` renvoyé par le back |
+| S6 | Couleur des cartes de recette | Champ `dishType` renvoyé par le back ; dans la liste, un article reprend la couleur de sa première recette, ardoise s'il est ajouté à la main |
 | S7 | États de l'onglet Recettes | Dans le plan de Courses ; tirer pour recharger et pastille utilisateur au branchement de l'API |
 | S8 | Couleur du menu | Panneau sombre partout, y compris ouvert depuis Tâches |
 

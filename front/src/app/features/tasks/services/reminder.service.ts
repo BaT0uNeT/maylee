@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { NavController } from '@ionic/angular';
 
-import { todayIso } from '../../../core/utils/date.utils';
+import { todayIso } from '@core/utils/date.utils';
 import { DEFAULT_REMINDER_SETTINGS, REMINDER_CHANNEL, REMINDER_SETTINGS_KEY } from '../constants/reminder.constants';
 import { TaskRepository } from '../data/task.repository';
 import { ReminderSettings } from '../model/reminder.model';

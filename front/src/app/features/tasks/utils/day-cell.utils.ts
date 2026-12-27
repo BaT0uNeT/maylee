@@ -1,6 +1,6 @@
 import { formatDate } from '@angular/common';
 
-import { parseIsoDate, todayIso } from '../../../core/utils/date.utils';
+import { parseIsoDate, todayIso } from '@core/utils/date.utils';
 
 // Libellé lu par les lecteurs d'écran : « dimanche 25 octobre, aujourd'hui »
 export function dayAriaLabel(iso: string, locale: string): string {

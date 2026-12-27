@@ -52,7 +52,7 @@ front/src/
 ├─ global.css                 Ionic + Tailwind ; expose le thème en classes (@theme)
 └─ app/
    ├─ app.routes.ts           / → /tasks (lazy)
-   ├─ core/                   transverse : constants/, utils/, services/ (SheetService), components/ (sheet-header)
+   ├─ core/                   transverse, importé par `@core/…` : constants/ (palette de catégories…), model/, utils/, services/ (SheetService), components/ (sheet-header, menu-button)
    └─ features/tasks/         tout ce qui est propre à la todolist
       ├─ tasks.routes.ts      /tasks/day
       ├─ pages/               day ; settings

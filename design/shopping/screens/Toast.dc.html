@@ -28,13 +28,13 @@ button{font-family:inherit;cursor:pointer}
 <ol style="list-style: none; margin: 0; padding: 22px 20px; display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
 <li style="display: flex; gap: 14px; align-items: flex-start">
-<span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: {{t.numBg}}; color: {{t.numText}}; font-size: 17px; font-weight: 800; display: grid; place-items: center">{{s.n}}</span>
-<p style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 500; opacity: .9">{{s.text}}</p>
+<span aria-hidden="true" style="width: 40px; flex: none; color: {{t.numText}}; font-size: 28px; line-height: 28px; font-weight: 800; letter-spacing: -0.04em">{{s.nn}}</span>
+<p style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 500">{{s.text}}</p>
 </li>
 </sc-for>
 </ol>
-<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 112px; border-radius: 18px; background: {{t.toastBg}}; color: {{t.toastText}}; padding: 8px 8px 8px 14px; display: flex; align-items: center; gap: 12px; box-shadow: {{t.toastShadow}}">
-<span style="width: 32px; height: 32px; flex: none; border-radius: 999px; background: #FFD24A; color: #1B1535; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 112px; border-radius: 18px; background: {{t.toastBg}}; color: {{t.toastText}}; border: 1px solid {{t.border}}; padding: 8px 8px 8px 14px; display: flex; align-items: center; gap: 12px; box-shadow: {{t.toastShadow}}">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 999px; background: {{t.primary}}; color: {{t.onPrimary}}; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
 <span style="flex: 1; font-size: 15px; line-height: 20px; font-weight: 700">8 ingrédients ajoutés à la liste</span>
 <a href="#" style="height: 44px; padding: 0 14px; border-radius: 12px; color: {{t.toastLink}}; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px">Voir</a>
 </div>
@@ -51,19 +51,19 @@ button{font-family:inherit;cursor:pointer}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":470,"height":1010}}'>
 class Component extends DCLogic {
   renderVals() {
-    const light = { label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', border: '#E4DFF5', numBg: '#E9E4FF', numText: '#4A2FC4',
-      toastBg: '#1B1535', toastText: '#FFFFFF', toastLink: '#FFD24A', toastShadow: '0 12px 30px rgba(27,21,53,.28)',
+    const light = { label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', border: '#E4DFF5', numText: '#8F3F00', primary: '#5B3FE8', onPrimary: '#FFFFFF',
+      toastBg: '#FFFFFF', toastText: '#1B1535', toastLink: '#8F3F00', toastShadow: 'none',
       doneBg: '#E9E4FF', doneText: '#4A2FC4', shadow: '0 24px 60px rgba(27,21,53,.16)' };
-    const dark = { label: 'B · Sombre', bg: '#101922', surface: '#1B2733', text: '#F4F4F5', border: '#34465A', numBg: '#293847', numText: '#F4F4F5',
-      toastBg: '#F4F4F5', toastText: '#121214', toastLink: '#154C86', toastShadow: '0 12px 30px rgba(0,0,0,.45)',
-      doneBg: '#293847', doneText: '#F4F4F5', shadow: '0 24px 60px rgba(16,25,34,.4)' };
+    const dark = { label: 'B · Sombre', bg: '#101922', surface: '#1B2733', text: '#F4F4F5', border: '#34465A', numText: '#FFC894', primary: '#F4F4F5', onPrimary: '#121214',
+      toastBg: '#1B2733', toastText: '#F4F4F5', toastLink: '#FF9F4D', toastShadow: 'none',
+      doneBg: '#293847', doneText: '#DCE5EE', shadow: '0 24px 60px rgba(16,25,34,.4)' };
     const steps = [
       'Préchauffer le four à 200 °C. Éplucher la butternut, retirer les graines et la couper en cubes de 2 cm.',
       'Faire revenir l’oignon émincé et l’ail dans l’huile d’olive pendant 5 minutes, à feu moyen.',
       'Ajouter la butternut, saler, poivrer, râper un peu de muscade et cuire 10 minutes en remuant.',
       'Verser dans un plat à gratin, napper de crème fraîche et répartir les rondelles de chèvre.',
       'Couvrir de gruyère et enfourner 25 minutes, jusqu’à ce que le dessus soit bien doré.'
-    ].map((text, i) => ({ text, n: i + 1 }));
+    ].map((text, i) => ({ text, nn: '0' + (i + 1) }));
     return { themes: [dark], steps };
   }
 }

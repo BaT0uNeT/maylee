@@ -86,7 +86,10 @@
 
   --shadow-fab: var(--td-fab-shadow);
 
-  --text-screen: 30px;
+  --text-brand: 34px;
+  --text-brand--line-height: 1;
+  --text-brand--letter-spacing: -0.04em;
+  --text-screen: var(--td-screen-title-size);
   --text-screen--line-height: 36px;
   --text-screen--letter-spacing: -0.02em;
   --text-sheet: 20px;

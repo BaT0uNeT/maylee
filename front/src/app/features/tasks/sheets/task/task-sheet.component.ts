@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, untracked,
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { AlertController, ModalController } from '@ionic/angular';
 
-import { SheetHeaderComponent } from '../../../../core/components/sheet-header/sheet-header.component';
+import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { TaskFormComponent } from '../../components/task-form/task-form.component';
 import { Task } from '../../model/task.model';
 import { CategoryStore } from '../../state/category.store';

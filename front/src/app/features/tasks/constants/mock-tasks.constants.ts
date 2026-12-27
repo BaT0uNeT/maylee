@@ -1,4 +1,4 @@
-import { addDays, todayIso } from '../../../core/utils/date.utils';
+import { addDays, todayIso } from '@core/utils/date.utils';
 import { Task } from '../model/task.model';
 
 const today = todayIso();

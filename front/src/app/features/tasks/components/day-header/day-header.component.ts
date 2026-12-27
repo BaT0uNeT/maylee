@@ -4,12 +4,13 @@ import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { calendarOutline, settingsOutline } from 'ionicons/icons';
 
-import { addDays, parseIsoDate, todayIso } from '../../../../core/utils/date.utils';
+import { MenuButtonComponent } from '@core/components/menu-button/menu-button.component';
+import { addDays, parseIsoDate, todayIso } from '@core/utils/date.utils';
 
 @Component({
   selector: 'app-day-header',
   templateUrl: 'day-header.component.html',
-  imports: [DatePipe, IonIcon],
+  imports: [DatePipe, IonIcon, MenuButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DayHeaderComponent {

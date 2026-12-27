@@ -18,8 +18,8 @@ import {
   todayOutline,
 } from 'ionicons/icons';
 
-import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { SheetService } from '../../../../core/services/sheet.service';
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SheetService } from '@core/services/sheet.service';
 import { CategoryListComponent } from '../../components/category-list/category-list.component';
 import { REMINDER_DELAYS } from '../../constants/reminder.constants';
 import { ReminderService } from '../../services/reminder.service';

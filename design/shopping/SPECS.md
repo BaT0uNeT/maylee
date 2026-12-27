@@ -4,13 +4,12 @@ Module Courses de Maylee. Le design system commun (typographie, formes, tailles,
 
 ## Palette sombre (Encre)
 
-Mêmes noms que le thème clair. Le thème vivant est `front/src/theme/variables.scss` ; les variables *(nouveau)* y sont ajoutées avec Courses. Trois niveaux de surface distingués par la luminosité, sans ombre.
+Mêmes noms que le thème clair. Le thème vivant est `front/src/theme/variables.scss` ; Courses n'y ajoute **aucune variable**. Aplats seuls, comme les cartes de tâches : ni disque, ni hachure, ni ombre.
 
 | Variable | Clair | Sombre | Usage · contraste |
 |---|---|---|---|
 | `--ion-background-color` | `#F6F4FF` | `#101922` | Fond · texte 16,1:1 |
 | `--td-surface` | `#FFFFFF` | `#1B2733` | Cartes, feuilles, barre du bas |
-| `--td-surface-2` *(nouveau)* | `#F6F4FF` | `#293847` | Bouton fermer du menu |
 | `--ion-text-color` | `#1B1535` | `#F4F4F5` | Texte principal |
 | `--td-text-secondary` | `#5D5878` | `#A3B2C2` | Légendes · 7,0:1 sur surface |
 | `--td-text-on-tint` | `#4A4568` | `#CFD9E3` | Méta sur cartes teintées · ≥ 5,9:1 |
@@ -19,41 +18,37 @@ Mêmes noms que le thème clair. Le thème vivant est `front/src/theme/variables
 | `--ion-color-primary` | `#5B3FE8` | `#F4F4F5` | Boutons principaux, segment actif, cases cochées |
 | `--ion-color-primary-contrast` | `#FFFFFF` | `#121214` | Texte sur primaire · 17:1 |
 | `--td-primary-dark` | `#4A2FC4` | `#DCE5EE` | Texte et icônes d'accent · 11,9:1 |
-| `--td-primary-tint` | `#E9E4FF` | `#293847` | Boutons secondaires, bouton « Ajouté » |
-| `--td-primary-tint-text` *(nouveau)* | `#4A2FC4` | `#F4F4F5` | Texte sur primaire teinté · 10,9:1 |
+| `--td-primary-tint` | `#E9E4FF` | `#293847` | Boutons ronds et secondaires, bouton « Ajouté », badge « Promo », squelettes |
 | `--td-hero-bg` | `#5B3FE8` | `#5B3FE8` | Carte héro · blanc 6,3:1 |
-| `--td-hero-deco` *(nouveau)* | `#7058F0` | `#7058F0` | Cercle décoratif du héro |
 | `--td-on-primary-soft` | `#E4DEFF` | `#E4DEFF` | Texte secondaire du héro · 4,9:1 |
-| `--ion-color-secondary` | `#FF6B4A` | `#FF7D5E` | Corail : ajout, badge « Promo », numéros d'étape · texte `#1B1535` |
-| `--ion-color-tertiary` | `#FFD24A` | `#FFD24A` | Jaune : « Lidl Plus », grand chiffre du héro · texte `#1B1535` |
-| `--td-tertiary-tint` *(nouveau)* | `#FFF4CC` | `#2A2216` (bord `#4A3C1E`) | Encart coupons, bandeau hors ligne |
-| `--ion-color-danger` | `#B42318` | `#FF8B7B` | Vider le panier, erreur |
-| `--td-danger-tint` *(nouveau)* | `#FDE3E0` | `#3A1720` | Fond des actions de suppression |
+| `--ion-color-secondary` | `#FF6B4A` | `#FF7D5E` | Corail : bouton d'ajout (texte `#1B1535`), texte du badge « Promo » |
+| `--ion-color-tertiary` | `#FFD24A` | `#FFD24A` | Jaune : grand chiffre du héro |
+| `--ion-color-danger` | `#B42318` | `#FF8B7B` | « Vider le panier » (texte seul), erreur |
 | `--td-overlay` | `rgba(27,21,53,.55)` | `rgba(0,0,0,.62)` | Voile derrière menu et feuilles |
 | `--td-done-bg` / `--td-done-text` | `#ECEAF4` / `#6B6785` | `#15202A` / `#8C9CAF` | Article dans le panier · 5,9:1 |
-| `--td-toast-bg` *(nouveau)* | `#1B1535` | `#F4F4F5` | Toast inversé ; lien « Voir » `#154C86` en sombre |
-| `--td-skeleton` / `-2` *(nouveau)* | — | `#22303D` / `#2C3C4B` | Squelettes de chargement |
 
-Catégories en sombre (fond / accent / disque décoratif `--td-cat-N-deco`), les mêmes que les cartes de tâches, toutes ≥ 5,6:1 :
+Catégories en sombre (`--td-cat-N-bg` / `-fg` / `-accent`), les mêmes que les cartes de tâches :
 
-| Cat. | Type de plat | Fond | Accent | Disque |
+| Cat. | Usage | Fond | Texte | Bouton |
 |---|---|---|---|---|
-| 1 | Pâtes | `#40338A` | `#D3C9FF` | `#5546A8` |
-| 2 | Végétarien | `#12573F` | `#8FF0C0` | `#1B7556` |
-| 3 | Poisson | `#154C86` | `#A8D5FF` | `#2166AB` |
-| 4 | Au four | `#73400F` | `#FFC894` | `#94571C` |
-| 5 | Viande | `#7A2549` | `#FFB8D2` | `#9A3763` |
+| 1 | Pâtes | `#40338A` | `#D3C9FF` | `#A996FF` |
+| 2 | Végétarien | `#12573F` | `#8FF0C0` | `#3FDC97` |
+| 3 | Poisson | `#154C86` | `#A8D5FF` | `#58B0FF` |
+| 4 | Au four | `#73400F` | `#FFC894` | `#FF9F4D` |
+| 5 | Viande | `#7A2549` | `#FFB8D2` | `#FF7FAE` |
+| 6 | Lidl Plus, coupons, hors ligne | `#655008` | `#FFE08A` | — |
+| 8 | Article ajouté à la main | `#3F4C63` | `#D3DCEC` | — |
 
-Sur une carte teintée, les pastilles ont le fond `--ion-background-color` et le texte à l'accent.
+Sur une carte teintée, les pastilles ont le fond `--td-surface` et le texte à la couleur de la catégorie ; « Lidl Plus » y est en `#FFE08A`. Le détail d'une recette prend `cat-accent-N`, comme le formulaire d'une tâche.
 
 ## Écrans
 
 - **Menu** ([Menu.dc.html](screens/Menu.dc.html)) : `ion-menu` de 304 px, coins droits 28, « Maylee. » (point corail), entrées Tâches / Courses (hauteur 56, rayon 16 ; active : fond primaire, texte `#121214`, pastille « Actif »). Ouvert par le bouton rond 44 à gauche du titre, **jamais en glissant**.
-- **Recettes** ([Recettes.dc.html](screens/Recettes.dc.html)) : en-tête (menu + « Courses » 30/800), segment Liste / Recettes (piste surface, actif primaire), « Semaine du 9 novembre » 20/800, carte héro (grand « 5 » jaune 84/800, hachures fines, deux cercles), cartes de recette (rayon 20, fond de la catégorie, pastille du type, badge « Lidl Plus », titre 18/800, portions, temps en grand chiffre 50/800 à l'accent, disque + anneau décoratifs, puces promo nom + prix).
-- **Détail** ([Detail.dc.html](screens/Detail.dc.html)) : page ; en-tête teinté compact (environ 140 px, coins bas 28) : retour, type et coupons sur une ligne, titre 20/800, puis temps, portions et promos sur une ligne (15/700, temps à l'accent) ; ingrédients en liste (badge corail « Promo », prix, « Lidl Plus ») ; encart « Coupons Lidl Plus à activer » ; étapes 17/26 numérotées « 01 » en corail ; bouton collant « Ajouter à la liste » (56, rayon 16) ; en-tête condensé au défilement.
-- **Toast** ([Toast.dc.html](screens/Toast.dc.html)) : clair sur sombre, rayon 18, coche jaune, « 8 ingrédients ajoutés à la liste », lien « Voir » ; le bouton devient « Ajouté à la liste » (primaire teinté).
-- **États** ([Etats.dc.html](screens/Etats.dc.html)) : squelettes ; « Recettes en préparation » + « Réessayer » ; bandeau « Hors connexion » au-dessus des recettes déjà chargées ; erreur + « Réessayer ».
-- **Liste** ([Liste.dc.html](screens/Liste.dc.html)) : champ « Ajouter un article » + bouton corail 52 ; vide : phrase + « Voir les recettes » ; lignes (case ronde 26 dans 44, « nom · quantité », recette d'origine 12 px, corbeille) ; « Dans le panier » grisé et barré, « Vider le panier » (danger teinté).
+- **Recettes** ([Recettes.dc.html](screens/Recettes.dc.html)) : en-tête (menu + « Courses » 30/800), segment Liste / Recettes (piste surface, actif primaire), « Semaine du 9 novembre » 20/800, carte héro (grand « 5 » jaune 84/800), cartes de recette (rayon 20, fond de la catégorie, pastille du type, badge « Lidl Plus », titre 18/800, portions, temps en grand chiffre 50/800 à la couleur du type, puces promo nom + prix).
+- **Détail** ([Detail.dc.html](screens/Detail.dc.html)) : page ; en-tête teinté compact (environ 140 px, coins bas 28) : retour, type et coupons sur une ligne, titre 20/800, puis temps, portions et promos sur une ligne (15/700, temps à l'accent) ; ingrédients en liste (badges « Promo » et « Lidl Plus » teintés, prix) ; encart « Coupons Lidl Plus à activer » (cat. 6) ; étapes 17/26 numérotées « 01 » et bouton collant « Ajouter à la liste » (56, rayon 16) à la couleur du type ; en-tête condensé au défilement.
+- **Toast** ([Toast.dc.html](screens/Toast.dc.html)) : fond surface avec bord doux, rayon 18, coche blanche, « 8 ingrédients ajoutés à la liste », lien « Voir » à la couleur du type ; le bouton devient « Ajouté à la liste » (primaire teinté).
+- **États** ([Etats.dc.html](screens/Etats.dc.html)) : squelettes ; « Recettes en préparation » + « Réessayer » ; bandeau « Hors connexion » (cat. 6) au-dessus des recettes déjà chargées ; erreur + « Réessayer ».
+- **Liste** ([Liste.dc.html](screens/Liste.dc.html)) : champ « Ajouter un article » + bouton corail 52 ; vide : phrase + « Voir les recettes » ; lignes à la couleur de la recette d'origine, ardoise (cat. 8) sans recette (case ronde 26 dans 44, « nom · quantité », recette d'origine 12 px, corbeille) ; « Dans le panier » grisé et barré, « Vider le panier » (texte danger, sans fond).
 
 Dans les planches, les données (recettes, promos) sont fictives. « Tirer pour recharger » est dessiné mais réservé au branchement de l'API. Pas de notion d'utilisateur pour l'instant.
 

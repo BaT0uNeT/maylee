@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, linkedSignal, resource, signal } from '@angular/core';
 
-import { addDays, todayIso, weekDays } from '../../../core/utils/date.utils';
+import { addDays, todayIso, weekDays } from '@core/utils/date.utils';
 import { TaskRepository } from '../data/task.repository';
 import { DayItem, DayProgress, NewTask } from '../model/task.model';
 import { ReminderService } from '../services/reminder.service';

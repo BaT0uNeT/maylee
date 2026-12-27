@@ -4,9 +4,9 @@ import { IonIcon, IonReorder, IonReorderGroup, ReorderEndCustomEvent } from '@io
 import { addIcons } from 'ionicons';
 import { add, chevronForwardOutline, reorderTwoOutline } from 'ionicons/icons';
 
-import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { SheetService } from '../../../../core/services/sheet.service';
-import { CATEGORY_COLOR_CLASSES } from '../../constants/category-colors.constants';
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SheetService } from '@core/services/sheet.service';
+import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constants';
 import { Category } from '../../model/task.model';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { CategoryStore } from '../../state/category.store';

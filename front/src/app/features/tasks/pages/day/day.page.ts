@@ -4,10 +4,10 @@ import { IonContent, IonIcon, IonReorderGroup, NavController, ReorderEndCustomEv
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 
-import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { SwipeDirective } from '../../../../core/directives/swipe.directive';
-import { SheetService } from '../../../../core/services/sheet.service';
-import { addDays, isIsoDate } from '../../../../core/utils/date.utils';
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SwipeDirective } from '@core/directives/swipe.directive';
+import { SheetService } from '@core/services/sheet.service';
+import { addDays, isIsoDate } from '@core/utils/date.utils';
 import { DayHeaderComponent } from '../../components/day-header/day-header.component';
 import { ProgressCardComponent } from '../../components/progress-card/progress-card.component';
 import { TaskCardComponent } from '../../components/task-card/task-card.component';

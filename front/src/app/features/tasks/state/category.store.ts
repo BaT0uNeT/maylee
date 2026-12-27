@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 
-import { CATEGORY_COLORS } from '../constants/category-colors.constants';
+import { CATEGORY_COLORS } from '@core/constants/category-colors.constants';
 import { TaskRepository } from '../data/task.repository';
 import { Category } from '../model/task.model';
 import { TaskStore } from './task.store';

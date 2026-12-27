@@ -12,7 +12,6 @@
 <style>
 body{margin:0;font-family:'Figtree',system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
-.hatch{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 10px)}
 </style>
 </helmet>
 <div style="width: 890px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
@@ -25,14 +24,12 @@ button{font-family:inherit;cursor:pointer}
 
 <sc-if value="{{p.top}}" hint-placeholder-val="{{true}}">
 <div style="position: relative; overflow: hidden; background: {{p.c.bg}}; border-radius: 0 0 28px 28px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px">
-<sc-if value="{{p.t.dark}}" hint-placeholder-val="{{false}}"><span class="hatch" style="position: absolute; inset: 0"></span></sc-if>
-<span style="position: absolute; width: 150px; height: 150px; border-radius: 999px; background: {{p.c.deco}}; right: -50px; top: -70px"></span>
 <div style="position: relative; display: flex; align-items: center; gap: 6px">
 <button aria-label="Retour aux recettes" style="width: 44px; height: 44px; flex: none; margin-right: 6px; border-radius: 999px; border: none; background: {{p.t.chip}}; color: {{p.t.text}}; display: grid; place-items: center; padding: 0">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
 </button>
 <span style="height: 26px; padding: 0 10px; border-radius: 999px; background: {{p.t.chip}}; color: {{p.c.ink}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">Au four</span>
-<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: {{p.t.yellow}}; color: #1B1535; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">2 coupons Lidl Plus</span>
+<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: {{p.t.chip}}; color: {{p.t.lidl}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">2 coupons Lidl Plus</span>
 </div>
 <h2 style="position: relative; margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -0.01em">Gratin de butternut au chèvre</h2>
 <div style="position: relative; display: flex; align-items: center; gap: 16px; font-size: 15px; line-height: 20px; font-weight: 700; color: {{p.t.text3}}">
@@ -53,9 +50,9 @@ button{font-family:inherit;cursor:pointer}
 <span style="font-size: 16px; line-height: 20px; font-weight: 700">{{i.name}}</span>
 <sc-if value="{{i.promo}}" hint-placeholder-val="{{false}}">
 <span style="display: flex; align-items: center; gap: 6px">
-<span style="height: 22px; padding: 0 8px; border-radius: 999px; background: {{p.t.coral}}; color: #1B1535; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; letter-spacing: .02em">Promo</span>
+<span style="height: 22px; padding: 0 8px; border-radius: 999px; background: {{p.t.primaryTint}}; color: {{p.t.coral}}; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; letter-spacing: .02em">Promo</span>
 <span style="font-size: 13px; font-weight: 800; color: {{p.t.text}}">{{i.price}}</span>
-<sc-if value="{{i.lp}}" hint-placeholder-val="{{false}}"><span style="height: 22px; padding: 0 8px; border-radius: 999px; background: {{p.t.yellow}}; color: #1B1535; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center">Lidl Plus</span></sc-if>
+<sc-if value="{{i.lp}}" hint-placeholder-val="{{false}}"><span style="height: 22px; padding: 0 8px; border-radius: 999px; background: {{p.t.lidlBg}}; color: {{p.t.lidl}}; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center">Lidl Plus</span></sc-if>
 </span>
 </sc-if>
 </div>
@@ -74,12 +71,12 @@ button{font-family:inherit;cursor:pointer}
 <span style="font-size: 17px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Gratin de butternut au chèvre</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 22px; padding: 20px 20px 0">
-<section style="border-radius: 20px; background: {{p.t.yellowTint}}; padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 1px solid {{p.t.yellowLine}}">
+<section style="border-radius: 20px; background: {{p.t.lidlBg}}; padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; gap: 12px; align-items: flex-start">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{p.t.yellow}}; color: #1B1535; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v10" stroke-dasharray="2 2.5"/></svg></span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{p.t.surface}}; color: {{p.t.lidl}}; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v10" stroke-dasharray="2 2.5"/></svg></span>
 <div style="display: flex; flex-direction: column; gap: 2px">
 <h3 style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 800">Coupons Lidl Plus à activer</h3>
-<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: {{p.t.text2}}">Dans l’appli Lidl Plus, avant de passer en caisse.</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: {{p.t.text3}}">Dans l’appli Lidl Plus, avant de passer en caisse.</span>
 </div>
 </div>
 <sc-for list="{{coupons}}" as="k" hint-placeholder-count="2">
@@ -95,7 +92,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
 <li style="display: flex; gap: 14px; align-items: flex-start">
 <sc-if value="{{p.t.light}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #E9E4FF; color: #4A2FC4; font-size: 17px; font-weight: 800; display: grid; place-items: center">{{s.n}}</span></sc-if>
-<sc-if value="{{p.t.dark}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width: 40px; flex: none; color: {{p.t.coral}}; font-size: 28px; line-height: 28px; font-weight: 800; letter-spacing: -0.04em">{{s.nn}}</span></sc-if>
+<sc-if value="{{p.t.dark}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width: 40px; flex: none; color: {{p.c.ink}}; font-size: 28px; line-height: 28px; font-weight: 800; letter-spacing: -0.04em">{{s.nn}}</span></sc-if>
 <p style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 500"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Étape {{s.n}} : </span>{{s.text}}</p>
 </li>
 </sc-for>
@@ -105,7 +102,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 26px; background: {{p.t.surface}}; border-top: 1px solid {{p.t.border}}">
-<button style="width: 100%; height: 56px; border: none; border-radius: 16px; background: {{p.t.primary}}; color: {{p.t.onPrimary}}; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: {{p.t.btnShadow}}">
+<button style="width: 100%; height: 56px; border: none; border-radius: 16px; background: {{p.c.accent}}; color: {{p.c.onAccent}}; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: {{p.t.btnShadow}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter à la liste</button>
 </div>
 </div>
@@ -118,11 +115,11 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   renderVals() {
     const light = { light: true, dark: false, label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', text2: '#5D5878', text3: '#4A4568', border: '#E4DFF5',
-      primary: '#5B3FE8', onPrimary: '#FFFFFF', coral: '#FF6B4A', yellow: '#FFD24A', yellowTint: '#FFF4CC', yellowLine: '#F5DE8A', chip: '#FFFFFF',
-      shadow: '0 24px 60px rgba(27,21,53,.16)', btnShadow: '0 10px 22px rgba(91,63,232,.32)', cat: { bg: '#FFE0C7', ink: '#8F3F00', deco: '#FFC99E' } };
+      primary: '#5B3FE8', onPrimary: '#FFFFFF', coral: '#FF6B4A', primaryTint: '#E9E4FF', lidl: '#745400', lidlBg: '#FFF2BF', chip: '#FFFFFF',
+      shadow: '0 24px 60px rgba(27,21,53,.16)', btnShadow: '0 10px 22px rgba(91,63,232,.32)', cat: { bg: '#FFE0C7', ink: '#8F3F00', accent: '#8F3F00', onAccent: '#FFFFFF' } };
     const dark = { light: false, dark: true, label: 'B · Sombre', bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3', border: '#34465A',
-      primary: '#F4F4F5', onPrimary: '#121214', coral: '#FF7D5E', yellow: '#FFD24A', yellowTint: '#2A2216', yellowLine: '#4A3C1E', chip: '#101922',
-      shadow: '0 24px 60px rgba(16,25,34,.4)', btnShadow: 'none', cat: { bg: '#73400F', ink: '#FFC894', deco: '#94571C' } };
+      primary: '#F4F4F5', onPrimary: '#121214', coral: '#FF7D5E', primaryTint: '#293847', lidl: '#FFE08A', lidlBg: '#655008', chip: '#1B2733',
+      shadow: '0 24px 60px rgba(16,25,34,.4)', btnShadow: 'none', cat: { bg: '#73400F', ink: '#FFC894', accent: '#FF9F4D', onAccent: '#101922' } };
     const phones = [];
     [dark].forEach((t, ti) => {
       phones.push({ t, c: t.cat, top: true, scroll: false, caption: 'haut de page', gapLeft: ti ? '32px' : '0' });

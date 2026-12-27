@@ -1,8 +1,8 @@
-import { Category } from '../model/task.model';
+import { CategoryColor } from '../model/category-color.model';
 
-export const CATEGORY_COLORS: Category['color'][] = [1, 2, 3, 4, 5, 6, 7, 8];
+export const CATEGORY_COLORS: CategoryColor[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
-export const CATEGORY_COLOR_NAMES: Record<Category['color'], string> = {
+export const CATEGORY_COLOR_NAMES: Record<CategoryColor, string> = {
   1: 'Violet',
   2: 'Vert',
   3: 'Bleu',
@@ -14,7 +14,7 @@ export const CATEGORY_COLOR_NAMES: Record<Category['color'], string> = {
 };
 
 // Classes écrites en entier pour que Tailwind les détecte
-export const CATEGORY_COLOR_CLASSES: Record<Category['color'], { bg: string; fg: string; border: string; accent: string }> = {
+export const CATEGORY_COLOR_CLASSES: Record<CategoryColor, { bg: string; fg: string; border: string; accent: string }> = {
   1: { bg: 'bg-cat-1-bg', fg: 'text-cat-1-fg', border: 'border-cat-1-fg', accent: 'cat-accent-1' },
   2: { bg: 'bg-cat-2-bg', fg: 'text-cat-2-fg', border: 'border-cat-2-fg', accent: 'cat-accent-2' },
   3: { bg: 'bg-cat-3-bg', fg: 'text-cat-3-fg', border: 'border-cat-3-fg', accent: 'cat-accent-3' },

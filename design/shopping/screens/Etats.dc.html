@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="width: 390px; height: 640px; border-radius: 44px 44px 28px 28px; overflow: hidden; background: {{p.t.bg}}; color: {{p.t.text}}; box-shadow: {{p.t.shadow}}; display: flex; flex-direction: column">
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 20px">
 <div style="display: flex; align-items: center; gap: 12px">
-<button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid {{p.t.border}}; background: {{p.t.surface}}; color: {{p.t.text}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; border-radius: 999px; border: none; background: {{p.t.primaryTint}}; color: {{p.t.primaryDark}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
 <span style="font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Courses</span>
 </div>
 <div role="tablist" aria-label="Onglets Courses" style="display: flex; padding: 4px; border-radius: 16px; background: {{p.t.segBg}}">
@@ -40,7 +40,7 @@ button{font-family:inherit;cursor:pointer}
 <div aria-busy="true" aria-label="Chargement des recettes" style="display: flex; flex-direction: column; gap: 14px; padding: 0 20px">
 <div style="height: 84px; border-radius: 24px; background: {{p.t.skel}}"></div>
 <sc-for list="{{skeletons}}" as="k" hint-placeholder-count="3">
-<div style="border-radius: 20px; background: {{p.t.surface}}; padding: 16px; display: flex; gap: 14px; border: 1px solid {{p.t.border}}">
+<div style="border-radius: 20px; background: {{p.t.surface}}; padding: 16px; display: flex; gap: 14px">
 <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
 <span style="width: 70px; height: 20px; border-radius: 999px; background: {{p.t.skel}}"></span>
 <span style="width: {{k.w}}; height: 16px; border-radius: 8px; background: {{p.t.skel}}"></span>
@@ -68,13 +68,12 @@ button{font-family:inherit;cursor:pointer}
 
 <sc-if value="{{p.offline}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 0 20px">
-<div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: {{p.t.yellowTint}}; border: 1px solid {{p.t.yellowLine}}">
-<span style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #FFD24A; color: #1B1535; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9 4.5 4.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg></span>
-<span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800">Hors connexion</span><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: {{p.t.text2}}">Recettes chargées lundi à 8 h 12</span></span>
+<div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: {{p.t.lidlBg}}">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: {{p.t.surface}}; color: {{p.t.lidl}}; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9 4.5 4.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800">Hors connexion</span><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: {{p.t.text3}}">Recettes chargées lundi à 8 h 12</span></span>
 </div>
 <sc-for list="{{p.cards}}" as="r" hint-placeholder-count="2">
 <article style="position: relative; overflow: hidden; border-radius: 20px; background: {{r.c.bg}}; padding: 16px; display: flex; gap: 12px">
-<span style="position: absolute; width: 120px; height: 120px; border-radius: 999px; background: {{r.c.deco}}; right: -34px; top: -46px"></span>
 <div style="position: relative; flex: 1; display: flex; flex-direction: column; gap: 8px">
 <span style="align-self: flex-start; height: 24px; padding: 0 10px; border-radius: 999px; background: {{p.t.chip}}; color: {{r.c.ink}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">{{r.type}}</span>
 <span style="font-size: 18px; line-height: 23px; font-weight: 800">{{r.title}}</span>
@@ -88,7 +87,7 @@ button{font-family:inherit;cursor:pointer}
 
 <sc-if value="{{p.error}}" hint-placeholder-val="{{false}}">
 <div role="alert" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 32px 40px; text-align: center">
-<span style="width: 72px; height: 72px; border-radius: 999px; background: {{p.t.dangerTint}}; color: {{p.t.danger}}; display: grid; place-items: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg></span>
+<span style="width: 72px; height: 72px; border-radius: 999px; background: {{p.t.primaryTint}}; color: {{p.t.danger}}; display: grid; place-items: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg></span>
 <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em">Impossible de charger les recettes</h2>
 <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: {{p.t.text2}}">Le serveur ne répond pas pour le moment. Vérifiez votre connexion, puis réessayez.</p>
 <button style="height: 48px; padding: 0 22px; border: none; border-radius: 14px; background: {{p.t.primary}}; color: {{p.t.onPrimary}}; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>Réessayer</button>
@@ -106,17 +105,17 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   renderVals() {
     const light = { label: 'A · Claire', bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', text2: '#5D5878', text3: '#4A4568', border: '#E4DFF5',
-      primary: '#5B3FE8', onPrimary: '#FFFFFF', coral: '#FF6B4A', chip: '#FFFFFF', skel: '#E4DFF5', skel2: '#EFECFA',
+      primary: '#5B3FE8', onPrimary: '#FFFFFF', coral: '#FF6B4A', chip: '#FFFFFF', primaryTint: '#E9E4FF', primaryDark: '#4A2FC4', skel: '#E9E4FF', skel2: '#E9E4FF',
       segBg: '#E9E4FF', segOn: '#FFFFFF', segOnText: '#4A2FC4', segOffText: '#4A4568', numSize: '36px',
-      yellowTint: '#FFF4CC', yellowLine: '#F5DE8A', danger: '#B42318', dangerTint: '#FDE3E0',
+      lidl: '#745400', lidlBg: '#FFF2BF', danger: '#B42318',
       catOrange: '#FFE0C7', catGreen: '#CFF5E1', catViolet: '#E7E0FF', shadow: '0 24px 60px rgba(27,21,53,.16)',
-      cats: { blue: { bg: '#D3E8FF', ink: '#0F4C9A', deco: '#B0D4FF' }, violet: { bg: '#E7E0FF', ink: '#4A2FC4', deco: '#D6CBFF' } } };
+      cats: { blue: { bg: '#D3E8FF', ink: '#0F4C9A' }, violet: { bg: '#E7E0FF', ink: '#4A2FC4' } } };
     const dark = { label: 'B · Sombre', bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3', border: '#34465A',
-      primary: '#F4F4F5', onPrimary: '#121214', coral: '#FF7D5E', chip: '#101922', skel: '#22303D', skel2: '#2C3C4B',
+      primary: '#F4F4F5', onPrimary: '#121214', coral: '#FF7D5E', chip: '#1B2733', primaryTint: '#293847', primaryDark: '#DCE5EE', skel: '#293847', skel2: '#293847',
       segBg: '#1B2733', segOn: '#F4F4F5', segOnText: '#121214', segOffText: '#A3B2C2', numSize: '46px',
-      yellowTint: '#2A2216', yellowLine: '#4A3C1E', danger: '#FF8B7B', dangerTint: '#3A1720',
-      catOrange: '#94571C', catGreen: '#1B7556', catViolet: '#5546A8', shadow: '0 24px 60px rgba(16,25,34,.4)',
-      cats: { blue: { bg: '#154C86', ink: '#A8D5FF', deco: '#2166AB' }, violet: { bg: '#40338A', ink: '#D3C9FF', deco: '#5546A8' } } };
+      lidl: '#FFE08A', lidlBg: '#655008', danger: '#FF8B7B',
+      catOrange: '#73400F', catGreen: '#12573F', catViolet: '#40338A', shadow: '0 24px 60px rgba(16,25,34,.4)',
+      cats: { blue: { bg: '#154C86', ink: '#A8D5FF' }, violet: { bg: '#40338A', ink: '#D3C9FF' } } };
     const cards = [
       { title: 'Saumon, riz et brocolis', type: 'Poisson', cat: 'blue', time: 25, servings: 2, promos: 2 },
       { title: 'Pâtes au pesto et tomates cerises', type: 'Pâtes', cat: 'violet', time: 15, servings: 3, promos: 2 }

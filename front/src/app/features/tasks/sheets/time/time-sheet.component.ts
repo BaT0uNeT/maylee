@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { IonPicker, IonPickerColumn, IonPickerColumnOption, ModalController } from '@ionic/angular';
 
-import { SHEET_ROLES } from '../../../../core/constants/sheet.constants';
-import { SheetHeaderComponent } from '../../../../core/components/sheet-header/sheet-header.component';
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { HOURS, MINUTES } from '../../constants/time.constants';
 
 @Component({

@@ -2,7 +2,7 @@
 
 **À lire en début de conversation sur Courses.** Mis à jour à chaque étape terminée. Règles de travail : [CLAUDE.md](../../CLAUDE.md). Construction du module : [SPEC.md](SPEC.md) ; décisions S : [DECISIONS.md](../DECISIONS.md) ; questions ouvertes : [ROADMAP.md](../ROADMAP.md) ; maquette : [design/shopping/](../../design/shopping/).
 
-> **État actuel** : C1 étape 1 faite (maquette). Étapes 2 et 3 codées puis retirées : à refaire en réutilisant le code commun de la todolist. Le thème sombre est déjà en place dans toute l'appli. Prochaine étape : C1 étape 2.
+> **État actuel** : C1 étapes 0 (palette et alias `@core/*` dans `core/`), 1 (maquette), 2 (route `/shopping`, page vide) et 3 (menu dans `app.component`, `menu-button` partagé) faites. Titre d'écran à 26 px sous 390 px de large, pour tenir à côté de trois boutons. Le thème sombre est déjà en place dans toute l'appli. Prochaine étape : C1 étape 4 (onglets).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 
@@ -35,7 +35,7 @@ Pas de balayage pour changer de module : le balayage horizontal change déjà de
 ## Adaptations à la todolist
 
 - **Maquette** : [design/shopping/](../../design/shopping/) fait foi (planches + [SPECS.md](../../design/shopping/SPECS.md)), séparée de celle des Tâches.
-- **Thème** : sombre « Encre », commun à toute l'appli (D8), déjà en place : classe `theme-dark` sur `<html>`. Courses y ajoute ses variables (`surface-2`, `hero-deco`, `tertiary-tint`, `danger-tint`, `toast-bg`, `skeleton`, `cat-N-deco`).
+- **Thème** : sombre « Encre », commun à toute l'appli (D8), déjà en place : classe `theme-dark` sur `<html>`. Courses reprend ses couleurs, sans variable en plus.
 - **Stockage** : rien sur le téléphone ; la liste ira dans l'API (D20). La base Dexie des tâches ne change pas.
 - **Prix et quantités** : pipes `currency` et `number` d'Angular en `fr-FR` (« 4,99 € », « 1,5 kg »), pas de pipe maison.
 - **Pas de tests** ; la logique (saisie libre, fusion, statut) reste en fonctions pures dans `utils/` ou dans les stores.
@@ -54,10 +54,11 @@ Expliqué dans le chat à chaque étape, en parallèle avec Angular :
 
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
+| 0 | Préparer `core/` : palette de catégories (`category-colors.constants.ts`, type `CategoryColor`) sortie de `features/tasks` ; alias `@core/*` à la place des imports `../../../../core/…` | Build OK ; couleurs des cartes, du formulaire et des catégories inchangées | ✅ |
 | 1 | Reporter la maquette : planches dans `design/shopping/screens/`, palette sombre et écrans dans `design/shopping/SPECS.md`, construction dans `docs/shopping/SPEC.md` ; décisions dans DECISIONS.md (D8 révisé, D19 à D21) | Les planches s'ouvrent depuis `design/shopping/` ; la doc Maylee n'est plus nécessaire | ✅ |
-| 2 | Variables propres à Courses ajoutées au thème sombre (`variables.scss` + `@theme`) ; route `/shopping` avec une page vide (en-tête, titre « Courses ») | La page reprend le fond et le titre des Tâches ; Tâches ne change pas | ⏭️ |
-| 3 | Menu : `ion-menu` dans la coquille (`app.component`), « Maylee. », entrées Tâches / Courses (liste dans `core/constants`), entrée active marquée, panneau sombre partout (S8), bouton à gauche du titre dans Tâches et dans Courses, glissement désactivé | Aller à Courses et revenir ; le retour Android ferme le menu | ⬜ |
-| 4 | Onglets Liste / Recettes (`ion-segment` + `ion-segment-view`), contenu factice | Toucher ou glisser change d'onglet ; le menu ne s'ouvre pas en glissant | ⬜ |
+| 2 | Route `/shopping` avec une page vide (en-tête, titre « Courses ») | La page reprend le fond et le titre des Tâches ; Tâches ne change pas | ✅ |
+| 3 | Menu : `ion-menu` dans la coquille (`app.component`), « Maylee. », entrées Tâches / Courses (liste dans `core/constants`), entrée active marquée, panneau sombre partout (S8), bouton à gauche du titre dans Tâches et dans Courses (`menu-button` partagé dans `core/components`, chaque module garde son en-tête), glissement désactivé | Aller à Courses et revenir ; le retour Android ferme le menu | ✅ |
+| 4 | Onglets Liste / Recettes (`ion-segment` + `ion-segment-view`), contenu factice | Toucher ou glisser change d'onglet ; le menu ne s'ouvre pas en glissant | ⏭️ |
 
 ## C2 — Liste de courses
 

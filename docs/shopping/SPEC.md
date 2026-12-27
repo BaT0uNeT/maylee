@@ -2,7 +2,7 @@
 
 Vue d'ensemble du module Courses. Écrans et valeurs : [design/shopping/SPECS.md](../../design/shopping/SPECS.md) ; étapes et avancement : [ETAPES.md](ETAPES.md). La todolist a sa propre spec : [front/SPEC.md](../front/SPEC.md).
 
-> Prévu, pas encore codé : à ajuster au fil des étapes.
+> En cours : le menu est en place (`ion-menu` dans `app.component`), la page `/shopping` est vide, le reste est prévu et à ajuster au fil des étapes.
 
 ## En une phrase
 
@@ -33,6 +33,7 @@ Données                  liste : en mémoire, puis l'API Maylee (D20)
 
 ## Règles propres à Courses
 
+- **Modules** : `tasks` et `shopping` ne s'importent jamais ; le commun va dans `core/`, qui n'importe aucun module.
 - **Thème** : le thème sombre commun à l'appli (classe `theme-dark` sur `<html>`) ; les composants n'utilisent que les tokens.
 - **Liste** : saisie libre (« 2 kg pommes ») et fusion des quantités en fonctions pures ; pas de stockage local (D20).
 - **Recettes** : types miroirs de l'API (`RecipesGenerated`, `Recipe` avec `dishType`, `Ingredient`, `PromoItem`) ; le statut (chargement, prêt, en préparation, erreur, hors ligne) vit dans `RecipesStore`. Brancher l'API ne change que le store, comme pour la liste.
@@ -47,7 +48,10 @@ Données                  liste : en mémoire, puis l'API Maylee (D20)
 
 ```
 front/src/app/
-├─ core/constants/            modules du menu (Tâches, Courses)
+├─ core/                      commun aux modules, importé par `@core/…`
+│  ├─ components/             menu-button (bouton du menu, posé dans l'en-tête de chaque module)
+│  ├─ constants/              palette de catégories ; modules du menu (Tâches, Courses)
+│  └─ model/                  CategoryColor
 └─ features/shopping/
    ├─ shopping.routes.ts      /shopping, /shopping/recipes/:id
    ├─ pages/                  shopping ; recipe-detail
