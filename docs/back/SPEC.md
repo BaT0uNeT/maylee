@@ -9,6 +9,7 @@ Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md
 ```
 back/                            Maven multi-module (maylee-parent)
 ├─ docker-compose.yml            kafka, Kafbat UI, postgres (étape 5)
+├─ prod/                         mise en ligne seulement : Dockerfile
 ├─ maylee-common/                événements (records), noms des topics, config Kafka commune
 ├─ maylee-llm/                   IA factice (étape 3), vraie IA (étape 8)
 ├─ worker-fetcher/               tâche du lundi → recipes.promos.raw

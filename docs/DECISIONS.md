@@ -42,6 +42,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D30 | **Trois catégories de départ** pour un nouveau compte : Santé, Travail, Sport | Une tâche exige une catégorie : le compte est utilisable tout de suite. Demande de Liam (27/12/2026). |
 | D31 | **Connexion et inscription sur un seul écran** : bandeau neutre (`primary-tint`) dont la teinte évolue lentement, avec des bulles colorées animées en continu, feuille avec deux onglets | Choisi par Liam entre trois pistes (27/12/2026). Planche : `design/screens/Connexion.dc.html`. |
 | D32 | **Ni store ni repository dans le front des tâches** : `TaskService` et `CategoryService` appellent l'API, chaque écran charge ce qu'il affiche | Demandé par Liam (27/12/2026). Une seule source de données depuis D28 : ces couches ne servaient plus. Les réglages des rappels restent sur l'appareil, car ils dépendent de l'autorisation donnée au téléphone. |
+| D33 | **Pas de limite de tentatives** sur la connexion et l'inscription | Choix de Liam (27/12/2026) : quelques proches seulement ; un code d'invitation et des mots de passe longs suffisent. |
 
 ## Front des tâches
 

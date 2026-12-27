@@ -1,11 +1,18 @@
 server:
-  port: ${API_PORT:8080}
+  # PORT : imposé par l'hébergeur
+  port: ${PORT:${API_PORT:8080}}
 
 spring:
   application:
     name: maylee-api
   config:
     import: classpath:maylee-kafka.yml
+  kafka:
+    # KAFKA_ENABLED=false : l'API tourne sans broker (ni écoute, ni création de topics)
+    listener:
+      auto-startup: ${KAFKA_ENABLED:true}
+    admin:
+      auto-create: ${KAFKA_ENABLED:true}
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:${DB_PORT:5433}/${DB_NAME:maylee}}
     username: ${DB_USERNAME:maylee}
