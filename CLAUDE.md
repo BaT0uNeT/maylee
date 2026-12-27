@@ -56,7 +56,7 @@ Seule exception : Liam le demande explicitement. Dans ce cas, **aucune mention d
 Quand une factorisation est possible (helper, utilitaire, composant partagé…), **la proposer d'abord** et attendre l'accord avant de la faire.
 
 ## Dépendances et README
-- Demander avant d'ajouter une dépendance (Dexie, date-fns… sont encore à valider, cf. Q10 dans docs/ROADMAP.md).
+- Demander avant d'ajouter une dépendance (date-fns… est encore à valider, cf. Q10 dans docs/ROADMAP.md).
 - Mettre à jour `docs/README.md` quand une technologie ou une librairie est ajoutée.
 
 ## Façon de travailler
@@ -67,7 +67,7 @@ Quand une factorisation est possible (helper, utilitaire, composant partagé…)
   - après chaque étape : mettre à jour ETAPES.md (statut, « État actuel ») pour que les autres conversations sachent où on en est ;
   - en fin de jalon, cocher le jalon et proposer le suivant.
 - Demander avant de changer la structure ou de trancher une question ouverte (docs/ROADMAP.md). Une fois tranchée, la reporter dans docs/DECISIONS.md (et la retirer de ROADMAP.md). Toute nouvelle décision va dans docs/DECISIONS.md.
-- Rester simple : pas de NgRx, pas d'abstraction sans besoin réel (seule couture voulue : `TaskRepository`).
+- Rester simple : pas de NgRx, pas de store ni de repository dans les tâches (D32), pas d'abstraction sans besoin réel.
 - **Code le plus simple possible** : le minimum qui répond à l'étape, sans anticiper ni gérer de cas que personne n'a demandés. Préférer ce qu'Angular/Ionic fournit déjà (pipes `date`, `@switch` dans le template…) à du code maison ; pas de constante ni de fichier utilitaire pour une valeur utilisée une seule fois.
 - Vérifier les versions installées (`package.json`, `ionic info`) et se fier à la doc de **ces** versions.
 
@@ -81,8 +81,8 @@ Quand une factorisation est possible (helper, utilitaire, composant partagé…)
 ## Repères
 - L'application Ionic/Angular est dans [front/](front/).
 - Angular : standalone, `OnPush`, signals, `inject()`, `@if` / `@for`, formulaires réactifs typés, TypeScript strict sans `any`.
-- Logique métier hors des composants (store ou fonctions pures).
-- Templates sans logique : un événement appelle une méthode du composant (pas `store.x()` dans le template) ; une valeur dérivée (texte assemblé, horaire, libellé) est un `computed`.
-- **Suffixes de fichiers** : `*.model.ts` (types, dans `model/`), `*.constants.ts` (dans `constants/`), `*.utils.ts` (fonctions pures, dans `utils/`), plus les suffixes Angular (`.component`, `.page`, `.store`, `.routes`…).
+- Appels à l'API dans des services (`services/`), règles métier dans des fonctions pures (`utils/`) ; chaque écran charge ce qu'il affiche (`resource`).
+- Templates sans logique : un événement appelle une méthode du composant (pas `service.x()` dans le template) ; une valeur dérivée (texte assemblé, horaire, libellé) est un `computed`.
+- **Suffixes de fichiers** : `*.model.ts` (types, dans `model/`), `*.constants.ts` (dans `constants/`), `*.utils.ts` (fonctions pures, dans `utils/`), plus les suffixes Angular (`.component`, `.page`, `.service`, `.routes`…).
 - **Constantes** dans un dossier `constants/`, un fichier `<sujet>.constants.ts` par sujet : `features/<module>/constants/` pour un module, `core/constants/` si transverse. Jamais dans `model/` ni dans les composants (même une constante locale).
 - Dates : toujours des dates calendaires locales `YYYY-MM-DD`, jamais d'instant UTC pour une tâche.

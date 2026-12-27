@@ -1,8 +1,10 @@
-import { Reminder, ReminderSettings } from '../model/reminder.model';
+import { AppNotification } from '@core/model/notification.model';
+import { ReminderSettings } from '../model/reminder.model';
 import { Task } from '../model/task.model';
 
+// `data.day` : jour ouvert quand on touche la notification
 // Un rappel par tâche avec horaire, un seul par jour pour toutes celles sans horaire
-export function buildReminders(tasks: Task[], settings: ReminderSettings): Reminder[] {
+export function buildReminders(tasks: Task[], settings: ReminderSettings): AppNotification[] {
   const untimed = tasks.filter((task) => !task.startTime);
   const days = [...new Set(untimed.map((task) => task.date))];
   return [
@@ -11,15 +13,15 @@ export function buildReminders(tasks: Task[], settings: ReminderSettings): Remin
   ];
 }
 
-function timedReminder(task: Task, minutesBefore: number): Reminder {
+function timedReminder(task: Task, minutesBefore: number): AppNotification {
   const at = new Date(`${task.date}T${task.startTime}`);
   at.setMinutes(at.getMinutes() - minutesBefore);
-  return { id: reminderId(task.id), at, day: task.date, title: task.title, body: `À ${task.startTime}` };
+  return { id: reminderId(task.id), at, data: { day: task.date }, title: task.title, body: `À ${task.startTime}` };
 }
 
-function dayReminder(day: string, tasks: Task[], time: string): Reminder {
+function dayReminder(day: string, tasks: Task[], time: string): AppNotification {
   const titles = tasks.sort((a, b) => a.order - b.order).map((task) => task.title);
-  const reminder = { id: reminderId(day), at: new Date(`${day}T${time}`), day };
+  const reminder = { id: reminderId(day), at: new Date(`${day}T${time}`), data: { day } };
   return titles.length === 1
     ? { ...reminder, title: titles[0], body: "Aujourd'hui" }
     : { ...reminder, title: `${titles.length} tâches aujourd'hui`, body: titles.join(', '), largeBody: titles.join('\n') };

@@ -11,6 +11,9 @@ export interface Category {
   isDefault?: boolean;
 }
 
+// Saisie d'une catégorie ; le reste est fixé à l'enregistrement
+export type NewCategory = Pick<Category, 'label' | 'color'>;
+
 // Tâche ponctuelle ; dates locales YYYY-MM-DD, heures HH:mm
 export interface Task {
   id: string;

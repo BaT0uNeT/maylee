@@ -2,7 +2,7 @@
 
 ## Résumé en 30 secondes
 
-Application mobile de **todolist individuelle**, développée en **Ionic + Angular**, livrée d'abord comme **PWA** (installable depuis un lien, sans store), avec des données **stockées localement** dans un premier temps. Un back-end **Spring Boot** viendra dans une seconde phase (synchronisation, authentification, rappels par notification push).
+Application mobile de **todolist individuelle**, développée en **Ionic + Angular**, livrée d'abord comme **PWA** (installable depuis un lien, sans store), avec des tâches **enregistrées dans le compte** par une API **Spring Boot** (connexion obligatoire).
 
 Particularités du produit :
 
@@ -76,7 +76,6 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | PWA | `@angular/pwa` (service worker, manifeste) | Reporté au jalon M10 bis. |
 | Natif | **Capacitor 8** (Android) | APK signé, diffusé par les releases GitHub ; contenu web mis à jour sans réinstallation par `@capgo/capacitor-updater` 8 (sans le service Capgo). |
 | Rappels | `@capacitor/local-notifications` 8 | Notifications locales, dans l'APK seulement. |
-| Ancien stockage local | **IndexedDB** via **Dexie 4** | Gardé pour importer les tâches du téléphone dans le compte, puis retiré (fin de M11). |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
 | Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, **Kafka Streams**, Jackson 3 ; API : Spring Web MVC, **Spring Security**, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |
 

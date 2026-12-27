@@ -10,8 +10,7 @@ import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 import { APP_LOCALE } from './app/core/constants/locale.constants';
 import { authInterceptor } from './app/core/interceptors/auth.interceptor';
-import { HttpTaskRepository } from './app/features/tasks/data/http-task.repository';
-import { TaskRepository } from './app/features/tasks/data/task.repository';
+import { saveErrorInterceptor } from './app/core/interceptors/save-error.interceptor';
 
 registerLocaleData(localeFr);
 
@@ -19,8 +18,7 @@ void bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     { provide: LOCALE_ID, useValue: APP_LOCALE },
-    { provide: TaskRepository, useClass: HttpTaskRepository },
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withInterceptors([authInterceptor, saveErrorInterceptor])),
     provideIonicAngular({ useSetInputAPI: true }),
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
   ],

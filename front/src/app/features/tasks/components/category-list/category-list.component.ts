@@ -6,31 +6,37 @@ import { add, chevronForwardOutline, reorderTwoOutline } from 'ionicons/icons';
 
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetService } from '@core/services/sheet.service';
+import { moveInArray } from '@core/utils/array.utils';
 import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constants';
 import { Category } from '../../model/task.model';
+import { CategoryService } from '../../services/category.service';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
-import { CategoryStore } from '../../state/category.store';
+import { LoadErrorComponent } from '../load-error/load-error.component';
 
 // Catégories à créer, modifier et réordonner
 @Component({
   selector: 'app-category-list',
   templateUrl: 'category-list.component.html',
-  imports: [I18nPluralPipe, IonIcon, IonReorder, IonReorderGroup],
+  imports: [I18nPluralPipe, IonIcon, IonReorder, IonReorderGroup, LoadErrorComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-1' },
 })
 export class CategoryListComponent {
-  private readonly store = inject(CategoryStore);
+  private readonly service = inject(CategoryService);
   private readonly sheets = inject(SheetService);
 
+  private readonly categories = resource({ loader: () => this.service.list(), defaultValue: [] as Category[] });
   private readonly counts = resource({
-    loader: () => this.store.taskCounts(),
+    loader: () => this.service.taskCounts(),
     defaultValue: {} as Record<string, number>,
   });
+  protected readonly loadFailed = computed(() => !!this.categories.error());
+  // Lire la valeur d'une resource en erreur lève une exception, d'où `loadFailed` et `hasValue`
   protected readonly rows = computed(() =>
-    this.store.categories().map((category) => ({
+    (this.loadFailed() ? [] : this.categories.value()).map((category) => ({
       category,
-      count: this.counts.value()[category.id] ?? 0,
+      // Absent si l'API ne l'a pas fourni : mieux vaut rien qu'un faux « Aucune tâche »
+      count: this.counts.hasValue() ? (this.counts.value()[category.id] ?? 0) : undefined,
       colors: CATEGORY_COLOR_CLASSES[category.color],
       reorderLabel: `Déplacer « ${category.label} »`,
     })),
@@ -40,19 +46,33 @@ export class CategoryListComponent {
     addIcons({ add, chevronForwardOutline, reorderTwoOutline });
   }
 
-  // Après une suppression, la catégorie qui reprend les tâches change de total
-  protected async edit(category: Category): Promise<void> {
-    const { role } = await this.sheets.open(CategorySheetComponent, { category });
-    if (role === SHEET_ROLES.remove) this.counts.reload();
+  protected edit(category: Category): Promise<void> {
+    return this.openSheet(category);
   }
 
-  protected reorder(event: ReorderEndCustomEvent): void {
+  protected create(): Promise<void> {
+    return this.openSheet();
+  }
+
+  // Changement immédiat à l'écran, annulé si l'enregistrement échoue
+  protected async reorder(event: ReorderEndCustomEvent): Promise<void> {
     const { from, to } = event.detail;
     event.detail.complete();
-    this.store.move(from, to);
+    this.categories.update((categories) => moveInArray(categories, from, to));
+    try {
+      await this.service.reorder(this.categories.value().map(({ id }) => id));
+    } catch {
+      this.categories.update((categories) => moveInArray(categories, to, from));
+    }
   }
 
-  protected create(): void {
-    void this.sheets.open(CategorySheetComponent);
+  protected reload(): void {
+    this.categories.reload();
+    this.counts.reload();
+  }
+
+  private async openSheet(category?: Category): Promise<void> {
+    const { role } = await this.sheets.open(CategorySheetComponent, { category, categories: this.categories.value() });
+    if (role === SHEET_ROLES.confirm || role === SHEET_ROLES.remove) this.reload();
   }
 }

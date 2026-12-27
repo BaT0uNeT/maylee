@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import { IonIcon } from '@ionic/angular';
@@ -12,11 +12,10 @@ import { SheetService } from '@core/services/sheet.service';
 import { parseIsoDate } from '@core/utils/date.utils';
 import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
-import { Priority } from '../../model/task.model';
+import { Category, Priority } from '../../model/task.model';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
 import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
-import { CategoryStore } from '../../state/category.store';
 import { TaskForm } from '../../utils/task-form.utils';
 import { FieldRowComponent } from '../field-row/field-row.component';
 
@@ -30,9 +29,11 @@ import { FieldRowComponent } from '../field-row/field-row.component';
 })
 export class TaskFormComponent {
   readonly form = input.required<TaskForm>();
+  readonly categories = input.required<Category[]>();
 
   private readonly sheets = inject(SheetService);
-  private readonly categoryStore = inject(CategoryStore);
+  // Complétées par les catégories créées depuis le formulaire
+  private readonly allCategories = linkedSignal(() => this.categories());
 
   private readonly value = toSignal(
     toObservable(this.form).pipe(switchMap((form) => form.valueChanges.pipe(startWith(form.getRawValue())))),
@@ -41,8 +42,8 @@ export class TaskFormComponent {
   protected readonly displayDate = computed(() => parseIsoDate(this.value()?.date ?? this.form().controls.date.value));
   protected readonly startTime = computed(() => this.value()?.startTime);
   protected readonly descriptionLength = computed(() => this.value()?.description?.length ?? 0);
-  protected readonly categories = computed(() =>
-    this.categoryStore.categories().map((category) => {
+  protected readonly chips = computed(() =>
+    this.allCategories().map((category) => {
       const colors = CATEGORY_COLOR_CLASSES[category.color];
       const selected = category.id === this.value()?.categoryId;
       return { ...category, selected, classes: selected ? `${colors.accent} border-primary bg-primary text-on-primary` : `${colors.bg} ${colors.fg} border-transparent` };
@@ -50,8 +51,10 @@ export class TaskFormComponent {
   );
   // Classe de la catégorie choisie, posée par la feuille qui contient le formulaire
   readonly accent = computed(() => {
-    const id = this.value()?.categoryId;
-    return id ? CATEGORY_COLOR_CLASSES[this.categoryStore.categoryById(id).color].accent : '';
+    // La feuille lit cette valeur avant que `categories` soit fournie : rien à chercher tant qu'il n'y a pas d'id
+    const categoryId = this.value()?.categoryId;
+    const category = categoryId && this.allCategories().find(({ id }) => id === categoryId);
+    return category ? CATEGORY_COLOR_CLASSES[category.color].accent : '';
   });
   protected readonly priority = computed(() => PRIORITIES[this.value()?.priority ?? 'medium']);
 
@@ -88,8 +91,10 @@ export class TaskFormComponent {
 
   // La catégorie créée est sélectionnée
   protected async openNewCategory(): Promise<void> {
-    const { data, role } = await this.sheets.open<string>(CategorySheetComponent);
-    if (role === SHEET_ROLES.confirm && data) this.selectCategory(data);
+    const { data, role } = await this.sheets.open<Category>(CategorySheetComponent, { categories: this.allCategories() });
+    if (role !== SHEET_ROLES.confirm || !data) return;
+    this.allCategories.update((categories) => [...categories, data]);
+    this.selectCategory(data.id);
   }
 
   protected async openPriority(): Promise<void> {

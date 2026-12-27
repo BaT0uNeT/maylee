@@ -36,7 +36,7 @@ Pas de balayage pour changer de module : le balayage horizontal change déjà de
 
 - **Maquette** : [design/shopping/](../../design/shopping/) fait foi (planches + [SPECS.md](../../design/shopping/SPECS.md)), séparée de celle des Tâches.
 - **Thème** : sombre « Encre », commun à toute l'appli (D8), déjà en place : classe `theme-dark` sur `<html>`. Courses reprend ses couleurs, sans variable en plus.
-- **Stockage** : rien sur le téléphone ; la liste ira dans l'API (D20). La base Dexie des tâches ne change pas.
+- **Stockage** : rien sur le téléphone ; la liste ira dans l'API (D20).
 - **Prix et quantités** : pipes `currency` et `number` d'Angular en `fr-FR` (« 4,99 € », « 1,5 kg »), pas de pipe maison.
 - **Pas de tests** ; la logique (saisie libre, fusion, statut) reste en fonctions pures dans `utils/` ou dans les stores.
 - **Dossier** `features/shopping/`, mêmes conventions que `features/tasks`.

@@ -1,8 +1,6 @@
-import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 
 import { authGuard, guestGuard } from './core/guards/auth.guards';
-import { CategoryStore } from './features/tasks/state/category.store';
 
 export const routes: Routes = [
   {
@@ -13,8 +11,6 @@ export const routes: Routes = [
   {
     path: 'tasks',
     canActivate: [authGuard],
-    // Catégories du compte, chargées avant d'afficher les tâches
-    resolve: { categories: () => inject(CategoryStore).load() },
     loadChildren: () => import('./features/tasks/tasks.routes').then((m) => m.TASKS_ROUTES),
   },
   {

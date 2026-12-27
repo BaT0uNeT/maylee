@@ -17,6 +17,7 @@ import {
 } from 'ionicons/icons';
 
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { NotificationService } from '@core/services/notification.service';
 import { SheetService } from '@core/services/sheet.service';
 import { CategoryListComponent } from '../../components/category-list/category-list.component';
 import { FieldRowComponent } from '../../components/field-row/field-row.component';
@@ -33,6 +34,7 @@ import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
 })
 export class SettingsPage {
   private readonly reminders = inject(ReminderService);
+  private readonly notifications = inject(NotificationService);
   private readonly nav = inject(NavController);
   private readonly sheets = inject(SheetService);
   private readonly alerts = inject(AlertController);
@@ -52,7 +54,7 @@ export class SettingsPage {
 
   // Sans l'autorisation d'Android, l'interrupteur revient à l'arrêt
   protected async toggleReminders({ target, detail }: ToggleCustomEvent): Promise<void> {
-    if (!detail.checked || (await this.reminders.requestPermission())) {
+    if (!detail.checked || (await this.notifications.requestPermission())) {
       this.reminders.updateSettings({ enabled: detail.checked });
       return;
     }

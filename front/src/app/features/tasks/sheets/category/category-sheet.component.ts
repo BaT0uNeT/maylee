@@ -7,11 +7,13 @@ import { checkmarkOutline, starOutline } from 'ionicons/icons';
 
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { ToastService } from '@core/services/toast.service';
 import { CATEGORY_COLOR_CLASSES, CATEGORY_COLOR_NAMES, CATEGORY_COLORS } from '@core/constants/category-colors.constants';
 import { Category } from '../../model/task.model';
-import { CategoryStore } from '../../state/category.store';
+import { CategoryService } from '../../services/category.service';
+import { freeColor, isLabelTaken } from '../../utils/category.utils';
 
-// Création, ou modification si `category` est fournie ; renvoie l'id à la fermeture
+// Création, ou modification si `category` est fournie ; renvoie la catégorie à la fermeture
 @Component({
   selector: 'app-category-sheet',
   templateUrl: 'category-sheet.component.html',
@@ -20,14 +22,17 @@ import { CategoryStore } from '../../state/category.store';
 })
 export class CategorySheetComponent implements OnInit {
   private readonly modals = inject(ModalController);
-  private readonly store = inject(CategoryStore);
+  private readonly service = inject(CategoryService);
   private readonly alerts = inject(AlertController);
+  private readonly toasts = inject(ToastService);
 
   readonly category = input<Category>();
+  // Toutes celles du compte
+  readonly categories = input.required<Category[]>();
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     label: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(20)]],
-    color: this.store.freeColor(),
+    color: 1 as Category['color'],
     isDefault: false,
   });
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
@@ -35,9 +40,9 @@ export class CategorySheetComponent implements OnInit {
   protected readonly heading = computed(() => (this.category() ? 'Modifier la catégorie' : 'Nouvelle catégorie'));
   protected readonly submitLabel = computed(() => (this.category() ? 'Enregistrer' : 'Créer la catégorie'));
   // La dernière catégorie ne se supprime pas : une tâche en a toujours une
-  protected readonly canDelete = computed(() => !!this.category() && this.store.categories().length > 1);
+  protected readonly canDelete = computed(() => !!this.category() && this.categories().length > 1);
   protected readonly labelLength = computed(() => this.value().label?.length ?? 0);
-  protected readonly taken = computed(() => this.store.hasLabel(this.value().label ?? '', this.category()?.id));
+  protected readonly taken = computed(() => isLabelTaken(this.categories(), this.value().label ?? '', this.category()?.id));
   protected readonly colors = computed(() =>
     CATEGORY_COLORS.map((color) => {
       const classes = CATEGORY_COLOR_CLASSES[color];
@@ -59,6 +64,7 @@ export class CategorySheetComponent implements OnInit {
   ngOnInit(): void {
     const category = this.category();
     if (category) this.form.setValue({ label: category.label, color: category.color, isDefault: !!category.isDefault });
+    else this.form.controls.color.setValue(freeColor(this.categories()));
   }
 
   protected selectColor(color: Category['color']): void {
@@ -68,23 +74,29 @@ export class CategorySheetComponent implements OnInit {
   protected async save(): Promise<void> {
     if (this.form.invalid || this.taken()) return;
     const { label, color, isDefault } = this.form.getRawValue();
+    const changes = { label: label.trim(), color };
     const editing = this.category();
-    let id: string;
-    if (editing) {
-      await this.store.update(editing.id, label, color);
-      id = editing.id;
-    } else {
-      id = (await this.store.create(label, color)).id;
+    if (editing) await this.service.update(editing.id, changes);
+    const category = editing ? { ...editing, ...changes } : await this.service.create(changes);
+    try {
+      if (isDefault !== !!editing?.isDefault) await this.service.setDefault(isDefault ? category.id : undefined);
+    } finally {
+      // La catégorie est enregistrée, même si « par défaut » ne l'est pas : réessayer la créerait deux fois
+      await this.modals.dismiss(category, SHEET_ROLES.confirm);
     }
-    if (isDefault !== !!editing?.isDefault) await this.store.setDefault(isDefault ? id : undefined);
-    await this.modals.dismiss(id, SHEET_ROLES.confirm);
   }
 
   // Catégorie utilisée : on choisit celle qui reprend ses tâches
   protected async delete(): Promise<void> {
     const category = this.category()!;
-    const count = (await this.store.taskCounts())[category.id] ?? 0;
-    const others = this.store.categories().filter(({ id }) => id !== category.id);
+    let count: number;
+    try {
+      count = (await this.service.taskCounts())[category.id] ?? 0;
+    } catch {
+      void this.toasts.error('Suppression impossible pour le moment. Réessaie plus tard.');
+      return;
+    }
+    const others = this.categories().filter(({ id }) => id !== category.id);
     const alert = await this.alerts.create({
       header: `Supprimer « ${category.label} »\u00a0?`,
       message: count
@@ -101,7 +113,7 @@ export class CategorySheetComponent implements OnInit {
     await alert.present();
     const { data, role } = await alert.onDidDismiss<{ values?: string }>();
     if (role !== 'destructive') return;
-    await this.store.delete(category.id, data?.values ?? others[0].id);
-    await this.modals.dismiss(category.id, SHEET_ROLES.remove);
+    await this.service.delete(category.id, data?.values ?? others[0].id);
+    await this.modals.dismiss(null, SHEET_ROLES.remove);
   }
 }

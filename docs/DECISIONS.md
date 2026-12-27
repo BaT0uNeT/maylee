@@ -37,10 +37,11 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D25 | **Formulaire de tâche en lignes** (s'écarte de la maquette) : pastilles pour les catégories seulement, une carte à lignes pour les réglages, un seul bouton plein | Trop de rectangles arrondis empilés. Validé par Liam sur un dessin. |
 | D26 | **Page « Réglages »** ouverte par la roue dentée de l'en-tête : rappels et catégories sur la même page, plus de page « Catégories » ; réglages des rappels dans le `localStorage` | Un seul endroit pour les réglages. Demande de Liam. |
 | D27 | **Une seule feuille du bas pour créer et modifier une tâche** (s'écarte de la maquette, qui prévoit une page pour la modification) | Même formulaire, trop court pour un écran entier ; même fonctionnement que les catégories. Validé par Liam (25/12/2026). |
-| D28 | **Tâches et catégories dans `maylee-api`** (module `tasks`, REST, sans Kafka) ; **connexion obligatoire**, pas de hors ligne ; Dexie retiré à la fin de M11 | Validé par Liam (27/12/2026). Pas de file d'attente ni de conflits à gérer. |
+| D28 | **Tâches et catégories dans `maylee-api`** (module `tasks`, REST, sans Kafka) ; **connexion obligatoire**, pas de hors ligne ; Dexie retiré, sans importer les tâches du téléphone | Validé par Liam (27/12/2026). Pas de file d'attente ni de conflits à gérer. |
 | D29 | **Comptes** : identifiant + mot de passe, inscription avec un **code d'invitation**, sans e-mail (oubli : mot de passe réinitialisé en base) ; jeton aléatoire par appareil, sans expiration, enregistré haché en base, envoyé dans l'en-tête `Authorization` ; Spring Security | Quelques proches, mais une API publique. Un jeton en base se révoque en supprimant une ligne, contrairement à un JWT. Validé par Liam (27/12/2026). |
 | D30 | **Trois catégories de départ** pour un nouveau compte : Santé, Travail, Sport | Une tâche exige une catégorie : le compte est utilisable tout de suite. Demande de Liam (27/12/2026). |
 | D31 | **Connexion et inscription sur un seul écran** : bandeau neutre (`primary-tint`) dont la teinte évolue lentement, avec des bulles colorées animées en continu, feuille avec deux onglets | Choisi par Liam entre trois pistes (27/12/2026). Planche : `design/screens/Connexion.dc.html`. |
+| D32 | **Ni store ni repository dans le front des tâches** : `TaskService` et `CategoryService` appellent l'API, chaque écran charge ce qu'il affiche | Demandé par Liam (27/12/2026). Une seule source de données depuis D28 : ces couches ne servaient plus. Les réglages des rappels restent sur l'appareil, car ils dépendent de l'autorisation donnée au téléphone. |
 
 ## Front des tâches
 
@@ -52,7 +53,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | Q5 | Catégorie par défaut | **Aucune présélection** : « Créer la tâche » reste désactivé tant qu'aucune catégorie n'est choisie ; depuis M19, une catégorie par défaut facultative est présélectionnée |
 | Q6 | Rappel en phase 1 | **Actif dans l'APK**, réglé dans « Réglages » (D23, D26) |
 | Q7 | Langue des commentaires et des commits | **Français** pour les deux |
-| Q10 | Dexie | **Accepté** (M3). date-fns : encore ouvert, voir [ROADMAP.md](ROADMAP.md) |
+| Q10 | Dexie | Accepté (M3), puis **retiré** (D28). date-fns : encore ouvert, voir [ROADMAP.md](ROADMAP.md) |
 | Q12 | Jour affiché dans l'URL | **Paramètre `?date=YYYY-MM-DD`** sur `/tasks/day` ; chaque changement de jour **ajoute une entrée d'historique** (le retour remonte les jours) |
 | Q8 | Export / import JSON des données ? | **Non** : pas jugé utile |
 | Q13 | APK au lieu de la PWA ? | **APK Android d'abord** (Capacitor), PWA plus tard. Découpage dans [front/ETAPES.md](front/ETAPES.md) (M10) |

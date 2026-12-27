@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, viewChild } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { AlertController, ModalController } from '@ionic/angular';
 
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { TaskFormComponent } from '../../components/task-form/task-form.component';
-import { Task } from '../../model/task.model';
-import { CategoryStore } from '../../state/category.store';
-import { TaskStore } from '../../state/task.store';
+import { Category, Task } from '../../model/task.model';
+import { TaskService } from '../../services/task.service';
 import { createTaskForm, toTaskInput } from '../../utils/task-form.utils';
 
 // Création, ou modification si `task` est fournie
@@ -19,22 +19,20 @@ import { createTaskForm, toTaskInput } from '../../utils/task-form.utils';
 export class TaskSheetComponent {
   private readonly modals = inject(ModalController);
   private readonly alerts = inject(AlertController);
-  private readonly store = inject(TaskStore);
-  private readonly categoryStore = inject(CategoryStore);
+  private readonly tasks = inject(TaskService);
   private readonly fb = inject(NonNullableFormBuilder);
 
   readonly task = input<Task>();
+  // Jour d'une nouvelle tâche
+  readonly day = input.required<string>();
+  readonly categories = input.required<Category[]>();
 
-  // untracked : changer la catégorie par défaut depuis le formulaire ne doit pas effacer la saisie
-  protected readonly form = computed(() => {
-    const task = this.task();
-    return untracked(() =>
-      createTaskForm(
-        this.fb,
-        task ?? { date: this.store.selectedDay(), categoryId: this.categoryStore.defaultCategory()?.id },
-      ),
-    );
-  });
+  protected readonly form = computed(() =>
+    createTaskForm(
+      this.fb,
+      this.task() ?? { date: this.day(), categoryId: this.categories().find(({ isDefault }) => isDefault)?.id },
+    ),
+  );
   protected readonly heading = computed(() => (this.task() ? 'Modifier la tâche' : 'Nouvelle tâche'));
   protected readonly submitLabel = computed(() => (this.task() ? 'Enregistrer' : 'Créer la tâche'));
 
@@ -45,9 +43,9 @@ export class TaskSheetComponent {
     const form = this.form();
     if (form.invalid) return;
     const task = this.task();
-    if (task) await this.store.updateTask(task.id, toTaskInput(form));
-    else await this.store.createTask(toTaskInput(form));
-    await this.modals.dismiss();
+    if (task) await this.tasks.update(task.id, toTaskInput(form));
+    else await this.tasks.create(toTaskInput(form));
+    await this.modals.dismiss(null, SHEET_ROLES.confirm);
   }
 
   protected async delete(): Promise<void> {
@@ -62,7 +60,7 @@ export class TaskSheetComponent {
     await alert.present();
     const { role } = await alert.onDidDismiss();
     if (role !== 'destructive') return;
-    await this.store.deleteTask(this.task()!.id);
-    await this.modals.dismiss();
+    await this.tasks.delete(this.task()!.id);
+    await this.modals.dismiss(null, SHEET_ROLES.remove);
   }
 }

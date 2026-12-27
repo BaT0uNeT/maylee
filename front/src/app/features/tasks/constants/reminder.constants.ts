@@ -1,9 +1,4 @@
-import { Channel } from '@capacitor/local-notifications';
-
 import { ReminderSettings } from '../model/reminder.model';
-
-// Catégorie de notifications visible dans les réglages Android ; importance 4 : s'affiche en haut de l'écran
-export const REMINDER_CHANNEL: Channel = { id: 'reminders', name: 'Rappels', importance: 4, vibration: true };
 
 export const REMINDER_SETTINGS_KEY = 'reminder-settings';
 

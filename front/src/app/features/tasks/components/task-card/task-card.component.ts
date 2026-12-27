@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { IonIcon, IonReorder } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
 
 import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
-import { DayItem } from '../../model/task.model';
-import { CategoryStore } from '../../state/category.store';
+import { Category, DayItem } from '../../model/task.model';
 
 @Component({
   selector: 'app-task-card',
@@ -16,12 +15,10 @@ import { CategoryStore } from '../../state/category.store';
 })
 export class TaskCardComponent {
   readonly item = input.required<DayItem>();
+  readonly category = input.required<Category>();
   readonly toggleDone = output();
   readonly open = output();
 
-  private readonly categoryStore = inject(CategoryStore);
-
-  protected readonly category = computed(() => this.categoryStore.categoryById(this.item().categoryId));
   protected readonly colors = computed(() => CATEGORY_COLOR_CLASSES[this.category().color]);
   protected readonly priority = computed(() => PRIORITIES[this.item().priority]);
   protected readonly reorderLabel = computed(() => `Déplacer « ${this.item().title} »`);

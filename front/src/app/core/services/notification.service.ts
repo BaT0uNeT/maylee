@@ -1,0 +1,58 @@
+import { Injectable } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
+import { LocalNotifications } from '@capacitor/local-notifications';
+
+import { NOTIFICATION_CHANNEL } from '../constants/notification.constants';
+import { AppNotification } from '../model/notification.model';
+
+// Notifications confiées au téléphone avec leur heure : il les affiche seul, même appli fermée.
+// Dans le navigateur, rien n'est programmé : seul l'APK sait le faire.
+@Injectable({ providedIn: 'root' })
+export class NotificationService {
+  readonly available = Capacitor.isNativePlatform();
+
+  // Si c'est une notification qui a lancé l'appli, le plugin garde l'information jusqu'à cet appel
+  onTap(handler: (data: AppNotification['data']) => void): void {
+    if (!this.available) return;
+    void LocalNotifications.addListener('localNotificationActionPerformed', ({ notification }) =>
+      handler((notification.extra ?? {}) as AppNotification['data']),
+    );
+  }
+
+  // Demande le droit d'afficher des notifications ; renvoie `true` s'il est accordé.
+  // Déjà accordé, ou refusé définitivement : Android répond sans rien afficher.
+  async requestPermission(): Promise<boolean> {
+    if (!this.available) return true;
+    const { display } = await LocalNotifications.requestPermissions();
+    return display === 'granted';
+  }
+
+  async hasPermission(): Promise<boolean> {
+    const { display } = await LocalNotifications.checkPermissions();
+    return display === 'granted';
+  }
+
+  cancelAll(): Promise<void> {
+    return LocalNotifications.cancelAll();
+  }
+
+  // Efface toutes les notifications programmées, puis programme celles-ci
+  async replaceAll(notifications: AppNotification[]): Promise<void> {
+    await this.cancelAll();
+    // Heure déjà passée : pas de notification
+    const upcoming = notifications.filter(({ at }) => at.getTime() > Date.now());
+    if (!upcoming.length) return;
+
+    // Sans effet si le canal existe déjà
+    await LocalNotifications.createChannel(NOTIFICATION_CHANNEL);
+    await LocalNotifications.schedule({
+      notifications: upcoming.map(({ at, data, ...content }) => ({
+        ...content,
+        extra: data,
+        channelId: NOTIFICATION_CHANNEL.id,
+        // Sonne aussi quand le téléphone est en veille prolongée
+        schedule: { at, allowWhileIdle: true },
+      })),
+    });
+  }
+}

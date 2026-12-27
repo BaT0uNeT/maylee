@@ -1,46 +1,52 @@
 <ion-content>
   <div class="flex min-h-full flex-col gap-4 overflow-x-clip px-screen pt-safe-5">
-    <app-day-header [day]="store.selectedDay()" (openCalendar)="openCalendar()" (openSettings)="openSettings()" />
+    <app-day-header [day]="day()" (openCalendar)="openCalendar()" (openSettings)="openSettings()" />
     <app-week-strip
       class="sticky top-safe-0 z-10 -mx-screen -my-2 bg-bg px-screen py-2"
-      [week]="store.shownWeek()"
-      [selectedDay]="store.selectedDay()"
-      [markedDays]="store.daysWithItems()"
+      [week]="week()"
+      [selectedDay]="day()"
+      [markedDays]="markedDays()"
       (daySelect)="goToDay($event)"
       (weekChange)="changeWeek($event)"
     />
 
     <div appSwipe class="flex flex-1 flex-col gap-4 pb-28" (swipe)="swipeDay($event)">
-      @if (hasItems()) {
-        <app-progress-card [progress]="store.progress()" />
-      }
+      @if (ready()) {
+        @if (hasItems()) {
+          <app-progress-card [progress]="progress()" />
+        }
 
-      <h2 class="m-0 mt-0.5 text-section font-extrabold">Au programme</h2>
+        <h2 class="m-0 mt-0.5 text-section font-extrabold">Au programme</h2>
 
-      @if (hasItems()) {
-        <ion-reorder-group role="list" class="-mt-2 block" [disabled]="false" (ionReorderEnd)="reorder($event)">
-          @for (item of store.dayItems(); track item.id) {
-            <div role="listitem" class="pb-2">
-              <app-task-card [item]="item" (toggleDone)="toggle(item.id)" (open)="openTask(item)" />
-            </div>
-          }
-        </ion-reorder-group>
-      } @else if (!store.dayLoading()) {
-        <div class="flex flex-col items-center gap-1 py-10 text-center">
-          <p class="m-0 text-section font-extrabold">Rien de prévu ce jour-là</p>
-          <p class="m-0 text-body text-muted">Appuie sur + pour ajouter une tâche</p>
-        </div>
+        @if (hasItems()) {
+          <ion-reorder-group role="list" class="-mt-2 block" [disabled]="false" (ionReorderEnd)="reorder($event)">
+            @for (row of rows(); track row.item.id) {
+              <div role="listitem" class="pb-2">
+                <app-task-card [item]="row.item" [category]="row.category" (toggleDone)="toggle(row.item)" (open)="openTask(row.item)" />
+              </div>
+            }
+          </ion-reorder-group>
+        } @else if (loadFailed()) {
+          <app-load-error (retry)="reload()" />
+        } @else {
+          <div class="flex flex-col items-center gap-1 py-10 text-center">
+            <p class="m-0 text-section font-extrabold">Rien de prévu ce jour-là</p>
+            <p class="m-0 text-body text-muted">Appuie sur + pour ajouter une tâche</p>
+          </div>
+        }
       }
     </div>
   </div>
 
-  <button
-    slot="fixed"
-    type="button"
-    aria-label="Ajouter une tâche"
-    class="right-screen bottom-safe-5 flex size-fab items-center justify-center rounded-full bg-coral text-on-coral shadow-fab"
-    (click)="openNewTask()"
-  >
-    <ion-icon name="add" aria-hidden="true" class="text-fab"></ion-icon>
-  </button>
+  @if (!loadFailed()) {
+    <button
+      slot="fixed"
+      type="button"
+      aria-label="Ajouter une tâche"
+      class="right-screen bottom-safe-5 flex size-fab items-center justify-center rounded-full bg-coral text-on-coral shadow-fab"
+      (click)="openNewTask()"
+    >
+      <ion-icon name="add" aria-hidden="true" class="text-fab"></ion-icon>
+    </button>
+  }
 </ion-content>

@@ -1,21 +1,25 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, resource } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonContent, IonIcon, IonReorderGroup, NavController, ReorderEndCustomEvent } from '@ionic/angular';
+import { IonContent, IonIcon, IonReorderGroup, NavController, ReorderEndCustomEvent, ViewWillEnter } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SwipeDirective } from '@core/directives/swipe.directive';
 import { SheetService } from '@core/services/sheet.service';
-import { addDays, isIsoDate } from '@core/utils/date.utils';
+import { moveInArray } from '@core/utils/array.utils';
+import { addDays, isIsoDate, todayIso, weekDays } from '@core/utils/date.utils';
 import { DayHeaderComponent } from '../../components/day-header/day-header.component';
+import { LoadErrorComponent } from '../../components/load-error/load-error.component';
 import { ProgressCardComponent } from '../../components/progress-card/progress-card.component';
 import { TaskCardComponent } from '../../components/task-card/task-card.component';
 import { WeekStripComponent } from '../../components/week-strip/week-strip.component';
-import { Task } from '../../model/task.model';
+import { Category, DayItem, DayProgress, Task } from '../../model/task.model';
+import { CategoryService } from '../../services/category.service';
+import { ReminderService } from '../../services/reminder.service';
+import { TaskService } from '../../services/task.service';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
 import { TaskSheetComponent } from '../../sheets/task/task-sheet.component';
-import { TaskStore } from '../../state/task.store';
 
 @Component({
   selector: 'app-day',
@@ -25,6 +29,7 @@ import { TaskStore } from '../../state/task.store';
     IonIcon,
     IonReorderGroup,
     DayHeaderComponent,
+    LoadErrorComponent,
     ProgressCardComponent,
     SwipeDirective,
     TaskCardComponent,
@@ -32,26 +37,75 @@ import { TaskStore } from '../../state/task.store';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DayPage {
+export class DayPage implements ViewWillEnter {
   // Paramètre d'URL ?date=YYYY-MM-DD
   readonly date = input<string>();
 
-  protected readonly store = inject(TaskStore);
+  private readonly taskService = inject(TaskService);
+  private readonly categoryService = inject(CategoryService);
+  private readonly reminders = inject(ReminderService);
   private readonly sheets = inject(SheetService);
   private readonly nav = inject(NavController);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  protected readonly hasItems = computed(() => this.store.dayItems().length > 0);
+  private opened = false;
+
+  // Sans date valide dans l'URL, le jour ne change pas ; à l'ouverture, c'est aujourd'hui
+  protected readonly day = linkedSignal<string | undefined, string>({
+    source: this.date,
+    computation: (date, previous) => (date && isIsoDate(date) ? date : (previous?.value ?? todayIso())),
+  });
+  private readonly weekStart = linkedSignal(() => weekDays(this.day())[0]);
+  protected readonly week = computed(() => weekDays(this.weekStart()));
+
+  private readonly tasks = resource({
+    params: () => this.day(),
+    loader: ({ params }) => this.taskService.listForDay(params),
+    defaultValue: [] as DayItem[],
+  });
+  private readonly categories = resource({ loader: () => this.categoryService.list(), defaultValue: [] as Category[] });
+  private readonly dates = resource({
+    params: () => this.week(),
+    loader: ({ params }) => this.taskService.listDates(params[0], params[6]),
+    defaultValue: [] as string[],
+  });
+
+  // Lire la valeur d'une resource en erreur lève une exception, d'où `loadFailed` et `hasValue`
+  protected readonly loadFailed = computed(() => !!this.tasks.error() || !!this.categories.error());
+  protected readonly markedDays = computed(() => new Set(this.dates.hasValue() ? this.dates.value() : []));
+  // Une tâche s'affiche quand sa catégorie est chargée
+  protected readonly rows = computed(() => {
+    if (this.loadFailed()) return [];
+    const categories = new Map(this.categories.value().map((category) => [category.id, category]));
+    return this.tasks.value().flatMap((item) => {
+      const category = categories.get(item.categoryId);
+      return category ? [{ item, category }] : [];
+    });
+  });
+  protected readonly hasItems = computed(() => this.rows().length > 0);
+  // Rien pendant le chargement, pour que le contenu arrive d'un coup, sans décalage
+  protected readonly ready = computed(
+    () => this.hasItems() || this.loadFailed() || (!this.tasks.isLoading() && !this.categories.isLoading()),
+  );
+  protected readonly progress = computed<DayProgress>(() => {
+    const total = this.rows().length;
+    const done = this.rows().filter(({ item }) => item.done).length;
+    return { done, total, percent: total ? Math.round((done / total) * 100) : 0 };
+  });
 
   constructor() {
     addIcons({ add });
 
-    // L'URL fait foi ; sans date valide (ouverture, retour des « Réglages », saisie à la main), on y inscrit le jour du store
+    // L'URL fait foi ; sans date valide (ouverture, retour des « Réglages », saisie à la main), on y inscrit le jour affiché
     effect(() => {
-      const date = this.date();
-      if (date && isIsoDate(date)) this.store.selectDay(date);
-      else this.goToDay(untracked(this.store.selectedDay), true);
+      if (this.date() !== this.day()) this.goToDay(this.day(), true);
     });
+  }
+
+  // Au retour des « Réglages », les catégories ont pu changer ; à la première ouverture, tout se charge déjà
+  ionViewWillEnter(): void {
+    if (this.opened) this.reload();
+    this.opened = true;
   }
 
   // Chaque changement de jour ajoute une entrée d'historique (le retour remonte les jours)
@@ -61,25 +115,45 @@ export class DayPage {
 
   // Balayage vers la gauche : jour suivant ; vers la droite : jour précédent
   protected swipeDay(direction: number): void {
-    this.goToDay(addDays(this.store.selectedDay(), direction));
+    this.goToDay(addDays(this.day(), direction));
   }
 
   protected changeWeek(weeks: number): void {
-    this.store.changeWeek(weeks);
+    this.weekStart.update((start) => addDays(start, weeks * 7));
   }
 
-  protected reorder(event: ReorderEndCustomEvent): void {
+  // Changement immédiat à l'écran, annulé si l'enregistrement échoue
+  protected async reorder(event: ReorderEndCustomEvent): Promise<void> {
     const { from, to } = event.detail;
     event.detail.complete();
-    this.store.moveItem(from, to);
+    const day = this.day();
+    this.tasks.update((tasks) => moveInArray(tasks, from, to));
+    try {
+      await this.taskService.reorder(this.tasks.value().map(({ id }) => id));
+    } catch {
+      if (this.day() === day) this.tasks.update((tasks) => moveInArray(tasks, to, from));
+    }
   }
 
-  protected toggle(id: string): void {
-    this.store.toggle(id);
+  // Changement immédiat à l'écran, annulé si l'enregistrement échoue
+  protected async toggle({ id, done }: Task): Promise<void> {
+    this.showDone(id, !done);
+    try {
+      await this.taskService.setDone(id, !done);
+      this.reminders.sync();
+    } catch {
+      this.showDone(id, done);
+    }
+  }
+
+  protected reload(): void {
+    this.tasks.reload();
+    this.categories.reload();
+    this.dates.reload();
   }
 
   protected openTask(task: Task): void {
-    void this.sheets.open(TaskSheetComponent, { task });
+    void this.openSheet(task);
   }
 
   protected openSettings(): void {
@@ -87,11 +161,22 @@ export class DayPage {
   }
 
   protected openNewTask(): void {
-    void this.sheets.open(TaskSheetComponent);
+    void this.openSheet();
   }
 
   protected async openCalendar(): Promise<void> {
-    const { data, role } = await this.sheets.open<string>(DayPickerSheetComponent, { day: this.store.selectedDay() });
+    const { data, role } = await this.sheets.open<string>(DayPickerSheetComponent, { day: this.day() });
     if (role === SHEET_ROLES.confirm && data) this.goToDay(data);
+  }
+
+  // Rechargé même sans enregistrer : une catégorie a pu être créée dans la feuille
+  private async openSheet(task?: Task): Promise<void> {
+    await this.sheets.open(TaskSheetComponent, { task, day: this.day(), categories: this.categories.value() });
+    this.reload();
+    this.reminders.sync();
+  }
+
+  private showDone(id: string, done: boolean): void {
+    this.tasks.update((tasks) => tasks.map((task) => (task.id === id ? { ...task, done } : task)));
   }
 }

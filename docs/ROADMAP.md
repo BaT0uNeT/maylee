@@ -87,7 +87,7 @@ Ce que chaque étape du back débloque côté Courses :
 | Q2 | Comment **arrêter une série** de tâches hebdomadaires, puisqu'on ne modifie que des occurrences ? (supprimer chaque occurrence, ou action « arrêter la répétition » ?) | M7 |
 | Q3 | **Recherche et filtre** — M9 mis de côté. Choix faits avant la mise de côté : recherche par titre sur toutes les dates ; filtre par catégories + « Masquer les terminées », gardé au changement de jour, pas au rechargement ; pas de réorganisation avec un filtre actif | M9 |
 | Q9 | Un **déplacement d'occurrence** vers un autre jour est-il autorisé ? | M7 |
-| Q10 | **date-fns** : à décider quand le besoin se présente (Dexie : accepté) | — |
+| Q10 | **date-fns** : à décider quand le besoin se présente (Dexie : retiré, D28) | — |
 | Q11 | **Hébergement** de la PWA | M10 bis |
 | K8 | Tables enrichies à partir de `recipe_suggestion` : options dans [DECISIONS.md](DECISIONS.md) | Back, au premier besoin |
 

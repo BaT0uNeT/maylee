@@ -4,37 +4,34 @@ Comment le front des tâches est construit : couches, flux, modèle de données,
 
 ## En une phrase
 
-Une appli Ionic + Angular qui affiche les tâches **d'un jour sélectionné**. Elle lit et écrit ses données **uniquement via un store à signaux**, et le store passe **uniquement par `TaskRepository`**.
+Une appli Ionic + Angular qui affiche les tâches **d'un jour sélectionné**. Elle lit et écrit ses données dans l'API, par deux services : `TaskService` et `CategoryService` (D32).
 
 ## Les couches
 
 ```
-Page (routée)            day.page           assemble les composants, lit le store
+Page (routée)            day.page, settings.page   charge les données (`resource`) et les passe aux composants
    │
 Composants               day-header, week-strip, progress-card, task-card…
-   │                     affichage seul : inputs en entrée, outputs pour les actions
+   │                     affichage : inputs en entrée, outputs pour les actions
    │
-TaskStore (signals)      jour sélectionné, éléments du jour, progression, mode réorganisation
-   │                     la logique métier vit ici ou dans des fonctions pures (utils/)
-   │
-TaskRepository           interface : la seule couture avec les données
-   └─ HttpTaskRepository     API `maylee-api` (M11)
+Services                 TaskService, CategoryService : appels à l'API `maylee-api`, sans état
 ```
 
 | Couche | Fait | Ne fait pas |
 |---|---|---|
-| Page | Branche le store sur les composants | De la logique métier |
-| Composant | Affiche ses inputs, formate (pipe `date`…), émet des événements | Appeler le store ou le repository directement* |
-| Store | Garde l'état, l'expose en `computed`, appelle le repository | Connaître HTTP |
-| Repository | Lit et écrit les données | Connaître l'UI |
+| Page | Charge, transmet, enregistre les actions | Connaître HTTP |
+| Composant | Affiche ses inputs, formate (pipe `date`…), émet des événements | Appeler un service directement* |
+| Service | Lit et écrit les données | Garder les données, connaître l'UI |
 
-\* Exception possible pour les feuilles (`ion-modal`), qui sont des mini-pages.
+Les règles métier sont des fonctions pures (`utils/`).
+
+\* Sauf les feuilles (`ion-modal`), qui enregistrent elles-mêmes, et `category-list`, qui charge les catégories des « Réglages ».
 
 ## Deux exemples de flux
 
-**Changer de jour** : clic sur un jour du bandeau → `week-strip` émet la date → la page appelle `store.selectDay(date)` → le signal `selectedDay` change → l'en-tête, la carte de progression et la liste se mettent à jour d'eux-mêmes.
+**Changer de jour** : clic sur un jour du bandeau → `week-strip` émet la date → la page met la date dans l'URL → son signal `day` change → les tâches se rechargent et l'écran suit.
 
-**Cocher une tâche** : clic sur la case → `task-card` émet → `store.toggle(ref)` met à jour l'état tout de suite, puis l'enregistre via le repository → la carte et l'anneau suivent.
+**Cocher une tâche** : clic sur la case → `task-card` émet → la page change l'affichage tout de suite, puis enregistre avec `TaskService.setDone` ; en cas d'échec, elle revient en arrière.
 
 ## Dates
 
@@ -50,46 +47,22 @@ front/src/
 ├─ global.css                 Ionic + Tailwind ; expose le thème en classes (@theme)
 └─ app/
    ├─ app.routes.ts           / → /tasks (lazy)
-   ├─ core/                   transverse, importé par `@core/…` : constants/ (palette de catégories…), model/, utils/, services/ (SheetService), components/ (sheet-header, menu-button)
+   ├─ core/                   transverse, importé par `@core/…` : constants/ (palette de catégories…), model/, utils/, services/ (SheetService, ToastService, NotificationService), components/ (sheet-header, menu-button)
    └─ features/tasks/         tout ce qui est propre à la todolist
       ├─ tasks.routes.ts      /tasks/day
       ├─ pages/               day ; settings
-      ├─ components/          day-header, week-strip, progress-card, task-card, task-form, field-row, category-list
+      ├─ components/          day-header, week-strip, progress-card, task-card, task-form, field-row, category-list, load-error
       ├─ directives/          day-swipe (balayage entre les jours)
       ├─ model/               types (M2, complétés en M3)
       ├─ constants/           catégories, priorités…
-      ├─ state/               TaskStore (M2)
-      ├─ data/                TaskRepository + implémentations (M3)
+      ├─ services/            TaskService, CategoryService (API), ReminderService
       ├─ sheets/              tâche : création et modification (M4, D27), calendrier (M5), réutiliser (M6)
       └─ utils/               fonctions pures : occurrences du jour, progression…
 ```
 
-Ce qui est marqué d'un jalon n'existe pas encore. L'important est la séparation `model` / `data` / `state` / UI et le fait que **tout ce qui est propre à la todolist vit sous `features/tasks`**.
+Ce qui est marqué d'un jalon n'existe pas encore. L'important est la séparation `model` / `services` / UI et le fait que **tout ce qui est propre à la todolist vit sous `features/tasks`**.
 
 ---
-
-## Interface du repository (esquisse, à affiner au jalon M3)
-
-```ts
-export interface TaskRepository {
-  /** Éléments affichables pour un jour : tâches ponctuelles + occurrences calculées, overrides appliqués, triés. */
-  listForDay(date: IsoDate): Promise<DayItem[]>;
-
-  /** Jours (d'un mois donné) qui contiennent au moins un élément, pour les points du calendrier. */
-  datesWithItems(month: IsoMonth): Promise<IsoDate[]>;
-
-  createTask(input: NewTaskInput): Promise<void>;          // ponctuelle ou répétée (selon input.recurrence)
-  updateOccurrence(ref: ItemRef, patch: ItemPatch): Promise<void>; // occurrence seulement
-  setDone(ref: ItemRef, done: boolean): Promise<void>;
-  deleteOccurrence(ref: ItemRef): Promise<void>;
-  reorderDay(date: IsoDate, orderedRefs: ItemRef[]): Promise<void>;
-
-  /** Pour « Réutiliser » : tâches passées récentes, filtrables par texte. */
-  listReusable(query?: string): Promise<ReusableTask[]>;
-}
-```
-
-Les types exacts (`DayItem`, `ItemRef`, `ItemPatch`, `IsoDate`…) sont à définir au jalon M3. Le principe est : **l'UI manipule des « éléments du jour »**, qu'ils viennent d'une tâche ponctuelle ou d'une occurrence d'une tâche répétée.
 
 ## Modèle de données
 
@@ -200,11 +173,11 @@ export interface DayItem {
 
 - **Angular** : composants **standalone**, `ChangeDetectionStrategy.OnPush`, **signals** (`signal`, `computed`, `effect` avec parcimonie), `inject()` plutôt que l'injection par constructeur, **nouvelle syntaxe de flux de contrôle** (`@if`, `@for`) si la version d'Angular la supporte.
 - **Formulaires** : formulaires **réactifs typés** (`FormBuilder`/`FormGroup` typés), comme Liam en a l'habitude.
-- **TypeScript** : `strict`, pas de `any`, types explicites sur les frontières (repository, store).
+- **TypeScript** : `strict`, pas de `any`, types explicites sur les frontières (services).
 - **Langue** : identifiants de code (classes, variables, fichiers) **en anglais** ; **textes de l'interface en français** ; commentaires **en français**, courts.
 - **Styles** : **classes Tailwind** dans les templates en priorité ; SCSS de composant possible mais avec parcimonie. Couleurs, rayons et typo via les tokens du `@theme` (`bg-primary`, `rounded-card`, `text-screen`…), jamais de valeur codée en dur.
-- **Nommage des fichiers** : conventions Angular (`task-card.component.ts`, `task.store.ts`…).
-- **Pas de logique métier dans les composants** : elle va dans le store ou dans des fonctions pures testables (ex. calcul des occurrences d'un jour).
+- **Nommage des fichiers** : conventions Angular (`task-card.component.ts`, `task.service.ts`…).
+- **Pas de logique métier dans les composants** : elle va dans des fonctions pures testables (ex. calcul des occurrences d'un jour).
 - **Commits** : petits et fréquents, un jalon = plusieurs commits. Messages **en français**.
 
 ## PWA : diffusion, mises à jour, notifications

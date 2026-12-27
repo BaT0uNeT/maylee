@@ -8,7 +8,7 @@ import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SwipeDirective } from '@core/directives/swipe.directive';
 import { monthDays, parseIsoDate, startOfMonth, todayIso, weekDays } from '@core/utils/date.utils';
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
-import { TaskStore } from '../../state/task.store';
+import { TaskService } from '../../services/task.service';
 import { dayAriaLabel, dayDotClass } from '../../utils/day-cell.utils';
 
 @Component({
@@ -18,7 +18,7 @@ import { dayAriaLabel, dayDotClass } from '../../utils/day-cell.utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DayPickerSheetComponent {
-  private readonly store = inject(TaskStore);
+  private readonly tasks = inject(TaskService);
   private readonly modals = inject(ModalController);
   private readonly locale = inject(LOCALE_ID);
   private readonly today = todayIso();
@@ -35,11 +35,11 @@ export class DayPickerSheetComponent {
   private readonly days = computed(() => monthDays(this.month()));
   private readonly markedDays = resource({
     params: () => this.days(),
-    loader: ({ params }) => this.store.datesWithItems(params[0], params[params.length - 1]),
+    loader: ({ params }) => this.tasks.listDates(params[0], params[params.length - 1]),
     defaultValue: [] as string[],
   });
   protected readonly cells = computed(() => {
-    const marked = new Set(this.markedDays.value());
+    const marked = new Set(this.markedDays.hasValue() ? this.markedDays.value() : []);
     return this.days().map((iso) => {
       const date = parseIsoDate(iso);
       const picked = iso === this.picked();
