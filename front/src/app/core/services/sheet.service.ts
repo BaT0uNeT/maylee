@@ -1,7 +1,7 @@
 import { Injectable, Type, inject } from '@angular/core';
 import { ActionSheetController, ModalController } from '@ionic/angular';
 
-import { SHEET_OPTIONS } from '../constants/sheet.constants';
+import { SHEET_OPTIONS, SHEET_ROLES } from '../constants/sheet.constants';
 
 // Ouvre les feuilles du bas et attend leur fermeture
 @Injectable({ providedIn: 'root' })
@@ -14,6 +14,12 @@ export class SheetService {
     const sheet = await this.modals.create({ ...SHEET_OPTIONS, component, componentProps });
     await sheet.present();
     return sheet.onWillDismiss<T>();
+  }
+
+  // Feuille qui sert à choisir une valeur ; renvoie `undefined` si on la referme sans valider
+  async pick<T>(component: Type<unknown>, componentProps?: Record<string, unknown>): Promise<T | undefined> {
+    const { data, role } = await this.open<T>(component, componentProps);
+    return role === SHEET_ROLES.confirm ? data : undefined;
   }
 
   // Liste de choix ; renvoie la valeur choisie, ou `undefined` si on la referme

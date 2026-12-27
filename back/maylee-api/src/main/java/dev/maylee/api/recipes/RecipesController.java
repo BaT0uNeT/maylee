@@ -11,7 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Recettes déjà calculées, lues dans Postgres : l'API ne parle jamais aux workers.
- * Mêmes recettes pour tous tant qu'il n'y a pas de profils (K10).
+ * Mêmes recettes pour tous tant qu'il n'y a pas de profils.
  */
 @RestController
 @RequestMapping("/api/recipes")

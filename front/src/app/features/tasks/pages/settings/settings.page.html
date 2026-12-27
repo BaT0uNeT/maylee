@@ -8,11 +8,7 @@
       <span class="size-touch"></span>
     </div>
 
-    <details open class="group">
-      <summary class="flex min-h-touch cursor-pointer list-none items-center justify-between text-muted">
-        <h2 class="m-0 text-label font-bold">Notifications</h2>
-        <ion-icon name="chevron-down-outline" aria-hidden="true" class="text-lg transition-transform group-open:rotate-180"></ion-icon>
-      </summary>
+    <app-collapsible-section heading="Notifications">
       <div class="flex flex-col divide-x-0 divide-y divide-solid divide-border-soft overflow-hidden rounded-card bg-surface">
         <ion-toggle
           mode="ios"
@@ -34,14 +30,10 @@
           <app-field-row icon="today-outline" label="Sans horaire" (open)="openUntimedAt()">À {{ settings().untimedAt }}</app-field-row>
         }
       </div>
-    </details>
+    </app-collapsible-section>
 
-    <details open class="group">
-      <summary class="flex min-h-touch cursor-pointer list-none items-center justify-between text-muted">
-        <h2 class="m-0 text-label font-bold">Catégories</h2>
-        <ion-icon name="chevron-down-outline" aria-hidden="true" class="text-lg transition-transform group-open:rotate-180"></ion-icon>
-      </summary>
+    <app-collapsible-section heading="Catégories">
       <app-category-list />
-    </details>
+    </app-collapsible-section>
   </div>
 </ion-content>

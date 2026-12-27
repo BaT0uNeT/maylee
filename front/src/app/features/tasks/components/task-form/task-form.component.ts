@@ -7,6 +7,8 @@ import { addIcons } from 'ionicons';
 import { add, calendarOutline, flagOutline, timeOutline } from 'ionicons/icons';
 import { startWith, switchMap } from 'rxjs';
 
+import { FieldRowComponent } from '@core/components/field-row/field-row.component';
+import { TimeSheetComponent } from '@core/components/time-sheet/time-sheet.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetService } from '@core/services/sheet.service';
 import { parseIsoDate } from '@core/utils/date.utils';
@@ -15,9 +17,7 @@ import { PRIORITIES } from '../../constants/priorities.constants';
 import { Category, Priority } from '../../model/task.model';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
 import { DayPickerSheetComponent } from '../../sheets/day-picker/day-picker-sheet.component';
-import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
 import { TaskForm } from '../../utils/task-form.utils';
-import { FieldRowComponent } from '../field-row/field-row.component';
 
 // Champs d'une tâche, affichés par la feuille de création et de modification
 @Component({
@@ -63,16 +63,16 @@ export class TaskFormComponent {
   }
 
   protected async openDate(): Promise<void> {
-    const { data, role } = await this.sheets.open<string>(DayPickerSheetComponent, {
+    const day = await this.sheets.pick<string>(DayPickerSheetComponent, {
       day: this.form().controls.date.value,
       fromForm: true,
     });
-    if (role === SHEET_ROLES.confirm && data) this.form().controls.date.setValue(data);
+    if (day) this.form().controls.date.setValue(day);
   }
 
   protected async openTime(): Promise<void> {
     const { data, role } = await this.sheets.open<string>(TimeSheetComponent, {
-      startTime: this.form().controls.startTime.value,
+      time: this.form().controls.startTime.value,
     });
     if (role === SHEET_ROLES.confirm && data) {
       this.form().controls.startTime.setValue(data);
@@ -91,10 +91,10 @@ export class TaskFormComponent {
 
   // La catégorie créée est sélectionnée
   protected async openNewCategory(): Promise<void> {
-    const { data, role } = await this.sheets.open<Category>(CategorySheetComponent, { categories: this.allCategories() });
-    if (role !== SHEET_ROLES.confirm || !data) return;
-    this.allCategories.update((categories) => [...categories, data]);
-    this.selectCategory(data.id);
+    const category = await this.sheets.pick<Category>(CategorySheetComponent, { categories: this.allCategories() });
+    if (!category) return;
+    this.allCategories.update((categories) => [...categories, category]);
+    this.selectCategory(category.id);
   }
 
   protected async openPriority(): Promise<void> {

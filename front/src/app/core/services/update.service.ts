@@ -5,6 +5,7 @@ import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { AlertController, LoadingController } from '@ionic/angular';
 
 import { APK_URL, FAILED_VERSION_KEY, RELEASES_URL, VERSION_URL } from '../constants/update.constants';
+import { AlertService } from './alert.service';
 
 // Contenu de version.json, joint à chaque release avec l'APK
 interface AppVersion {
@@ -16,7 +17,8 @@ interface AppVersion {
 
 @Injectable({ providedIn: 'root' })
 export class UpdateService {
-  private readonly alerts = inject(AlertController);
+  private readonly alerts = inject(AlertService);
+  private readonly alertController = inject(AlertController);
   private readonly loadings = inject(LoadingController);
 
   private checking = false;
@@ -77,7 +79,7 @@ export class UpdateService {
       await CapacitorUpdater.set({ id });
     } catch (error) {
       await loading.dismiss();
-      const alert = await this.alerts.create({
+      const alert = await this.alertController.create({
         header: 'Mise à jour impossible',
         subHeader: 'Vérifie ta connexion, puis relance l’application.',
         message: error instanceof Error ? error.message : String(error),
@@ -97,17 +99,12 @@ export class UpdateService {
     }
   }
 
-  private async propose(latest: AppVersion): Promise<boolean> {
-    const alert = await this.alerts.create({
-      header: 'Mise à jour disponible',
-      message: `La version ${latest.versionName} est prête.`,
-      buttons: [
-        { text: 'Plus tard', role: 'cancel' },
-        { text: 'Mettre à jour', role: 'confirm' },
-      ],
-    });
-    await alert.present();
-    const { role } = await alert.onDidDismiss();
-    return role === 'confirm';
+  private propose(latest: AppVersion): Promise<boolean> {
+    return this.alerts.confirm(
+      'Mise à jour disponible',
+      `La version ${latest.versionName} est prête.`,
+      { text: 'Mettre à jour', role: 'confirm' },
+      'Plus tard',
+    );
   }
 }

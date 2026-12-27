@@ -4,7 +4,6 @@ import { IonContent, IonIcon, IonReorderGroup, NavController, ReorderEndCustomEv
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 
-import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SwipeDirective } from '@core/directives/swipe.directive';
 import { SheetService } from '@core/services/sheet.service';
 import { moveInArray } from '@core/utils/array.utils';
@@ -165,8 +164,8 @@ export class DayPage implements ViewWillEnter {
   }
 
   protected async openCalendar(): Promise<void> {
-    const { data, role } = await this.sheets.open<string>(DayPickerSheetComponent, { day: this.day() });
-    if (role === SHEET_ROLES.confirm && data) this.goToDay(data);
+    const day = await this.sheets.pick<string>(DayPickerSheetComponent, { day: this.day() });
+    if (day) this.goToDay(day);
   }
 
   // Rechargé même sans enregistrer : une catégorie a pu être créée dans la feuille

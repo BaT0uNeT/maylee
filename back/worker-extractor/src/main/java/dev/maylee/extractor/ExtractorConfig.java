@@ -15,7 +15,7 @@ import org.springframework.kafka.config.TopicBuilder;
 @Configuration
 class ExtractorConfig {
 
-    /** Gardé un an (au lieu de 7 jours) : sert d'historique des prix (étape 10). */
+    /** Gardé un an (au lieu de 7 jours) : sert d'historique des prix. */
     @Bean
     NewTopic promosItemsTopic(@Value("${maylee.kafka.topic-partitions}") int partitions,
                               @Value("${maylee.kafka.topic-replicas}") int replicas) {

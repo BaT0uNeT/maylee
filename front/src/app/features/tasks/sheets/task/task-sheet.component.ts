@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, viewChild } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { AlertController, ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular';
 
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
+import { AlertService } from '@core/services/alert.service';
 import { TaskFormComponent } from '../../components/task-form/task-form.component';
 import { Category, Task } from '../../model/task.model';
 import { TaskService } from '../../services/task.service';
@@ -18,7 +19,7 @@ import { createTaskForm, toTaskInput } from '../../utils/task-form.utils';
 })
 export class TaskSheetComponent {
   private readonly modals = inject(ModalController);
-  private readonly alerts = inject(AlertController);
+  private readonly alerts = inject(AlertService);
   private readonly tasks = inject(TaskService);
   private readonly fb = inject(NonNullableFormBuilder);
 
@@ -49,17 +50,11 @@ export class TaskSheetComponent {
   }
 
   protected async delete(): Promise<void> {
-    const alert = await this.alerts.create({
-      header: 'Supprimer la tâche ?',
-      message: 'Cette action est définitive.',
-      buttons: [
-        { text: 'Annuler', role: 'cancel' },
-        { text: 'Supprimer', role: 'destructive' },
-      ],
+    const confirmed = await this.alerts.confirm('Supprimer la tâche ?', 'Cette action est définitive.', {
+      text: 'Supprimer',
+      role: 'destructive',
     });
-    await alert.present();
-    const { role } = await alert.onDidDismiss();
-    if (role !== 'destructive') return;
+    if (!confirmed) return;
     await this.tasks.delete(this.task()!.id);
     await this.modals.dismiss(null, SHEET_ROLES.remove);
   }

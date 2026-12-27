@@ -1,5 +1,5 @@
 export interface AppNotification {
-  id: number;
+  id: string;
   at: Date;
   title: string;
   body: string;

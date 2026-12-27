@@ -4,7 +4,7 @@ import dev.maylee.common.events.promo.PromoItem;
 import java.util.List;
 
 /**
- * Ce qu'on demande à l'IA. Version factice pour apprendre, vraie IA à l'étape 8.
+ * Ce qu'on demande à l'IA, factice ou réelle selon la configuration.
  */
 public interface LlmClient {
 

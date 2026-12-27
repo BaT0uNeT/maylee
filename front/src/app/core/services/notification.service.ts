@@ -46,13 +46,19 @@ export class NotificationService {
     // Sans effet si le canal existe déjà
     await LocalNotifications.createChannel(NOTIFICATION_CHANNEL);
     await LocalNotifications.schedule({
-      notifications: upcoming.map(({ at, data, ...content }) => ({
+      notifications: upcoming.map(({ id, at, data, ...content }) => ({
         ...content,
+        id: this.toAndroidId(id),
         extra: data,
         channelId: NOTIFICATION_CHANNEL.id,
         // Sonne aussi quand le téléphone est en veille prolongée
         schedule: { at, allowWhileIdle: true },
       })),
     });
+  }
+
+  // Android exige un entier de 32 bits : empreinte stable de l'id
+  private toAndroidId(id: string): number {
+    return [...id].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) | 0, 0);
   }
 }

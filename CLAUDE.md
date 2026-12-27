@@ -21,6 +21,7 @@ Droits de lecture et d'écriture sur tout le projet. Pas besoin de demander avan
 - Pas de JSDoc systématique, pas de pavé d'en-tête, pas de commentaire qui paraphrase le code.
 - Un commentaire n'existe que si le code n'est pas évident, et tient sur une ligne.
 - Ne jamais décrire l'historique d'édition (« ajouté X », « nouveau : … », « modifié pour… ») : décrire le rôle du code.
+- **Pas de référence aux docs dans le code** (commentaires, Javadoc) : ni numéro de décision, de jalon ou d'étape (D27, K10, M11, « étape 8 »), ni renvoi vers une spec. Écrire directement la raison.
 - Pas de nouveau fichier `.md` (doc, guide, récap) sans demande.
 - Explications pédagogiques sur Ionic : **dans le chat**, en 1–2 phrases, en faisant le parallèle avec Angular. Dans le code seulement si Liam le demande ou le juge compliqué.
 
@@ -52,8 +53,10 @@ Seule exception : Liam le demande explicitement. Dans ce cas, **aucune mention d
 - Commentaires : **français**.
 - Messages de commit : **français**.
 
-## Refacto
-Quand une factorisation est possible (helper, utilitaire, composant partagé…), **la proposer d'abord** et attendre l'accord avant de la faire.
+## Réutiliser et refactorer
+- **Utiliser au maximum ce qui existe déjà** : avant d'écrire du code, chercher dans `core/` et dans le module un composant, un service, un utilitaire, une classe ou un token qui convient.
+- S'il convient presque, l'adapter plutôt que d'en créer un second, quitte à refactorer ou à revoir la structure.
+- Quand une factorisation est possible (helper, utilitaire, composant partagé…), **la proposer d'abord** et attendre l'accord avant de la faire.
 
 ## Dépendances et README
 - Demander avant d'ajouter une dépendance (date-fns… est encore à valider, cf. Q10 dans docs/ROADMAP.md).

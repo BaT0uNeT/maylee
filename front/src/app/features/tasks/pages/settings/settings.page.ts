@@ -10,26 +10,24 @@ import {
 import { addIcons } from 'ionicons';
 import {
   chevronBackOutline,
-  chevronDownOutline,
   notificationsOutline,
   timeOutline,
   todayOutline,
 } from 'ionicons/icons';
 
-import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { CollapsibleSectionComponent } from '@core/components/collapsible-section/collapsible-section.component';
+import { FieldRowComponent } from '@core/components/field-row/field-row.component';
+import { TimeSheetComponent } from '@core/components/time-sheet/time-sheet.component';
 import { NotificationService } from '@core/services/notification.service';
 import { SheetService } from '@core/services/sheet.service';
 import { CategoryListComponent } from '../../components/category-list/category-list.component';
-import { FieldRowComponent } from '../../components/field-row/field-row.component';
 import { REMINDER_DELAYS } from '../../constants/reminder.constants';
 import { ReminderService } from '../../services/reminder.service';
-import { TimeSheetComponent } from '../../sheets/time/time-sheet.component';
 
 @Component({
   selector: 'app-settings',
   templateUrl: 'settings.page.html',
-  styleUrl: 'settings.page.scss',
-  imports: [CategoryListComponent, FieldRowComponent, IonContent, IonIcon, IonToggle],
+  imports: [CategoryListComponent, CollapsibleSectionComponent, FieldRowComponent, IonContent, IonIcon, IonToggle],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsPage {
@@ -45,7 +43,7 @@ export class SettingsPage {
   );
 
   constructor() {
-    addIcons({ chevronBackOutline, chevronDownOutline, notificationsOutline, timeOutline, todayOutline });
+    addIcons({ chevronBackOutline, notificationsOutline, timeOutline, todayOutline });
   }
 
   protected back(): void {
@@ -73,11 +71,11 @@ export class SettingsPage {
   }
 
   protected async openUntimedAt(): Promise<void> {
-    const { data, role } = await this.sheets.open<string>(TimeSheetComponent, {
+    const untimedAt = await this.sheets.pick<string>(TimeSheetComponent, {
       heading: 'Tâches sans horaire',
-      startTime: this.settings().untimedAt,
+      time: this.settings().untimedAt,
       removable: false,
     });
-    if (role === SHEET_ROLES.confirm && data) this.reminders.updateSettings({ untimedAt: data });
+    if (untimedAt) this.reminders.updateSettings({ untimedAt });
   }
 }

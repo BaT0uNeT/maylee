@@ -135,6 +135,11 @@
   @apply h-12 rounded-control border border-solid border-border-field bg-surface px-3.5 text-body text-ink outline-none focus:border-primary focus:ring-1 focus:ring-primary;
 }
 
+/* Hauteur maximale d'une feuille du bas : l'écran sans la barre du haut, avec 40 px de marge */
+@utility max-h-sheet {
+  max-height: calc(100dvh - var(--ion-safe-area-top, 0px) - 40px);
+}
+
 /* Bandeau pleine largeur à la couleur de la catégorie, avec un cercle décoratif */
 @utility accent-banner {
   @apply relative isolate -mx-screen overflow-hidden bg-accent-bg px-screen before:absolute before:-top-12 before:right-8 before:-z-10 before:size-32 before:rounded-full before:bg-primary/20;
