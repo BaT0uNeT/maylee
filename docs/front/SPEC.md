@@ -188,6 +188,8 @@ Dans `front/` :
 - `npm run release` : publie quand seul le code Angular a changé. L'appli propose la mise à jour à l'ouverture ou au retour, puis l'installe et se recharge seule.
 - `npm run release:apk` : publie quand la partie Android a changé (plugin Capacitor, icône, permission, `capacitor.config.ts`, `android/`). L'appli propose de télécharger l'APK.
 - Numéro de version : le suivant par défaut, ou au choix avec `npm run release 2.0`. Committer ensuite `android/app/build.gradle`, qui le garde.
+- Appli web (iPhone) : `https://maylee.up.railway.app`, service Railway `maylee-web` décrit dans `front/prod/`. Il vérifie toutes les 5 minutes s'il y a une nouvelle release et sert son `www.zip` : rien à faire de plus que `npm run release`.
+- IPA iPhone (mis de côté) : `gh workflow run ios.yml` produit un IPA d'essai, non signé.
 - Publier demande le [GitHub CLI](https://cli.github.com), connecté par `gh auth login`.
 
 ## PWA : diffusion, mises à jour, notifications

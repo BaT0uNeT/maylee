@@ -1,0 +1,15 @@
+{
+	admin off
+}
+
+# Railway donne le port et s'occupe du HTTPS
+:{$PORT:8080} {
+	root * /srv/www
+	encode zstd gzip
+	# Le navigateur vérifie toujours s'il a la dernière version
+	header Cache-Control no-cache
+	# Adresse d'un écran (/tasks/day) et non d'un fichier : c'est Angular qui l'affiche
+	@screen not path *.*
+	rewrite @screen /index.html
+	file_server
+}

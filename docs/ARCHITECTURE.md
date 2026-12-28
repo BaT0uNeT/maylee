@@ -52,6 +52,7 @@ todo-list/
 ├─ design/            maquette (tokens, écrans, specs) ; Courses dans design/shopping/
 ├─ front/             application Ionic + Angular (dossiers : front/SPEC.md)
 ├─ back/              back des recettes : Maven multi-module (modules : back/SPEC.md)
+├─ .github/workflows/ build de l'IPA iPhone (GitHub Actions)
 ├─ launcher/          lanceur Windows des services en local (C# / WPF)
 └─ learning/          notes personnelles de Liam (non versionnées)
 ```

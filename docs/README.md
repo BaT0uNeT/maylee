@@ -17,11 +17,11 @@ L'appli propose elle-même ses mises à jour, le plus souvent sans réinstallati
 | Partie | Technologies |
 |---|---|
 | **Front** (`front/`) | Ionic 9, Angular 22 (standalone, signals), TypeScript 6 strict, Tailwind CSS 4, police Figtree |
-| **Mobile** (`front/android/`, `front/ios/`) | Capacitor 8, `@capacitor/local-notifications` (rappels), `@capgo/capacitor-updater` (mises à jour, sans le service Capgo) |
+| **Mobile** (`front/android/`, `front/ios/`) | Capacitor 8, `@capacitor/local-notifications` (rappels), `@capgo/capacitor-updater` (mises à jour, sans le service Capgo) ; sur iPhone, appli web installable (`@angular/service-worker`) |
 | **API** (`back/maylee-api/`) | Java 21, Spring Boot 4.2 (Web MVC, Security, Data JPA), PostgreSQL 18, Flyway |
 | **Recettes** (`back/worker-*/`) | Workers Spring Boot reliés par Apache Kafka 4.4, Kafka Streams, PDFBox 3 ; IA : Mistral ou Groq |
 | **Hébergement** | Railway (API et PostgreSQL, sans Kafka) ; versions de l'appli dans les releases GitHub |
-| **Outils** | Maven, Docker Compose, Kafbat UI, lanceur Windows en C# / WPF (`launcher/`) |
+| **Outils** | GitHub Actions (IPA iPhone), Maven, Docker Compose, Kafbat UI, lanceur Windows en C# / WPF (`launcher/`) |
 
 ## Documentation
 

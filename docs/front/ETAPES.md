@@ -2,7 +2,7 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). **M20 (rappels) en cours** : étape 1 validée sur le téléphone, étapes 2 (page « Réglages ») et 3 (toucher une notification) codées, à vérifier (mécanique des notifications dans `core`). **Modification d'une tâche dans la même feuille que la création** (D27, remplace la page), à vérifier. **M11 (comptes et tâches dans l'API) terminé**, publié en 1.5 : API et Postgres sur Railway (`https://maylee-api.up.railway.app`), sans Kafka ; sauvegardes de la base à confirmer (Q15 dans [ROADMAP.md](../ROADMAP.md)). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : **M10 bis (appli web pour iPhone, D39) en cours** : étape 1 (appli installable) faite, étape 2 (mise en ligne) codée dans `front/prod/` : service Railway à créer, puis à vérifier sur l'iPhone. M21 (IPA) mis de côté : étapes 1 et 2 faites, build jamais compilé. M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). **M20 (rappels) en cours** : étape 1 validée sur le téléphone, étapes 2 (page « Réglages ») et 3 (toucher une notification) codées, à vérifier (mécanique des notifications dans `core`). **Modification d'une tâche dans la même feuille que la création** (D27, remplace la page), à vérifier. **M11 (comptes et tâches dans l'API) terminé**, publié en 1.5 : API et Postgres sur Railway (`https://maylee-api.up.railway.app`), sans Kafka ; sauvegardes de la base à confirmer (Q15 dans [ROADMAP.md](../ROADMAP.md)). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
@@ -140,14 +140,14 @@ Q13 tranchée : **APK Android d'abord** avec Capacitor (déjà présent : `@capa
 Points importants :
 - **Garder la même clé de signature** pour toutes les versions : une mise à jour signée autrement oblige à désinstaller.
 - Les tâches vivent dans le compte (M11) : désinstaller l'appli n'efface que la connexion et les réglages des rappels.
-- Un APK ne sert qu'à Android. Pour un iPhone : PWA (plus tard) ou appli iOS (Mac + compte développeur Apple payant).
+- Un APK ne sert qu'à Android. Pour un iPhone : M10 bis.
 
 Questions tranchées :
 1. ~~Identifiant de l'appli~~ → **`fr.liammay.todolist`** (ne peut plus changer).
 2. ~~Mises à jour~~ → **(b)** : au démarrage, l'appli lit un `version.json` hébergé et propose de télécharger le nouvel APK (écartées : envoi manuel, service Capgo, Play Store). Complété par la mise à jour du contenu web seul, avec le plugin Capgo sans son service. Hébergement : **Releases GitHub** du dépôt public `BaT0uNeT/maylee`, adresse dans `src/environments/` (APK + `version.json` joints à chaque release, lus à `…/releases/latest/download/version.json`). Vérification à chaque démarrage, silencieuse sans réseau, via `CapacitorHttp`.
 3. ~~Icône~~ → faite (étape 3).
 
-PWA (ancien découpage de M10) : reportée, à reprendre après l'APK.
+PWA (ancien découpage de M10) : voir M10 bis.
 
 ---
 
@@ -235,3 +235,43 @@ Notifications locales programmées par le téléphone (`@capacitor/local-notific
 | 3 | Toucher la notification ouvre le jour de la tâche | Appli fermée comme ouverte, le bon jour s'affiche | 🔄 |
 
 Plus tard : bouton « Terminé » dans la notification, résumé du matin. Avec M7 : programmer les occurrences des 2 prochaines semaines.
+
+---
+
+## M21 — IPA iPhone (mis de côté, D39)
+
+Un fichier `Maylee.ipa` donné à la personne, sans App Store ni TestFlight (D35). `npm run release` ne change pas : la release publiée déclenche le build iOS sur GitHub Actions.
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Projet iOS : `@capacitor/ios` (nouvelle dépendance), dossier `front/ios/` versionné, icône et écran de démarrage. README mis à jour | Le dossier est créé, l'APK se construit toujours | ✅ |
+| 2 | Code compatible iPhone : canal de notifications réservé à Android, son des rappels, mise à jour native vers l'IPA au lieu de l'APK, `version-ios.json`, apparence sombre imposée (barre d'état lisible) ; `capacitor://localhost` ajouté à `CORS_ALLOWED_ORIGINS` sur Railway (Liam) | Rien ne change sur Android | ✅ |
+| 3 | `.github/workflows/ios.yml` : à la publication d'une release, contenu web et numéro de version repris de `www.zip` et `version.json`, `xcodebuild` sans signature, puis `Maylee.ipa` et `version-ios.json` joints à la release ; lancé à la main : IPA d'essai du code de la branche, sans rien publier | L'essai produit un IPA ; à la release suivante, les deux fichiers y sont | 🔄 |
+| 4 | Signature avec un identifiant Apple gratuit (D38) et installation sur l'iPhone, puis renouvellement automatique tous les 7 jours | Connexion, tâches ; rappels à l'heure et avec le son, appli ouverte, en arrière-plan et fermée ; toucher un rappel ouvre le bon jour, appli fermée comprise | ⬜ |
+| 5 | Mises à jour sur l'iPhone, avec deux releases d'essai (`release`, puis `release:apk`) | L'appli propose les deux ; le contenu web s'installe seul, l'IPA se télécharge | ⬜ |
+
+Points importants :
+- **Garder `@capacitor/ios`, `android`, `core` et `cli` à la même version** (8.5.2) : les versions suivantes d'`ios` demandent un `core` plus récent.
+- L'iPhone lit `version-ios.json`, ajouté après l'IPA : une mise à jour n'est jamais proposée avant que son fichier existe.
+- iOS garde au plus 64 notifications programmées par appli : on programme les 64 plus proches, les suivantes au prochain lancement ou changement de tâche.
+- **Pousser avant de publier** : la partie native iOS est construite depuis le tag, pas depuis le PC.
+- iOS n'installe pas un IPA non signé : l'étape 4 est obligatoire. Une mise à jour native demande de réinstaller l'IPA, comme l'APK.
+
+---
+
+## M10 bis — Appli web pour iPhone
+
+La même appli, ouverte dans Safari puis ajoutée à l'écran d'accueil (D39) : icône, plein écran, notifications (iOS 16.4 ou plus). L'APK ne change pas.
+
+| # | Étape | À vérifier | Statut |
+|---|---|---|---|
+| 1 | Appli installable : `@angular/service-worker` (nouvelle dépendance), manifeste, icônes du logo ; service worker jamais activé dans l'APK | Build OK, l'APK se construit toujours | ✅ |
+| 2 | Mise en ligne sur Railway (D40) : service séparé `maylee-web` (`front/prod/`) qui récupère seul le `www.zip` de la dernière release ; adresse ajoutée à `CORS_ALLOWED_ORIGINS` (Liam) | Sur l'iPhone : installation depuis Safari, connexion, tâches, affichage | 🔄 |
+| 3 | Mises à jour : même message que sur Android, puis rechargement (`UpdateService`) | Une release d'essai est proposée et s'applique | ⬜ |
+| 4 | API : abonnement d'un appareil aux rappels et ses réglages (nouvelle table), clés d'envoi dans les variables de Railway, bibliothèque de push (nouvelle dépendance) | Un appareil abonné reçoit une notification d'essai | ⬜ |
+| 5 | API : envoi des rappels à l'heure, mêmes règles que sur Android, heure de Paris | Appli fermée : le rappel arrive ; rien pour une tâche cochée, déplacée ou supprimée | ⬜ |
+| 6 | Front : « Rappels » dans Réglages abonne l'iPhone ; toucher une notification ouvre le bon jour ; désabonnement à la déconnexion | Même comportement que sur Android | ⬜ |
+
+Points importants :
+- iOS ne demande l'autorisation des notifications que si l'appli est sur l'écran d'accueil, et après un toucher.
+- Les étapes 4 et 5 redéploient l'API : ne pousser `back/` que quand tout ce qu'il contient est prêt.
