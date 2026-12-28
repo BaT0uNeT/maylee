@@ -2,10 +2,12 @@
   <app-check-button [checked]="item().checked" [color]="8" [label]="checkLabel()" (toggleCheck)="toggleCheck.emit()" />
   <span class="min-w-0 flex-1 text-task wrap-anywhere" [class]="item().checked ? 'font-semibold text-done-text line-through' : 'font-bold'">
     {{ item().name }}
-    @if (item().quantity; as quantity) {
-      <span class="font-semibold" [class.text-on-tint]="!item().checked">· {{ quantity | number }} {{ item().unit }}</span>
-    }
   </span>
+  @if (item().quantity; as quantity) {
+    <span class="flex-none pl-2 text-task font-semibold" [class]="item().checked ? 'text-done-text line-through' : 'text-on-tint'">
+      {{ quantity | number }} {{ item().unit }}
+    </span>
+  }
   <button
     type="button"
     class="flex size-touch flex-none items-center justify-center bg-transparent transition active:scale-75"

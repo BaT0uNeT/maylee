@@ -28,8 +28,14 @@ class ShoppingItemService {
         return items.findByUserIdOrderByCreatedAt(userId).stream().map(ShoppingItemEntity::toResponse).toList();
     }
 
+    // Le même produit encore à acheter reçoit la quantité, si les unités s'additionnent ; sinon, nouvelle ligne
     ShoppingItemResponse create(UUID userId, ShoppingItemRequest request) {
         ProductEntity product = products.findOrCreate(userId, request.name());
+        for (ShoppingItemEntity item : items.findByUserIdAndProductAndCheckedFalseOrderByCreatedAt(userId, product)) {
+            if (item.add(request.quantity(), request.unit())) {
+                return item.toResponse();
+            }
+        }
         return items.save(new ShoppingItemEntity(userId, product, request)).toResponse();
     }
 

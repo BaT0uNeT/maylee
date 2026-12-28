@@ -9,6 +9,7 @@ import { ShoppingItemComponent } from '../../components/shopping-item/shopping-i
 import { ShoppingItem } from '../../model/shopping-item.model';
 import { ProductService } from '../../services/product.service';
 import { ShoppingItemService } from '../../services/shopping-item.service';
+import { parseItem } from '../../utils/item-input.utils';
 import { searchProducts } from '../../utils/product-search.utils';
 
 @Component({
@@ -41,22 +42,24 @@ export class ListTabComponent {
   private readonly name = toSignal(this.form.controls.name.valueChanges, { initialValue: '' });
   protected readonly text = computed(() => this.name().trim());
   protected readonly searching = computed(() => !!this.text());
-  // Le texte saisi, puis les produits trouvés
-  protected readonly choices = computed(() => [this.text(), ...searchProducts(this.products(), this.text())]);
+  private readonly typed = computed(() => parseItem(this.text()));
+  // Le nom saisi, puis les produits trouvés
+  protected readonly choices = computed(() => [this.typed().name, ...searchProducts(this.products(), this.typed().name)]);
 
   constructor() {
     addIcons({ add, closeOutline, searchOutline, trashOutline });
   }
 
   protected submit(): void {
-    if (this.searching()) void this.add(this.text());
+    if (this.searching()) void this.add(this.typed().name);
   }
 
   protected async add(name: string): Promise<void> {
+    const item = { ...this.typed(), name };
     this.form.reset();
     this.focusField();
     try {
-      await this.itemService.create({ name });
+      await this.itemService.create(item);
       this.reload();
     } catch {
       // Déjà signalé par un toast

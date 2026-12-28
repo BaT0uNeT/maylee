@@ -38,7 +38,7 @@ Données                  liste : API Maylee, une par compte
 
 - **Modules** : `tasks` et `shopping` ne s'importent jamais ; le commun va dans `core/`, qui n'importe aucun module.
 - **Thème** : le thème sombre commun à l'appli (classe `theme-dark` sur `<html>`) ; les composants n'utilisent que les tokens.
-- **Liste** : saisie libre (« 2 kg pommes ») découpée par une fonction pure, quantités fusionnées par l'API (S11) ; ni stockage local ni store (D20, D36).
+- **Liste** : saisie libre (« pommes 2 kg ») découpée par une fonction pure, quantités fusionnées par l'API (S11) ; ni stockage local ni store (D20, D36).
 - **Recettes** : types miroirs de l'API (`RecipesGenerated`, `Recipe` avec `dishType`, `Ingredient`, `PromoItem`) ; le statut (chargement, prêt, en préparation, erreur, hors ligne) vit dans `RecipesStore`. Brancher l'API ne change que le store.
 - **Branchement de l'API, à revoir avant de le faire** : l'organisation des fichiers (types, store, service d'accès à l'API) ; le contrat a changé avec K10 (`RecipesGenerated { weekId, recipes, generatedAt }`, plus de `userId` ni d'en-tête `X-User-Id`) ; le back ne renvoie pas encore `dishType` (D21).
 - **Semaine** : `weekId` ISO (`2026-W46`) affiché « Semaine du 9 novembre » (lundi de la semaine).

@@ -12,11 +12,19 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
 @Table(name = "shopping_item")
 class ShoppingItemEntity {
+
+    // Unités qui s'additionnent, avec leur valeur en grammes ou en millilitres
+    private static final List<Map<String, BigDecimal>> COMPATIBLE_UNITS = List.of(
+            Map.of("g", BigDecimal.ONE, "kg", BigDecimal.valueOf(1000)),
+            Map.of("ml", BigDecimal.ONE, "cl", BigDecimal.TEN, "l", BigDecimal.valueOf(1000)));
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -48,6 +56,31 @@ class ShoppingItemEntity {
 
     ShoppingItemResponse toResponse() {
         return new ShoppingItemResponse(id, product.getName(), quantity, unit, checked);
+    }
+
+    // Total dans la plus grande des deux unités ; faux si elles ne s'additionnent pas : l'article ne change pas
+    boolean add(BigDecimal addedQuantity, String addedUnit) {
+        if (quantity == null || addedQuantity == null) {
+            return quantity == addedQuantity;
+        }
+        if (Objects.equals(unit, addedUnit)) {
+            quantity = quantity.add(addedQuantity);
+            return true;
+        }
+        if (unit == null || addedUnit == null) {
+            return false;
+        }
+        for (Map<String, BigDecimal> units : COMPATIBLE_UNITS) {
+            BigDecimal factor = units.get(unit);
+            BigDecimal addedFactor = units.get(addedUnit);
+            if (factor != null && addedFactor != null) {
+                BigDecimal total = quantity.multiply(factor).add(addedQuantity.multiply(addedFactor));
+                quantity = total.divide(factor.max(addedFactor));
+                unit = factor.compareTo(addedFactor) > 0 ? unit : addedUnit;
+                return true;
+            }
+        }
+        return false;
     }
 
     void setChecked(boolean checked) {
