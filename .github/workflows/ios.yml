@@ -1,0 +1,83 @@
+# Construit l'IPA de Maylee, non signé.
+# À la publication d'une release : l'IPA y est ajouté. Lancé à la main : IPA d'essai, sans rien publier.
+name: IPA iPhone
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: front
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  # Vide pour un essai : gh prend alors la dernière release
+  TAG: ${{ github.event.release.tag_name }}
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+
+      - run: npm ci
+
+      - name: Numéro de version et contenu web de la release
+        run: gh release download $TAG --pattern version.json --pattern www.zip --dir release
+
+      # Même contenu web que l'APK
+      - name: Contenu web de la release
+        if: github.event_name == 'release'
+        run: unzip -q release/www.zip -d www
+
+      - name: Contenu web de la branche
+        if: github.event_name == 'workflow_dispatch'
+        run: npx ng build
+
+      - run: npx cap sync ios
+
+      - name: Compilation
+        run: |
+          xcodebuild build \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            MARKETING_VERSION="$(jq -r .versionName release/version.json)" \
+            CURRENT_PROJECT_VERSION="$(jq -r .versionCode release/version.json)" \
+            CODE_SIGNING_ALLOWED=NO
+
+      # Un IPA est un zip qui contient l'appli dans un dossier Payload
+      - name: Création de l'IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry Maylee.ipa Payload
+
+      # version-ios.json en dernier : l'iPhone ne propose la mise à jour que si l'IPA est déjà là
+      - name: Ajout à la release
+        if: github.event_name == 'release'
+        run: |
+          cp release/version.json version-ios.json
+          gh release upload "$TAG" Maylee.ipa --clobber
+          gh release upload "$TAG" version-ios.json --clobber
+
+      - name: IPA d'essai
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Maylee-essai
+          path: front/Maylee.ipa

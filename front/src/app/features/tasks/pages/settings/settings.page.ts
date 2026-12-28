@@ -50,7 +50,7 @@ export class SettingsPage {
     void this.nav.navigateBack('/tasks/day');
   }
 
-  // Sans l'autorisation d'Android, l'interrupteur revient à l'arrêt
+  // Sans l'autorisation du téléphone, l'interrupteur revient à l'arrêt
   protected async toggleReminders({ target, detail }: ToggleCustomEvent): Promise<void> {
     if (!detail.checked || (await this.notifications.requestPermission())) {
       this.reminders.updateSettings({ enabled: detail.checked });

@@ -4,10 +4,10 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { AlertController, LoadingController } from '@ionic/angular';
 
-import { APK_URL, FAILED_VERSION_KEY, RELEASES_URL, VERSION_URL } from '../constants/update.constants';
+import { FAILED_VERSION_KEY, INSTALLER_URL, RELEASES_URL, VERSION_URL } from '../constants/update.constants';
 import { AlertService } from './alert.service';
 
-// Contenu de version.json, joint à chaque release avec l'APK
+// Contenu du fichier de version joint à chaque release avec l'APK ou l'IPA
 interface AppVersion {
   versionCode: number;
   versionName: string;
@@ -53,15 +53,15 @@ export class UpdateService {
 
     const latest = await this.fetchLatest();
     if (!latest || latest.versionName === this.proposedVersion) return;
-    const needsApk = latest.versionCode > Number(build);
+    const needsInstaller = latest.versionCode > Number(build);
     const hasFailed = latest.versionName === localStorage.getItem(FAILED_VERSION_KEY);
-    if (!needsApk && (hasFailed || !this.isNewer(latest.versionName, current))) return;
+    if (!needsInstaller && (hasFailed || !this.isNewer(latest.versionName, current))) return;
 
     // Une seule proposition par version et par lancement
     this.proposedVersion = latest.versionName;
     if (!(await this.propose(latest))) return;
-    // Capacitor ouvre les adresses externes dans le navigateur, qui télécharge l'APK
-    if (needsApk) window.location.href = APK_URL;
+    // Capacitor ouvre les adresses externes dans le navigateur, qui télécharge l'APK ou l'IPA
+    if (needsInstaller) window.location.href = INSTALLER_URL;
     else await this.install(latest);
   }
 

@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
-import { NOTIFICATION_CHANNEL } from '../constants/notification.constants';
+import { MAX_NOTIFICATIONS, NOTIFICATION_CHANNEL } from '../constants/notification.constants';
 import { AppNotification } from '../model/notification.model';
 
 // Notifications confiées au téléphone avec leur heure : il les affiche seul, même appli fermée.
-// Dans le navigateur, rien n'est programmé : seul l'APK sait le faire.
+// Dans le navigateur, rien n'est programmé : seule l'appli installée sait le faire.
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
   readonly available = Capacitor.isNativePlatform();
@@ -20,7 +20,7 @@ export class NotificationService {
   }
 
   // Demande le droit d'afficher des notifications ; renvoie `true` s'il est accordé.
-  // Déjà accordé, ou refusé définitivement : Android répond sans rien afficher.
+  // Déjà accordé, ou refusé définitivement : le téléphone répond sans rien afficher.
   async requestPermission(): Promise<boolean> {
     if (!this.available) return true;
     const { display } = await LocalNotifications.requestPermissions();
@@ -39,26 +39,31 @@ export class NotificationService {
   // Efface toutes les notifications programmées, puis programme celles-ci
   async replaceAll(notifications: AppNotification[]): Promise<void> {
     await this.cancelAll();
-    // Heure déjà passée : pas de notification
-    const upcoming = notifications.filter(({ at }) => at.getTime() > Date.now());
+    // Heure déjà passée : pas de notification ; les plus proches d'abord si le téléphone en limite le nombre
+    const upcoming = notifications
+      .filter(({ at }) => at.getTime() > Date.now())
+      .sort((a, b) => a.at.getTime() - b.at.getTime())
+      .slice(0, MAX_NOTIFICATIONS);
     if (!upcoming.length) return;
 
-    // Sans effet si le canal existe déjà
-    await LocalNotifications.createChannel(NOTIFICATION_CHANNEL);
+    // Les canaux n'existent que sur Android ; sans effet si celui-ci existe déjà
+    if (Capacitor.getPlatform() === 'android') await LocalNotifications.createChannel(NOTIFICATION_CHANNEL);
     await LocalNotifications.schedule({
       notifications: upcoming.map(({ id, at, data, ...content }) => ({
         ...content,
-        id: this.toAndroidId(id),
+        id: this.toNumericId(id),
         extra: data,
         channelId: NOTIFICATION_CHANNEL.id,
+        // Son par défaut de l'iPhone, muet sans cette valeur ; sur Android, c'est le canal qui décide
+        sound: 'default',
         // Sonne aussi quand le téléphone est en veille prolongée
         schedule: { at, allowWhileIdle: true },
       })),
     });
   }
 
-  // Android exige un entier de 32 bits : empreinte stable de l'id
-  private toAndroidId(id: string): number {
+  // Le plugin exige un entier, de 32 bits sur Android : empreinte stable de l'id
+  private toNumericId(id: string): number {
     return [...id].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) | 0, 0);
   }
 }

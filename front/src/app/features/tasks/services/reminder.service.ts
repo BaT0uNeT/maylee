@@ -64,7 +64,7 @@ export class ReminderService {
       return;
     }
 
-    // Droit retiré dans les réglages Android : l'interrupteur de l'appli revient à l'arrêt
+    // Droit retiré dans les réglages du téléphone : l'interrupteur de l'appli revient à l'arrêt
     if (!(await this.notifications.hasPermission())) {
       this.saveSettings({ enabled: false });
       await this.notifications.cancelAll();
