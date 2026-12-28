@@ -1,0 +1,16 @@
+// Onglet actif : pastille pleine à la place du trait d'Ionic
+ion-segment-button {
+  --color: var(--td-text-secondary);
+  --color-checked: var(--ion-color-primary-contrast);
+  --indicator-color: var(--ion-color-primary);
+  --indicator-height: var(--td-touch-target);
+
+  &.segment-button-checked {
+    font-weight: 800;
+  }
+
+  &::part(native),
+  &::part(indicator-background) {
+    border-radius: calc(var(--td-radius-button) - 4px);
+  }
+}

@@ -3,6 +3,7 @@ package dev.maylee.pricehistory;
 import dev.maylee.common.events.price.PriceStats;
 import dev.maylee.common.events.promo.PromosExtracted;
 import dev.maylee.common.kafka.Topics;
+import dev.maylee.common.product.ProductKeys;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.common.config.TopicConfig;
 import org.apache.kafka.common.serialization.Serdes;

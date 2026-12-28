@@ -7,20 +7,7 @@
     <ion-icon name="reorder-two-outline" aria-hidden="true" class="text-2xl"></ion-icon>
   </ion-reorder>
 
-  <button
-    type="button"
-    [attr.aria-label]="checkLabel()"
-    class="flex size-touch flex-none items-center justify-center bg-transparent transition active:scale-75"
-    (click)="toggleDone.emit()"
-  >
-    @if (item().done) {
-      <span class="flex size-checkbox items-center justify-center rounded-full bg-primary text-on-primary">
-        <ion-icon name="checkmark-outline" aria-hidden="true" class="text-base"></ion-icon>
-      </span>
-    } @else {
-      <span class="size-checkbox rounded-full border-2 border-solid bg-surface" [class]="colors().border"></span>
-    }
-  </button>
+  <app-check-button [checked]="item().done" [color]="category().color" [label]="checkLabel()" (toggleCheck)="toggleDone.emit()" />
 
   <button
     type="button"

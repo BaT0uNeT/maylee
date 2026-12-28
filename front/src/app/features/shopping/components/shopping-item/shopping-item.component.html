@@ -1,0 +1,18 @@
+<div class="flex items-center gap-1 rounded-card px-1" [class]="item().checked ? 'bg-done-bg' : 'bg-cat-8-bg py-1.5'">
+  <app-check-button [checked]="item().checked" [color]="8" [label]="checkLabel()" (toggleCheck)="toggleCheck.emit()" />
+  <span class="min-w-0 flex-1 text-task wrap-anywhere" [class]="item().checked ? 'font-semibold text-done-text line-through' : 'font-bold'">
+    {{ item().name }}
+    @if (item().quantity; as quantity) {
+      <span class="font-semibold" [class.text-on-tint]="!item().checked">· {{ quantity | number }} {{ item().unit }}</span>
+    }
+  </span>
+  <button
+    type="button"
+    class="flex size-touch flex-none items-center justify-center bg-transparent transition active:scale-75"
+    [class]="item().checked ? 'text-done-text' : 'text-cat-8-fg'"
+    [attr.aria-label]="removeLabel()"
+    (click)="remove.emit()"
+  >
+    <ion-icon name="trash-outline" aria-hidden="true" class="text-xl"></ion-icon>
+  </button>
+</div>

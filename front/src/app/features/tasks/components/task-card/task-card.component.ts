@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { IonIcon, IonReorder } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { checkmarkOutline, reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
+import { reorderTwoOutline, repeatOutline, timeOutline } from 'ionicons/icons';
 
+import { CheckButtonComponent } from '@core/components/check-button/check-button.component';
 import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constants';
 import { PRIORITIES } from '../../constants/priorities.constants';
 import { Category, DayItem } from '../../model/task.model';
@@ -10,7 +11,7 @@ import { Category, DayItem } from '../../model/task.model';
 @Component({
   selector: 'app-task-card',
   templateUrl: 'task-card.component.html',
-  imports: [IonIcon, IonReorder],
+  imports: [CheckButtonComponent, IonIcon, IonReorder],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskCardComponent {
@@ -29,6 +30,6 @@ export class TaskCardComponent {
   protected readonly dotOn = computed(() => (this.item().done ? 'bg-done-bars' : 'bg-priority-on'));
 
   constructor() {
-    addIcons({ checkmarkOutline, reorderTwoOutline, timeOutline, repeatOutline });
+    addIcons({ reorderTwoOutline, timeOutline, repeatOutline });
   }
 }

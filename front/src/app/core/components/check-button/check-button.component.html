@@ -1,0 +1,14 @@
+<button
+  type="button"
+  [attr.aria-label]="label()"
+  class="flex size-touch items-center justify-center bg-transparent transition active:scale-75"
+  (click)="toggleCheck.emit()"
+>
+  @if (checked()) {
+    <span class="flex size-checkbox items-center justify-center rounded-full bg-primary text-on-primary">
+      <ion-icon name="checkmark-outline" aria-hidden="true" class="text-base"></ion-icon>
+    </span>
+  } @else {
+    <span class="size-checkbox rounded-full border-2 border-solid bg-surface" [class]="border()"></span>
+  }
+</button>

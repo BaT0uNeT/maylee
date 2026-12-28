@@ -1,8 +1,43 @@
-<ion-content>
-  <div class="flex min-h-full flex-col gap-4 px-screen pt-safe-5">
-    <header class="flex h-18 items-center gap-3">
+<ion-content [scrollY]="false">
+  <div class="flex h-full flex-col pt-safe-5">
+    <header class="flex h-18 flex-none items-center gap-3 px-screen">
       <app-menu-button />
       <h1 class="m-0 text-screen font-extrabold">Courses</h1>
     </header>
+
+    <ion-segment
+      aria-label="Onglets de Courses"
+      class="mx-screen mt-4 w-auto flex-none auto-cols-fr rounded-button bg-surface p-1"
+      [value]="tab()"
+      (ionChange)="selectTab($event)"
+    >
+      <ion-segment-button
+        value="list"
+        contentId="shopping-list"
+        layout="icon-start"
+        class="h-touch min-h-0 text-body font-bold tracking-normal normal-case"
+      >
+        <ion-icon name="list-outline" aria-hidden="true" class="my-0 mr-2 text-lg"></ion-icon>
+        Liste
+      </ion-segment-button>
+      <ion-segment-button
+        value="recipes"
+        contentId="shopping-recipes"
+        layout="icon-start"
+        class="h-touch min-h-0 text-body font-bold tracking-normal normal-case"
+      >
+        <ion-icon name="restaurant-outline" aria-hidden="true" class="my-0 mr-2 text-lg"></ion-icon>
+        Recettes
+      </ion-segment-button>
+    </ion-segment>
+
+    <ion-segment-view class="flex-1">
+      <ion-segment-content id="shopping-list">
+        <app-list-tab (showRecipes)="showRecipes()" />
+      </ion-segment-content>
+      <ion-segment-content id="shopping-recipes">
+        <app-recipes-tab />
+      </ion-segment-content>
+    </ion-segment-view>
   </div>
 </ion-content>

@@ -5,3 +5,5 @@ const API_URL = `${environment.apiUrl}/api`;
 export const AUTH_URL = `${API_URL}/auth`;
 export const TASKS_URL = `${API_URL}/tasks`;
 export const CATEGORIES_URL = `${API_URL}/categories`;
+export const SHOPPING_ITEMS_URL = `${API_URL}/shopping-items`;
+export const PRODUCTS_URL = `${API_URL}/products`;

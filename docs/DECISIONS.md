@@ -44,6 +44,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D32 | **Ni store ni repository dans le front des tâches** : `TaskService` et `CategoryService` appellent l'API, chaque écran charge ce qu'il affiche | Demandé par Liam (27/12/2026). Une seule source de données depuis D28 : ces couches ne servaient plus. Les réglages des rappels restent sur l'appareil, car ils dépendent de l'autorisation donnée au téléphone. |
 | D33 | **Pas de limite de tentatives** sur la connexion et l'inscription | Choix de Liam (27/12/2026) : quelques proches seulement ; un code d'invitation et des mots de passe longs suffisent. |
 | D34 | **API et Postgres hébergés sur Railway** (offre Hobby, 5 $/mois avec 5 $ d'usage inclus), Kafka coupé (`KAFKA_ENABLED=false`) | Choix de Liam (27/12/2026). Moins cher que Render, rien à administrer contrairement à un VPS, et Kafka pourra rejoindre le même projet (K7). Estimation : 5 à 6,50 $/mois. |
+| D36 | **Liste de courses dans l'API dès C2** (module `shopping`, REST), sans store dans le front : `ShoppingItemService` appelle l'API et l'onglet Liste charge la liste | Demandé par Liam (28/12/2026). Même fonctionnement que les tâches (D32) ; un store en mémoire n'aurait servi qu'en attendant. |
 | D37 | **Logo : créature verte en pixel art qui serre une pièce « M »** (48 × 48 px, à agrandir d'un facteur entier) | Choisi par Liam entre plusieurs pistes (28/12/2026). La créature danse aussi sur l'écran de connexion. Images sources dans `front/assets/` (non livrées dans l'appli) : `logo/`, `logo/variantes/`, et `draven/` pour l'ancien logo et l'ancien danseur. |
 
 ## Front des tâches
@@ -82,12 +83,18 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 |---|---|---|
 | S1 | Changer de module | Menu ouvert par un bouton de l'en-tête |
 | S2 | Place du bouton du menu | À gauche du titre, dans Tâches comme dans Courses |
-| S3 | Stockage de la liste | Dans l'API (D20) ; en mémoire dans le store tant qu'elle n'est pas branchée |
+| S3 | Stockage de la liste | Dans l'API (D20), sans store dans le front (D36) |
 | S4 | Détail d'une recette | Page plein écran avec retour |
 | S5 | Thème | Sombre (Encre), le même que les Tâches (D8) |
 | S6 | Couleur des cartes de recette | Champ `dishType` renvoyé par le back ; dans la liste, un article reprend la couleur de sa première recette, ardoise s'il est ajouté à la main |
 | S7 | États de l'onglet Recettes | Dans le plan de Courses ; tirer pour recharger et pastille utilisateur au branchement de l'API |
 | S8 | Couleur du menu | Panneau sombre partout, y compris ouvert depuis Tâches |
+| S9 | Liste sans réseau | Pas de hors ligne, comme les tâches (D28) : une modification échoue avec un message |
+| S10 | Liste et comptes | Une liste par personne |
+| S11 | Fusion des quantités | Dans l'API, en une transaction, pour la saisie comme pour les ingrédients d'une recette ; le front découpe seulement la saisie libre |
+| S12 | Ajouter un article | Bouton « + » en bas à droite, comme dans Tâches, qui place le curseur dans le champ ; suggestions dès la première lettre, texte tel quel en premier ; champ en pastille corail. Demande de Liam (28/12/2026), planche `Liste.dc.html` |
+| S13 | Source des suggestions | Table `product` dans l'API : 234 produits courants communs à tous, plus les produits saisis par chaque compte, gardés même quand l'article est supprimé ; le front les charge une fois et filtre sur place, sans accents ni majuscules |
+| S14 | Lien entre article et produit | Clé étrangère `product_id` : le nom n'est écrit que dans `product`. Demande de Liam (28/12/2026) |
 
 ## Back des recettes (K)
 

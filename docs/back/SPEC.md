@@ -23,7 +23,7 @@ back/                            Maven multi-module (maylee-parent)
 
 Les programmes ne se connaissent pas : ils partagent seulement ces topics et ces formats. Tout changement passe d'abord par ce tableau.
 
-Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `events/promo/` (prospectus et promos), `events/recipe/` (demandes et recettes). Les workers et `maylee-llm` restent à plat (classes package-private) tant qu'ils ont moins de ~6 classes.
+Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `product/ProductKeys` (nom d'un produit sans accents, majuscules ni ponctuation, pour comparer), `events/promo/` (prospectus et promos), `events/recipe/` (demandes et recettes). Les workers et `maylee-llm` restent à plat (classes package-private) tant qu'ils ont moins de ~6 classes.
 
 | Topic | Clé | Valeur | Écrit par | Lu par (groupe) |
 |---|---|---|---|---|
@@ -96,6 +96,19 @@ Sous-packages `task` et `category`, chacun avec son `dto/` (`tasks/dto/` pour ce
 
 Catégories de départ (Santé, Travail, Sport) : créées par `CategoryService` à la réception de `UserRegistered`, dans la transaction de l'inscription.
 
+## API : liste de courses (module `shopping`)
+
+Sous-packages `item` (articles de la liste) et `product` (produits à suggérer) ; `item` appelle `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a pas de nom à lui : « pates » s'affiche « Pâtes ». Une liste par compte, dans l'ordre d'ajout.
+
+| Requête | Rôle |
+|---|---|
+| `GET /api/shopping-items` | Articles de la liste |
+| `POST /api/shopping-items` | Ajouter : `{ name, quantity?, unit? }` ; un nom inconnu devient un produit du compte |
+| `PUT /api/shopping-items/{id}/checked` | Mettre dans le panier ou l'en retirer : `{ checked }` |
+| `DELETE /api/shopping-items/{id}` | Supprimer un article ; son produit reste |
+| `DELETE /api/shopping-items/checked` | Vider le panier |
+| `GET /api/products` | Noms des produits à suggérer : communs (`user_id` absent) et ceux du compte |
+
 Tables au singulier ; `app_user` car `user` est réservé par Postgres.
 
 ## Modules et dépendances
@@ -117,7 +130,7 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 
 - Adresse : `https://maylee-api.up.railway.app` (santé : `/actuator/health`), inscrite dans `front/src/environments/environment.prod.ts`.
 - Un push sur `main` qui modifie `back/` redéploie l'API ; l'image est décrite dans `back/prod/`.
-- Variables du service `maylee-api` : `RAILWAY_DOCKERFILE_PATH`, `KAFKA_ENABLED=false`, `JAVA_TOOL_OPTIONS`, `CORS_ALLOWED_ORIGINS=https://localhost,capacitor://localhost` (l'APK, l'iPhone), `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `INVITATION_CODE` (vide : inscriptions fermées).
+- Variables du service `maylee-api` : `RAILWAY_DOCKERFILE_PATH`, `KAFKA_ENABLED=false`, `JAVA_TOOL_OPTIONS`, `CORS_ALLOWED_ORIGINS=https://localhost,https://maylee.up.railway.app` (l'APK, l'appli web), `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `INVITATION_CODE` (vide : inscriptions fermées).
 
 ## Poste de travail (vérifié le 14/11/2026)
 
