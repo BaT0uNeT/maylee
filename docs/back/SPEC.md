@@ -113,8 +113,16 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 | `maylee-api` | 5 | appli web | Spring Web, Spring for Apache Kafka, Spring Data JPA, PostgreSQL Driver, Flyway Migration, Validation, Spring Boot Actuator, Spring Security | `maylee-common` ; `flyway-database-postgresql` si Initializr ne l'a pas mis |
 | `worker-price-history` | 10 | appli sans web | Spring for Apache Kafka Streams | `maylee-common` ; `org.apache.kafka:kafka-streams` (version gérée par Spring Boot) |
 
+## Mise en ligne de l'API (Railway)
+
+- Adresse : `https://maylee-api.up.railway.app` (santé : `/actuator/health`), inscrite dans `front/src/environments/environment.prod.ts`.
+- Un push sur `main` qui modifie `back/` redéploie l'API ; l'image est décrite dans `back/prod/`.
+- Variables du service `maylee-api` : `RAILWAY_DOCKERFILE_PATH`, `KAFKA_ENABLED=false`, `JAVA_TOOL_OPTIONS`, `CORS_ALLOWED_ORIGINS=https://localhost,capacitor://localhost` (l'APK, l'iPhone), `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `INVITATION_CODE` (vide : inscriptions fermées).
+
 ## Poste de travail (vérifié le 14/11/2026)
 
+- **Tout lancer** (Docker, API, workers, front) : `launcher/Maylee.exe`, à compiler une fois avec `launcher/build.cmd`. Son bouton « Variables » change les valeurs de `back/.env` pour le lanceur seulement (gardées dans `launcher/settings.json`, non versionné).
+- `docker compose up -d` dans `back/` : Kafka, Kafbat UI (http://localhost:8090) et Postgres (`localhost:5433`, base, utilisateur et mot de passe `maylee`). `stop` garde les topics, `down` supprime les conteneurs et leurs données.
 - JDK 25 (compile pour Java 21), Maven 3.9.9, Docker 27.1 et Compose 2.29.
 - Acquis du tuto `C:\Dev\tutos\kafka` : compose KRaft, topic déclaré, producer JSON avec callback. Pas encore fait : un listener. L'étape 1 est en partie une révision.
 - Lancer un service : une configuration VS Code par service, ou en PowerShell `$env:FLYER_WEEK="2026-W46"; mvn -pl worker-fetcher spring-boot:run` après `mvn -q install` dans `back/` (sinon `maylee-common` est introuvable).

@@ -180,6 +180,16 @@ export interface DayItem {
 - **Pas de logique métier dans les composants** : elle va dans des fonctions pures testables (ex. calcul des occurrences d'un jour).
 - **Commits** : petits et fréquents, un jalon = plusieurs commits. Messages **en français**.
 
+## Lancer et publier
+
+Dans `front/` :
+- `ionic serve` : développement ; `npx ng build` : build de production.
+- `npm run apk:release` : APK signé, `version.json` et `www.zip`, dans `android/app/build/outputs/apk/release/`.
+- `npm run release` : publie quand seul le code Angular a changé. L'appli propose la mise à jour à l'ouverture ou au retour, puis l'installe et se recharge seule.
+- `npm run release:apk` : publie quand la partie Android a changé (plugin Capacitor, icône, permission, `capacitor.config.ts`, `android/`). L'appli propose de télécharger l'APK.
+- Numéro de version : le suivant par défaut, ou au choix avec `npm run release 2.0`. Committer ensuite `android/app/build.gradle`, qui le garde.
+- Publier demande le [GitHub CLI](https://cli.github.com), connecté par `gh auth login`.
+
 ## PWA : diffusion, mises à jour, notifications
 
 ### Diffusion

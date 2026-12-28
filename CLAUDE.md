@@ -1,7 +1,7 @@
 # Todolist — CLAUDE.md
 
 Sources de vérité :
-- [docs/README.md](docs/README.md) : présentation, périmètre, stack, commandes.
+- [docs/README.md](docs/README.md) : présentation, contenu de l'appli, stacks, liens vers les docs.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : vue d'ensemble (parties du projet, principes, structure du dépôt, glossaire).
 - [docs/DECISIONS.md](docs/DECISIONS.md) : toutes les décisions (D projet, Q front, S Courses, K back).
 - [docs/ROADMAP.md](docs/ROADMAP.md) : jalons des trois parties et questions ouvertes.

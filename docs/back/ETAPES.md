@@ -217,7 +217,7 @@ Broker, Postgres, API, extractor et generator en continu ; fetcher en tâche pla
 | # | Qui | À faire | À vérifier | Statut |
 |---|---|---|---|---|
 | 1 | Toi | En local d'abord : `KAFKA_ADVERTISED_LISTENERS` avec un nom que l'hôte ne peut pas joindre | Le fetcher joint le broker, puis échoue au délai : tu reconnais le symptôme | ⬜ |
-| 2 | Claude | `Dockerfile` commun (argument `MODULE`), section Railway dans `docs/README.md` | L'image se construit (lancé par toi) | ⬜ |
+| 2 | Claude | `Dockerfile` commun (argument `MODULE`), section Railway dans [SPEC.md](SPEC.md) | L'image se construit (lancé par toi) | ⬜ |
 | 3 | Toi | Projet Railway, 6 services : Kafka (`apache/kafka:4.4.0`, volume sur `/var/lib/kafka/data`, aucun domaine public, `KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://${{RAILWAY_PRIVATE_DOMAIN}}:9092`, `KAFKA_HEAP_OPTS=-Xmx384m -Xms384m`, `RAILWAY_RUN_UID=0`), Postgres, `maylee-api` (domaine public, healthcheck `/actuator/health`), extractor, generator, fetcher (Cron `0 5 * * 1`) ; partout `KAFKA_BOOTSTRAP_SERVERS=${{Kafka.RAILWAY_PRIVATE_DOMAIN}}:9092` et `JAVA_TOOL_OPTIONS=-Xmx256m -XX:+UseSerialGC` ; `MISTRAL_API_KEY` en variable scellée | Le fetcher finit avec le code 0 ; l'URL publique renvoie les recettes et l'appli les affiche ; Kafka redéployé : topics et offsets conservés | ⬜ |
 
 Coût (à revérifier) : plan Hobby à 5 $/mois, usage inclus jusqu'à 5 $ ; ce pipeline occupe 1,5 à 2,5 Go de RAM, soit environ 15 à 25 $/mois. Kafbat UI se déploie le temps d'une vérification, puis se supprime.

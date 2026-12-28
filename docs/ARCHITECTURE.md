@@ -42,7 +42,7 @@ Vue d'ensemble du projet. Le détail de chaque partie est dans sa spec : front d
 todo-list/
 ├─ CLAUDE.md          règles de travail pour Claude Code
 ├─ docs/              cette documentation
-│  ├─ README.md       présentation, périmètre, stack, commandes
+│  ├─ README.md       présentation, contenu de l'appli, stacks, liens
 │  ├─ ARCHITECTURE.md ce document
 │  ├─ DECISIONS.md    toutes les décisions
 │  ├─ ROADMAP.md      jalons des trois parties, questions ouvertes
