@@ -13,13 +13,14 @@
       <h1 class="rise relative m-0 my-auto text-center text-6xl leading-none font-extrabold tracking-tighter text-ink">Maylee</h1>
       <app-pixel-dancer class="rise relative mx-auto block w-30"></app-pixel-dancer>
       @if (canInstall) {
-        <a
-          [href]="installerUrl"
-          class="rise absolute top-safe-3 right-screen flex h-touch items-center gap-2 rounded-full bg-surface px-4 text-label font-bold text-ink no-underline transition active:scale-95"
+        <button
+          type="button"
+          class="rise absolute top-safe-3 right-screen flex h-touch items-center gap-2 rounded-full bg-surface px-4 text-label font-bold text-ink transition active:scale-95"
+          (click)="install()"
         >
           <ion-icon name="download-outline" aria-hidden="true" class="text-xl"></ion-icon>
           Installer l'appli
-        </a>
+        </button>
       }
     </header>
 

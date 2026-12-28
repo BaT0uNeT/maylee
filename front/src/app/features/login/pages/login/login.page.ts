@@ -7,10 +7,12 @@ import { checkmarkOutline, downloadOutline, eyeOffOutline, eyeOutline, keyOutlin
 
 import { INSTALLER_URL } from '@core/constants/update.constants';
 import { AuthService } from '@core/services/auth.service';
+import { SheetService } from '@core/services/sheet.service';
 import { fadeIn } from '@core/utils/page-fade.utils';
 import { PixelDancerComponent } from '../../components/pixel-dancer/pixel-dancer.component';
 import { LEAVE_DURATION } from '../../constants/login.constants';
 import { LoginError } from '../../model/login.model';
+import { InstallSheetComponent } from '../../sheets/install/install-sheet.component';
 import { toLoginError } from '../../utils/login-error.utils';
 
 // Connexion et inscription, dans deux onglets du même écran
@@ -24,10 +26,10 @@ import { toLoginError } from '../../utils/login-error.utils';
 export class LoginPage {
   private readonly auth = inject(AuthService);
   private readonly nav = inject(NavController);
+  private readonly sheets = inject(SheetService);
 
-  // Navigateur Android seulement : ni dans l'APK, ni dans l'appli web déjà installée
-  protected readonly canInstall = isPlatform('android') && !isPlatform('hybrid') && !isPlatform('pwa');
-  protected readonly installerUrl = INSTALLER_URL;
+  // Navigateur d'un téléphone seulement : ni dans l'APK, ni dans l'appli web déjà installée
+  protected readonly canInstall = (isPlatform('android') || isPlatform('ios')) && !isPlatform('hybrid') && !isPlatform('pwa');
 
   protected readonly registering = signal(false);
   protected readonly passwordVisible = signal(false);
@@ -49,6 +51,11 @@ export class LoginPage {
   constructor() {
     addIcons({ checkmarkOutline, downloadOutline, eyeOffOutline, eyeOutline, keyOutline, lockClosedOutline, personOutline });
     this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.error.set(undefined));
+  }
+
+  protected install(): void {
+    if (isPlatform('ios')) void this.sheets.open(InstallSheetComponent);
+    else window.location.href = INSTALLER_URL;
   }
 
   protected showLogin(): void {
