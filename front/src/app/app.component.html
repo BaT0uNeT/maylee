@@ -3,7 +3,7 @@
     contentId="main"
     aria-label="Modules"
     [swipeGesture]="false"
-    class="[--background:var(--td-surface)] [&::part(container)]:rounded-r-sheet"
+    class="[--background:var(--td-surface)] [--width:--spacing(60)] [&::part(container)]:rounded-r-sheet"
   >
     <div class="flex h-full flex-col gap-6 px-4 pt-safe-6 pb-safe-6">
       <div class="flex items-center justify-between px-1">
@@ -27,8 +27,8 @@
               routerLinkActive
               ariaCurrentWhenActive="page"
               #active="routerLinkActive"
-              class="flex h-14 items-center gap-3.5 rounded-button px-3 text-month no-underline"
-              [class]="active.isActive ? 'bg-primary font-extrabold text-on-primary' : 'font-bold text-ink'"
+              class="flex h-14 items-center gap-3.5 rounded-button px-3 text-month no-underline transition active:scale-97"
+              [class]="active.isActive ? 'bg-primary font-extrabold text-on-primary' : 'font-bold text-ink active:bg-primary-tint'"
               [routerLink]="module.path"
             >
               <ion-icon [name]="module.icon" aria-hidden="true" class="text-close"></ion-icon>
@@ -41,7 +41,7 @@
       <ion-menu-toggle [autoHide]="false" class="mt-auto">
         <button
           type="button"
-          class="flex h-14 w-full items-center gap-3.5 rounded-button bg-transparent px-3 text-month font-bold text-danger"
+          class="flex h-14 w-full items-center gap-3.5 rounded-button bg-transparent px-3 text-month font-bold text-danger transition active:scale-97 active:bg-danger/10"
           (click)="logout()"
         >
           <ion-icon name="log-out-outline" aria-hidden="true" class="text-close"></ion-icon>

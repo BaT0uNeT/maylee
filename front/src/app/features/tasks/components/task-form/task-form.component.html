@@ -25,7 +25,7 @@
     @for (category of chips(); track category.id) {
       <button
         type="button"
-        class="h-10 rounded-full border border-solid px-2.25 text-label font-bold whitespace-nowrap"
+        class="h-10 rounded-full border border-solid px-2.25 text-label font-bold whitespace-nowrap transition active:scale-95"
         [class]="category.classes"
         [attr.aria-pressed]="category.selected"
         (click)="selectCategory(category.id)"
@@ -35,7 +35,7 @@
     }
     <button
       type="button"
-      class="flex h-10 items-center gap-1 bg-transparent px-2.25 text-label font-bold whitespace-nowrap text-primary-dark"
+      class="flex h-10 items-center gap-1 bg-transparent px-2.25 text-label font-bold whitespace-nowrap text-primary-dark transition active:scale-95"
       (click)="openNewCategory()"
     >
       <ion-icon name="add" aria-hidden="true" class="text-base"></ion-icon>

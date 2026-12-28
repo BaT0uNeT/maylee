@@ -1,4 +1,4 @@
-<div class="flex items-center gap-1 rounded-card py-2.5 pr-3.5 pl-1" [class]="item().done ? 'bg-done-bg' : colors().bg">
+<div class="flex items-center gap-1 rounded-card py-2.5 pr-3.5 pl-1 transition has-[>button:last-child:active]:scale-98" [class]="item().done ? 'bg-done-bg' : colors().bg">
   <ion-reorder
     [attr.aria-label]="reorderLabel()"
     class="flex! h-touch w-7 flex-none items-center justify-center"
@@ -10,7 +10,7 @@
   <button
     type="button"
     [attr.aria-label]="checkLabel()"
-    class="flex size-touch flex-none items-center justify-center bg-transparent"
+    class="flex size-touch flex-none items-center justify-center bg-transparent transition active:scale-75"
     (click)="toggleDone.emit()"
   >
     @if (item().done) {

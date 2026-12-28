@@ -58,7 +58,7 @@ todo-list/
 
 ## Phase 2 : le back-end
 
-> En cours pour les tâches : M11 dans [front/ETAPES.md](front/ETAPES.md). Le back des recettes existe déjà (D18, [back/SPEC.md](back/SPEC.md)).
+> En place pour les tâches (M11, [front/ETAPES.md](front/ETAPES.md)). Le back des recettes existe déjà (D18, [back/SPEC.md](back/SPEC.md)).
 
 - **Technologie** : **Spring Boot** (stack maîtrisée par Liam). Monolithe **modulaire** : un package par domaine (`recipes`, `security`, `authentication`, `users` et `tasks` déjà, `chat` plus tard), **une seule base**, **une seule authentification**.
 - **Contrat** : API REST. Le front y accède par `TaskService` et `CategoryService`.

@@ -2,14 +2,14 @@
 
 **À lire en début de conversation.** Mis à jour à chaque étape terminée.
 
-> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). **M20 (rappels) en cours** : étape 1 validée sur le téléphone, étapes 2 (page « Réglages ») et 3 (toucher une notification) codées, à vérifier (mécanique des notifications dans `core`). **Modification d'une tâche dans la même feuille que la création** (D27, remplace la page), à vérifier. **M11 (comptes et tâches dans l'API) en cours** : dans `back/maylee-api`, étape 1 (comptes) faite, étape 2 (tâches et catégories) codée, 2c à vérifier ; écran `/login` (3a), envoi du formulaire (3b), jeton et déconnexion (3c), catégories (4a) et tâches (4b) dans l'API, erreurs (5) codés, à vérifier ; mise en ligne sur Railway (6) commencée : 6a et 6c faites, API en ligne (`https://maylee-api.up.railway.app`), sauvegardes de la base à régler (6d), version 1.5 publiée (6f), parcours complet à vérifier sur le téléphone (6e). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
+> **État actuel** : M18 et **M19 (catégories personnalisées) terminés**, à vérifier par Liam. Thème sombre « Encre » en place (D8). M8 terminé, M6 et M9 mis de côté. **M10 (APK Android) terminé** ; mises à jour (`UpdateService`) : contenu web mis à jour sans réinstallation (`npm run release`), APK proposé si la partie Android change (`npm run release:apk`). **M20 (rappels) en cours** : étape 1 validée sur le téléphone, étapes 2 (page « Réglages ») et 3 (toucher une notification) codées, à vérifier (mécanique des notifications dans `core`). **Modification d'une tâche dans la même feuille que la création** (D27, remplace la page), à vérifier. **M11 (comptes et tâches dans l'API) terminé**, publié en 1.5 : API et Postgres sur Railway (`https://maylee-api.up.railway.app`), sans Kafka ; sauvegardes de la base à confirmer (Q15 dans [ROADMAP.md](../ROADMAP.md)). Sous-appli Courses : voir [shopping/ETAPES.md](../shopping/ETAPES.md).
 
 Statuts : ✅ fait · 🔄 en cours · ⏭️ prochaine · ⬜ à faire.
 Règles : une étape = un petit lot de fichiers vérifiable à l'écran (ou au build) ; les commits sont faits par Liam. Étape suivante seulement après validation de Liam. Jalons : [ROADMAP.md](../ROADMAP.md) ; construction : [SPEC.md](SPEC.md).
 
 ## Ce qui existe
 
-- **Thème** : `theme/variables.scss` (tokens `--td-*`), styles globaux d'Ionic dans `theme/sheets.scss` (feuilles) et `theme/toggle.scss` (interrupteurs), Tailwind 4 branché dessus (`global.css`), Figtree locale, locale `fr-FR`. Utilitaires maison dans `global.css` : zones sûres (`pt-safe-*`, `pb-safe-*`, `top-safe-*`, `bottom-safe-*`) et boutons (`btn-primary`, `btn-secondary`, `btn-icon`, `btn-icon-tint`, `btn-danger`), champ `input-field`, hauteur maximale d'une feuille `max-h-sheet`.
+- **Thème** : `theme/variables.scss` (tokens `--td-*`), styles globaux d'Ionic dans `theme/sheets.scss` (feuilles) et `theme/toggle.scss` (interrupteurs), Tailwind 4 branché dessus (`global.css`), Figtree locale, locale `fr-FR`. Utilitaires maison dans `global.css` : zones sûres (`pt-safe-*`, `pb-safe-*`, `top-safe-*`, `bottom-safe-*`) et boutons (`btn-primary`, `btn-secondary`, `btn-icon`, `btn-icon-tint`, `btn-danger`, effet d'appui compris ; ailleurs, `transition active:scale-*` dans le template), champ `input-field`, hauteur maximale d'une feuille `max-h-sheet`.
 - **Thème sombre** : classe `theme-dark` sur `<html>` (`index.html`), valeurs dans `variables.scss`. Dans « Nouvelle tâche » et « Modifier la tâche », `cat-accent-N` donne aux boutons et icônes la couleur de la catégorie (`TaskFormComponent.accent`) et `accent-banner` colore l'en-tête.
 - **Routes** : `/` → `/tasks/day?date=YYYY-MM-DD` (`DayPage`) ; `/tasks/settings` (`SettingsPage`) ; `/login` (`LoginPage`). Tout sauf `/login` demande un compte (`authGuard`). Paramètres reçus en `input()` (`withComponentInputBinding`).
 - **Core** : `utils/date.utils.ts` (dates `YYYY-MM-DD` : `todayIso`, `isIsoDate`, `addDays`, `weekDays`, `monthDays`…) ; `services/sheet.service.ts` (`SheetService.open(component, props)` → `{ data, role }` ; `pick(component, props)` → la valeur validée ou `undefined` ; `choose(titre, options, valeur actuelle)` pour une liste de choix) ; `constants/sheet.constants.ts` (`SHEET_OPTIONS`, `SHEET_ROLES`) ; `services/alert.service.ts` (`AlertService.confirm`) ; `components/` : `sheet-header` (titre + croix qui ferme la feuille), `time-sheet` (choix d'une heure), `field-row` (ligne qui ouvre un choix), `collapsible-section` (partie repliable d'une page).
@@ -151,23 +151,23 @@ PWA (ancien découpage de M10) : reportée, à reprendre après l'APK.
 
 ---
 
-## M11 — Comptes et tâches dans l'API
+## M11 — Comptes et tâches dans l'API ✅
 
-Décisions D28 et D29. Tout se passe en local jusqu'à l'étape 6 : **ne pas publier de version avant la fin de l'étape 6**. L'APK installé garde ses tâches sur le téléphone ; elles ne seront pas importées dans le compte.
+Décisions D28 à D34. En ligne depuis la version 1.5 ; les tâches enregistrées sur le téléphone avant n'ont pas été importées.
 
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
-| 1 | Back, packages `security`, `authentication` et `users` : `V3__users.sql` (`app_user`, `user_session`), inscription, connexion, déconnexion, API protégée par jeton (Spring Security), CORS pour `PUT`, `PATCH` et `DELETE` | Sans jeton : 401 ; inscription puis `/api/recipes/weeks` avec le jeton : 200 ; après déconnexion : 401 | 🔄 |
-| 2a | Back, sous-package `tasks/task` : table `task` liée à l'utilisateur ; lire un jour, créer, modifier, cocher, supprimer | Deux comptes ne voient pas les tâches l'un de l'autre | 🔄 |
-| 2b | Back, sous-package `tasks/category` : table `category`, trois catégories de départ créées avec le compte (D30), catégorie obligatoire sur une tâche | Un nouveau compte a trois catégories ; supprimer une catégorie déplace ses tâches | 🔄 |
-| 2c | Back : le reste de `TaskRepository` (ordre, catégorie par défaut, jours qui ont des tâches, tâches à faire pour les rappels, nombre par catégorie) | Chaque opération du front a son équivalent | 🔄 |
-| 3a | Front : écran de connexion et d'inscription animé (D31, [planche](../../design/screens/Connexion.dc.html)), `features/login/pages/login`, route `/login`, sans l'API ; guerrier dansant en pixel art (`PixelDancerComponent`) | `/login` : les deux onglets, l'œil du mot de passe, les animations | 🔄 |
-| 3b | Front : envoi du formulaire (`AuthService`, `apiUrl` dans `environment`, `provideHttpClient`), erreurs sous les champs, animation de réussite, jeton gardé dans `localStorage` | Mauvais mot de passe, mauvais code, identifiant pris, API arrêtée ; bon compte : l'écran du jour s'ouvre | 🔄 |
-| 3c | Front : jeton sur chaque appel (`authInterceptor`), `/login` sans compte et tâches si déjà connecté (`authGuard`, `guestGuard`), « Se déconnecter » en bas du menu des modules | Sans compte : `/login` ; on reste connecté au rechargement ; après déconnexion, le bouton retour reste sur `/login` | 🔄 |
-| 4a | Front : catégories dans l'API ; retour à `/login` si l'API refuse le jeton (401) | « Réglages » : créer, modifier, réordonner, supprimer, catégorie par défaut ; tout reste après rechargement | 🔄 |
-| 4b | Front : tâches dans l'API, stockage local et tâches fictives retirés, puis stores et repository (D32) ; tâches oubliées à la déconnexion ; rappels lus avant d'être annulés, effacés à la déconnexion | Tout l'écran du jour marche avec l'API ; deux comptes ont chacun leurs tâches ; dans l'APK, plus de rappel après déconnexion | 🔄 |
-| 5 | Erreurs : message en haut de l'écran et retour en arrière si l'enregistrement échoue (la feuille reste ouverte avec la saisie) ; « Chargement impossible » et « Réessayer » si le chargement échoue | API arrêtée : message clair au lancement, en changeant de jour, en cochant, en réordonnant et en créant une tâche ; « Réessayer » une fois l'API relancée | 🔄 |
-| 6 | Déploiement de l'API et de Postgres en HTTPS, sans Kafka | L'APK se connecte depuis le téléphone | ⬜ |
+| 1 | Back, packages `security`, `authentication` et `users` : `V3__users.sql` (`app_user`, `user_session`), inscription, connexion, déconnexion, API protégée par jeton (Spring Security), CORS pour `PUT`, `PATCH` et `DELETE` | Sans jeton : 401 ; inscription puis `/api/recipes/weeks` avec le jeton : 200 ; après déconnexion : 401 | ✅ |
+| 2a | Back, sous-package `tasks/task` : table `task` liée à l'utilisateur ; lire un jour, créer, modifier, cocher, supprimer | Deux comptes ne voient pas les tâches l'un de l'autre | ✅ |
+| 2b | Back, sous-package `tasks/category` : table `category`, trois catégories de départ créées avec le compte (D30), catégorie obligatoire sur une tâche | Un nouveau compte a trois catégories ; supprimer une catégorie déplace ses tâches | ✅ |
+| 2c | Back : le reste de `TaskRepository` (ordre, catégorie par défaut, jours qui ont des tâches, tâches à faire pour les rappels, nombre par catégorie) | Chaque opération du front a son équivalent | ✅ |
+| 3a | Front : écran de connexion et d'inscription animé (D31, [planche](../../design/screens/Connexion.dc.html)), `features/login/pages/login`, route `/login`, sans l'API ; guerrier dansant en pixel art (`PixelDancerComponent`) | `/login` : les deux onglets, l'œil du mot de passe, les animations | ✅ |
+| 3b | Front : envoi du formulaire (`AuthService`, `apiUrl` dans `environment`, `provideHttpClient`), erreurs sous les champs, animation de réussite, jeton gardé dans `localStorage` | Mauvais mot de passe, mauvais code, identifiant pris, API arrêtée ; bon compte : l'écran du jour s'ouvre | ✅ |
+| 3c | Front : jeton sur chaque appel (`authInterceptor`), `/login` sans compte et tâches si déjà connecté (`authGuard`, `guestGuard`), « Se déconnecter » en bas du menu des modules | Sans compte : `/login` ; on reste connecté au rechargement ; après déconnexion, le bouton retour reste sur `/login` | ✅ |
+| 4a | Front : catégories dans l'API ; retour à `/login` si l'API refuse le jeton (401) | « Réglages » : créer, modifier, réordonner, supprimer, catégorie par défaut ; tout reste après rechargement | ✅ |
+| 4b | Front : tâches dans l'API, stockage local et tâches fictives retirés, puis stores et repository (D32) ; tâches oubliées à la déconnexion ; rappels lus avant d'être annulés, effacés à la déconnexion | Tout l'écran du jour marche avec l'API ; deux comptes ont chacun leurs tâches ; dans l'APK, plus de rappel après déconnexion | ✅ |
+| 5 | Erreurs : message en haut de l'écran et retour en arrière si l'enregistrement échoue (la feuille reste ouverte avec la saisie) ; « Chargement impossible » et « Réessayer » si le chargement échoue | API arrêtée : message clair au lancement, en changeant de jour, en cochant, en réordonnant et en créant une tâche ; « Réessayer » une fois l'API relancée | ✅ |
+| 6 | Déploiement de l'API et de Postgres en HTTPS, sans Kafka | L'APK se connecte depuis le téléphone | ✅ |
 
 ### Étape 6 — Mise en ligne sur Railway
 
@@ -177,10 +177,10 @@ API et Postgres seulement (offre Hobby) ; Kafka s'ajoutera au même projet à l'
 |---|---|---|---|---|
 | 6a | Claude | Kafka coupable par `KAFKA_ENABLED` (`true` par défaut) : ni écoute ni création de topics (`spring.kafka.listener.auto-startup`, `spring.kafka.admin.auto-create`) ; port lu dans `PORT`, puis `API_PORT` | `KAFKA_ENABLED=false`, broker arrêté : l'API démarre sans erreur Kafka et `/actuator/health` répond `UP` ; sans la variable : comme avant | ✅ |
 | 6c | Claude | `back/prod/`, réservé à la mise en ligne : `Dockerfile` (argument `MODULE`, `maylee-api` par défaut, réutilisé à l'étape 11 du back) et `Dockerfile.dockerignore` (`.env`, `flyers/`, `target/`) | L'image se construit depuis `back/` et l'API démarre dedans | ✅ |
-| 6d | Liam, guidé | Projet Railway à Amsterdam : Postgres, API depuis GitHub (dossier `/back`), variables, domaine HTTPS, contrôle de santé, sauvegardes, plafond de dépenses | `https://…/actuator/health` répond `UP` ; `/api/tasks` sans jeton : 401 | 🔄 |
-| 6e | Claude, puis Liam | Adresse de l'API dans `environment.prod.ts` ; APK construit en local et installé **sans le publier**, après avoir recopié les tâches à garder | Sur le téléphone : inscription, tâches, glisser-déposer au doigt, rappels, plus de rappel après déconnexion | 🔄 |
-| 6f | Liam donne son accord | Publication : `npm run release` suffit (dans `front/android`, seul le numéro de version a changé depuis la 1.4.1) | La mise à jour s'applique et l'appli se connecte | 🔄 |
-| 6g | Claude | Fin de M11 : ROADMAP, ETAPES, DECISIONS, README | — | ⬜ |
+| 6d | Liam, guidé | Projet Railway à Amsterdam : Postgres, API depuis GitHub (dossier `/back`), variables, domaine HTTPS, contrôle de santé, sauvegardes, plafond de dépenses | `https://…/actuator/health` répond `UP` ; `/api/tasks` sans jeton : 401 | ✅ |
+| 6e | Claude, puis Liam | Adresse de l'API dans `environment.prod.ts` ; APK construit en local et installé **sans le publier**, après avoir recopié les tâches à garder | Sur le téléphone : inscription, tâches, glisser-déposer au doigt, rappels, plus de rappel après déconnexion | ✅ |
+| 6f | Liam donne son accord | Publication : `npm run release` suffit (dans `front/android`, seul le numéro de version a changé depuis la 1.4.1) | La mise à jour s'applique et l'appli se connecte | ✅ |
+| 6g | Claude | Fin de M11 : ROADMAP, ETAPES, DECISIONS, README | — | ✅ |
 
 ## M18 — Navigation entre les jours ✅
 

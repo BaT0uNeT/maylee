@@ -24,7 +24,7 @@
       @for (option of colors(); track option.color) {
         <button
           type="button"
-          class="flex aspect-square items-center justify-center rounded-full border-2 border-solid"
+          class="flex aspect-square items-center justify-center rounded-full border-2 border-solid transition active:scale-90"
           [class]="option.classes"
           [attr.aria-label]="option.name"
           [attr.aria-pressed]="option.selected"

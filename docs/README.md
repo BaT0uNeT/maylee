@@ -56,7 +56,6 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | **Choix clair / sombre** | Pas pour l'instant : l'appli est toujours sombre (D8). |
 | **Modification de toute la série** d'une tâche répétée | Écarté : on modifie **une occurrence à la fois**. |
 | **Répétitions quotidienne / mensuelle** | Écarté : **hebdomadaire uniquement** (le modèle peut rester extensible). |
-| **Back-end et comptes** | En cours : M11 dans [front/ETAPES.md](front/ETAPES.md). |
 | **Rappels sur le web (PWA)** | Phase 2 (nécessitent un serveur, voir [ARCHITECTURE.md](ARCHITECTURE.md)). |
 | **Autres modules (chat…)** | Plus tard. Un projet voisin (MayMeal, Angular + NestJS) existe séparément : **ne pas le mélanger à ce dépôt**. |
 
@@ -77,6 +76,7 @@ La maquette (5 écrans) est exportée dans [design/](../design/) ; la maquette d
 | Natif | **Capacitor 8** (Android) | APK signé, diffusé par les releases GitHub ; contenu web mis à jour sans réinstallation par `@capgo/capacitor-updater` 8 (sans le service Capgo). |
 | Rappels | `@capacitor/local-notifications` 8 | Notifications locales, dans l'APK seulement. |
 | Dates | Proposition : **date-fns** avec la locale `fr` (à confirmer) | Éviter de manipuler des fuseaux horaires à la main. |
+| Hébergement | **Railway** (offre Hobby) : `maylee-api` et PostgreSQL, en HTTPS | Sans Kafka pour l'instant (D34). |
 | Back des recettes | **Apache Kafka 4.4** (KRaft) et **Kafbat UI** dans Docker Compose ; **Spring Boot 4.2** (Java 21, Maven multi-module), Spring for Apache Kafka, **Kafka Streams**, Jackson 3 ; API : Spring Web MVC, **Spring Security**, Spring Data JPA, **PostgreSQL 18**, Flyway ; IA : **Mistral** (`mistral-small-latest`) ou **Groq** (`openai/gpt-oss-120b`), via `RestClient`, PDF : **Apache PDFBox 3** | Dans `back/`. Construction : [back/SPEC.md](back/SPEC.md). |
 
 ### Environnement
@@ -125,6 +125,12 @@ mvn -q compile                 # compile tous les modules
 mvn -q install                 # à faire avant de lancer un service (sinon maylee-common est introuvable)
 # back/.env (jamais commité) : ports, base, Kafka, IA, logs ; lu par les configurations VS Code, docker compose et le lanceur
 ```
+
+### Mise en ligne de l'API (Railway)
+
+- Adresse : `https://maylee-api.up.railway.app` (santé : `/actuator/health`), inscrite dans `front/src/environments/environment.prod.ts`.
+- Un push sur `main` qui modifie `back/` redéploie l'API ; l'image est décrite dans `back/prod/`.
+- Variables du service `maylee-api` : `RAILWAY_DOCKERFILE_PATH`, `KAFKA_ENABLED=false`, `JAVA_TOOL_OPTIONS`, `CORS_ALLOWED_ORIGINS=https://localhost` (l'APK), `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `INVITATION_CODE` (vide : inscriptions fermées).
 
 Toutes les commandes du back (services, Kafka, Postgres, curl) : `learning/commandes.md` (notes de Liam, non versionnées).
 

@@ -2,7 +2,7 @@
   <button
     type="button"
     aria-label="Semaine précédente"
-    class="flex h-18 w-7 flex-none items-center justify-center bg-transparent text-muted"
+    class="flex h-18 w-7 flex-none items-center justify-center bg-transparent text-muted transition active:scale-75"
     (click)="weekChange.emit(-1)"
   >
     <ion-icon name="chevron-back-outline" aria-hidden="true" class="text-xl"></ion-icon>
@@ -13,7 +13,7 @@
         type="button"
         [attr.aria-label]="day.label"
         [attr.aria-current]="day.selected ? 'date' : null"
-        class="flex h-18 min-w-0 flex-1 flex-col items-center justify-center gap-0.75 rounded-day"
+        class="flex h-18 min-w-0 flex-1 flex-col items-center justify-center gap-0.75 rounded-day transition active:scale-90"
         [class]="day.buttonClass"
         (click)="daySelect.emit(day.iso)"
       >
@@ -28,7 +28,7 @@
   <button
     type="button"
     aria-label="Semaine suivante"
-    class="flex h-18 w-7 flex-none items-center justify-center bg-transparent text-muted"
+    class="flex h-18 w-7 flex-none items-center justify-center bg-transparent text-muted transition active:scale-75"
     (click)="weekChange.emit(1)"
   >
     <ion-icon name="chevron-forward-outline" aria-hidden="true" class="text-xl"></ion-icon>

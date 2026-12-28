@@ -36,7 +36,7 @@
             type="button"
             [attr.aria-label]="cell.label"
             [attr.aria-current]="cell.picked ? 'date' : null"
-            class="relative flex h-12 w-full items-center justify-center rounded-button"
+            class="relative flex h-12 w-full items-center justify-center rounded-button transition active:scale-90"
             [class]="cell.cellClass"
             (click)="pick(cell.iso)"
           >

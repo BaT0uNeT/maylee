@@ -43,6 +43,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D31 | **Connexion et inscription sur un seul écran** : bandeau neutre (`primary-tint`) dont la teinte évolue lentement, avec des bulles colorées animées en continu, feuille avec deux onglets | Choisi par Liam entre trois pistes (27/12/2026). Planche : `design/screens/Connexion.dc.html`. |
 | D32 | **Ni store ni repository dans le front des tâches** : `TaskService` et `CategoryService` appellent l'API, chaque écran charge ce qu'il affiche | Demandé par Liam (27/12/2026). Une seule source de données depuis D28 : ces couches ne servaient plus. Les réglages des rappels restent sur l'appareil, car ils dépendent de l'autorisation donnée au téléphone. |
 | D33 | **Pas de limite de tentatives** sur la connexion et l'inscription | Choix de Liam (27/12/2026) : quelques proches seulement ; un code d'invitation et des mots de passe longs suffisent. |
+| D34 | **API et Postgres hébergés sur Railway** (offre Hobby, 5 $/mois avec 5 $ d'usage inclus), Kafka coupé (`KAFKA_ENABLED=false`) | Choix de Liam (27/12/2026). Moins cher que Render, rien à administrer contrairement à un VPS, et Kafka pourra rejoindre le même projet (K7). Estimation : 5 à 6,50 $/mois. |
 
 ## Front des tâches
 

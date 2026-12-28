@@ -23,7 +23,7 @@
       Valider
     </button>
     @if (canRemove()) {
-      <button type="button" class="h-touch bg-transparent text-sm font-bold text-danger" (click)="remove()">
+      <button type="button" class="h-touch rounded-button bg-transparent text-sm font-bold text-danger transition active:scale-97 active:bg-danger/10" (click)="remove()">
         Retirer l'horaire
       </button>
     }

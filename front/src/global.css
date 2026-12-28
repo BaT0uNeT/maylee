@@ -114,20 +114,20 @@
 
 /* Boutons partagés */
 @utility btn-primary {
-  @apply h-13 rounded-button bg-primary text-task font-extrabold text-on-primary disabled:opacity-50;
+  @apply h-13 rounded-button bg-primary text-task font-extrabold text-on-primary transition enabled:active:scale-97 disabled:opacity-50;
 }
 @utility btn-secondary {
-  @apply h-13 rounded-button border-solid border-border-field bg-surface text-body font-bold text-ink;
+  @apply h-13 rounded-button border-solid border-border-field bg-surface text-body font-bold text-ink transition active:scale-97;
   border-width: var(--td-border-button);
 }
 @utility btn-icon {
-  @apply flex size-touch items-center justify-center rounded-full border border-solid border-border-soft bg-surface text-ink;
+  @apply flex size-touch items-center justify-center rounded-full border border-solid border-border-soft bg-surface text-ink transition active:scale-90;
 }
 @utility btn-icon-tint {
-  @apply flex size-touch items-center justify-center rounded-full bg-primary-tint text-primary-dark;
+  @apply flex size-touch items-center justify-center rounded-full bg-primary-tint text-primary-dark transition active:scale-90;
 }
 @utility btn-danger {
-  @apply h-12 rounded-button bg-transparent text-body font-bold text-danger;
+  @apply h-12 rounded-button bg-transparent text-body font-bold text-danger transition active:scale-97 active:bg-danger/10;
 }
 
 /* Champ de saisie sur une ligne */
