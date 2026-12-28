@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IonContent, IonIcon, IonSpinner, NavController } from '@ionic/angular';
+import { IonContent, IonIcon, IonSpinner, NavController, isPlatform } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { checkmarkOutline, eyeOffOutline, eyeOutline, keyOutline, lockClosedOutline, personOutline } from 'ionicons/icons';
+import { checkmarkOutline, downloadOutline, eyeOffOutline, eyeOutline, keyOutline, lockClosedOutline, personOutline } from 'ionicons/icons';
 
+import { INSTALLER_URL } from '@core/constants/update.constants';
 import { AuthService } from '@core/services/auth.service';
 import { fadeIn } from '@core/utils/page-fade.utils';
 import { PixelDancerComponent } from '../../components/pixel-dancer/pixel-dancer.component';
@@ -24,6 +25,10 @@ export class LoginPage {
   private readonly auth = inject(AuthService);
   private readonly nav = inject(NavController);
 
+  // Navigateur Android seulement : ni dans l'APK, ni dans l'appli web déjà installée
+  protected readonly canInstall = isPlatform('android') && !isPlatform('hybrid') && !isPlatform('pwa');
+  protected readonly installerUrl = INSTALLER_URL;
+
   protected readonly registering = signal(false);
   protected readonly passwordVisible = signal(false);
   protected readonly status = signal<'idle' | 'sending' | 'done'>('idle');
@@ -42,7 +47,7 @@ export class LoginPage {
   });
 
   constructor() {
-    addIcons({ checkmarkOutline, eyeOffOutline, eyeOutline, keyOutline, lockClosedOutline, personOutline });
+    addIcons({ checkmarkOutline, downloadOutline, eyeOffOutline, eyeOutline, keyOutline, lockClosedOutline, personOutline });
     this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.error.set(undefined));
   }
 
