@@ -44,6 +44,7 @@ Prises par Liam ou validées par lui le 3 octobre 2026, sauf mention contraire.
 | D32 | **Ni store ni repository dans le front des tâches** : `TaskService` et `CategoryService` appellent l'API, chaque écran charge ce qu'il affiche | Demandé par Liam (27/12/2026). Une seule source de données depuis D28 : ces couches ne servaient plus. Les réglages des rappels restent sur l'appareil, car ils dépendent de l'autorisation donnée au téléphone. |
 | D33 | **Pas de limite de tentatives** sur la connexion et l'inscription | Choix de Liam (27/12/2026) : quelques proches seulement ; un code d'invitation et des mots de passe longs suffisent. |
 | D34 | **API et Postgres hébergés sur Railway** (offre Hobby, 5 $/mois avec 5 $ d'usage inclus), Kafka coupé (`KAFKA_ENABLED=false`) | Choix de Liam (27/12/2026). Moins cher que Render, rien à administrer contrairement à un VPS, et Kafka pourra rejoindre le même projet (K7). Estimation : 5 à 6,50 $/mois. |
+| D37 | **Logo : créature verte en pixel art qui serre une pièce « M »** (48 × 48 px, à agrandir d'un facteur entier) | Choisi par Liam entre plusieurs pistes (28/12/2026). La créature danse aussi sur l'écran de connexion. Images sources dans `front/assets/` (non livrées dans l'appli) : `logo/`, `logo/variantes/`, et `draven/` pour l'ancien logo et l'ancien danseur. |
 
 ## Front des tâches
 
