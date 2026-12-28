@@ -8,6 +8,8 @@ import dev.maylee.api.users.UserRepository;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Optional;
@@ -30,16 +32,19 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final ApplicationEventPublisher events;
     private final String invitationCode;
+    private final Duration tokenValidity;
     // 32 octets aléatoires, sans caractère spécial pour un en-tête HTTP
     private final StringKeyGenerator tokens = new Base64StringKeyGenerator(Base64.getUrlEncoder().withoutPadding(), 32);
 
     AuthService(UserRepository users, SessionRepository sessions, PasswordEncoder passwordEncoder,
-            ApplicationEventPublisher events, @Value("${maylee.auth.invitation-code}") String invitationCode) {
+            ApplicationEventPublisher events, @Value("${maylee.auth.invitation-code}") String invitationCode,
+            @Value("${maylee.auth.token-validity}") Duration tokenValidity) {
         this.users = users;
         this.sessions = sessions;
         this.passwordEncoder = passwordEncoder;
         this.events = events;
         this.invitationCode = invitationCode;
+        this.tokenValidity = tokenValidity;
     }
 
     AuthResponse register(RegisterRequest request) {
@@ -71,7 +76,7 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public Optional<CurrentUser> findUser(String token) {
-        return sessions.findUser(hash(token));
+        return sessions.findUser(hash(token), Instant.now().minus(tokenValidity));
     }
 
     private AuthResponse openSession(UserEntity user) {

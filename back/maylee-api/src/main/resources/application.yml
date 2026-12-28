@@ -35,3 +35,5 @@ maylee:
   auth:
     # À donner aux proches pour s'inscrire ; vide : inscriptions fermées
     invitation-code: ${INVITATION_CODE:}
+    # Durée d'une connexion (30d, 12h…) ; ensuite, il faut se reconnecter
+    token-validity: ${TOKEN_VALIDITY:30d}
