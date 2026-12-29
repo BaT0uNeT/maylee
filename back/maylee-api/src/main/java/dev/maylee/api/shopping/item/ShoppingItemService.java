@@ -2,6 +2,8 @@ package dev.maylee.api.shopping.item;
 
 import dev.maylee.api.shopping.item.dto.ShoppingItemRequest;
 import dev.maylee.api.shopping.item.dto.ShoppingItemResponse;
+import dev.maylee.api.shopping.list.ShoppingListEntity;
+import dev.maylee.api.shopping.list.ShoppingListService;
 import dev.maylee.api.shopping.product.ProductEntity;
 import dev.maylee.api.shopping.product.ProductService;
 import java.util.List;
@@ -16,27 +18,31 @@ import org.springframework.web.server.ResponseStatusException;
 class ShoppingItemService {
 
     private final ShoppingItemRepository items;
+    private final ShoppingListService lists;
     private final ProductService products;
 
-    ShoppingItemService(ShoppingItemRepository items, ProductService products) {
+    ShoppingItemService(ShoppingItemRepository items, ShoppingListService lists, ProductService products) {
         this.items = items;
+        this.lists = lists;
         this.products = products;
     }
 
     @Transactional(readOnly = true)
-    List<ShoppingItemResponse> list(UUID userId) {
-        return items.findByUserIdOrderByCreatedAt(userId).stream().map(ShoppingItemEntity::toResponse).toList();
+    List<ShoppingItemResponse> list(UUID userId, UUID listId) {
+        return items.findByShoppingListOrderByCreatedAt(lists.find(userId, listId)).stream()
+                .map(ShoppingItemEntity::toResponse).toList();
     }
 
     // Le même produit encore à acheter reçoit la quantité, si les unités s'additionnent ; sinon, nouvelle ligne
-    ShoppingItemResponse create(UUID userId, ShoppingItemRequest request) {
+    ShoppingItemResponse create(UUID userId, UUID listId, ShoppingItemRequest request) {
+        ShoppingListEntity list = lists.find(userId, listId);
         ProductEntity product = products.findOrCreate(userId, request.name());
-        for (ShoppingItemEntity item : items.findByUserIdAndProductAndCheckedFalseOrderByCreatedAt(userId, product)) {
+        for (ShoppingItemEntity item : items.findByShoppingListAndProductAndCheckedFalseOrderByCreatedAt(list, product)) {
             if (item.add(request.quantity(), request.unit())) {
                 return item.toResponse();
             }
         }
-        return items.save(new ShoppingItemEntity(userId, product, request)).toResponse();
+        return items.save(new ShoppingItemEntity(list, product, request)).toResponse();
     }
 
     void setChecked(UUID userId, UUID id, boolean checked) {
@@ -47,13 +53,9 @@ class ShoppingItemService {
         items.delete(find(userId, id));
     }
 
-    void deleteChecked(UUID userId) {
-        items.deleteByUserIdAndCheckedTrue(userId);
-    }
-
     // L'article d'un autre compte est introuvable
     private ShoppingItemEntity find(UUID userId, UUID id) {
-        return items.findByIdAndUserId(id, userId)
+        return items.findByIdAndShoppingListUserId(id, userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Article introuvable"));
     }
 }

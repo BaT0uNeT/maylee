@@ -99,15 +99,20 @@ Catégories de départ (Santé, Travail, Sport) : créées par `CategoryService`
 
 ## API : liste de courses (module `shopping`)
 
-Sous-packages `item` (articles de la liste) et `product` (produits à suggérer) ; `item` appelle `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a pas de nom à lui : « pates » s'affiche « Pâtes ». Une liste par compte, dans l'ordre d'ajout.
+Sous-packages `list` (listes du compte), `item` (articles d'une liste) et `product` (produits à suggérer) ; `item` appelle `ShoppingListService` et `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a pas de nom à lui : « pates » s'affiche « Pâtes ». Un article appartient à une liste, qui appartient à un compte ; un nouveau compte a une liste « Courses ». Listes et articles dans l'ordre d'ajout.
+
+Les routes `GET` et `POST` des articles prennent `?listId=` ; sans lui, la première liste du compte (applis pas encore à jour).
 
 | Requête | Rôle |
 |---|---|
+| `GET /api/shopping-lists` | Listes du compte : `{ id, name }` |
+| `POST /api/shopping-lists` | Créer : `{ name }`, 30 caractères au plus |
+| `PUT /api/shopping-lists/{id}` | Renommer : `{ name }` |
+| `DELETE /api/shopping-lists/{id}` | Supprimer avec ses articles ; 409 si c'est la dernière du compte |
 | `GET /api/shopping-items` | Articles de la liste |
 | `POST /api/shopping-items` | Ajouter : `{ name, quantity?, unit? }` ; un nom inconnu devient un produit du compte ; même produit déjà à acheter et unités compatibles : quantités additionnées, dans la plus grande unité |
 | `PUT /api/shopping-items/{id}/checked` | Mettre dans le panier ou l'en retirer : `{ checked }` |
 | `DELETE /api/shopping-items/{id}` | Supprimer un article ; son produit reste |
-| `DELETE /api/shopping-items/checked` | Vider le panier |
 | `GET /api/products` | Noms des produits à suggérer : communs (`user_id` absent) et ceux du compte |
 
 Tables au singulier ; `app_user` car `user` est réservé par Postgres.

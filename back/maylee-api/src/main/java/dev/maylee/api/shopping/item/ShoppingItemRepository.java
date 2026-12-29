@@ -1,5 +1,6 @@
 package dev.maylee.api.shopping.item;
 
+import dev.maylee.api.shopping.list.ShoppingListEntity;
 import dev.maylee.api.shopping.product.ProductEntity;
 import java.util.List;
 import java.util.Optional;
@@ -11,11 +12,10 @@ interface ShoppingItemRepository extends JpaRepository<ShoppingItemEntity, UUID>
 
     // Produits chargés dans la même requête, pour lire leur nom
     @EntityGraph(attributePaths = "product")
-    List<ShoppingItemEntity> findByUserIdOrderByCreatedAt(UUID userId);
+    List<ShoppingItemEntity> findByShoppingListOrderByCreatedAt(ShoppingListEntity shoppingList);
 
-    List<ShoppingItemEntity> findByUserIdAndProductAndCheckedFalseOrderByCreatedAt(UUID userId, ProductEntity product);
+    List<ShoppingItemEntity> findByShoppingListAndProductAndCheckedFalseOrderByCreatedAt(
+            ShoppingListEntity shoppingList, ProductEntity product);
 
-    Optional<ShoppingItemEntity> findByIdAndUserId(UUID id, UUID userId);
-
-    void deleteByUserIdAndCheckedTrue(UUID userId);
+    Optional<ShoppingItemEntity> findByIdAndShoppingListUserId(UUID id, UUID userId);
 }

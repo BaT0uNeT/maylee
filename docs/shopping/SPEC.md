@@ -19,12 +19,13 @@ Onglets                  list-tab, recipes-tab : chacun charge ses données
 Composants               shopping-item, recipe-card, recipe-hero…
    │                     affichage seul : inputs, outputs
    │
-Service                  ShoppingItemService  articles de la liste, dans l'API
+Service                  ShoppingListService  listes du compte, dernière ouverte sur l'appareil
+                         ShoppingItemService  articles d'une liste, dans l'API
                          ProductService       produits à suggérer, chargés une fois et filtrés sur place
 Store (signals)          RecipesStore         semaine, recettes, statut
    │                     logique dans le store ou des fonctions pures (utils/)
    │
-Données                  liste : API Maylee, une par compte
+Données                  listes : API Maylee, propres à chaque compte
                          recettes : données d'exemple, puis l'API Maylee
 ```
 
@@ -59,10 +60,11 @@ front/src/app/
    ├─ shopping.routes.ts      /shopping, /shopping/recipes/:id
    ├─ pages/                  shopping ; recipe-detail
    ├─ tabs/                   list-tab, recipes-tab : contenu de chaque onglet
+   ├─ sheets/                 lists (choisir ou supprimer une liste), list (en créer ou renommer une)
    ├─ components/             shopping-item, recipe-card, recipe-hero…
    ├─ model/                  article, types de l'API
    ├─ constants/              types de plat, recettes d'exemple
-   ├─ services/               ShoppingItemService, ProductService
+   ├─ services/               ShoppingListService, ShoppingItemService, ProductService
    ├─ state/                  RecipesStore
    └─ utils/                  recherche de produits, saisie libre, semaine
 ```

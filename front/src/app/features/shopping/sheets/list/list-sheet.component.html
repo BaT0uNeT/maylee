@@ -1,0 +1,10 @@
+<form class="flex flex-col gap-4 px-screen pt-6 pb-safe-6" [formGroup]="form" (ngSubmit)="save()">
+  <app-sheet-header [heading]="heading()" />
+
+  <label class="flex flex-col gap-1.5">
+    <span class="text-label font-bold">Nom</span>
+    <input type="text" formControlName="name" maxlength="30" placeholder="Ex. Bricolage" class="input-field" />
+  </label>
+
+  <button type="submit" class="btn-primary" [disabled]="form.invalid">{{ submitLabel() }}</button>
+</form>

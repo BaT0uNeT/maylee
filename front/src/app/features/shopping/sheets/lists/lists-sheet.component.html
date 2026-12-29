@@ -1,0 +1,39 @@
+<div class="flex max-h-sheet flex-col gap-4 px-screen pt-6 pb-safe-6">
+  <app-sheet-header heading="Mes listes" />
+
+  <ul class="m-0 ion-content-scroll-host min-h-0 list-none space-y-2 overflow-y-auto p-0">
+    @for (list of lists(); track list.id) {
+      <li class="flex items-center rounded-card px-1 py-1.5" [class]="list.id === currentId() ? 'bg-cat-8-bg' : 'bg-primary-tint'">
+        <button
+          type="button"
+          class="flex h-touch min-w-0 flex-1 items-center gap-2.5 bg-transparent px-3 text-left text-ink transition active:scale-98"
+          [attr.aria-current]="list.id === currentId()"
+          (click)="choose(list)"
+        >
+          <ion-icon name="checkmark-outline" aria-hidden="true" class="flex-none text-xl" [class.invisible]="list.id !== currentId()"></ion-icon>
+          <span class="min-w-0 flex-1 truncate text-task font-bold">{{ list.name }}</span>
+        </button>
+        <button
+          type="button"
+          class="flex size-touch flex-none items-center justify-center bg-transparent text-cat-8-fg transition active:scale-75"
+          [attr.aria-label]="'Modifier « ' + list.name + ' »'"
+          (click)="edit(list)"
+        >
+          <ion-icon name="pencil-outline" aria-hidden="true" class="text-xl"></ion-icon>
+        </button>
+        @if (lists().length > 1) {
+          <button
+            type="button"
+            class="flex size-touch flex-none items-center justify-center bg-transparent text-danger transition active:scale-75"
+            [attr.aria-label]="'Supprimer « ' + list.name + ' »'"
+            (click)="delete(list)"
+          >
+            <ion-icon name="trash-outline" aria-hidden="true" class="text-xl"></ion-icon>
+          </button>
+        }
+      </li>
+    }
+  </ul>
+
+  <button type="button" class="btn-primary flex-none" (click)="create()">Nouvelle liste</button>
+</div>

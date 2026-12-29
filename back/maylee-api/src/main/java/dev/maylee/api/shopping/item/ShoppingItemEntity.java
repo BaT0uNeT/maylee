@@ -2,6 +2,7 @@ package dev.maylee.api.shopping.item;
 
 import dev.maylee.api.shopping.item.dto.ShoppingItemRequest;
 import dev.maylee.api.shopping.item.dto.ShoppingItemResponse;
+import dev.maylee.api.shopping.list.ShoppingListEntity;
 import dev.maylee.api.shopping.product.ProductEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -30,7 +31,8 @@ class ShoppingItemEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    private UUID userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private ShoppingListEntity shoppingList;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private ProductEntity product;
@@ -46,8 +48,8 @@ class ShoppingItemEntity {
     protected ShoppingItemEntity() {
     }
 
-    ShoppingItemEntity(UUID userId, ProductEntity product, ShoppingItemRequest request) {
-        this.userId = userId;
+    ShoppingItemEntity(ShoppingListEntity shoppingList, ProductEntity product, ShoppingItemRequest request) {
+        this.shoppingList = shoppingList;
         this.product = product;
         this.quantity = request.quantity();
         this.unit = request.unit();

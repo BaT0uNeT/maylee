@@ -89,6 +89,9 @@
   --text-screen: var(--td-screen-title-size);
   --text-screen--line-height: 36px;
   --text-screen--letter-spacing: -0.02em;
+  --text-list: 26px;
+  --text-list--line-height: 32px;
+  --text-list--letter-spacing: -0.02em;
   --text-sheet: 20px;
   --text-sheet--line-height: 26px;
   --text-sheet--letter-spacing: -0.01em;

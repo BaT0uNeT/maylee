@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,27 +31,21 @@ class ShoppingItemController {
     }
 
     @GetMapping
-    List<ShoppingItemResponse> list(@AuthenticationPrincipal CurrentUser user) {
-        return service.list(user.id());
+    List<ShoppingItemResponse> list(@AuthenticationPrincipal CurrentUser user, @RequestParam(required = false) UUID listId) {
+        return service.list(user.id(), listId);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    ShoppingItemResponse create(@AuthenticationPrincipal CurrentUser user, @Valid @RequestBody ShoppingItemRequest request) {
-        return service.create(user.id(), request);
+    ShoppingItemResponse create(@AuthenticationPrincipal CurrentUser user, @RequestParam(required = false) UUID listId,
+            @Valid @RequestBody ShoppingItemRequest request) {
+        return service.create(user.id(), listId, request);
     }
 
     @PutMapping("/{id}/checked")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void setChecked(@AuthenticationPrincipal CurrentUser user, @PathVariable UUID id, @RequestBody CheckedRequest request) {
         service.setChecked(user.id(), id, request.checked());
-    }
-
-    // Vide le panier
-    @DeleteMapping("/checked")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    void deleteChecked(@AuthenticationPrincipal CurrentUser user) {
-        service.deleteChecked(user.id());
     }
 
     @DeleteMapping("/{id}")

@@ -3,4 +3,4 @@
 export const SHEET_OPTIONS = { cssClass: 'sheet', breakpoints: [0, 1], initialBreakpoint: 1, expandToScroll: false };
 
 // Rôle transmis à la fermeture d'une feuille (dismiss / onWillDismiss)
-export const SHEET_ROLES = { confirm: 'confirm', remove: 'remove' } as const;
+export const SHEET_ROLES = { confirm: 'confirm', remove: 'remove', create: 'create', edit: 'edit' } as const;

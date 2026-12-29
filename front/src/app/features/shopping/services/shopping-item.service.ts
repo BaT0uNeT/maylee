@@ -5,17 +5,17 @@ import { firstValueFrom } from 'rxjs';
 import { SHOPPING_ITEMS_URL } from '@core/constants/api.constants';
 import { NewShoppingItem, ShoppingItem } from '../model/shopping-item.model';
 
-// Liste de courses du compte connecté, dans l'API
+// Articles des listes de courses, dans l'API
 @Injectable({ providedIn: 'root' })
 export class ShoppingItemService {
   private readonly http = inject(HttpClient);
 
-  list(): Promise<ShoppingItem[]> {
-    return firstValueFrom(this.http.get<ShoppingItem[]>(SHOPPING_ITEMS_URL));
+  list(listId: string): Promise<ShoppingItem[]> {
+    return firstValueFrom(this.http.get<ShoppingItem[]>(SHOPPING_ITEMS_URL, { params: { listId } }));
   }
 
-  create(item: NewShoppingItem): Promise<ShoppingItem> {
-    return firstValueFrom(this.http.post<ShoppingItem>(SHOPPING_ITEMS_URL, item));
+  create(listId: string, item: NewShoppingItem): Promise<ShoppingItem> {
+    return firstValueFrom(this.http.post<ShoppingItem>(SHOPPING_ITEMS_URL, item, { params: { listId } }));
   }
 
   setChecked(id: string, checked: boolean): Promise<void> {
@@ -24,10 +24,5 @@ export class ShoppingItemService {
 
   delete(id: string): Promise<void> {
     return firstValueFrom(this.http.delete<void>(`${SHOPPING_ITEMS_URL}/${id}`));
-  }
-
-  // Vide le panier
-  deleteChecked(): Promise<void> {
-    return firstValueFrom(this.http.delete<void>(`${SHOPPING_ITEMS_URL}/checked`));
   }
 }

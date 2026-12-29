@@ -1,38 +1,57 @@
+import { I18nPluralPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, output, resource, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, closeOutline, searchOutline, trashOutline } from 'ionicons/icons';
+import { add, albumsOutline, closeOutline, searchOutline } from 'ionicons/icons';
 
+import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SheetService } from '@core/services/sheet.service';
 import { ShoppingItemComponent } from '../../components/shopping-item/shopping-item.component';
 import { ShoppingItem } from '../../model/shopping-item.model';
+import { ShoppingList } from '../../model/shopping-list.model';
 import { ProductService } from '../../services/product.service';
 import { ShoppingItemService } from '../../services/shopping-item.service';
+import { ShoppingListService } from '../../services/shopping-list.service';
+import { ListSheetComponent } from '../../sheets/list/list-sheet.component';
+import { ListsSheetComponent } from '../../sheets/lists/lists-sheet.component';
 import { parseItem } from '../../utils/item-input.utils';
 import { searchProducts } from '../../utils/product-search.utils';
 
 @Component({
   selector: 'app-list-tab',
   templateUrl: 'list-tab.component.html',
-  imports: [IonIcon, ReactiveFormsModule, ShoppingItemComponent],
+  imports: [I18nPluralPipe, IonIcon, ReactiveFormsModule, ShoppingItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-full flex-col px-screen pb-safe-6' },
 })
 export class ListTabComponent {
   readonly showRecipes = output();
 
+  private readonly listService = inject(ShoppingListService);
   private readonly itemService = inject(ShoppingItemService);
   private readonly productService = inject(ProductService);
-
-  private readonly list = resource({ loader: () => this.itemService.list(), defaultValue: [] as ShoppingItem[] });
-  private readonly productNames = resource({ loader: () => this.productService.listNames(), defaultValue: [] as string[] });
+  private readonly sheets = inject(SheetService);
 
   // Lire la valeur d'une resource en erreur lève une exception, d'où `hasValue`
-  protected readonly items = computed(() => (this.list.hasValue() ? this.list.value() : []));
+  private readonly savedLists = resource({ loader: () => this.listService.list(), defaultValue: [] as ShoppingList[] });
+  private readonly lists = computed(() => (this.savedLists.hasValue() ? this.savedLists.value() : []));
+  // La dernière ouverte sur l'appareil, sinon la première
+  protected readonly list = computed(() => this.lists().find(({ id }) => id === this.listService.currentId()) ?? this.lists().at(0));
+  protected readonly placeholder = computed(() => (this.lists().length > 1 ? `Ajouter à ${this.list()?.name}` : 'Ajouter un article'));
+
+  private readonly savedItems = resource({
+    params: () => this.list()?.id,
+    loader: ({ params: listId }) => this.itemService.list(listId),
+    defaultValue: [] as ShoppingItem[],
+  });
+  private readonly productNames = resource({ loader: () => this.productService.listNames(), defaultValue: [] as string[] });
+
+  protected readonly items = computed(() => (this.savedItems.hasValue() ? this.savedItems.value() : []));
   private readonly products = computed(() => (this.productNames.hasValue() ? this.productNames.value() : []));
-  protected readonly loading = this.list.isLoading;
-  protected readonly loadFailed = computed(() => !!this.list.error());
+  protected readonly loading = computed(() => this.savedLists.isLoading() || this.savedItems.isLoading());
+  protected readonly loadFailed = computed(() => !!this.savedLists.error() || !!this.savedItems.error());
   protected readonly toBuy = computed(() => this.items().filter(({ checked }) => !checked));
   protected readonly inBasket = computed(() => this.items().filter(({ checked }) => checked));
 
@@ -47,7 +66,7 @@ export class ListTabComponent {
   protected readonly choices = computed(() => [this.typed().name, ...searchProducts(this.products(), this.typed().name)]);
 
   constructor() {
-    addIcons({ add, closeOutline, searchOutline, trashOutline });
+    addIcons({ add, albumsOutline, closeOutline, searchOutline });
   }
 
   protected submit(): void {
@@ -55,12 +74,15 @@ export class ListTabComponent {
   }
 
   protected async add(name: string): Promise<void> {
+    const list = this.list();
+    if (!list) return;
     const item = { ...this.typed(), name };
     this.form.reset();
     this.focusField();
     try {
-      await this.itemService.create(item);
-      this.reload();
+      await this.itemService.create(list.id, item);
+      this.savedItems.reload();
+      this.productNames.reload();
     } catch {
       // Déjà signalé par un toast
     }
@@ -79,8 +101,35 @@ export class ListTabComponent {
     }
   }
 
+  protected async openLists(): Promise<void> {
+    const { data, role } = await this.sheets.open<ShoppingList>(ListsSheetComponent, { lists: this.lists(), currentId: this.list()?.id });
+    if (role === SHEET_ROLES.create) await this.createList();
+    else if (role === SHEET_ROLES.edit) await this.editList(data!);
+    else if (role === SHEET_ROLES.remove) await this.showLists(this.lists().filter(({ id }) => id !== data!.id));
+    else if (data) this.listService.open(data.id);
+  }
+
+  private async createList(): Promise<void> {
+    const list = await this.sheets.pick<ShoppingList>(ListSheetComponent);
+    if (!list) return;
+    this.savedLists.update((lists) => [...lists, list]);
+    this.listService.open(list.id);
+  }
+
+  private async editList(list: ShoppingList): Promise<void> {
+    const edited = await this.sheets.pick<ShoppingList>(ListSheetComponent, { list });
+    if (edited) await this.showLists(this.lists().map((other) => (other.id === edited.id ? edited : other)));
+  }
+
+  // « Mes listes » se rouvre pour montrer le changement
+  private async showLists(lists: ShoppingList[]): Promise<void> {
+    this.savedLists.set(lists);
+    await this.openLists();
+  }
+
   protected reload(): void {
-    this.list.reload();
+    this.savedLists.reload();
+    this.savedItems.reload();
     this.productNames.reload();
   }
 
@@ -94,27 +143,19 @@ export class ListTabComponent {
     }
   }
 
-  protected removeItem({ id }: ShoppingItem): void {
-    void this.keepOnly((item) => item.id !== id, this.itemService.delete(id));
-  }
-
-  protected emptyBasket(): void {
-    void this.keepOnly((item) => !item.checked, this.itemService.deleteChecked());
-  }
-
   // Retrait immédiat à l'écran, annulé si l'enregistrement échoue
-  private async keepOnly(keep: (item: ShoppingItem) => boolean, saving: Promise<void>): Promise<void> {
-    const before = this.list.value();
-    this.list.set(before.filter(keep));
+  protected async removeItem({ id }: ShoppingItem): Promise<void> {
+    const before = this.savedItems.value();
+    this.savedItems.set(before.filter((item) => item.id !== id));
     try {
-      await saving;
+      await this.itemService.delete(id);
     } catch {
-      this.list.set(before);
+      this.savedItems.set(before);
     }
   }
 
   private showChecked(id: string, checked: boolean): void {
-    this.list.update((items) => items.map((item) => (item.id === id ? { ...item, checked } : item)));
+    this.savedItems.update((items) => items.map((item) => (item.id === id ? { ...item, checked } : item)));
   }
 
   private focusField(): void {

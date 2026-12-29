@@ -1,21 +1,45 @@
-<form class="sticky top-0 z-10 flex-none bg-bg py-4" [formGroup]="form" (ngSubmit)="submit()">
-  <label class="flex h-12 items-center gap-2.5 rounded-full bg-surface pr-4 pl-1.5">
-    <span aria-hidden="true" class="flex size-9 flex-none items-center justify-center rounded-full bg-coral text-on-coral">
-      <ion-icon name="search-outline" class="text-lg"></ion-icon>
-    </span>
-    <input
-      #field
-      type="text"
-      formControlName="name"
-      aria-label="Ajouter un article"
-      autocomplete="off"
-      enterkeyhint="done"
-      placeholder="Ajouter un article"
-      class="min-w-0 flex-1 border-0 bg-transparent p-0 text-task text-ink caret-coral outline-none placeholder:text-muted"
-      (input)="scrollToTop()"
-    />
-  </label>
-</form>
+<div class="sticky top-0 z-10 flex-none bg-bg pt-4">
+  <div class="flex min-h-12 items-center justify-between gap-3">
+    @if (list(); as list) {
+      <div class="min-w-0">
+        <h2 class="m-0 truncate text-list font-extrabold">{{ list.name }}</h2>
+        @if (items().length) {
+          <p class="m-0 text-label font-semibold text-muted">
+            {{ toBuy().length | i18nPlural: { '=0': 'Rien à acheter', '=1': '1 article à acheter', other: '# articles à acheter' } }}
+          </p>
+        }
+      </div>
+      <button
+        type="button"
+        class="flex h-touch flex-none items-center gap-2 rounded-button bg-coral px-3.5 text-body font-extrabold text-on-coral transition active:scale-97"
+        aria-haspopup="dialog"
+        (click)="openLists()"
+      >
+        <ion-icon name="albums-outline" aria-hidden="true" class="text-lg"></ion-icon>
+        Mes listes
+      </button>
+    }
+  </div>
+
+  <form class="py-4" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="flex h-12 items-center gap-2.5 rounded-full bg-surface pr-4 pl-1.5">
+      <span aria-hidden="true" class="flex size-9 flex-none items-center justify-center rounded-full bg-coral text-on-coral">
+        <ion-icon name="search-outline" class="text-lg"></ion-icon>
+      </span>
+      <input
+        #field
+        type="text"
+        formControlName="name"
+        aria-label="Ajouter un article"
+        autocomplete="off"
+        enterkeyhint="done"
+        [placeholder]="placeholder()"
+        class="min-w-0 flex-1 border-0 bg-transparent p-0 text-task text-ellipsis text-ink caret-coral outline-none placeholder:text-muted"
+        (input)="scrollToTop()"
+      />
+    </label>
+  </form>
+</div>
 
 @if (searching()) {
   <ul class="m-0 list-none p-0">
@@ -38,7 +62,6 @@
   </ul>
 } @else if (items().length) {
   @if (toBuy().length) {
-    <h2 class="m-0 mb-2.5 text-section font-extrabold">À acheter · {{ toBuy().length }}</h2>
     <ul class="m-0 mb-4.5 flex list-none flex-col gap-2 p-0">
       @for (item of toBuy(); track item.id) {
         <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (remove)="removeItem(item)" /></li>
@@ -46,13 +69,7 @@
     </ul>
   }
   @if (inBasket().length) {
-    <div class="mb-1 flex items-center justify-between">
-      <h2 class="m-0 text-section font-extrabold">Dans le panier · {{ inBasket().length }}</h2>
-      <button type="button" class="btn-danger flex items-center gap-1.5 px-2" (click)="emptyBasket()">
-        <ion-icon name="trash-outline" aria-hidden="true" class="text-lg"></ion-icon>
-        Vider le panier
-      </button>
-    </div>
+    <h2 class="m-0 mb-2.5 text-section font-extrabold">Dans le panier · {{ inBasket().length }}</h2>
     <ul class="m-0 mb-4.5 flex list-none flex-col gap-1.5 p-0">
       @for (item of inBasket(); track item.id) {
         <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (remove)="removeItem(item)" /></li>
