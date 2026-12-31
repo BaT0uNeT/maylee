@@ -1,4 +1,4 @@
-import { Injectable, Type, inject } from '@angular/core';
+import { ElementRef, Injectable, Type, inject } from '@angular/core';
 import { ActionSheetController, ModalController } from '@ionic/angular';
 
 import { SHEET_OPTIONS, SHEET_ROLES } from '../constants/sheet.constants';
@@ -14,6 +14,11 @@ export class SheetService {
     const sheet = await this.modals.create({ ...SHEET_OPTIONS, component, componentProps });
     await sheet.present();
     return sheet.onWillDismiss<T>();
+  }
+
+  // Ferme la feuille qui contient `content`, même si une autre est ouverte par-dessus ; `false` si elle l'est déjà
+  async close(content: ElementRef<HTMLElement>, data: unknown, role: string): Promise<boolean> {
+    return (await content.nativeElement.closest('ion-modal')?.dismiss(data, role)) ?? false;
   }
 
   // Feuille qui sert à choisir une valeur ; renvoie `undefined` si on la referme sans valider

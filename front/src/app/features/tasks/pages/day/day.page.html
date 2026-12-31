@@ -16,7 +16,12 @@
           <app-progress-card [progress]="progress()" />
         }
 
-        <h2 class="m-0 mt-0.5 text-section font-extrabold">Au programme</h2>
+        <div class="mt-0.5 flex items-center gap-2">
+          <h2 class="m-0 text-section font-extrabold">Au programme</h2>
+          @if (loading() && hasItems()) {
+            <ion-spinner name="crescent" role="status" aria-label="Chargement" class="size-5 text-primary transition-opacity delay-300 starting:opacity-0"></ion-spinner>
+          }
+        </div>
 
         @if (hasItems()) {
           <ion-reorder-group role="list" class="-mt-2 block" [disabled]="false" (ionReorderEnd)="reorder($event)">
@@ -27,13 +32,15 @@
             }
           </ion-reorder-group>
         } @else if (loadFailed()) {
-          <app-load-error (retry)="reload()" />
+          <app-load-error [loading]="loading()" (retry)="reload()" />
         } @else {
           <div class="flex flex-col items-center gap-1 py-10 text-center">
             <p class="m-0 text-section font-extrabold">Rien de prévu ce jour-là</p>
             <p class="m-0 text-body text-muted">Appuie sur + pour ajouter une tâche</p>
           </div>
         }
+      } @else {
+        <ion-spinner name="crescent" role="status" aria-label="Chargement" class="mx-auto my-10 text-primary transition-opacity delay-300 starting:opacity-0"></ion-spinner>
       }
     </div>
   </div>
@@ -43,7 +50,8 @@
       slot="fixed"
       type="button"
       aria-label="Ajouter une tâche"
-      class="right-screen bottom-safe-5 flex size-fab items-center justify-center rounded-full bg-coral text-on-coral shadow-fab transition active:scale-90"
+      class="right-screen bottom-safe-5 flex size-fab items-center justify-center rounded-full bg-coral text-on-coral shadow-fab transition enabled:active:scale-90 disabled:opacity-50"
+      [disabled]="categoriesLoading()"
       (click)="openNewTask()"
     >
       <ion-icon name="add" aria-hidden="true" class="text-fab"></ion-icon>

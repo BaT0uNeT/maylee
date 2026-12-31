@@ -28,7 +28,11 @@
             [attr.aria-label]="'Supprimer « ' + list.name + ' »'"
             (click)="delete(list)"
           >
-            <ion-icon name="trash-outline" aria-hidden="true" class="text-xl"></ion-icon>
+            @if (list.id === deletingId()) {
+              <ion-spinner name="crescent" aria-hidden="true" class="size-5 text-danger"></ion-spinner>
+            } @else {
+              <ion-icon name="trash-outline" aria-hidden="true" class="text-xl"></ion-icon>
+            }
           </button>
         }
       </li>

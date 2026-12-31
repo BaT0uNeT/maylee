@@ -1,12 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AlertController, IonIcon, IonToggle, ModalController } from '@ionic/angular';
+import { AlertController, IonIcon, IonSpinner, IonToggle } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, starOutline } from 'ionicons/icons';
 
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SheetService } from '@core/services/sheet.service';
 import { ToastService } from '@core/services/toast.service';
 import { CATEGORY_COLOR_CLASSES, CATEGORY_COLOR_NAMES, CATEGORY_COLORS } from '@core/constants/category-colors.constants';
 import { Category } from '../../model/task.model';
@@ -17,11 +18,12 @@ import { freeColor, isLabelTaken } from '../../utils/category.utils';
 @Component({
   selector: 'app-category-sheet',
   templateUrl: 'category-sheet.component.html',
-  imports: [IonIcon, IonToggle, ReactiveFormsModule, SheetHeaderComponent],
+  imports: [IonIcon, IonSpinner, IonToggle, ReactiveFormsModule, SheetHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategorySheetComponent implements OnInit {
-  private readonly modals = inject(ModalController);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly sheets = inject(SheetService);
   private readonly service = inject(CategoryService);
   private readonly alerts = inject(AlertController);
   private readonly toasts = inject(ToastService);
@@ -29,6 +31,9 @@ export class CategorySheetComponent implements OnInit {
   readonly category = input<Category>();
   // Toutes celles du compte
   readonly categories = input.required<Category[]>();
+  // Appelée si l'enregistrement se termine une fois la feuille refermée
+  readonly savedLate = input<() => void>();
+  protected readonly pending = signal<'save' | 'delete' | undefined>(undefined);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     label: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(20)]],
@@ -72,29 +77,38 @@ export class CategorySheetComponent implements OnInit {
   }
 
   protected async save(): Promise<void> {
-    if (this.form.invalid || this.taken()) return;
+    if (this.form.invalid || this.taken() || this.pending()) return;
     const { label, color, isDefault } = this.form.getRawValue();
     const changes = { label: label.trim(), color };
     const editing = this.category();
-    if (editing) await this.service.update(editing.id, changes);
-    const category = editing ? { ...editing, ...changes } : await this.service.create(changes);
+    this.pending.set('save');
     try {
-      if (isDefault !== !!editing?.isDefault) await this.service.setDefault(isDefault ? category.id : undefined);
+      if (editing) await this.service.update(editing.id, changes);
+      const category = editing ? { ...editing, ...changes } : await this.service.create(changes);
+      try {
+        if (isDefault !== !!editing?.isDefault) await this.service.setDefault(isDefault ? category.id : undefined);
+      } finally {
+        // La catégorie est enregistrée, même si « par défaut » ne l'est pas : réessayer la créerait deux fois
+        await this.close(category, SHEET_ROLES.confirm);
+      }
     } finally {
-      // La catégorie est enregistrée, même si « par défaut » ne l'est pas : réessayer la créerait deux fois
-      await this.modals.dismiss(category, SHEET_ROLES.confirm);
+      this.pending.set(undefined);
     }
   }
 
   // Catégorie utilisée : on choisit celle qui reprend ses tâches
   protected async delete(): Promise<void> {
+    if (this.pending()) return;
     const category = this.category()!;
     let count: number;
+    this.pending.set('delete');
     try {
       count = (await this.service.taskCounts())[category.id] ?? 0;
     } catch {
       void this.toasts.error('Suppression impossible pour le moment. Réessaie plus tard.');
       return;
+    } finally {
+      this.pending.set(undefined);
     }
     const others = this.categories().filter(({ id }) => id !== category.id);
     const alert = await this.alerts.create({
@@ -113,7 +127,16 @@ export class CategorySheetComponent implements OnInit {
     await alert.present();
     const { data, role } = await alert.onDidDismiss<{ values?: string }>();
     if (role !== 'destructive') return;
-    await this.service.delete(category.id, data?.values ?? others[0].id);
-    await this.modals.dismiss(null, SHEET_ROLES.remove);
+    this.pending.set('delete');
+    try {
+      await this.service.delete(category.id, data?.values ?? others[0].id);
+      await this.close(null, SHEET_ROLES.remove);
+    } finally {
+      this.pending.set(undefined);
+    }
+  }
+
+  private async close(category: Category | null, role: string): Promise<void> {
+    if (!(await this.sheets.close(this.host, category, role))) this.savedLate()?.();
   }
 }

@@ -51,6 +51,9 @@
   <div class="mb-2 flex items-center gap-1.5 text-meta text-muted">
     <span class="size-1.5 rounded-full bg-coral" aria-hidden="true"></span>
     Jour avec des tâches
+    @if (loading()) {
+      <ion-spinner name="crescent" role="status" aria-label="Chargement" class="size-4 text-primary transition-opacity delay-300 starting:opacity-0"></ion-spinner>
+    }
   </div>
 
   <div class="flex flex-none gap-2.5">

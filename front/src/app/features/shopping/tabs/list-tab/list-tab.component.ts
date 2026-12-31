@@ -1,11 +1,12 @@
 import { I18nPluralPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, output, resource, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, output, resource, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { IonIcon } from '@ionic/angular';
+import { IonIcon, IonSpinner } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add, albumsOutline, closeOutline, searchOutline } from 'ionicons/icons';
 
+import { LoadErrorComponent } from '@core/components/load-error/load-error.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetService } from '@core/services/sheet.service';
 import { ShoppingItemComponent } from '../../components/shopping-item/shopping-item.component';
@@ -22,7 +23,7 @@ import { searchProducts } from '../../utils/product-search.utils';
 @Component({
   selector: 'app-list-tab',
   templateUrl: 'list-tab.component.html',
-  imports: [I18nPluralPipe, IonIcon, ReactiveFormsModule, ShoppingItemComponent],
+  imports: [I18nPluralPipe, IonIcon, IonSpinner, LoadErrorComponent, ReactiveFormsModule, ShoppingItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-full flex-col px-screen pb-safe-6' },
 })
@@ -50,12 +51,19 @@ export class ListTabComponent {
 
   protected readonly items = computed(() => (this.savedItems.hasValue() ? this.savedItems.value() : []));
   private readonly products = computed(() => (this.productNames.hasValue() ? this.productNames.value() : []));
-  protected readonly loading = computed(() => this.savedLists.isLoading() || this.savedItems.isLoading());
+  // Nombre d'articles en cours d'ajout
+  private readonly adding = signal(0);
+  protected readonly loading = computed(() => this.savedLists.isLoading() || this.savedItems.isLoading() || this.adding() > 0);
+  // Chargement pendant que la liste ou les suggestions restent affichées
+  protected readonly refreshing = computed(() =>
+    this.searching() ? this.loading() || this.productNames.isLoading() : this.loading() && this.items().length > 0,
+  );
   protected readonly loadFailed = computed(() => !!this.savedLists.error() || !!this.savedItems.error());
   protected readonly toBuy = computed(() => this.items().filter(({ checked }) => !checked));
   protected readonly inBasket = computed(() => this.items().filter(({ checked }) => checked));
 
   protected readonly form = inject(NonNullableFormBuilder).group({ name: '' });
+  private readonly reloadLists = () => this.savedLists.reload();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
   private readonly name = toSignal(this.form.controls.name.valueChanges, { initialValue: '' });
@@ -79,12 +87,15 @@ export class ListTabComponent {
     const item = { ...this.typed(), name };
     this.form.reset();
     this.focusField();
+    this.adding.update((count) => count + 1);
     try {
       await this.itemService.create(list.id, item);
       this.savedItems.reload();
       this.productNames.reload();
     } catch {
       // Déjà signalé par un toast
+    } finally {
+      this.adding.update((count) => count - 1);
     }
   }
 
@@ -102,7 +113,11 @@ export class ListTabComponent {
   }
 
   protected async openLists(): Promise<void> {
-    const { data, role } = await this.sheets.open<ShoppingList>(ListsSheetComponent, { lists: this.lists(), currentId: this.list()?.id });
+    const { data, role } = await this.sheets.open<ShoppingList>(ListsSheetComponent, {
+      lists: this.lists(),
+      currentId: this.list()?.id,
+      savedLate: this.reloadLists,
+    });
     if (role === SHEET_ROLES.create) await this.createList();
     else if (role === SHEET_ROLES.edit) await this.editList(data!);
     else if (role === SHEET_ROLES.remove) await this.showLists(this.lists().filter(({ id }) => id !== data!.id));
@@ -110,14 +125,14 @@ export class ListTabComponent {
   }
 
   private async createList(): Promise<void> {
-    const list = await this.sheets.pick<ShoppingList>(ListSheetComponent);
+    const list = await this.sheets.pick<ShoppingList>(ListSheetComponent, { savedLate: this.reloadLists });
     if (!list) return;
     this.savedLists.update((lists) => [...lists, list]);
     this.listService.open(list.id);
   }
 
   private async editList(list: ShoppingList): Promise<void> {
-    const edited = await this.sheets.pick<ShoppingList>(ListSheetComponent, { list });
+    const edited = await this.sheets.pick<ShoppingList>(ListSheetComponent, { list, savedLate: this.reloadLists });
     if (edited) await this.showLists(this.lists().map((other) => (other.id === edited.id ? edited : other)));
   }
 

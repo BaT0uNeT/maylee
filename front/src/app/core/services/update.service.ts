@@ -4,6 +4,7 @@ import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { AlertController, LoadingController } from '@ionic/angular';
 
+import { REQUEST_TIMEOUT } from '../constants/http.constants';
 import { FAILED_VERSION_KEY, INSTALLER_URL, RELEASES_URL, VERSION_URL } from '../constants/update.constants';
 import { AlertService } from './alert.service';
 
@@ -92,7 +93,7 @@ export class UpdateService {
   // Sans réseau ou sans release : pas de mise à jour, pas de message
   private async fetchLatest(): Promise<AppVersion | undefined> {
     try {
-      const { status, data } = await CapacitorHttp.get({ url: VERSION_URL, responseType: 'json' });
+      const { status, data } = await CapacitorHttp.get({ url: VERSION_URL, responseType: 'json', connectTimeout: REQUEST_TIMEOUT, readTimeout: REQUEST_TIMEOUT });
       return status === 200 ? (data as AppVersion) : undefined;
     } catch {
       return undefined;

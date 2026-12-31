@@ -1,9 +1,10 @@
 import { I18nPluralPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, resource } from '@angular/core';
-import { IonIcon, IonReorder, IonReorderGroup, ReorderEndCustomEvent } from '@ionic/angular';
+import { IonIcon, IonReorder, IonReorderGroup, IonSpinner, ReorderEndCustomEvent } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add, chevronForwardOutline, reorderTwoOutline } from 'ionicons/icons';
 
+import { LoadErrorComponent } from '@core/components/load-error/load-error.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetService } from '@core/services/sheet.service';
 import { moveInArray } from '@core/utils/array.utils';
@@ -11,13 +12,12 @@ import { CATEGORY_COLOR_CLASSES } from '@core/constants/category-colors.constant
 import { Category } from '../../model/task.model';
 import { CategoryService } from '../../services/category.service';
 import { CategorySheetComponent } from '../../sheets/category/category-sheet.component';
-import { LoadErrorComponent } from '../load-error/load-error.component';
 
 // Catégories à créer, modifier et réordonner
 @Component({
   selector: 'app-category-list',
   templateUrl: 'category-list.component.html',
-  imports: [I18nPluralPipe, IonIcon, IonReorder, IonReorderGroup, LoadErrorComponent],
+  imports: [I18nPluralPipe, IonIcon, IonReorder, IonReorderGroup, IonSpinner, LoadErrorComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-1' },
 })
@@ -30,6 +30,7 @@ export class CategoryListComponent {
     loader: () => this.service.taskCounts(),
     defaultValue: {} as Record<string, number>,
   });
+  protected readonly loading = computed(() => this.categories.isLoading());
   protected readonly loadFailed = computed(() => !!this.categories.error());
   // Lire la valeur d'une resource en erreur lève une exception, d'où `loadFailed` et `hasValue`
   protected readonly rows = computed(() =>
@@ -72,7 +73,11 @@ export class CategoryListComponent {
   }
 
   private async openSheet(category?: Category): Promise<void> {
-    const { role } = await this.sheets.open(CategorySheetComponent, { category, categories: this.categories.value() });
+    const { role } = await this.sheets.open(CategorySheetComponent, {
+      category,
+      categories: this.categories.value(),
+      savedLate: () => this.reload(),
+    });
     if (role === SHEET_ROLES.confirm || role === SHEET_ROLES.remove) this.reload();
   }
 }

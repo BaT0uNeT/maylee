@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { AUTH_URL } from '../constants/api.constants';
 import { TOKEN_KEY } from '../constants/auth.constants';
@@ -14,11 +14,11 @@ export class AuthService {
   private readonly state = signal(localStorage.getItem(TOKEN_KEY));
   readonly token = this.state.asReadonly();
 
-  login(credentials: Credentials): Promise<void> {
+  login(credentials: Credentials): Observable<void> {
     return this.openSession('login', credentials);
   }
 
-  register(registration: Registration): Promise<void> {
+  register(registration: Registration): Observable<void> {
     return this.openSession('register', registration);
   }
 
@@ -33,9 +33,12 @@ export class AuthService {
     this.state.set(null);
   }
 
-  private async openSession(path: string, body: Credentials): Promise<void> {
-    const { token } = await firstValueFrom(this.http.post<Session>(`${AUTH_URL}/${path}`, body));
-    localStorage.setItem(TOKEN_KEY, token);
-    this.state.set(token);
+  private openSession(path: string, body: Credentials): Observable<void> {
+    return this.http.post<Session>(`${AUTH_URL}/${path}`, body).pipe(
+      map(({ token }) => {
+        localStorage.setItem(TOKEN_KEY, token);
+        this.state.set(token);
+      }),
+    );
   }
 }

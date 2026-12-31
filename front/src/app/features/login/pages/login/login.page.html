@@ -27,7 +27,7 @@
     <form
       class="sheet relative -mt-10.5 flex flex-1 flex-col gap-5 rounded-t-sheet bg-bg px-screen pt-6 pb-safe-6"
       [formGroup]="form"
-      [attr.inert]="status() === 'idle' ? null : ''"
+      [attr.inert]="status() === 'done' ? '' : null"
       (ngSubmit)="submit()"
     >
       <div role="group" aria-label="Connexion ou inscription" class="relative flex rounded-button bg-surface p-1">
@@ -64,7 +64,7 @@
             autocapitalize="none"
             spellcheck="false"
             maxlength="30"
-            placeholder="Ex. liam"
+            placeholder="Ton identifiant"
             class="input-field min-w-0 flex-1 pl-11"
             [class.border-danger]="usernameInvalid()"
             [attr.aria-invalid]="usernameInvalid()"
@@ -145,7 +145,7 @@
       >
         @switch (status()) {
           @case ('sending') {
-            <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+            <ion-spinner name="crescent" aria-hidden="true" class="text-on-primary"></ion-spinner>
           }
           @case ('done') {
             <ion-icon name="checkmark-outline" aria-hidden="true" class="check text-fab"></ion-icon>

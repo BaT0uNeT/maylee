@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, resource } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonContent, IonIcon, IonReorderGroup, NavController, ReorderEndCustomEvent, ViewWillEnter } from '@ionic/angular';
+import { IonContent, IonIcon, IonReorderGroup, IonSpinner, NavController, ReorderEndCustomEvent, ViewWillEnter } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 
+import { LoadErrorComponent } from '@core/components/load-error/load-error.component';
 import { SwipeDirective } from '@core/directives/swipe.directive';
 import { SheetService } from '@core/services/sheet.service';
 import { moveInArray } from '@core/utils/array.utils';
 import { addDays, isIsoDate, todayIso, weekDays } from '@core/utils/date.utils';
 import { DayHeaderComponent } from '../../components/day-header/day-header.component';
-import { LoadErrorComponent } from '../../components/load-error/load-error.component';
 import { ProgressCardComponent } from '../../components/progress-card/progress-card.component';
 import { TaskCardComponent } from '../../components/task-card/task-card.component';
 import { WeekStripComponent } from '../../components/week-strip/week-strip.component';
@@ -27,6 +27,7 @@ import { TaskSheetComponent } from '../../sheets/task/task-sheet.component';
     IonContent,
     IonIcon,
     IonReorderGroup,
+    IonSpinner,
     DayHeaderComponent,
     LoadErrorComponent,
     ProgressCardComponent,
@@ -82,10 +83,11 @@ export class DayPage implements ViewWillEnter {
     });
   });
   protected readonly hasItems = computed(() => this.rows().length > 0);
-  // Rien pendant le chargement, pour que le contenu arrive d'un coup, sans décalage
-  protected readonly ready = computed(
-    () => this.hasItems() || this.loadFailed() || (!this.tasks.isLoading() && !this.categories.isLoading()),
-  );
+  protected readonly loading = computed(() => this.tasks.isLoading() || this.categories.isLoading());
+  // Premier chargement : une tâche ne peut pas être créée sans catégorie à choisir
+  protected readonly categoriesLoading = computed(() => this.categories.status() === 'loading');
+  // Le contenu arrive d'un coup, sans décalage
+  protected readonly ready = computed(() => this.hasItems() || this.loadFailed() || !this.loading());
   protected readonly progress = computed<DayProgress>(() => {
     const total = this.rows().length;
     const done = this.rows().filter(({ item }) => item.done).length;
@@ -170,9 +172,12 @@ export class DayPage implements ViewWillEnter {
 
   // Rechargé même sans enregistrer : une catégorie a pu être créée dans la feuille
   private async openSheet(task?: Task): Promise<void> {
-    await this.sheets.open(TaskSheetComponent, { task, day: this.day(), categories: this.categories.value() });
-    this.reload();
-    this.reminders.sync();
+    const refresh = () => {
+      this.reload();
+      this.reminders.sync();
+    };
+    await this.sheets.open(TaskSheetComponent, { task, day: this.day(), categories: this.categories.value(), savedLate: refresh });
+    refresh();
   }
 
   private showDone(id: string, done: boolean): void {

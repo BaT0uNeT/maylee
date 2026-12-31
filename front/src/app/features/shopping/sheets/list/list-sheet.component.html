@@ -6,5 +6,11 @@
     <input type="text" formControlName="name" maxlength="30" placeholder="Ex. Bricolage" class="input-field" />
   </label>
 
-  <button type="submit" class="btn-primary" [disabled]="form.invalid">{{ submitLabel() }}</button>
+  <button type="submit" class="btn-primary flex flex-none items-center justify-center" [attr.aria-label]="submitLabel()" [disabled]="form.invalid">
+    @if (saving()) {
+      <ion-spinner name="crescent" aria-hidden="true" class="text-on-primary"></ion-spinner>
+    } @else {
+      {{ submitLabel() }}
+    }
+  </button>
 </form>

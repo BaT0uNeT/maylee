@@ -9,10 +9,20 @@
 
     <app-task-form [form]="form()" [categories]="categories()" />
 
-    <button type="submit" class="btn-primary" [disabled]="form().invalid">{{ submitLabel() }}</button>
+    <button type="submit" class="btn-primary flex flex-none items-center justify-center" [attr.aria-label]="submitLabel()" [disabled]="form().invalid">
+      @if (pending() === 'save') {
+        <ion-spinner name="crescent" aria-hidden="true" class="text-on-primary"></ion-spinner>
+      } @else {
+        {{ submitLabel() }}
+      }
+    </button>
     @if (task()) {
-      <button type="button" class="btn-danger -mt-2" (click)="delete()">
-        Supprimer la tâche
+      <button type="button" class="btn-danger -mt-2 flex flex-none items-center justify-center" aria-label="Supprimer la tâche" (click)="delete()">
+        @if (pending() === 'delete') {
+          <ion-spinner name="crescent" aria-hidden="true" class="text-danger"></ion-spinner>
+        } @else {
+          Supprimer la tâche
+        }
       </button>
     }
   </div>

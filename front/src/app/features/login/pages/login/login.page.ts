@@ -4,6 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { IonContent, IonIcon, IonSpinner, NavController, isPlatform } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, downloadOutline, eyeOffOutline, eyeOutline, keyOutline, lockClosedOutline, personOutline } from 'ionicons/icons';
+import { Subscription } from 'rxjs';
 
 import { INSTALLER_URL } from '@core/constants/update.constants';
 import { AuthService } from '@core/services/auth.service';
@@ -36,6 +37,8 @@ export class LoginPage {
   protected readonly status = signal<'idle' | 'sending' | 'done'>('idle');
   protected readonly error = signal<LoginError | undefined>(undefined);
 
+  private sending?: Subscription;
+
   protected readonly submitLabel = computed(() => (this.registering() ? 'Créer mon compte' : 'Se connecter'));
   protected readonly errorField = computed(() => this.error()?.field);
   // L'API ne dit pas lequel des deux est faux : ils passent en rouge ensemble
@@ -59,6 +62,8 @@ export class LoginPage {
   }
 
   protected showLogin(): void {
+    if (!this.registering()) return;
+    this.cancelSending();
     const { password, invitationCode } = this.form.controls;
     this.registering.set(false);
     invitationCode.disable();
@@ -67,6 +72,8 @@ export class LoginPage {
   }
 
   protected showRegister(): void {
+    if (this.registering()) return;
+    this.cancelSending();
     const { password, invitationCode } = this.form.controls;
     this.registering.set(true);
     invitationCode.enable();
@@ -78,19 +85,30 @@ export class LoginPage {
     this.passwordVisible.update((visible) => !visible);
   }
 
-  protected async submit(): Promise<void> {
+  protected submit(): void {
     if (this.form.invalid || this.status() !== 'idle') return;
     const { username, password, invitationCode } = this.form.getRawValue();
     this.error.set(undefined);
     this.status.set('sending');
-    try {
-      if (this.registering()) await this.auth.register({ username, password, invitationCode });
-      else await this.auth.login({ username, password });
-    } catch (error) {
-      this.error.set(toLoginError(error));
-      this.status.set('idle');
-      return;
-    }
+    const request = this.registering()
+      ? this.auth.register({ username, password, invitationCode })
+      : this.auth.login({ username, password });
+    this.sending = request.subscribe({
+      next: () => void this.leave(),
+      error: (error: unknown) => {
+        this.error.set(toLoginError(error));
+        this.status.set('idle');
+      },
+    });
+  }
+
+  private cancelSending(): void {
+    if (this.status() !== 'sending') return;
+    this.sending?.unsubscribe();
+    this.status.set('idle');
+  }
+
+  private async leave(): Promise<void> {
     this.status.set('done');
     await new Promise((resolve) => setTimeout(resolve, LEAVE_DURATION));
     await this.nav.navigateRoot('/tasks', { animated: true, animation: fadeIn });

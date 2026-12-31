@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, LOCALE_ID, computed, inject, input, linkedSignal, resource } from '@angular/core';
-import { IonIcon, ModalController } from '@ionic/angular';
+import { IonIcon, IonSpinner, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
 
@@ -14,7 +14,7 @@ import { dayAriaLabel, dayDotClass } from '../../utils/day-cell.utils';
 @Component({
   selector: 'app-day-picker-sheet',
   templateUrl: 'day-picker-sheet.component.html',
-  imports: [DatePipe, IonIcon, SheetHeaderComponent, SwipeDirective],
+  imports: [DatePipe, IonIcon, IonSpinner, SheetHeaderComponent, SwipeDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DayPickerSheetComponent {
@@ -38,6 +38,7 @@ export class DayPickerSheetComponent {
     loader: ({ params }) => this.tasks.listDates(params[0], params[params.length - 1]),
     defaultValue: [] as string[],
   });
+  protected readonly loading = this.markedDays.isLoading;
   protected readonly cells = computed(() => {
     const marked = new Set(this.markedDays.hasValue() ? this.markedDays.value() : []);
     return this.days().map((iso) => {

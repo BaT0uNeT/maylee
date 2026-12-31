@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ModalController } from '@ionic/angular';
+import { IonSpinner } from '@ionic/angular';
 
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
+import { SheetService } from '@core/services/sheet.service';
 import { ShoppingList } from '../../model/shopping-list.model';
 import { ShoppingListService } from '../../services/shopping-list.service';
 
@@ -11,14 +12,18 @@ import { ShoppingListService } from '../../services/shopping-list.service';
 @Component({
   selector: 'app-list-sheet',
   templateUrl: 'list-sheet.component.html',
-  imports: [ReactiveFormsModule, SheetHeaderComponent],
+  imports: [IonSpinner, ReactiveFormsModule, SheetHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListSheetComponent implements OnInit {
-  private readonly modals = inject(ModalController);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly sheets = inject(SheetService);
   private readonly service = inject(ShoppingListService);
 
   readonly list = input<ShoppingList>();
+  // Appelée si l'enregistrement se termine une fois la feuille refermée
+  readonly savedLate = input<() => void>();
+  protected readonly saving = signal(false);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(30)]],
@@ -33,11 +38,16 @@ export class ListSheetComponent implements OnInit {
   }
 
   protected async save(): Promise<void> {
-    if (this.form.invalid) return;
+    if (this.form.invalid || this.saving()) return;
     const name = this.form.getRawValue().name.trim();
     const editing = this.list();
-    if (editing) await this.service.rename(editing.id, name);
-    const list = editing ? { ...editing, name } : await this.service.create(name);
-    await this.modals.dismiss(list, SHEET_ROLES.confirm);
+    this.saving.set(true);
+    try {
+      if (editing) await this.service.rename(editing.id, name);
+      const list = editing ? { ...editing, name } : await this.service.create(name);
+      if (!(await this.sheets.close(this.host, list, SHEET_ROLES.confirm))) this.savedLate()?.();
+    } finally {
+      this.saving.set(false);
+    }
   }
 }

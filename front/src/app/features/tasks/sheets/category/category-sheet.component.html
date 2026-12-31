@@ -48,10 +48,20 @@
     </span>
   </ion-toggle>
 
-  <button type="submit" class="btn-primary" [disabled]="form.invalid || taken()">{{ submitLabel() }}</button>
+  <button type="submit" class="btn-primary flex flex-none items-center justify-center" [attr.aria-label]="submitLabel()" [disabled]="form.invalid || taken()">
+    @if (pending() === 'save') {
+      <ion-spinner name="crescent" aria-hidden="true" class="text-on-primary"></ion-spinner>
+    } @else {
+      {{ submitLabel() }}
+    }
+  </button>
   @if (canDelete()) {
-    <button type="button" class="btn-danger -mt-2" (click)="delete()">
-      Supprimer la catégorie
+    <button type="button" class="btn-danger -mt-2 flex flex-none items-center justify-center" aria-label="Supprimer la catégorie" (click)="delete()">
+      @if (pending() === 'delete') {
+        <ion-spinner name="crescent" aria-hidden="true" class="text-danger"></ion-spinner>
+      } @else {
+        Supprimer la catégorie
+      }
     </button>
   }
 </form>

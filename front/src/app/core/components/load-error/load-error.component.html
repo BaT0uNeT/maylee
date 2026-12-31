@@ -1,0 +1,9 @@
+<p class="m-0 text-section font-extrabold">Chargement impossible</p>
+<p class="m-0 text-body text-muted">Vérifie ta connexion, puis réessaie</p>
+<button type="button" class="btn-secondary mt-3 flex min-w-36 items-center justify-center px-6" [disabled]="loading()" (click)="retry.emit()">
+  @if (loading()) {
+    <ion-spinner name="crescent" role="status" aria-label="Chargement" class="size-6 text-ink"></ion-spinner>
+  } @else {
+    Réessayer
+  }
+</button>

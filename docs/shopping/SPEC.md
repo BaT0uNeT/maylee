@@ -53,7 +53,7 @@ Données                  listes : API Maylee, propres à chaque compte
 ```
 front/src/app/
 ├─ core/                      commun aux modules, importé par `@core/…`
-│  ├─ components/             menu-button (bouton du menu, posé dans l'en-tête de chaque module), check-button (case ronde)
+│  ├─ components/             menu-button (bouton du menu, posé dans l'en-tête de chaque module), check-button (case ronde), load-error (chargement impossible)
 │  ├─ constants/              palette de catégories ; modules du menu (Tâches, Courses)
 │  └─ model/                  CategoryColor
 └─ features/shopping/

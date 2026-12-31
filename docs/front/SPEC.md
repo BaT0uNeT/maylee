@@ -47,11 +47,11 @@ front/src/
 ├─ global.css                 Ionic + Tailwind ; expose le thème en classes (@theme)
 └─ app/
    ├─ app.routes.ts           / → /tasks (lazy)
-   ├─ core/                   transverse, importé par `@core/…` : constants/ (palette de catégories…), model/, utils/, services/ (SheetService, AlertService, ToastService, NotificationService), components/ (sheet-header, time-sheet, field-row, collapsible-section, menu-button, check-button)
+   ├─ core/                   transverse, importé par `@core/…` : constants/ (palette de catégories…), model/, utils/, services/ (SheetService, AlertService, ToastService, NotificationService), components/ (load-error, sheet-header, time-sheet, field-row, collapsible-section, menu-button, check-button)
    └─ features/tasks/         tout ce qui est propre à la todolist
       ├─ tasks.routes.ts      /tasks/day
       ├─ pages/               day ; settings
-      ├─ components/          day-header, week-strip, progress-card, task-card, task-form, category-list, load-error
+      ├─ components/          day-header, week-strip, progress-card, task-card, task-form, category-list
       ├─ directives/          day-swipe (balayage entre les jours)
       ├─ model/               types (M2, complétés en M3)
       ├─ constants/           catégories, priorités…
