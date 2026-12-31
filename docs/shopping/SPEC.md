@@ -16,7 +16,7 @@ Pages (routées)          shopping.page        en-tête, onglets Liste / Recette
    │
 Onglets                  list-tab, recipes-tab : chacun charge ses données
    │
-Composants               shopping-item, recipe-card, recipe-hero…
+Composants               shopping-item, category-badge, recipe-card, recipe-hero…
    │                     affichage seul : inputs, outputs
    │
 Service                  ShoppingListService  listes du compte, dernière ouverte sur l'appareil
@@ -61,10 +61,10 @@ front/src/app/
    ├─ pages/                  shopping ; recipe-detail
    ├─ tabs/                   list-tab, recipes-tab : contenu de chaque onglet
    ├─ sheets/                 lists (choisir ou supprimer une liste), list (en créer ou renommer une)
-   ├─ components/             shopping-item, recipe-card, recipe-hero…
-   ├─ model/                  article, types de l'API
-   ├─ constants/              types de plat, recettes d'exemple
+   ├─ components/             shopping-item, category-badge, recipe-card, recipe-hero…
+   ├─ model/                  article, produit, types de l'API
+   ├─ constants/              catégories de produits, types de plat, recettes d'exemple
    ├─ services/               ShoppingListService, ShoppingItemService, ProductService
    ├─ state/                  RecipesStore
-   └─ utils/                  recherche de produits, saisie libre, semaine
+   └─ utils/                  recherche de produits, saisie libre, articles par catégorie, semaine
 ```

@@ -7,4 +7,4 @@ export const TASKS_URL = `${API_URL}/tasks`;
 export const CATEGORIES_URL = `${API_URL}/categories`;
 export const SHOPPING_LISTS_URL = `${API_URL}/shopping-lists`;
 export const SHOPPING_ITEMS_URL = `${API_URL}/shopping-items`;
-export const PRODUCTS_URL = `${API_URL}/products`;
+export const SHOPPING_PRODUCTS_URL = `${API_URL}/shopping-products`;

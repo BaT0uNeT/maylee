@@ -50,14 +50,17 @@
 
 @if (searching()) {
   <ul class="m-0 list-none p-0">
-    @for (name of choices(); track $index) {
+    @for (choice of choices(); track $index) {
       <li>
-        <button type="button" class="flex min-h-14 w-full items-center gap-3 bg-transparent p-0 text-left text-task font-semibold text-ink transition enabled:active:scale-98 disabled:opacity-50" [disabled]="!list()" (click)="add(name)">
+        <button type="button" class="flex min-h-14 w-full items-center gap-3 bg-transparent p-0 text-left text-task font-semibold text-ink transition enabled:active:scale-98 disabled:opacity-50" [disabled]="!list()" (click)="add(choice.name)">
+          @if (choice.category; as category) {
+            <app-category-badge [category]="category" />
+          }
           <span class="min-w-0 flex-1 wrap-anywhere">
             @if ($first) {
               Ajouter « {{ text() }} »
             } @else {
-              {{ name }}
+              {{ choice.name }}
             }
           </span>
           <span aria-hidden="true" class="flex size-9 flex-none items-center justify-center rounded-full bg-primary-tint text-coral">
@@ -68,9 +71,13 @@
     }
   </ul>
 } @else if (items().length) {
-  @if (toBuy().length) {
-    <ul class="m-0 mb-4.5 flex list-none flex-col gap-2 p-0">
-      @for (item of toBuy(); track item.id) {
+  @for (group of groups(); track group.category) {
+    <h3 class="m-0 mb-2 flex items-center gap-2 text-body font-extrabold">
+      <app-category-badge [category]="group.category" small />
+      {{ group.label }}
+    </h3>
+    <ul class="m-0 mb-4.5 flex list-none flex-col gap-1.5 p-0">
+      @for (item of group.items; track item.id) {
         <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (remove)="removeItem(item)" /></li>
       }
     </ul>

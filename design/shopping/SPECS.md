@@ -29,15 +29,16 @@ Mêmes noms que le thème clair. Le thème vivant est `front/src/theme/variables
 
 Catégories en sombre (`--td-cat-N-bg` / `-fg` / `-accent`), les mêmes que les cartes de tâches :
 
-| Cat. | Usage | Fond | Texte | Bouton |
-|---|---|---|---|---|
-| 1 | Pâtes | `#40338A` | `#D3C9FF` | `#A996FF` |
-| 2 | Végétarien | `#12573F` | `#8FF0C0` | `#3FDC97` |
-| 3 | Poisson | `#154C86` | `#A8D5FF` | `#58B0FF` |
-| 4 | Au four | `#73400F` | `#FFC894` | `#FF9F4D` |
-| 5 | Viande | `#7A2549` | `#FFB8D2` | `#FF7FAE` |
-| 6 | Lidl Plus, coupons, hors ligne | `#655008` | `#FFE08A` | — |
-| 8 | Article ajouté à la main | `#3F4C63` | `#D3DCEC` | — |
+| Cat. | Recettes et autres | Aliments (Liste) | Fond | Texte | Bouton |
+|---|---|---|---|---|---|
+| 1 | Pâtes | Épicerie | `#40338A` | `#D3C9FF` | `#A996FF` |
+| 2 | Végétarien | Fruits et légumes | `#12573F` | `#8FF0C0` | `#3FDC97` |
+| 3 | Poisson | Poissons, Surgelés | `#154C86` | `#A8D5FF` | `#58B0FF` |
+| 4 | Au four | Pain et viennoiseries | `#73400F` | `#FFC894` | `#FF9F4D` |
+| 5 | Viande | Viandes et charcuterie | `#7A2549` | `#FFB8D2` | `#FF7FAE` |
+| 6 | Lidl Plus, coupons, hors ligne | Crèmerie et œufs | `#655008` | `#FFE08A` | — |
+| 7 | — | Boissons | `#0D5358` | `#8FF0EA` | — |
+| 8 | Liste ouverte dans « Mes listes » | Maison et hygiène, Autre | `#3F4C63` | `#D3DCEC` | — |
 
 Sur une carte teintée, les pastilles ont le fond `--td-surface` et le texte à la couleur de la catégorie ; « Lidl Plus » y est en `#FFE08A`. Le détail d'une recette prend `cat-accent-N`, comme le formulaire d'une tâche.
 
@@ -48,7 +49,8 @@ Sur une carte teintée, les pastilles ont le fond `--td-surface` et le texte à 
 - **Détail** ([Detail.dc.html](screens/Detail.dc.html)) : page ; en-tête teinté compact (environ 140 px, coins bas 28) : retour, type et coupons sur une ligne, titre 20/800, puis temps, portions et promos sur une ligne (15/700, temps à l'accent) ; ingrédients en liste (badges « Promo » et « Lidl Plus » teintés, prix) ; encart « Coupons Lidl Plus à activer » (cat. 6) ; étapes 17/26 numérotées « 01 » et bouton collant « Ajouter à la liste » (56, rayon 16) à la couleur du type ; en-tête condensé au défilement.
 - **Toast** ([Toast.dc.html](screens/Toast.dc.html)) : fond surface avec bord doux, rayon 18, coche blanche, « 8 ingrédients ajoutés à la liste », lien « Voir » à la couleur du type ; le bouton devient « Ajouté à la liste » (primaire teinté).
 - **États** ([Etats.dc.html](screens/Etats.dc.html)) : squelettes ; « Recettes en préparation » + « Réessayer » ; bandeau « Hors connexion » (cat. 6) au-dessus des recettes déjà chargées ; erreur + « Réessayer ».
-- **Liste** ([Liste.dc.html](screens/Liste.dc.html)) : tout reste fixe jusqu'au champ, seule la liste défile ; au-dessus du champ, nom de la liste en titre (26/800, coupé par « … »), nombre d'articles à acheter dessous (13/600, texte secondaire) et bouton « Mes listes » à droite (44, fond corail, texte 15/800 et icône `albums` foncés comme le « + »), qui ouvre la feuille « Mes listes » (lignes comme celles des articles : coche de la liste ouverte, nom, puis crayon (neutre) et corbeille (danger) sans fond, zones de 44 ; noms alignés, avec ou sans coche ; pas de corbeille s'il n'y a qu'une liste ; liste ouverte en ardoise ; bouton « Nouvelle liste ») ; champ « Ajouter un article » (« Ajouter à Bricolage » dès la deuxième liste) en pastille (48, fond surface, sans contour, loupe dans un rond corail 36, curseur corail) ; bouton rond corail 60 en bas à droite, comme dans Tâches, qui place le curseur dans le champ ; dès la première lettre, les suggestions remplacent la liste (lignes de 56 sans fond, « Ajouter « pat » » en premier, « + » corail dans un rond primaire teinté 36, zone 44) et le bouton devient une croix (primaire teinté) ; vide : phrase + « Voir les recettes » ; lignes à la couleur de la recette d'origine, ardoise (cat. 8) sans recette (case ronde 26 dans 44, nom, recette d'origine 12 px, quantité à droite, corbeille) ; « Dans le panier » grisé et barré.
+- **Liste** ([Liste.dc.html](screens/Liste.dc.html)) : tout reste fixe jusqu'au champ, seule la liste défile ; au-dessus du champ, nom de la liste en titre (26/800, coupé par « … »), nombre d'articles à acheter dessous (13/600, texte secondaire) et bouton « Mes listes » à droite (44, fond corail, texte 15/800 et icône `albums` foncés comme le « + »), qui ouvre la feuille « Mes listes » (lignes comme celles des articles : coche de la liste ouverte, nom, puis crayon (neutre) et corbeille (danger) sans fond, zones de 44 ; noms alignés, avec ou sans coche ; pas de corbeille s'il n'y a qu'une liste ; liste ouverte en ardoise ; bouton « Nouvelle liste ») ; champ « Ajouter un article » (« Ajouter à Bricolage » dès la deuxième liste) en pastille (48, fond surface, sans contour, loupe dans un rond corail 36, curseur corail) ; bouton rond corail 60 en bas à droite, comme dans Tâches, qui place le curseur dans le champ ; dès la première lettre, les suggestions remplacent la liste (lignes de 56 sans fond, « Ajouter « pat » » en premier, sans pastille ; chaque produit a sa pastille de catégorie : rond 36, fond et icône 20 à la couleur de la catégorie ; « + » corail dans un rond primaire teinté 36, zone 44) et le bouton devient une croix (primaire teinté) ; vide : phrase + « Voir les recettes » ; articles à acheter regroupés par catégorie, dans l'ordre du magasin (celui de la légende de la planche), sans les catégories vides ; en-tête de groupe : pastille 28 (icône 16) et nom 15/800 ; lignes sur fond `--td-surface`, espacées de 6 : case ronde 26 dans 44 cerclée à la couleur de la catégorie, nom, recette d'origine 12 px, quantité à droite, corbeille en texte secondaire ; « Dans le panier » à plat, sans catégories, grisé et barré.
+- **Modifier un article** ([Article.dc.html](screens/Article.dc.html)) : feuille du bas ouverte en touchant une ligne, dans le panier aussi (la case et la corbeille gardent leur rôle) ; titre : nom de l'article ; **quantité** : un seul champ (48, « Aucune » si vide) où l'on écrit un nombre et une unité libre facultative, comme dans la liste (« 1,5 kg », « 2 boîtes »), exemples dessous (12/600, texte secondaire) ; **catégorie** : pour un produit ajouté par le compte, dix pastilles de 40 dans l'ordre du magasin (icône 16 à la couleur de la catégorie, nom 13/700 ; choisie : fond, texte et contour de la catégorie) ; pour un produit courant, catégorie en lecture seule (pastille 36, « Produit courant : sa catégorie ne change pas ») ; bouton « Enregistrer ».
 
 Dans les planches, les données (recettes, promos) sont fictives. « Tirer pour recharger » est dessiné mais réservé au branchement de l'API. Pas de notion d'utilisateur pour l'instant.
 
@@ -76,3 +78,8 @@ Dans les planches, les données (recettes, promos) sont fictives. « Tirer pour 
 | Rechercher, annuler | `search-outline` / `close-outline` |
 | Réessayer, hors ligne, erreur | `refresh-outline` / `cloud-offline-outline` / `alert-circle-outline` |
 | Toast, case cochée | `checkmark` |
+| Fruits et légumes / Poissons | `nutrition-outline` / `fish-outline` |
+| Crèmerie et œufs / Épicerie | `egg-outline` / `basket-outline` |
+| Boissons / Surgelés | `wine-outline` / `snow-outline` |
+| Maison et hygiène / Autre | `home-outline` / `ellipsis-horizontal-outline` |
+| Pain et viennoiseries / Viandes et charcuterie | SVG maison (tracés dans la planche, grille 512, trait 32 comme Ionicons) |

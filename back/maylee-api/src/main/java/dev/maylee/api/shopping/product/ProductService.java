@@ -1,5 +1,6 @@
 package dev.maylee.api.shopping.product;
 
+import dev.maylee.api.shopping.product.dto.ProductResponse;
 import dev.maylee.common.product.ProductKeys;
 import java.util.List;
 import java.util.UUID;
@@ -19,6 +20,11 @@ public class ProductService {
     @Transactional(readOnly = true)
     List<String> listNames(UUID userId) {
         return products.findAvailable(userId).stream().map(ProductEntity::getName).toList();
+    }
+
+    @Transactional(readOnly = true)
+    List<ProductResponse> list(UUID userId) {
+        return products.findAvailable(userId).stream().map(ProductEntity::toResponse).toList();
     }
 
     // Un nom encore inconnu devient un produit du compte, proposé la prochaine fois

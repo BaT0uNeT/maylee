@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Courses › Modifier un article</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button,input{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 890px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">7 · Courses › Modifier un article <span style="font-weight: 600; color: #5D5878">— en touchant sa ligne</span></h1>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{phones}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">{{p.title}} <span style="font-weight: 500; color: #5D5878">— {{p.caption}}</span></p>
+<div style="position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{p.t.bg}}; color: {{p.t.text}}; box-shadow: 0 24px 60px rgba(16,25,34,.4); display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; border-radius: 999px; border: none; background: {{p.t.primaryTint}}; color: {{p.t.primaryDark}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<span style="font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Courses</span>
+</div>
+<div role="tablist" aria-label="Onglets Courses" style="display: flex; padding: 4px; border-radius: 16px; background: {{p.t.segBg}}">
+<button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: {{p.t.segOn}}; color: {{p.t.segOnText}}; font-size: 15px; font-weight: 800">Liste</button>
+<button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: transparent; color: {{p.t.segOffText}}; font-size: 15px; font-weight: 700">Recettes</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="min-width: 0">
+<h2 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em">Semaine</h2>
+<p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: {{p.t.text2}}">3 articles à acheter</p>
+</div>
+<button style="height: 44px; flex: none; padding: 0 14px; border: none; border-radius: 16px; background: {{p.t.coral}}; color: #1B1535; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 3h10M5 6h14"/></svg>Mes listes</button>
+</div>
+<label style="height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 6px; border-radius: 999px; background: {{p.t.surface}}; box-sizing: border-box">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: {{p.t.coral}}; color: #1B1535; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>
+<input aria-label="Ajouter un article" placeholder="Ajouter un article" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: {{p.t.text}}; caret-color: {{p.t.coral}}; font-size: 16px; font-weight: 500; cursor: text"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 0 20px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 800"><span style="width: 28px; height: 28px; flex: none; border-radius: 999px; background: {{g.cat.bg}}; color: {{g.cat.ink}}; display: grid; place-items: center"><svg style="flex: none" width="16" height="16" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.cat.icon}}"/></svg></span>{{g.cat.label}}</h3>
+<div style="display: flex; align-items: center; height: 56px; padding: 0 16px; border-radius: 20px; background: {{p.t.surface}}; box-sizing: border-box; font-size: 16px; font-weight: 700"><span style="flex: 1">{{g.name}}</span><span style="font-weight: 600; color: {{p.t.text3}}">{{g.qty}}</span></div>
+</section>
+</sc-for>
+</div>
+<div style="position: absolute; inset: 0; background: {{p.t.overlay}}"></div>
+<form role="dialog" aria-label="Modifier {{p.name}}" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 20px; border-radius: 28px 28px 0 0; background: {{p.t.surface}}; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; min-width: 0; font-size: 20px; line-height: 26px; font-weight: 800">{{p.name}}</h2>
+<button type="button" aria-label="Fermer" style="width: 44px; height: 44px; flex: none; margin-right: -10px; border: none; background: transparent; color: {{p.t.text}}; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="quantity" style="font-size: 13px; line-height: 16px; font-weight: 700">Quantité</label>
+<input id="quantity" placeholder="Aucune" aria-describedby="quantity-hint" value="{{p.qty}}" style="height: 48px; padding: 0 14px; border: 1px solid {{p.t.field}}; border-radius: 14px; background: {{p.t.surface}}; color: {{p.t.text}}; font-size: 15px; font-weight: 500; box-sizing: border-box; cursor: text">
+<span id="quantity-hint" style="font-size: 12px; line-height: 16px; font-weight: 600; color: {{p.t.text2}}">Ex. 3, 500 g, 1,5 kg, 2 boîtes</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 16px; font-weight: 700">Catégorie</span>
+<sc-if value="{{p.own}}" hint-placeholder-val="{{true}}">
+<div role="group" aria-label="Catégorie" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{p.chips}}" as="c" hint-placeholder-count="10">
+<button type="button" aria-pressed="{{c.on}}" style="height: 40px; padding: 0 12px 0 10px; border: 1px solid {{c.border}}; border-radius: 999px; background: {{c.bg}}; color: {{c.ink}}; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: grid; color: {{c.iconInk}}"><svg style="flex: none" width="16" height="16" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"/></svg></span>{{c.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{p.common}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 44px"><span style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: {{p.cat.bg}}; color: {{p.cat.ink}}; display: grid; place-items: center"><svg style="flex: none" width="20" height="20" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.cat.icon}}"/></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{p.cat.label}}</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: {{p.t.text2}}">Produit courant : sa catégorie ne change pas</span></span></div>
+</sc-if>
+</div>
+<button style="height: 52px; border: none; border-radius: 16px; background: {{p.t.primary}}; color: {{p.t.onPrimary}}; font-size: 16px; font-weight: 800">Enregistrer</button>
+</form>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":890,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = { bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3', border: '#34465A', field: '#71849A',
+      primary: '#F4F4F5', onPrimary: '#121214', primaryTint: '#293847', primaryDark: '#DCE5EE', coral: '#FF7D5E',
+      segBg: '#1B2733', segOn: '#F4F4F5', segOnText: '#121214', segOffText: '#A3B2C2', overlay: 'rgba(0,0,0,.62)' };
+    const slate = { bg: '#3F4C63', ink: '#D3DCEC' };
+    const cats = {
+      produce: { label: 'Fruits et légumes', bg: '#12573F', ink: '#8FF0C0', icon: 'M352 128c-32.26-2.89-64 16-96 16s-63.75-19-96-16c-64 6-96 64-96 160 0 80 64 192 111.2 192s51.94-24 80.8-24 33.59 24 80.8 24S448 368 448 288c0-96-29-154-96-160ZM264 104c0-40 24-64 56-68M216 288v32M296 288v32' },
+      bakery: { label: 'Pain et viennoiseries', bg: '#73400F', ink: '#FFC894', icon: 'M128 432V256c-40-8-72-38-72-80 0-60 84-96 200-96s200 36 200 96c0 42-32 72-72 80v176a16 16 0 0 1-16 16H144a16 16 0 0 1-16-16Z' },
+      meat: { label: 'Viandes et charcuterie', bg: '#7A2549', ink: '#FFB8D2', icon: 'M196 316c-46-66-26-166 40-218 64-50 154-42 194-2s40 124-12 186-156 80-222 34ZM182 294l-54 54a36 36 0 1 0-14 50 36 36 0 1 0 50-14l54-54' },
+      fish: { label: 'Poissons', bg: '#154C86', ink: '#A8D5FF', icon: 'M240 152c-50.71 12.21-94.15 52.31-120.3 73.43a261 261 0 0 0-23.81-19.58C59.53 179.29 16 176 16 176s11.37 51.53 41.36 79.83C27.37 284.14 16 335.67 16 335.67s43.53-3.29 79.89-29.85a259 259 0 0 0 23.61-19.41c26.1 21.14 69.74 61.34 120.5 73.59l-16 56c39.43-6.67 78.86-35.51 94.72-48.25C448 362 496 279 496 256c0-22-48-106-176.89-111.73C303.52 131.78 263.76 102.72 224 96ZM416 240h.01M378.37 356a199.22 199.22 0 0 1 0-200' },
+      dairy: { label: 'Crèmerie et œufs', bg: '#655008', ink: '#FFE08A', icon: 'M256 48C192 48 96 171.69 96 286.55S160 464 256 464s160-62.59 160-177.45S320 48 256 48Z' },
+      grocery: { label: 'Épicerie', bg: '#40338A', ink: '#D3C9FF', icon: 'M68.4 192A20.38 20.38 0 0 0 48 212.2a17.9 17.9 0 0 0 .8 5.5L100.5 400a40.46 40.46 0 0 0 39.1 29.5h232.8a40.88 40.88 0 0 0 39.3-29.5l51.7-182.3.6-5.5a20.38 20.38 0 0 0-20.4-20.2zm193.32 160.07A42.07 42.07 0 1 1 304 310a42.27 42.27 0 0 1-42.28 42.07ZM160 192l96-128 96 128' },
+      drinks: { label: 'Boissons', bg: '#0D5358', ink: '#8FF0EA', icon: 'M398.57 80H113.43v16S87.51 272 256 272 398.57 96 398.57 96ZM256 272v160M352 432H160M112 160h288' },
+      frozen: { label: 'Surgelés', bg: '#154C86', ink: '#A8D5FF', icon: 'M256 32v448M313.72 80A111.47 111.47 0 0 1 256 96a111.47 111.47 0 0 1-57.72-16M198.28 432a112.11 112.11 0 0 1 115.44 0M449.99 144 62.01 368M437.27 218a112.09 112.09 0 0 1-57.71-100M74.73 294a112.09 112.09 0 0 1 57.71 100M62.01 144l387.98 224M74.73 218a112.09 112.09 0 0 0 57.71-100M437.27 294a112.09 112.09 0 0 0-57.71 100' },
+      household: { label: 'Maison et hygiène', ...slate, icon: 'M80 212v236a16 16 0 0 0 16 16h96V328a24 24 0 0 1 24-24h80a24 24 0 0 1 24 24v136h96a16 16 0 0 0 16-16V212M480 256 266.89 52c-5-5.28-16.69-5.34-21.78 0L32 256M400 179V64h-48v69' },
+      other: { label: 'Autre', ...slate, icon: 'M224 256a32 32 0 1 0 64 0 32 32 0 1 0-64 0M384 256a32 32 0 1 0 64 0 32 32 0 1 0-64 0M64 256a32 32 0 1 0 64 0 32 32 0 1 0-64 0' }
+    };
+    const chips = (selected) => Object.values(cats).map((c) => c === selected
+      ? { ...c, on: 'true', border: c.ink, iconInk: c.ink } : { ...c, on: 'false', bg: t.surface, ink: t.text, border: t.border, iconInk: c.ink });
+    const groups = [
+      { cat: cats.produce, name: 'Pommes de terre', qty: '1,5 kg' },
+      { cat: cats.dairy, name: 'Bûche de chèvre', qty: '180 g' },
+      { cat: cats.grocery, name: 'Pois cassés', qty: '2 boîtes' }
+    ];
+    const phones = [
+      { t, title: 'Produit courant', caption: 'quantité seulement', name: 'Pommes de terre', qty: '1,5 kg', common: true, own: false, cat: cats.produce },
+      { t, title: 'Produit ajouté par le compte', caption: 'quantité et catégorie', name: 'Pois cassés', qty: '2 boîtes', common: false, own: true, chips: chips(cats.grocery) }
+    ];
+    return { phones, groups };
+  }
+}
+</script>
+</body>
+</html>

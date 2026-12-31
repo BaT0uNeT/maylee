@@ -57,7 +57,7 @@ class ShoppingItemEntity {
     }
 
     ShoppingItemResponse toResponse() {
-        return new ShoppingItemResponse(id, product.getName(), quantity, unit, checked);
+        return new ShoppingItemResponse(id, product.getName(), product.getCategory(), quantity, unit, checked);
     }
 
     // Total dans la plus grande des deux unités ; faux si elles ne s'additionnent pas : l'article ne change pas

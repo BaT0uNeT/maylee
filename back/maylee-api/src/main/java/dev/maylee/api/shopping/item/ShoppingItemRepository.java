@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 interface ShoppingItemRepository extends JpaRepository<ShoppingItemEntity, UUID> {
 
-    // Produits chargés dans la même requête, pour lire leur nom
+    // Produits chargés dans la même requête, pour lire leur nom et leur catégorie
     @EntityGraph(attributePaths = "product")
     List<ShoppingItemEntity> findByShoppingListOrderByCreatedAt(ShoppingListEntity shoppingList);
 

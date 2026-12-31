@@ -1,6 +1,9 @@
+import { ProductCategory } from './product.model';
+
 export interface ShoppingItem {
   id: string;
   name: string;
+  category: ProductCategory;
   quantity?: number;
   unit?: string;
   // Dans le panier
@@ -8,4 +11,4 @@ export interface ShoppingItem {
 }
 
 // Saisie d'un article ; le reste est fixé par l'API
-export type NewShoppingItem = Omit<ShoppingItem, 'id' | 'checked'>;
+export type NewShoppingItem = Omit<ShoppingItem, 'id' | 'category' | 'checked'>;

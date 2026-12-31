@@ -5,6 +5,7 @@ import { addIcons } from 'ionicons';
 import { trashOutline } from 'ionicons/icons';
 
 import { CheckButtonComponent } from '@core/components/check-button/check-button.component';
+import { PRODUCT_CATEGORIES } from '../../constants/product-category.constants';
 import { ShoppingItem } from '../../model/shopping-item.model';
 
 @Component({
@@ -18,6 +19,7 @@ export class ShoppingItemComponent {
   readonly toggleCheck = output();
   readonly remove = output();
 
+  protected readonly color = computed(() => PRODUCT_CATEGORIES[this.item().category].color);
   protected readonly checkLabel = computed(() => {
     const { name, checked } = this.item();
     return checked ? `Retirer « ${name} » du panier` : `Mettre « ${name} » dans le panier`;

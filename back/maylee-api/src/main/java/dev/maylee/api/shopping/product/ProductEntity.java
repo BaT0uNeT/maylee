@@ -1,6 +1,10 @@
 package dev.maylee.api.shopping.product;
 
+import dev.maylee.api.shopping.product.dto.ProductCategory;
+import dev.maylee.api.shopping.product.dto.ProductResponse;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -20,15 +24,27 @@ public class ProductEntity {
 
     private String name;
 
+    @Enumerated(EnumType.STRING)
+    private ProductCategory category;
+
     protected ProductEntity() {
     }
 
     ProductEntity(UUID userId, String name) {
         this.userId = userId;
         this.name = name;
+        this.category = ProductCategory.OTHER;
+    }
+
+    ProductResponse toResponse() {
+        return new ProductResponse(name, category);
     }
 
     public String getName() {
         return name;
+    }
+
+    public ProductCategory getCategory() {
+        return category;
     }
 }

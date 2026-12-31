@@ -99,7 +99,7 @@ Catégories de départ (Santé, Travail, Sport) : créées par `CategoryService`
 
 ## API : liste de courses (module `shopping`)
 
-Sous-packages `list` (listes du compte), `item` (articles d'une liste) et `product` (produits à suggérer) ; `item` appelle `ShoppingListService` et `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a pas de nom à lui : « pates » s'affiche « Pâtes ». Un article appartient à une liste, qui appartient à un compte ; un nouveau compte a une liste « Courses ». Listes et articles dans l'ordre d'ajout.
+Sous-packages `list` (listes du compte), `item` (articles d'une liste) et `product` (produits à suggérer) ; `item` appelle `ShoppingListService` et `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a ni nom ni catégorie à lui : « pates » s'affiche « Pâtes ». Un article appartient à une liste, qui appartient à un compte ; un nouveau compte a une liste « Courses ». Listes et articles dans l'ordre d'ajout.
 
 Les routes `GET` et `POST` des articles prennent `?listId=` ; sans lui, la première liste du compte (applis pas encore à jour).
 
@@ -109,11 +109,14 @@ Les routes `GET` et `POST` des articles prennent `?listId=` ; sans lui, la premi
 | `POST /api/shopping-lists` | Créer : `{ name }`, 30 caractères au plus |
 | `PUT /api/shopping-lists/{id}` | Renommer : `{ name }` |
 | `DELETE /api/shopping-lists/{id}` | Supprimer avec ses articles ; 409 si c'est la dernière du compte |
-| `GET /api/shopping-items` | Articles de la liste |
+| `GET /api/shopping-items` | Articles de la liste, avec la catégorie de leur produit (`category`) |
 | `POST /api/shopping-items` | Ajouter : `{ name, quantity?, unit? }` ; un nom inconnu devient un produit du compte ; même produit déjà à acheter et unités compatibles : quantités additionnées, dans la plus grande unité |
 | `PUT /api/shopping-items/{id}/checked` | Mettre dans le panier ou l'en retirer : `{ checked }` |
 | `DELETE /api/shopping-items/{id}` | Supprimer un article ; son produit reste |
-| `GET /api/products` | Noms des produits à suggérer : communs (`user_id` absent) et ceux du compte |
+| `GET /api/shopping-products` | Produits à suggérer : `{ name, category }`, communs (`user_id` absent) et ceux du compte |
+| `GET /api/products` | Les mêmes, noms seuls : pour les applis pas encore à jour, à supprimer ensuite |
+
+`category`, dans l'ordre du magasin : `produce` (fruits et légumes), `bakery` (pain), `meat` (viandes), `fish` (poissons), `dairy` (crèmerie), `grocery` (épicerie), `drinks` (boissons), `frozen` (surgelés), `household` (maison et hygiène), `other` (autre, pour un nom inconnu).
 
 Tables au singulier ; `app_user` car `user` est réservé par Postgres.
 

@@ -9,7 +9,9 @@ import { add, albumsOutline, closeOutline, searchOutline } from 'ionicons/icons'
 import { LoadErrorComponent } from '@core/components/load-error/load-error.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
 import { SheetService } from '@core/services/sheet.service';
+import { CategoryBadgeComponent } from '../../components/category-badge/category-badge.component';
 import { ShoppingItemComponent } from '../../components/shopping-item/shopping-item.component';
+import { Product, ProductCategory } from '../../model/product.model';
 import { ShoppingItem } from '../../model/shopping-item.model';
 import { ShoppingList } from '../../model/shopping-list.model';
 import { ProductService } from '../../services/product.service';
@@ -17,13 +19,13 @@ import { ShoppingItemService } from '../../services/shopping-item.service';
 import { ShoppingListService } from '../../services/shopping-list.service';
 import { ListSheetComponent } from '../../sheets/list/list-sheet.component';
 import { ListsSheetComponent } from '../../sheets/lists/lists-sheet.component';
-import { parseItem } from '../../utils/item-input.utils';
 import { searchProducts } from '../../utils/product-search.utils';
+import { groupByCategory, parseItem } from '../../utils/shopping-item.utils';
 
 @Component({
   selector: 'app-list-tab',
   templateUrl: 'list-tab.component.html',
-  imports: [I18nPluralPipe, IonIcon, IonSpinner, LoadErrorComponent, ReactiveFormsModule, ShoppingItemComponent],
+  imports: [CategoryBadgeComponent, I18nPluralPipe, IonIcon, IonSpinner, LoadErrorComponent, ReactiveFormsModule, ShoppingItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-full flex-col px-screen pb-safe-6' },
 })
@@ -47,19 +49,20 @@ export class ListTabComponent {
     loader: ({ params: listId }) => this.itemService.list(listId),
     defaultValue: [] as ShoppingItem[],
   });
-  private readonly productNames = resource({ loader: () => this.productService.listNames(), defaultValue: [] as string[] });
+  private readonly savedProducts = resource({ loader: () => this.productService.list(), defaultValue: [] as Product[] });
 
   protected readonly items = computed(() => (this.savedItems.hasValue() ? this.savedItems.value() : []));
-  private readonly products = computed(() => (this.productNames.hasValue() ? this.productNames.value() : []));
+  private readonly products = computed(() => (this.savedProducts.hasValue() ? this.savedProducts.value() : []));
   // Nombre d'articles en cours d'ajout
   private readonly adding = signal(0);
   protected readonly loading = computed(() => this.savedLists.isLoading() || this.savedItems.isLoading() || this.adding() > 0);
   // Chargement pendant que la liste ou les suggestions restent affichées
   protected readonly refreshing = computed(() =>
-    this.searching() ? this.loading() || this.productNames.isLoading() : this.loading() && this.items().length > 0,
+    this.searching() ? this.loading() || this.savedProducts.isLoading() : this.loading() && this.items().length > 0,
   );
   protected readonly loadFailed = computed(() => !!this.savedLists.error() || !!this.savedItems.error());
   protected readonly toBuy = computed(() => this.items().filter(({ checked }) => !checked));
+  protected readonly groups = computed(() => groupByCategory(this.toBuy()));
   protected readonly inBasket = computed(() => this.items().filter(({ checked }) => checked));
 
   protected readonly form = inject(NonNullableFormBuilder).group({ name: '' });
@@ -70,8 +73,11 @@ export class ListTabComponent {
   protected readonly text = computed(() => this.name().trim());
   protected readonly searching = computed(() => !!this.text());
   private readonly typed = computed(() => parseItem(this.text()));
-  // Le nom saisi, puis les produits trouvés
-  protected readonly choices = computed(() => [this.typed().name, ...searchProducts(this.products(), this.typed().name)]);
+  // Le nom saisi, sans catégorie, puis les produits trouvés
+  protected readonly choices = computed((): { name: string; category?: ProductCategory }[] => {
+    const { name } = this.typed();
+    return [{ name }, ...searchProducts(this.products(), name)];
+  });
 
   constructor() {
     addIcons({ add, albumsOutline, closeOutline, searchOutline });
@@ -91,7 +97,7 @@ export class ListTabComponent {
     try {
       await this.itemService.create(list.id, item);
       this.savedItems.reload();
-      this.productNames.reload();
+      this.savedProducts.reload();
     } catch {
       // Déjà signalé par un toast
     } finally {
@@ -145,7 +151,7 @@ export class ListTabComponent {
   protected reload(): void {
     this.savedLists.reload();
     this.savedItems.reload();
-    this.productNames.reload();
+    this.savedProducts.reload();
   }
 
   // Changement immédiat à l'écran, annulé si l'enregistrement échoue

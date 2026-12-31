@@ -76,6 +76,11 @@ Ce que chaque étape du back débloque côté Courses :
 | Profils dans l'API (K10) | Écran Profil |
 | 11 | Recettes sur le téléphone, API en HTTPS |
 
+À prévoir pour « Ajouter à la liste » avec les vraies recettes (C3 étape 4) :
+
+- **Catégorie donnée par l'IA** : champ `category` dans `Ingredient`, choisi parmi les dix de S15 (`ProductCategory` déplacé dans `maylee-common`), « autre » si la réponse est hors liste ; utilisée seulement pour créer un produit inconnu, un produit connu garde la sienne.
+- **Singulier et pluriel** : « Oignon » et « Oignons » doivent donner le même produit, sinon doublon en « Autre » et quantités non additionnées ; demander aussi à l'IA des noms courants, sans « émincé » ni « bien mûr ».
+
 ---
 
 ## Questions ouvertes
