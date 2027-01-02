@@ -27,6 +27,9 @@ public class ProductEntity {
     @Enumerated(EnumType.STRING)
     private ProductCategory category;
 
+    // Numéro de la fiche sur lidl.fr ; absent si ce n'est pas un produit Lidl
+    private String reference;
+
     protected ProductEntity() {
     }
 
@@ -50,6 +53,10 @@ public class ProductEntity {
 
     public void setCategory(ProductCategory category) {
         this.category = category;
+    }
+
+    public String getReference() {
+        return reference;
     }
 
     // Saisi par un compte, et non commun à tous
