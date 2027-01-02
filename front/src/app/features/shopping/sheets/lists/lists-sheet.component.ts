@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal } from '@angular/core';
 import { IonIcon, IonSpinner, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { checkmarkOutline, pencilOutline, trashOutline } from 'ionicons/icons';
+import { checkmarkOutline, trashOutline } from 'ionicons/icons';
 
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
@@ -31,7 +31,7 @@ export class ListsSheetComponent {
   protected readonly deletingId = signal<string | undefined>(undefined);
 
   constructor() {
-    addIcons({ checkmarkOutline, pencilOutline, trashOutline });
+    addIcons({ checkmarkOutline, pencil: 'assets/icon/pencil.svg', trashOutline });
   }
 
   protected choose(list: ShoppingList): void {

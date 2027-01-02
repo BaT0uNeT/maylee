@@ -115,21 +115,23 @@ Catégories de départ (Santé, Travail, Sport) : créées par `CategoryService`
 
 Sous-packages `list` (listes du compte), `item` (articles d'une liste) et `product` (produits à suggérer) ; `item` appelle `ShoppingListService` et `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a ni nom ni catégorie à lui : « pates » s'affiche « Pâtes ». Un article appartient à une liste, qui appartient à un compte ; un nouveau compte a une liste « Courses ». Ses articles par défaut sont dans une liste à part (`is_default`), cachée, ni renommable ni supprimable. Listes et articles dans l'ordre d'ajout.
 
+Liste de la semaine : aux premières recettes d'une semaine, `recipes` publie l'événement Spring `WeekRecipesReceived` ; si c'est la semaine en cours, `list` crée « Semaine du 7 janvier » (le jeudi, premier jour des promos) pour chaque compte, dans la même transaction. Pour copier les articles par défaut, `list` publie `ShoppingListCreated`, que reçoit `item`.
+
 Les routes `GET` et `POST` des articles prennent `?listId=` ; sans lui, la première liste du compte (applis pas encore à jour).
 
 | Requête | Rôle |
 |---|---|
-| `GET /api/shopping-lists` | Listes du compte : `{ id, name }` |
+| `GET /api/shopping-lists` | Listes du compte : `{ id, name, weekId? }` ; `weekId` (`2026-W46`) seulement pour une liste de la semaine |
 | `GET /api/shopping-lists/default` | Liste des articles par défaut : `{ id, name }` ; ses articles se lisent et se modifient par les routes ci-dessous, avec son `listId` |
-| `POST /api/shopping-lists` | Créer : `{ name }`, 30 caractères au plus |
+| `POST /api/shopping-lists?withDefaults=` | Créer : `{ name }`, 30 caractères au plus ; `true` : avec une copie des articles par défaut, sinon vide |
 | `PUT /api/shopping-lists/{id}` | Renommer : `{ name }` |
 | `DELETE /api/shopping-lists/{id}` | Supprimer avec ses articles ; 409 si c'est la dernière du compte |
-| `GET /api/shopping-items` | Articles de la liste, avec la catégorie de leur produit (`category`) ; `categoryEditable` : faux pour un produit commun |
+| `GET /api/shopping-items` | Articles de la liste, avec la catégorie de leur produit (`category`) et sa référence Lidl (`reference`, absente si ce n'est pas un produit Lidl) ; `categoryEditable` : faux pour un produit commun |
 | `POST /api/shopping-items` | Ajouter : `{ name, quantity?, unit? }` ; un nom inconnu, au singulier comme au pluriel, devient un produit du compte ; même produit déjà à acheter et unités compatibles : quantités additionnées, dans la plus grande unité ; sans quantité, compte pour un |
 | `PUT /api/shopping-items/{id}` | Modifier : `{ quantity?, unit?, category }` ; la catégorie change pour le produit, donc dans toutes les listes ; 409 pour celle d'un produit commun |
 | `PUT /api/shopping-items/{id}/checked` | Mettre dans le panier ou l'en retirer : `{ checked }` |
 | `DELETE /api/shopping-items/{id}` | Supprimer un article ; son produit reste |
-| `GET /api/shopping-products` | Produits à suggérer : `{ name, category }`, communs (`user_id` absent) et ceux du compte |
+| `GET /api/shopping-products` | Produits à suggérer : `{ name, category }`, sans référence Lidl, communs (`user_id` absent) et ceux du compte |
 | `GET /api/products` | Les mêmes, noms seuls : pour les applis pas encore à jour, à supprimer ensuite |
 
 `category`, dans l'ordre du magasin : `produce` (fruits et légumes), `bakery` (pain), `meat` (viandes), `fish` (poissons), `dairy` (crèmerie), `grocery` (épicerie), `drinks` (boissons), `frozen` (surgelés), `household` (maison et hygiène), `other` (autre, pour un nom inconnu).

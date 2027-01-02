@@ -51,11 +51,29 @@
         <app-category-badge [category]="category()" />
         <span class="flex flex-col">
           <span class="text-body font-semibold">{{ categoryLabel() }}</span>
-          <span class="text-meta font-semibold text-muted">Produit courant : sa catégorie ne change pas</span>
         </span>
       </div>
     }
   </div>
+
+  @if (!inDefaultList()) {
+    <ion-toggle mode="ios" justify="space-between" class="min-h-touch flex-none" [checked]="isDefault()" [disabled]="!defaults()" (ionChange)="selectDefault($event)">
+      <span class="flex flex-col">
+        <span class="text-body font-semibold">Article par défaut</span>
+        <span class="text-meta font-semibold text-muted">
+          @if (isDefault() && defaults()?.items?.at(0); as saved) {
+            @if (saved.quantity) {
+              {{ saved.quantity | number }}{{ saved.unit ? ' ' + saved.unit : '' }}, à modifier dans Réglages
+            } @else {
+              Quantité à modifier dans Réglages
+            }
+          } @else {
+            L'ajouter d'office aux nouvelles listes
+          }
+        </span>
+      </span>
+    </ion-toggle>
+  }
 
   <button type="submit" class="btn-primary flex flex-none items-center justify-center" aria-label="Enregistrer" [disabled]="form.invalid">
     @if (saving()) {

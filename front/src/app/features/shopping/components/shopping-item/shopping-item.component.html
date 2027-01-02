@@ -1,8 +1,11 @@
 <div class="flex items-center gap-1 rounded-card px-1" [class]="item().checked ? 'bg-done-bg' : 'bg-surface py-1.5'">
-  <app-check-button [checked]="item().checked" [color]="color()" [label]="checkLabel()" (toggleCheck)="toggleCheck.emit()" />
+  @if (checkable()) {
+    <app-check-button [checked]="item().checked" [color]="color()" [label]="checkLabel()" (toggleCheck)="toggleCheck.emit()" />
+  }
   <button
     type="button"
     class="flex min-h-touch min-w-0 flex-1 items-center bg-transparent p-0 text-left text-task transition active:opacity-60"
+    [class.pl-3]="!checkable()"
     aria-haspopup="dialog"
     (click)="edit.emit()"
   >
@@ -17,8 +20,7 @@
   </button>
   <button
     type="button"
-    class="flex size-touch flex-none items-center justify-center bg-transparent transition active:scale-75"
-    [class]="item().checked ? 'text-done-text' : 'text-muted'"
+    class="flex size-touch flex-none items-center justify-center bg-transparent text-danger transition active:scale-75"
     [attr.aria-label]="removeLabel()"
     (click)="remove.emit()"
   >

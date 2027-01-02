@@ -150,14 +150,14 @@ class Component extends DCLogic {
       { title: 'Curry de pois chiches et épinards', c: types.veggie, time: 30, week: 'Cette semaine' },
       { title: 'Saumon, riz et brocolis', c: types.fish, time: 25, week: 'Semaine dernière' },
       { title: 'Soupe de lentilles et carottes', c: types.veggie, time: 35, chosen: true, week: 'Semaine dernière' },
-      { title: 'Pâtes au pesto et tomates cerises', c: types.pasta, time: 15, week: '26 oct. – 1er nov.' },
-      { title: 'Poulet basquaise', c: types.meat, time: 55, week: '26 oct. – 1er nov.' }
+      { title: 'Pâtes au pesto et tomates cerises', c: types.pasta, time: 15, week: '29 oct. – 4 nov.' },
+      { title: 'Poulet basquaise', c: types.meat, time: 55, week: '29 oct. – 4 nov.' }
     ];
     const withCourgette = [
-      { title: 'Tarte aux courgettes et à la feta', c: types.oven, time: 45, week: '14 – 20 septembre', found: 'Courgettes', qty: '500 g' },
-      { title: 'Poêlée de dinde au curry', c: types.meat, time: 25, week: '7 – 13 septembre', found: 'Courgettes', qty: '300 g' },
-      { title: 'Cabillaud en papillote', c: types.fish, time: 30, week: '31 août – 6 sept.', found: 'Courgettes', qty: '2 pièces' },
-      { title: 'Couscous de légumes', c: types.veggie, time: 40, week: '24 – 30 août', found: 'Courgettes', qty: '400 g' }
+      { title: 'Tarte aux courgettes et à la feta', c: types.oven, time: 45, week: '17 – 23 septembre', found: 'Courgettes', qty: '500 g' },
+      { title: 'Poêlée de dinde au curry', c: types.meat, time: 25, week: '10 – 16 septembre', found: 'Courgettes', qty: '300 g' },
+      { title: 'Cabillaud en papillote', c: types.fish, time: 30, week: '3 – 9 septembre', found: 'Courgettes', qty: '2 pièces' },
+      { title: 'Couscous de légumes', c: types.veggie, time: 40, week: '27 août – 2 sept.', found: 'Courgettes', qty: '400 g' }
     ];
     const week = [
       { title: 'Gratin de butternut au chèvre', c: types.oven, time: 50, lp: true, chosen: true,
@@ -173,7 +173,7 @@ class Component extends DCLogic {
     const phone = (title, caption, state) => ({ title, caption, tabs: tabs('Recettes'), heading: '', sub: '', query: '',
       results: null, empty: false, recipes: false, searching: true, ...state });
     const phones = [
-      phone('Onglet Recettes', 'le lien, séparé de la semaine en promo', { recipes: true, searching: false, heading: '9 – 15 novembre', sub: 'Cette semaine' }),
+      phone('Onglet Recettes', 'le lien, séparé de la semaine en promo', { recipes: true, searching: false, heading: '12 – 18 novembre', sub: 'Cette semaine' }),
       phone('Toutes les recettes', 'les plus récentes d’abord', { results: all, sub: '42 recettes' }),
       phone('Recherche par ingrédient', 'l’ingrédient trouvé est affiché', { results: withCourgette, query: 'courgette', sub: '4 recettes trouvées' }),
       phone('Aucun résultat', 'plat et ingrédients inconnus', { empty: true, query: 'rutabaga' })

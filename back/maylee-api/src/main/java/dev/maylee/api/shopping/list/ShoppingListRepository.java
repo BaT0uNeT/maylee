@@ -17,5 +17,7 @@ interface ShoppingListRepository extends JpaRepository<ShoppingListEntity, UUID>
 
     Optional<ShoppingListEntity> findByUserIdAndIsDefaultTrue(UUID userId);
 
+    List<ShoppingListEntity> findByIsDefaultTrue();
+
     long countByUserIdAndIsDefaultFalse(UUID userId);
 }

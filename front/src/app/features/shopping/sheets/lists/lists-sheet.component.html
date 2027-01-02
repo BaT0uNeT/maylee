@@ -15,11 +15,11 @@
         </button>
         <button
           type="button"
-          class="flex size-touch flex-none items-center justify-center bg-transparent text-cat-8-fg transition active:scale-75"
+          class="flex size-touch flex-none items-center justify-center bg-transparent text-cat-3-fg transition active:scale-75"
           [attr.aria-label]="'Modifier « ' + list.name + ' »'"
           (click)="edit(list)"
         >
-          <ion-icon name="pencil-outline" aria-hidden="true" class="text-xl"></ion-icon>
+          <ion-icon name="pencil" aria-hidden="true" class="text-xl"></ion-icon>
         </button>
         @if (lists().length > 1) {
           <button

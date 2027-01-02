@@ -20,7 +20,8 @@ interface RecipeRepository extends JpaRepository<RecipeEntity, String> {
     @Query("select max(r.weekId) from RecipeEntity r")
     Optional<String> findLatestWeekId();
 
+    // Renvoie le nombre de recettes effacées
     @Modifying
     @Query("delete from RecipeEntity r where r.weekId = :weekId")
-    void deleteByWeekId(String weekId);
+    int deleteByWeekId(String weekId);
 }

@@ -17,7 +17,8 @@ Pages (routées)          shopping.page        en-tête, onglets Liste / Recette
    │
 Onglets                  list-tab, recipes-tab : chacun charge ses données
    │
-Composants               shopping-item, category-badge, recipe-card, recipe-hero…
+Composants               item-list : articles d'une liste (ajout, suggestions, modification), chargés par lui ; sert à list-tab et à « Réglages »
+                         shopping-item, category-badge, recipe-card, recipe-hero…
    │                     affichage seul : inputs, outputs
    │
 Service                  ShoppingListService  listes du compte, dernière ouverte sur l'appareil
@@ -34,7 +35,7 @@ Données                  listes : API Maylee, propres à chaque compte
 | Couche | Fait | Ne fait pas |
 |---|---|---|
 | Page, onglet | Charge ses données, les passe aux composants | De la logique métier |
-| Composant | Affiche, formate (pipes `currency`, `number`), émet | Appeler un service ou un store directement |
+| Composant | Affiche, formate (pipes `currency`, `number`), émet | Appeler un service ou un store directement (sauf `item-list`) |
 | Store | Garde l'état, l'expose en `computed` | Connaître le détail de HTTP |
 
 ## Règles propres à Courses
@@ -44,7 +45,7 @@ Données                  listes : API Maylee, propres à chaque compte
 - **Liste** : saisie libre (« pommes 2 kg ») découpée par une fonction pure, quantités fusionnées par l'API (S11) ; ni stockage local ni store (D20, D36).
 - **Recettes** : types miroirs de l'API (`RecipesGenerated`, `Recipe` avec `dishType`, `Ingredient`, `PromoItem`) ; le statut (chargement, prêt, en préparation, erreur, hors ligne) vit dans `RecipesStore`. Brancher l'API ne change que le store.
 - **Branchement de l'API, à revoir avant de le faire** : l'organisation des fichiers (types, store, service d'accès à l'API) ; le contrat a changé avec K10 (`RecipesGenerated { weekId, recipes, generatedAt }`, plus de `userId` ni d'en-tête `X-User-Id`) ; le back ne renvoie pas encore `dishType` (D21).
-- **Semaine** : `weekId` ISO (`2026-W46`) affiché « Semaine du 9 novembre » (lundi de la semaine).
+- **Semaine** : `weekId` ISO (`2026-W46`) affiché du jeudi au mercredi, comme le catalogue Lidl : « 12 – 18 novembre » dans l'onglet Recettes, « Semaine du 12 novembre » pour le nom d'une liste. « Cette semaine » change donc le jeudi : du lundi au mercredi, c'est encore le `weekId` précédent.
 
 ## Flux : ajouter une recette à la liste
 
@@ -59,11 +60,11 @@ front/src/app/
 │  ├─ constants/              palette de catégories ; modules du menu (Tâches, Courses)
 │  └─ model/                  CategoryColor
 └─ features/shopping/
-   ├─ shopping.routes.ts      /shopping, /shopping/recipes/:id
-   ├─ pages/                  shopping ; recipe-detail
+   ├─ shopping.routes.ts      /shopping, /shopping/settings, /shopping/recipes/:id
+   ├─ pages/                  shopping ; settings (articles par défaut) ; recipe-detail
    ├─ tabs/                   list-tab, recipes-tab : contenu de chaque onglet
-   ├─ sheets/                 lists (choisir ou supprimer une liste), list (en créer ou renommer une), item (quantité et catégorie d'un article)
-   ├─ components/             shopping-item, category-badge, recipe-card, recipe-hero…
+   ├─ sheets/                 lists (choisir ou supprimer une liste), list (en créer ou renommer une), item (quantité et catégorie d'un article, par défaut ou non)
+   ├─ components/             item-list, shopping-item, category-badge, recipe-card, recipe-hero…
    ├─ model/                  article, produit, types de l'API
    ├─ constants/              catégories de produits, types de plat, recettes d'exemple
    ├─ services/               ShoppingListService, ShoppingItemService, ProductService, RecipeService

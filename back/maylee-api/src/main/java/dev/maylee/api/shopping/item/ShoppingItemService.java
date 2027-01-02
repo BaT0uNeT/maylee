@@ -3,12 +3,14 @@ package dev.maylee.api.shopping.item;
 import dev.maylee.api.shopping.item.dto.ShoppingItemRequest;
 import dev.maylee.api.shopping.item.dto.ShoppingItemResponse;
 import dev.maylee.api.shopping.item.dto.ShoppingItemUpdateRequest;
+import dev.maylee.api.shopping.list.ShoppingListCreated;
 import dev.maylee.api.shopping.list.ShoppingListEntity;
 import dev.maylee.api.shopping.list.ShoppingListService;
 import dev.maylee.api.shopping.product.ProductEntity;
 import dev.maylee.api.shopping.product.ProductService;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.context.event.EventListener;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +28,12 @@ class ShoppingItemService {
         this.items = items;
         this.lists = lists;
         this.products = products;
+    }
+
+    @EventListener
+    void onShoppingListCreated(ShoppingListCreated event) {
+        items.saveAll(items.findByShoppingListOrderByCreatedAt(event.defaults()).stream()
+                .map(item -> item.copyTo(event.list())).toList());
     }
 
     @Transactional(readOnly = true)

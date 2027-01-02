@@ -6,6 +6,15 @@
     <input type="text" formControlName="name" maxlength="30" placeholder="Ex. Bricolage" class="input-field" />
   </label>
 
+  @if (!list()) {
+    <ion-toggle formControlName="withDefaults" mode="ios" justify="space-between" class="min-h-touch">
+      <span class="flex flex-col">
+        <span class="text-body font-semibold">Ajouter mes articles par défaut</span>
+        <span class="text-meta font-semibold text-muted">Ceux des Réglages de Courses</span>
+      </span>
+    </ion-toggle>
+  }
+
   <button type="submit" class="btn-primary flex flex-none items-center justify-center" [attr.aria-label]="submitLabel()" [disabled]="form.invalid">
     @if (saving()) {
       <ion-spinner name="crescent" aria-hidden="true" class="text-on-primary"></ion-spinner>

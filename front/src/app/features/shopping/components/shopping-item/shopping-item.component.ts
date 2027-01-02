@@ -16,6 +16,7 @@ import { ShoppingItem } from '../../model/shopping-item.model';
 })
 export class ShoppingItemComponent {
   readonly item = input.required<ShoppingItem>();
+  readonly checkable = input(true);
   readonly toggleCheck = output();
   readonly edit = output();
   readonly remove = output();

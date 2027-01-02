@@ -1,16 +1,23 @@
-<div class="sticky top-0 z-10 flex-none bg-bg pt-4">
-  <div class="flex min-h-12 items-center justify-between gap-3">
+<app-item-list
+  #itemList
+  [listId]="list()?.id"
+  [listLoading]="listsLoading()"
+  [listFailed]="listsFailed()"
+  [placeholder]="placeholder()"
+  (retry)="reloadLists()"
+>
+  <div listHeader class="flex min-h-12 items-center justify-between gap-3">
     @if (list(); as list) {
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h2 class="m-0 truncate text-list font-extrabold">{{ list.name }}</h2>
-          @if (refreshing()) {
+          <h2 class="m-0 line-clamp-2 text-list font-extrabold text-balance">{{ list.name }}</h2>
+          @if (itemList.refreshing()) {
             <ion-spinner name="crescent" role="status" aria-label="Chargement" class="size-5 flex-none text-primary transition-opacity delay-300 starting:opacity-0"></ion-spinner>
           }
         </div>
-        @if (items().length) {
+        @if (itemList.items().length) {
           <p class="m-0 text-label font-semibold text-muted">
-            {{ toBuy().length | i18nPlural: { '=0': 'Rien à acheter', '=1': '1 article à acheter', other: '# articles à acheter' } }}
+            {{ itemList.toBuy().length | i18nPlural: { '=0': 'Rien à acheter', '=1': '1 article à acheter', other: '# articles à acheter' } }}
           </p>
         }
       </div>
@@ -23,104 +30,20 @@
         <ion-icon name="albums-outline" aria-hidden="true" class="text-lg"></ion-icon>
         Mes listes
       </button>
-    } @else if (refreshing()) {
+    } @else if (itemList.refreshing()) {
       <ion-spinner name="crescent" role="status" aria-label="Chargement" class="size-5 text-primary transition-opacity delay-300 starting:opacity-0"></ion-spinner>
     }
   </div>
 
-  <form class="py-4" [formGroup]="form" (ngSubmit)="submit()">
-    <label class="flex h-12 items-center gap-2.5 rounded-full bg-surface pr-4 pl-1.5">
-      <span aria-hidden="true" class="flex size-9 flex-none items-center justify-center rounded-full bg-coral text-on-coral">
-        <ion-icon name="search-outline" class="text-lg"></ion-icon>
-      </span>
-      <input
-        #field
-        type="text"
-        formControlName="name"
-        aria-label="Ajouter un article"
-        autocomplete="off"
-        enterkeyhint="done"
-        [placeholder]="placeholder()"
-        class="min-w-0 flex-1 border-0 bg-transparent p-0 text-task text-ellipsis text-ink caret-coral outline-none placeholder:text-muted"
-        (input)="scrollToTop()"
-      />
-    </label>
-  </form>
-</div>
-
-@if (searching()) {
-  <ul class="m-0 list-none p-0">
-    @for (choice of choices(); track $index) {
-      <li>
-        <button type="button" class="flex min-h-14 w-full items-center gap-3 bg-transparent p-0 text-left text-task font-semibold text-ink transition enabled:active:scale-98 disabled:opacity-50" [disabled]="!list()" (click)="add(choice.name)">
-          @if (choice.category; as category) {
-            <app-category-badge [category]="category" />
-          }
-          <span class="min-w-0 flex-1 wrap-anywhere">
-            @if ($first) {
-              Ajouter « {{ text() }} »
-            } @else {
-              {{ choice.name }}
-            }
-          </span>
-          <span aria-hidden="true" class="flex size-9 flex-none items-center justify-center rounded-full bg-primary-tint text-coral">
-            <ion-icon name="add" class="text-xl"></ion-icon>
-          </span>
-        </button>
-      </li>
-    }
-  </ul>
-} @else if (items().length) {
-  @for (group of groups(); track group.category) {
-    <h3 class="m-0 mb-2 flex items-center gap-2 text-body font-extrabold">
-      <app-category-badge [category]="group.category" small />
-      {{ group.label }}
-    </h3>
-    <ul class="m-0 mb-4.5 flex list-none flex-col gap-1.5 p-0">
-      @for (item of group.items; track item.id) {
-        <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (edit)="openItem(item)" (remove)="removeItem(item)" /></li>
-      }
-    </ul>
-  }
-  @if (inBasket().length) {
-    <h2 class="m-0 mb-2.5 text-section font-extrabold">Dans le panier · {{ inBasket().length }}</h2>
-    <ul class="m-0 mb-4.5 flex list-none flex-col gap-1.5 p-0">
-      @for (item of inBasket(); track item.id) {
-        <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (edit)="openItem(item)" (remove)="removeItem(item)" /></li>
-      }
-    </ul>
-  }
-} @else if (loadFailed()) {
-  <app-load-error [loading]="loading()" (retry)="reload()" />
-} @else if (loading()) {
-  <ion-spinner name="crescent" role="status" aria-label="Chargement" class="mx-auto my-10 text-primary transition-opacity delay-300 starting:opacity-0"></ion-spinner>
-} @else {
-  <div class="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
-    <div aria-hidden="true" class="relative h-22.5 w-30">
-      <span class="absolute top-7.5 left-2 h-14 w-26 rounded-t-lg rounded-b-sheet bg-primary-tint"></span>
-      <span class="absolute top-1 left-7 h-13 w-16 rounded-full border-6 border-solid border-primary-tint"></span>
-      <span class="absolute top-3.5 left-21 size-4.5 rounded-full bg-coral"></span>
-    </div>
-    <h2 class="m-0 text-close leading-7 font-extrabold tracking-tight">Ta liste est vide</h2>
-    <p class="m-0 text-body text-muted">
-      Appuie sur + pour ajouter un article, ou ouvre une recette de la semaine pour ajouter tous ses ingrédients d'un coup.
-    </p>
-    <button
-      type="button"
-      class="h-touch rounded-control bg-primary-tint px-4.5 text-body font-extrabold text-primary-dark transition active:scale-97"
-      (click)="showRecipes.emit()"
-    >
-      Voir les recettes
-    </button>
-  </div>
-}
-
-<button
-  type="button"
-  class="sticky bottom-safe-5 z-10 mt-auto flex size-fab flex-none items-center justify-center self-end rounded-full transition active:scale-90"
-  [class]="searching() ? 'bg-primary-tint text-primary-dark' : 'bg-coral text-on-coral shadow-fab'"
-  [attr.aria-label]="searching() ? 'Annuler la recherche' : 'Ajouter un article'"
-  (click)="toggleSearch()"
->
-  <ion-icon [name]="searching() ? 'close-outline' : 'add'" aria-hidden="true" class="text-fab"></ion-icon>
-</button>
+  <h2 class="m-0 text-close leading-7 font-extrabold tracking-tight">Ta liste est vide</h2>
+  <p class="m-0 text-body text-muted">
+    Appuie sur + pour ajouter un article, ou ouvre une recette de la semaine pour ajouter tous ses ingrédients d'un coup.
+  </p>
+  <button
+    type="button"
+    class="h-touch rounded-control bg-primary-tint px-4.5 text-body font-extrabold text-primary-dark transition active:scale-97"
+    (click)="showRecipes.emit()"
+  >
+    Voir les recettes
+  </button>
+</app-item-list>

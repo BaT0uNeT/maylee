@@ -1,0 +1,20 @@
+<ion-content>
+  <app-item-list [listId]="listId()" [listLoading]="listLoading()" [listFailed]="listFailed()" isDefaultList (retry)="reloadList()">
+    <div listHeader class="flex flex-col gap-5 pt-safe-1">
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Retour" class="btn-icon-tint" (click)="back()">
+          <ion-icon name="chevron-back-outline" aria-hidden="true" class="text-xl"></ion-icon>
+        </button>
+        <h1 class="m-0 text-list font-extrabold">Réglages</h1>
+      </div>
+      <div class="flex flex-col gap-1">
+        <h2 class="m-0 text-section font-extrabold">Articles par défaut</h2>
+      </div>
+    </div>
+
+    <h2 class="m-0 text-close leading-7 font-extrabold tracking-tight">Aucun article par défaut</h2>
+    <p class="m-0 text-body text-muted">
+      Appuie sur + pour ajouter ce que tu achètes à chaque fois.
+    </p>
+  </app-item-list>
+</ion-content>

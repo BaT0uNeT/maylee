@@ -5,6 +5,7 @@ import dev.maylee.common.events.recipe.RecipesGenerated;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,9 +14,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class RecipeService {
 
     private final RecipeRepository repository;
+    private final ApplicationEventPublisher events;
 
-    RecipeService(RecipeRepository repository) {
+    RecipeService(RecipeRepository repository, ApplicationEventPublisher events) {
         this.repository = repository;
+        this.events = events;
     }
 
     // Sans semaine : la plus récente
@@ -39,10 +42,13 @@ public class RecipeService {
             return false;
         }
         // Remplacées en bloc : une nouvelle liste peut en avoir moins
-        repository.deleteByWeekId(event.weekId());
+        boolean firstTime = repository.deleteByWeekId(event.weekId()) == 0;
         repository.saveAll(IntStream.range(0, event.recipes().size())
                 .mapToObj(i -> new RecipeEntity(event.weekId(), i, event.recipes().get(i), event.generatedAt()))
                 .toList());
+        if (firstTime) {
+            events.publishEvent(new WeekRecipesReceived(event.weekId()));
+        }
         return true;
     }
 }

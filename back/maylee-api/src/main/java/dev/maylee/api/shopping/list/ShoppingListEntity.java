@@ -26,6 +26,9 @@ public class ShoppingListEntity {
     // Contient les articles par défaut du compte ; cachée de « Mes listes »
     private boolean isDefault;
 
+    // Liste créée avec les recettes de cette semaine ; absente pour les autres
+    private String weekId;
+
     protected ShoppingListEntity() {
     }
 
@@ -36,8 +39,18 @@ public class ShoppingListEntity {
         this.isDefault = isDefault;
     }
 
+    // Liste de la semaine
+    ShoppingListEntity(UUID userId, String name, String weekId) {
+        this(userId, name, false);
+        this.weekId = weekId;
+    }
+
     ShoppingListResponse toResponse() {
-        return new ShoppingListResponse(id, name);
+        return new ShoppingListResponse(id, name, weekId);
+    }
+
+    UUID getUserId() {
+        return userId;
     }
 
     void rename(String name) {

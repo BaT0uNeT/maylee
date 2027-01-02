@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -39,10 +40,12 @@ class ShoppingListController {
         return service.findDefault(user.id());
     }
 
+    // Sans paramètre, une liste vide
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    ShoppingListResponse create(@AuthenticationPrincipal CurrentUser user, @Valid @RequestBody ShoppingListRequest request) {
-        return service.create(user.id(), request);
+    ShoppingListResponse create(@AuthenticationPrincipal CurrentUser user, @Valid @RequestBody ShoppingListRequest request,
+            @RequestParam(defaultValue = "false") boolean withDefaults) {
+        return service.create(user.id(), request, withDefaults);
     }
 
     @PutMapping("/{id}")

@@ -75,6 +75,10 @@ button,input{font-family:inherit;cursor:pointer}
 <span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{p.cat.label}}</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: {{p.t.text2}}">Produit courant : sa catégorie ne change pas</span></span></div>
 </sc-if>
 </div>
+<button type="button" role="switch" aria-checked="{{p.isDefault}}" aria-label="Article par défaut" style="min-height: 44px; padding: 0; border: none; background: transparent; color: {{p.t.text}}; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left">
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Article par défaut</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: {{p.t.text2}}">{{p.defaultHint}}</span></span>
+<span style="width: 40px; height: 24px; flex: none; padding: 3px; border-radius: 999px; background: {{p.track}}; display: flex; justify-content: {{p.side}}; box-sizing: border-box"><span style="width: 18px; height: 18px; border-radius: 999px; background: {{p.knob}}"></span></span>
+</button>
 <button style="height: 52px; border: none; border-radius: 16px; background: {{p.t.primary}}; color: {{p.t.onPrimary}}; font-size: 16px; font-weight: 800">Enregistrer</button>
 <button type="button" style="height: 48px; margin-top: -8px; border: none; border-radius: 16px; background: transparent; color: {{p.t.danger}}; font-size: 15px; font-weight: 700">Supprimer l’article</button>
 </form>
@@ -110,9 +114,11 @@ class Component extends DCLogic {
       { cat: cats.dairy, name: 'Bûche de chèvre', qty: '180 g' },
       { cat: cats.grocery, name: 'Pois cassés', qty: '2 boîtes' }
     ];
+    const off = { isDefault: 'false', track: '#55687C', knob: '#FFFFFF', side: 'flex-start', defaultHint: 'L’ajouter d’office aux nouvelles listes' };
+    const on = { isDefault: 'true', track: t.primary, knob: t.onPrimary, side: 'flex-end', defaultHint: '2 boîtes, à modifier dans Réglages' };
     const phones = [
-      { t, title: 'Produit courant', caption: 'quantité seulement', name: 'Pommes de terre', qty: '1,5 kg', common: true, own: false, cat: cats.produce },
-      { t, title: 'Produit ajouté par le compte', caption: 'quantité et catégorie', name: 'Pois cassés', qty: '2 boîtes', common: false, own: true, chips: chips(cats.grocery) }
+      { t, title: 'Produit courant', ...off, caption: 'pas encore par défaut', name: 'Pommes de terre', qty: '1,5 kg', common: true, own: false, cat: cats.produce },
+      { t, title: 'Produit ajouté par le compte', ...on, caption: 'déjà par défaut', name: 'Pois cassés', qty: '2 boîtes', common: false, own: true, chips: chips(cats.grocery) }
     ];
     return { phones, groups };
   }

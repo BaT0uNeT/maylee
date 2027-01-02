@@ -56,6 +56,17 @@ class ShoppingItemEntity {
         this.createdAt = Instant.now();
     }
 
+    // Même date d'ajout, pour garder l'ordre des articles
+    ShoppingItemEntity copyTo(ShoppingListEntity list) {
+        ShoppingItemEntity copy = new ShoppingItemEntity();
+        copy.shoppingList = list;
+        copy.product = product;
+        copy.quantity = quantity;
+        copy.unit = unit;
+        copy.createdAt = createdAt;
+        return copy;
+    }
+
     ShoppingItemResponse toResponse() {
         return new ShoppingItemResponse(id, product.getName(), product.getReference(), product.getCategory(), product.isOwned(),
                 quantity, unit, checked);

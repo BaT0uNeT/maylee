@@ -41,7 +41,7 @@ button{font-family:inherit;cursor:pointer}
 </button>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <div style="min-width: 0">
-<h3 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap">9 – 15 novembre</h3>
+<h3 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap">12 – 18 novembre</h3>
 <p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: {{t.text2}}">Cette semaine</p>
 </div>
 <button style="height: 44px; flex: none; padding: 0 14px; border: none; border-radius: 16px; background: {{t.coral}}; color: #1B1535; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semaines</button>
@@ -150,10 +150,10 @@ class Component extends DCLogic {
         promos: [{ name: 'Pois chiches', price: '0,69 €' }, { name: 'Lait de coco', price: '0,99 €' }, { name: 'Épinards', price: '1,29 €' }] }
     ];
     const weeks = [
-      { name: '9 – 15 novembre', ago: 'Cette semaine', check: 'visible', bg: '#3F4C63' },
-      { name: '2 – 8 novembre', ago: 'Semaine dernière', check: 'hidden', bg: dark.primaryTint },
-      { name: '26 oct. – 1er nov.', ago: 'Il y a 2 semaines', check: 'hidden', bg: dark.primaryTint },
-      { name: '19 – 25 octobre', ago: 'Il y a 3 semaines', check: 'hidden', bg: dark.primaryTint }
+      { name: '12 – 18 novembre', ago: 'Cette semaine', check: 'visible', bg: '#3F4C63' },
+      { name: '5 – 11 novembre', ago: 'Semaine dernière', check: 'hidden', bg: dark.primaryTint },
+      { name: '29 oct. – 4 nov.', ago: 'Il y a 2 semaines', check: 'hidden', bg: dark.primaryTint },
+      { name: '22 – 28 octobre', ago: 'Il y a 3 semaines', check: 'hidden', bg: dark.primaryTint }
     ];
     const themes = [{ ...dark, sub: 'semaine affichée', pulling: true, sheet: false }, { ...dark, sub: 'choix de la semaine', pulling: false, sheet: true }].map((t) => ({ ...t, recipes: recipes.map((r) => ({ ...r, c: t.cats[r.cat] })) }));
     return { themes, weeks };

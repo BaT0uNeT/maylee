@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IonSpinner } from '@ionic/angular';
+import { IonSpinner, IonToggle } from '@ionic/angular';
 
 import { SheetHeaderComponent } from '@core/components/sheet-header/sheet-header.component';
 import { SHEET_ROLES } from '@core/constants/sheet.constants';
@@ -12,7 +12,7 @@ import { ShoppingListService } from '../../services/shopping-list.service';
 @Component({
   selector: 'app-list-sheet',
   templateUrl: 'list-sheet.component.html',
-  imports: [IonSpinner, ReactiveFormsModule, SheetHeaderComponent],
+  imports: [IonSpinner, IonToggle, ReactiveFormsModule, SheetHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListSheetComponent implements OnInit {
@@ -27,6 +27,7 @@ export class ListSheetComponent implements OnInit {
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(30)]],
+    withDefaults: true,
   });
 
   protected readonly heading = computed(() => (this.list() ? 'Modifier la liste' : 'Nouvelle liste'));
@@ -34,17 +35,18 @@ export class ListSheetComponent implements OnInit {
 
   // Les entrées d'une feuille ne sont connues qu'ici, pas à la construction
   ngOnInit(): void {
-    this.form.setValue({ name: this.list()?.name ?? '' });
+    this.form.patchValue({ name: this.list()?.name ?? '' });
   }
 
   protected async save(): Promise<void> {
     if (this.form.invalid || this.saving()) return;
-    const name = this.form.getRawValue().name.trim();
+    const { name: typedName, withDefaults } = this.form.getRawValue();
+    const name = typedName.trim();
     const editing = this.list();
     this.saving.set(true);
     try {
       if (editing) await this.service.rename(editing.id, name);
-      const list = editing ? { ...editing, name } : await this.service.create(name);
+      const list = editing ? { ...editing, name } : await this.service.create(name, withDefaults);
       if (!(await this.sheets.close(this.host, list, SHEET_ROLES.confirm))) this.savedLate()?.();
     } finally {
       this.saving.set(false);

@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, resource, signal, viewChild } from '@angular/core';
 import {
   IonContent,
   IonIcon,
@@ -8,11 +8,12 @@ import {
   IonSegmentContent,
   IonSegmentView,
   IonSpinner,
+  NavController,
   SegmentCustomEvent,
   SegmentValue,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { flashOutline, listOutline, restaurantOutline } from 'ionicons/icons';
+import { flashOutline, listOutline, restaurantOutline, settingsOutline } from 'ionicons/icons';
 
 import { MenuButtonComponent } from '@core/components/menu-button/menu-button.component';
 import { AlertService } from '@core/services/alert.service';
@@ -43,8 +44,11 @@ import { RecipesTabComponent } from '../../tabs/recipes-tab/recipes-tab.componen
 export class ShoppingPage {
   private readonly alerts = inject(AlertService);
   private readonly auth = inject(AuthService);
+  private readonly nav = inject(NavController);
   private readonly recipes = inject(RecipeService);
   private readonly toasts = inject(ToastService);
+  private readonly listTab = viewChild.required(ListTabComponent);
+  private opened = false;
 
   private readonly account = resource({ loader: () => this.auth.findAccount() });
   // Lire la valeur d'une resource en erreur lève une exception, d'où `hasValue`
@@ -54,7 +58,13 @@ export class ShoppingPage {
   protected readonly tab = signal<SegmentValue | undefined>('list');
 
   constructor() {
-    addIcons({ flashOutline, listOutline, restaurantOutline });
+    addIcons({ flashOutline, listOutline, restaurantOutline, settingsOutline });
+  }
+
+  // Au retour des « Réglages », produits et catégories ont pu changer ; à la première ouverture, tout se charge déjà
+  ionViewWillEnter(): void {
+    if (this.opened) this.listTab().reloadItems();
+    this.opened = true;
   }
 
   protected async refreshRecipes(): Promise<void> {
@@ -74,6 +84,10 @@ export class ShoppingPage {
     } finally {
       this.refreshing.set(false);
     }
+  }
+
+  protected openSettings(): void {
+    void this.nav.navigateForward('/shopping/settings');
   }
 
   protected selectTab(event: SegmentCustomEvent): void {
