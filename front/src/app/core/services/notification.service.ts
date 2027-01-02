@@ -54,6 +54,8 @@ export class NotificationService {
         id: this.toNumericId(id),
         extra: data,
         channelId: NOTIFICATION_CHANNEL.id,
+        // Logo en couleur : Android n'affiche la petite icône qu'en une seule teinte
+        largeIcon: 'ic_notification_large',
         // Son par défaut de l'iPhone, muet sans cette valeur ; sur Android, c'est le canal qui décide
         sound: 'default',
         // Sonne aussi quand le téléphone est en veille prolongée

@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'Maylee',
   webDir: 'www',
   plugins: {
-    LocalNotifications: { smallIcon: 'ic_notification' },
+    LocalNotifications: { smallIcon: 'ic_notification', iconColor: '#5b3fe8' },
     // Mises à jour gérées par UpdateService ; rien n'est envoyé au service Capgo
     CapacitorUpdater: { autoUpdate: false, statsUrl: '', updateUrl: '', channelUrl: '' },
   },

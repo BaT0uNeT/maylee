@@ -230,7 +230,7 @@ Notifications locales programmées par le téléphone (`@capacitor/local-notific
 
 | # | Étape | À vérifier | Statut |
 |---|---|---|---|
-| 1 | Plugin, permission demandée à l'activation, heure exacte (`USE_EXACT_ALARM`), icône cloche, canal « Rappels » ; rappel à l'heure de la tâche, 9 h sans horaire | Appli fermée, écran éteint : la notification arrive à l'heure ; tâche cochée, supprimée ou déplacée : le rappel suit ; il survit à un redémarrage | ✅ |
+| 1 | Plugin, permission demandée à l'activation, heure exacte (`USE_EXACT_ALARM`), icône du logo (en nuances de blanc sur violet, et en couleur à droite), canal « Rappels » ; rappel à l'heure de la tâche, 9 h sans horaire | Appli fermée, écran éteint : la notification arrive à l'heure ; tâche cochée, supprimée ou déplacée : le rappel suit ; il survit à un redémarrage | ✅ |
 | 2 | Page `/tasks/settings` « Réglages » (roue dentée de l'en-tête, D26) : interrupteur « Rappels » pour toutes les tâches à faire, délai des tâches avec horaire (à l'heure, 10 min, 30 min, 1 h avant), heure des tâches sans horaire (une notification par jour) ; catégories (`components/category-list`) sur la même page. Rappel retiré du formulaire, des cartes et du modèle | Activer, changer les délais : les notifications suivent ; plusieurs tâches sans horaire = une seule notification | 🔄 |
 | 3 | Toucher la notification ouvre le jour de la tâche | Appli fermée comme ouverte, le bon jour s'affiche | 🔄 |
 
