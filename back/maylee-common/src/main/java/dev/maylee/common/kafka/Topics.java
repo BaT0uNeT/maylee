@@ -8,6 +8,9 @@ import java.util.List;
  */
 public final class Topics {
 
+    /** Demandes de prospectus : tout le reste de la chaîne suit. */
+    public static final String FETCH_REQUESTED = "recipes.fetch.requested";
+
     /** Prospectus bruts, un message par semaine. */
     public static final String PROMOS_RAW = "recipes.promos.raw";
 
@@ -21,7 +24,7 @@ public final class Topics {
     public static final String PRICES_HISTORY = "recipes.prices.history";
 
     /** Topics lus par un listener, donc qui ont une DLT. */
-    public static final List<String> CONSUMED = List.of(PROMOS_RAW, PROMOS_ITEMS, GENERATED);
+    public static final List<String> CONSUMED = List.of(FETCH_REQUESTED, PROMOS_RAW, PROMOS_ITEMS, GENERATED);
 
     private Topics() {
     }

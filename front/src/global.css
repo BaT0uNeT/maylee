@@ -153,7 +153,13 @@ ion-reorder-group > .reorder-selected {
   box-shadow: none;
 }
 
-/* Bouton « Supprimer » des alertes, en rouge comme sur iOS */
+/* Boutons des alertes : valider en vert, annuler en bleu, supprimer en rouge */
+ion-alert .alert-button-group .alert-button {
+  color: var(--ion-color-success);
+}
+ion-alert .alert-button.alert-button-role-cancel {
+  color: var(--td-cat-3-fg);
+}
 ion-alert .alert-button.alert-button-role-destructive {
   color: var(--ion-color-danger);
 }

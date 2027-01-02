@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { Observable, firstValueFrom, map } from 'rxjs';
 
 import { AUTH_URL } from '../constants/api.constants';
 import { TOKEN_KEY } from '../constants/auth.constants';
-import { Credentials, Registration, Session } from '../model/auth.model';
+import { Account, Credentials, Registration, Session } from '../model/auth.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -20,6 +20,10 @@ export class AuthService {
 
   register(registration: Registration): Observable<void> {
     return this.openSession('register', registration);
+  }
+
+  findAccount(): Promise<Account> {
+    return firstValueFrom(this.http.get<Account>(`${AUTH_URL}/me`));
   }
 
   // Sans réseau, l'appareil est déconnecté quand même

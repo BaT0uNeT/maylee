@@ -2,20 +2,16 @@ package dev.maylee.common.kafka;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.common.TopicPartition;
 import org.apache.kafka.common.serialization.ByteArraySerializer;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.NestedExceptionUtils;
-import org.springframework.kafka.config.TopicBuilder;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaAdmin;
 import org.springframework.kafka.core.KafkaOperations;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.core.ProducerFactory;
@@ -111,21 +107,6 @@ public class KafkaErrorConfig {
             }
         });
         return errorHandler;
-    }
-
-    /**
-     * Les topics DLT, un par topic lu : recipes.promos.raw.DLT, recipes.promos.items.DLT,
-     * recipes.generated.DLT. La création automatique est désactivée :
-     * sans eux, la publication en DLT échouerait.
-     * Autant de partitions que l'origine, pour pouvoir garder la partition du message.
-     * Au démarrage, KafkaAdmin crée ceux qui manquent.
-     */
-    @Bean
-    KafkaAdmin.NewTopics deadLetterTopics(@Value("${maylee.kafka.topic-partitions}") int partitions,
-                                          @Value("${maylee.kafka.topic-replicas}") int replicas) {
-        return new KafkaAdmin.NewTopics(Topics.CONSUMED.stream()
-                .map(topic -> TopicBuilder.name(Topics.dlt(topic)).partitions(partitions).replicas(replicas).build())
-                .toArray(NewTopic[]::new));
     }
 
     // ex. recipes.generated-2@17, clé 2026-W46

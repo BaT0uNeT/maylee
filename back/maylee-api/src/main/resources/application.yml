@@ -13,6 +13,10 @@ spring:
       auto-startup: ${KAFKA_ENABLED:true}
     admin:
       auto-create: ${KAFKA_ENABLED:true}
+    producer:
+      properties:
+        # Kafka injoignable : répondre en 10 s au lieu de 60, avant que le front abandonne
+        max.block.ms: 10000
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:${DB_PORT:5433}/${DB_NAME:maylee}}
     username: ${DB_USERNAME:maylee}

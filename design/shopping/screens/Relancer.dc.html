@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Courses › Relancer les recettes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button,input{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1718px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">Courses › Relancer les recettes <span style="font-weight: 600; color: #5D5878">— comptes admin seulement, bouton à gauche de la roue dentée</span></h1>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{phones}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">{{p.title}} <span style="font-weight: 500; color: #5D5878">— {{p.caption}}</span></p>
+<div style="position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: none; background: {{t.primaryTint}}; color: {{t.primaryDark}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<span style="flex: 1; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Courses</span>
+<button aria-label="Relancer les recettes de la semaine" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: none; background: {{t.primaryTint}}; color: {{t.primaryDark}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M315.27 33 96 304h128l-31.51 173.23a2.36 2.36 0 0 0 2.33 2.77h0a2.36 2.36 0 0 0 1.89-.95L416 208H288l31.66-173.25a2.45 2.45 0 0 0-2.44-2.75h0a2.42 2.42 0 0 0-1.95 1"/></svg></button>
+<button aria-label="Réglages" style="width: 44px; height: 44px; flex: none; border-radius: 999px; border: none; background: {{t.primaryTint}}; color: {{t.primaryDark}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.900l-.1-.1a2 2 0 1 1 2.8-2.800l.1.1A1.7 1.7 0 0 0 10 3.100V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.200l.1-.1a2 2 0 1 1 2.8 2.800l-.1.1a1.7 1.7 0 0 0 1.2 2.900h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div>
+<div role="tablist" aria-label="Onglets Courses" style="display: flex; padding: 4px; border-radius: 16px; background: {{t.surface}}">
+<button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: {{t.primary}}; color: {{t.onPrimary}}; font-size: 15px; font-weight: 800">Liste</button>
+<button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: transparent; color: {{t.text2}}; font-size: 15px; font-weight: 700">Recettes</button>
+</div>
+</div>
+<sc-if value="{{p.confirm}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0; background: {{t.overlay}}"></div>
+<div role="alertdialog" aria-label="Relancer les recettes ?" style="position: absolute; left: 40px; right: 40px; top: 50%; transform: translateY(-50%); padding: 24px 20px 12px; border-radius: 20px; background: {{t.surface}}; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800">Relancer les recettes ?</h2>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: {{t.text2}}">Es-tu sûr de vouloir relancer les recettes de la semaine ? Les recettes actuelles seront remplacées.</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<button type="button" style="height: 44px; padding: 0 12px; border: none; background: transparent; color: {{t.blue}}; font-size: 15px; font-weight: 700">Annuler</button>
+<button type="button" style="height: 44px; padding: 0 12px; border: none; background: transparent; color: {{t.success}}; font-size: 15px; font-weight: 800">Relancer</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{p.toast}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position: absolute; left: 8px; right: 8px; top: 8px; padding: 14px 16px; border-radius: 4px; background: {{p.toastBg}}; color: #121214; font-size: 14px; line-height: 20px">{{p.toast}}</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1718,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = { bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', primary: '#F4F4F5', onPrimary: '#121214',
+      primaryTint: '#293847', primaryDark: '#DCE5EE', danger: '#FF8B7B', success: '#8FDCB5', blue: '#A8D5FF', overlay: 'rgba(0,0,0,.62)', shadow: '0 24px 60px rgba(16,25,34,.4)' };
+    const phones = [
+      { title: 'Courses', caption: 'bouton des comptes admin' },
+      { title: 'Confirmation', caption: 'alerte d’Ionic', confirm: true },
+      { title: 'Demande envoyée', caption: 'message bref en haut', toast: 'Demande envoyée : les recettes arriveront dans quelques minutes.', toastBg: '#8FDCB5' },
+      { title: 'Échec', caption: 'message bref en haut', toast: 'Kafka n’est pas disponible.', toastBg: t.danger }
+    ];
+    return { t, phones };
+  }
+}
+</script>
+</body>
+</html>

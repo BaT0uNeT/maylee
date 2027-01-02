@@ -2,7 +2,22 @@
   <div class="flex h-full flex-col pt-safe-5">
     <header class="flex h-18 flex-none items-center gap-3 px-screen">
       <app-menu-button />
-      <h1 class="m-0 text-screen font-extrabold">Courses</h1>
+      <h1 class="m-0 flex-1 text-screen font-extrabold">Courses</h1>
+      @if (admin()) {
+        <button
+          type="button"
+          aria-label="Relancer les recettes de la semaine"
+          class="btn-icon-tint"
+          [disabled]="refreshing()"
+          (click)="refreshRecipes()"
+        >
+          @if (refreshing()) {
+            <ion-spinner name="crescent" aria-hidden="true" class="size-5 text-primary-dark"></ion-spinner>
+          } @else {
+            <ion-icon name="flash-outline" aria-hidden="true" class="text-xl"></ion-icon>
+          }
+        </button>
+      }
     </header>
 
     <ion-segment

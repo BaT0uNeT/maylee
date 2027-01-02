@@ -20,6 +20,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
  *
  * Assemble la sécurité (CORS, puis {@link TokenFilter}, puis règles d'accès), un peu comme un guard Angular.
  * Tout demande un utilisateur connecté, sauf la connexion, l'inscription et l'état de santé ; sinon : 401.
+ * {@code /api/admin/**} est réservé aux comptes admin ; sinon : 403.
  */
 @Configuration
 class SecurityConfig {
@@ -37,6 +38,7 @@ class SecurityConfig {
                         // Sans cette ligne, une erreur 500 serait renvoyée en 401
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/api/auth/login", "/api/auth/register", "/actuator/health").permitAll()
+                        .requestMatchers("/api/admin/**").hasAuthority(Roles.ADMIN)
                         .anyRequest().authenticated())
                 // Pas d'utilisateur : 401 (Spring répondrait 403 par défaut)
                 .exceptionHandling(errors -> errors

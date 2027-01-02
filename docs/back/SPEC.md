@@ -4,7 +4,7 @@ Le back des recettes du module Courses : programmes, contrat Kafka, conventions,
 
 ## Ce qu'on construit
 
-Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md](../shopping/ETAPES.md)). Chaque jeudi, le fetcher télécharge le catalogue Lidl en ligne, qui va en général du jeudi au mercredi (K11), et publie son texte ; l'extractor en tire les promos ; le generator écrit avec l'IA une liste de recettes commune à la semaine ; l'API la range dans Postgres (une ligne par recette) et la sert au front ; plus tard, filtrée et triée selon le profil de chacun (K10). En parallèle, price-history tient l'historique des prix de chaque produit. Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
+Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md](../shopping/ETAPES.md)). Chaque jeudi, ou à la demande d'un admin (K12), le fetcher télécharge le catalogue Lidl en ligne, qui va en général du jeudi au mercredi (K11), et publie son texte ; l'extractor en tire les promos ; le generator écrit avec l'IA une liste de recettes commune à la semaine ; l'API la range dans Postgres (une ligne par recette) et la sert au front ; plus tard, filtrée et triée selon le profil de chacun (K10). En parallèle, price-history tient l'historique des prix de chaque produit. Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
 
 ```
 back/                            Maven multi-module (maylee-parent)
@@ -12,7 +12,7 @@ back/                            Maven multi-module (maylee-parent)
 ├─ prod/                         mise en ligne seulement : Dockerfile
 ├─ maylee-common/                événements (records), noms des topics, config Kafka commune
 ├─ maylee-llm/                   IA factice (étape 3), vraie IA (étape 8)
-├─ worker-fetcher/               tâche du jeudi → recipes.promos.raw
+├─ worker-fetcher/               recipes.fetch.requested, et chaque jeudi → recipes.promos.raw
 ├─ worker-extractor/             promo-extractor : raw → recipes.promos.items
 ├─ worker-recipe-generator/      recipe-generator : items → recipes.generated
 ├─ maylee-api/                   maylee-api : recipes.generated → Postgres → REST
@@ -23,10 +23,11 @@ back/                            Maven multi-module (maylee-parent)
 
 Les programmes ne se connaissent pas : ils partagent seulement ces topics et ces formats. Tout changement passe d'abord par ce tableau.
 
-Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `product/ProductKeys` (nom d'un produit sans accents, majuscules ni ponctuation, pour comparer), `events/promo/` (prospectus et promos), `events/recipe/` (demandes et recettes). Les workers et `maylee-llm` restent à plat (classes package-private) tant qu'ils ont moins de ~6 classes.
+Dans `maylee-common` (`dev.maylee.common`) : `kafka/` (`Topics` : les noms ; `TopicsConfig` : tous les topics, déclarés par chaque programme ; `KafkaErrorConfig` : nouveaux essais et DLT), `week/WeekIds`, `product/ProductKeys` (nom d'un produit sans accents, majuscules ni ponctuation, pour comparer), `events/promo/` (prospectus et promos), `events/recipe/` (demandes et recettes). Les workers et `maylee-llm` restent à plat (classes package-private) tant qu'ils ont moins de ~6 classes.
 
 | Topic | Clé | Valeur | Écrit par | Lu par (groupe) |
 |---|---|---|---|---|
+| `recipes.fetch.requested` | `weekId` | `FetchRequested` | maylee-api (admin), worker-fetcher (le jeudi à 6 h, `FETCH_CRON`) | worker-fetcher (`flyer-fetcher`) |
 | `recipes.promos.raw` | `weekId` | `FlyerFetched` | worker-fetcher | worker-extractor (`promo-extractor`) |
 | `recipes.promos.items` | `weekId` | `PromosExtracted` | worker-extractor | generator (`recipe-generator`), worker-price-history (`price-history`) |
 | `recipes.generated` | `weekId` | `RecipesGenerated` | generator | maylee-api (`maylee-api`) |
@@ -34,6 +35,7 @@ Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `pr
 | `recipes.prices.history` (compacté) | produit normalisé | `PriceStats` | worker-price-history | — |
 
 ```
+FetchRequested(weekId, requestedAt)
 FlyerFetched(weekId, store, source, content, fetchedAt, validFrom, validUntil)
 PromosExtracted(weekId, store, items: List<PromoItem>, extractedAt)
   PromoItem(name, category, price, unit, validFrom, validUntil, requiresLidlPlus)
@@ -44,7 +46,7 @@ PriceStats(product, unit, minPrice, lastPrice, lastWeek, weeks: SortedSet<String
 ```
 
 Conventions :
-- **Topics** : `<module>.<entité>[.<étape>]`, DLT `<topic>.DLT` ; 3 partitions, 1 réplica ; rétention 7 jours, 1 an pour `recipes.promos.items` (historique des prix). Déclarés par le code, jamais créés automatiquement.
+- **Topics** : `<module>.<entité>[.<étape>]`, DLT `<topic>.DLT` ; 3 partitions, 1 réplica ; rétention 7 jours, 1 an pour `recipes.promos.items` (historique des prix). Déclarés par `TopicsConfig`, jamais créés automatiquement.
 - **Classes des listeners** : nommées d'après leur rôle, comme leur groupe (`PromoExtractor` / `promo-extractor`), pas d'après le mécanisme ; méthodes `on<Message>`.
 - **Groupes** : un par rôle, nommé d'après lui. Deux rôles ne partagent jamais un groupe ; deux instances d'un même rôle le partagent toujours.
 - **Clés** : toujours une clé texte (`weekId` ou `userId`) ; elle décide de l'ordre et du parallélisme.
@@ -61,7 +63,7 @@ Trois packages, chacun ne dépend que du suivant :
 - `authentication` : inscription, connexion, déconnexion, sessions, `CurrentUser` et l'événement Spring `UserRegistered` (seules classes à utiliser depuis les autres modules) ;
 - `users` : le compte.
 
-Requêtes et réponses REST : records `public` dans le sous-package `dto/` du module (`XxxRequest`, `XxxResponse`) ; le reste du module à plat, package-private sauf besoin d'un autre module.
+Requêtes et réponses REST : records `public` dans le sous-package `dto/` du module (`XxxRequest`, `XxxResponse`) ; le reste du module à plat, package-private sauf besoin d'un autre module. Échanges Kafka dans `kafka/` (`recipes/kafka/` : `FetchRequester`, `GeneratedRecipesConsumer`) : ils appellent le service du module, jamais son repository.
 
 Toute l'API demande un jeton (`Authorization: Bearer <jeton>`), sauf `login`, `register` et `/actuator/health` ; sans jeton valable : 401.
 
@@ -70,10 +72,22 @@ Toute l'API demande un jeton (`Authorization: Bearer <jeton>`), sauf `login`, `r
 | `POST /api/auth/register` | `username`, `password` (8 à 72), `invitationCode` | 201 `{ token, username }` ; 403 code faux ; 409 identifiant pris |
 | `POST /api/auth/login` | `username`, `password` | 200 `{ token, username }` ; 401 |
 | `POST /api/auth/logout` | — | 204, cet appareil seulement |
+| `GET /api/auth/me` | — | 200 `{ username, admin }` |
 
 - Dans un controller, l'utilisateur vient de `@AuthenticationPrincipal CurrentUser`, jamais d'un paramètre envoyé par le front.
+- `/api/admin/**` : comptes admin seulement, sinon 403. Un compte devient admin en base : `update app_user set is_admin = true where username = '…';`.
 - `INVITATION_CODE` vide : inscriptions fermées.
 - `TOKEN_VALIDITY` : durée du jeton après la connexion (`30d` par défaut, `12h`…) ; dépassée : 401.
+
+## API : recettes (module `recipes`)
+
+| Requête | Rôle |
+|---|---|
+| `GET /api/recipes/suggestions?week=` | Recettes d'une semaine, la plus récente par défaut : `{ weekId, recipes, generatedAt }` ; 404 s'il n'y en a pas |
+| `GET /api/recipes/weeks` | Semaines qui ont des recettes |
+| `POST /api/admin/recipes/refresh` | Relancer les recettes de la semaine en cours : 202 ; 503 si Kafka est coupé ou injoignable |
+
+Pour une autre semaine : publier à la main `{"weekId": "2026-W46"}` dans `recipes.fetch.requested`, avec la semaine en clé (Kafbat UI).
 
 ## API : tâches et catégories (module `tasks`)
 

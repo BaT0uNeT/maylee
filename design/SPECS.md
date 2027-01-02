@@ -65,6 +65,7 @@ Le design est **vif et dynamique** : fond lavande très clair, grande carte viol
 - **Marge d'écran** : 20 px latérale. Espacements courants : 8, 10, 12, 16 px.
 - **Rayons** : carte de tâche **20** ; carte de progression **24** ; boutons et champs **14–16** ; pastilles et boutons ronds **999** ; feuilles du bas **28** (coins hauts) ; jour sélectionné du bandeau **20**.
 - **Zones tactiles ≥ 44 px** partout (boutons ronds 44×44, cases à cocher : zone cliquable 44×44 avec case visuelle de 26 px, FAB 60×60).
+- **Alertes** (`ion-alert`) : texte du bouton en vert (`--ion-color-success`) pour valider, bleu (`--td-cat-3-fg`) pour annuler, rouge (`--ion-color-danger`) pour supprimer.
 - **FAB (ajout)** : 60×60, corail `#FF6B4A`, icône « + » sombre, ombre `0 10px 22px rgba(255,107,74,.42)`, en bas à droite, au-dessus de la barre d'onglets.
 - **Barre d'onglets** : hauteur 84, fond blanc, bordure haute `#E4DFF5`. Onglet actif : pastille `#E9E4FF` 56×30 autour de l'icône, texte `#4A2FC4` 800. *(Voir question ouverte Q1 : le contenu final de la barre n'est pas arrêté.)*
 - **Feuille du bas** : fond blanc, coins hauts 28, « poignée » 40×4 `#D3CEEA`, voile sombre `rgba(27,21,53,.55)` derrière.

@@ -46,6 +46,7 @@ Détail : [shopping/ETAPES.md](shopping/ETAPES.md).
 - [ ] **C1 — Navigation et thème** : maquette reportée ; page Courses, menu Tâches / Courses, onglets Liste / Recettes.
 - [x] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités (dans l'API, D36), plusieurs listes, catégories, modification d'un article.
 - [ ] **C2 bis — Liste de la semaine et articles par défaut** : page « Réglages » de Courses, liste créée chaque semaine quand les recettes arrivent (S21, S22).
+- [ ] **C2 ter — Mode admin** : relancer les recettes de la semaine depuis l'appli (D41, K12).
 - [ ] **C3 — Recettes (données d'exemple)** : cartes, états de l'onglet, détail d'une recette, portions, « Ajouter à la liste ».
 - [ ] **C4 — Recettes choisies et recherche** : onglet « À cuisiner » (S18), page « Toutes les recettes » (S19). Après le branchement des recettes sur l'API.
 

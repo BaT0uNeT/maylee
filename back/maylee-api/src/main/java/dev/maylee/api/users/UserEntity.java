@@ -1,5 +1,6 @@
 package dev.maylee.api.users;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,6 +22,10 @@ public class UserEntity {
     private String passwordHash;
 
     private Instant createdAt;
+
+    // Se change seulement en base
+    @Column(name = "is_admin")
+    private boolean admin;
 
     protected UserEntity() {
     }

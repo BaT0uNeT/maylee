@@ -2,13 +2,14 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { tap } from 'rxjs';
 
-import { AUTH_URL } from '../constants/api.constants';
+import { ADMIN_URL, AUTH_URL } from '../constants/api.constants';
 import { ToastService } from '../services/toast.service';
 
-// Prévient dès qu'un enregistrement échoue ; la connexion affiche ses erreurs elle-même
+// Prévient dès qu'un enregistrement échoue ; la connexion et l'administration affichent leurs erreurs elles-mêmes
 export const saveErrorInterceptor: HttpInterceptorFn = (request, next) => {
   const toasts = inject(ToastService);
-  if (request.method === 'GET' || request.url.startsWith(AUTH_URL)) return next(request);
+  const showsItsErrors = [ADMIN_URL, AUTH_URL].some((url) => request.url.startsWith(url));
+  if (request.method === 'GET' || showsItsErrors) return next(request);
 
   return next(request).pipe(
     tap({

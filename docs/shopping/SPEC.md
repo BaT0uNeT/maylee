@@ -22,6 +22,7 @@ Composants               shopping-item, category-badge, recipe-card, recipe-hero
    │
 Service                  ShoppingListService  listes du compte, dernière ouverte sur l'appareil
                          ShoppingItemService  articles d'une liste, dans l'API
+                         RecipeService        relance des recettes par un admin
                          ProductService       produits à suggérer, chargés une fois et filtrés sur place
 Store (signals)          RecipesStore         semaine, recettes, statut
    │                     logique dans le store ou des fonctions pures (utils/)
@@ -65,7 +66,7 @@ front/src/app/
    ├─ components/             shopping-item, category-badge, recipe-card, recipe-hero…
    ├─ model/                  article, produit, types de l'API
    ├─ constants/              catégories de produits, types de plat, recettes d'exemple
-   ├─ services/               ShoppingListService, ShoppingItemService, ProductService
+   ├─ services/               ShoppingListService, ShoppingItemService, ProductService, RecipeService
    ├─ state/                  RecipesStore
    └─ utils/                  recherche de produits, saisie libre, articles par catégorie, semaine
 ```

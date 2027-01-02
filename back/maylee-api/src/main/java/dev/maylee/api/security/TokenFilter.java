@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.util.List;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -49,8 +51,11 @@ class TokenFilter extends OncePerRequestFilter {
 
     // Un controller le récupère ensuite avec @AuthenticationPrincipal CurrentUser
     private static void authenticate(CurrentUser user, String token) {
+        List<GrantedAuthority> authorities = user.admin()
+                ? AuthorityUtils.createAuthorityList(Roles.ADMIN)
+                : AuthorityUtils.NO_AUTHORITIES;
         SecurityContext context = SecurityContextHolder.createEmptyContext();
-        context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(user, token, List.of()));
+        context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(user, token, authorities));
         SecurityContextHolder.setContext(context);
     }
 }
