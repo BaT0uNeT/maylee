@@ -72,6 +72,7 @@ Seule exception : Liam le demande explicitement. Dans ce cas, **aucune mention d
   - **une seule étape à la fois**, puis s'arrêter : résumer, dire quoi vérifier, attendre le feu vert ;
   - après chaque étape : mettre à jour ETAPES.md (statut, « État actuel ») pour que les autres conversations sachent où on en est ;
   - en fin de jalon, cocher le jalon et proposer le suivant.
+- **Étape ou jalon cité dans le chat** : toujours rappeler en quelques mots à quoi il correspond, ex. « étape 3 (afficher la référence dans la liste) », jamais le numéro seul.
 - Demander avant de changer la structure ou de trancher une question ouverte (docs/ROADMAP.md). Une fois tranchée, la reporter dans docs/DECISIONS.md (et la retirer de ROADMAP.md). Toute nouvelle décision va dans docs/DECISIONS.md.
 - Rester simple : pas de NgRx, pas de store ni de repository dans les tâches (D32), pas d'abstraction sans besoin réel.
 - **Code le plus simple possible** : le minimum qui répond à l'étape, sans anticiper ni gérer de cas que personne n'a demandés. Préférer ce qu'Angular/Ionic fournit déjà (pipes `date`, `@switch` dans le template…) à du code maison ; pas de constante ni de fichier utilitaire pour une valeur utilisée une seule fois.
