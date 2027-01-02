@@ -1,6 +1,7 @@
 package dev.maylee.extractor;
 
 import dev.maylee.common.week.WeekIds;
+import dev.maylee.common.events.promo.FlyerFetched;
 import dev.maylee.common.events.promo.PromoItem;
 import dev.maylee.llm.PromoDraft;
 import java.math.BigDecimal;
@@ -12,7 +13,7 @@ import java.util.Set;
 
 /**
  * Ne fait pas confiance à l'IA : catégories connues, prix plausibles, pas de doublon.
- * Les promos valent du lundi au dimanche de la semaine.
+ * Les promos valent aux dates du prospectus, qui ne commence pas forcément le lundi ; dates inconnues : toute la semaine.
  */
 final class PromoNormalizer {
 
@@ -23,8 +24,10 @@ final class PromoNormalizer {
     private PromoNormalizer() {
     }
 
-    static List<PromoItem> normalize(List<PromoDraft> drafts, String weekId) {
-        LocalDate monday = WeekIds.monday(weekId);
+    static List<PromoItem> normalize(List<PromoDraft> drafts, FlyerFetched flyer) {
+        LocalDate monday = WeekIds.monday(flyer.weekId());
+        LocalDate validFrom = flyer.validFrom() != null ? flyer.validFrom() : monday;
+        LocalDate validUntil = flyer.validUntil() != null ? flyer.validUntil() : monday.plusDays(6);
         Set<String> seenNames = new HashSet<>();
 
         return drafts.stream()
@@ -38,8 +41,8 @@ final class PromoNormalizer {
                         category(draft.category()),
                         draft.price(),
                         draft.unit(),
-                        monday,
-                        monday.plusDays(6),
+                        validFrom,
+                        validUntil,
                         draft.requiresLidlPlus()))
                 .toList();
     }

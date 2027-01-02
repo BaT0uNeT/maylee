@@ -44,7 +44,7 @@ class PromoExtractor {
             throw new NonRetryableException("Prospectus " + flyer.weekId() + " vide");
         }
 
-        List<PromoItem> items = PromoNormalizer.normalize(llmClient.extractPromos(flyer.content()), flyer.weekId());
+        List<PromoItem> items = PromoNormalizer.normalize(llmClient.extractPromos(flyer.content()), flyer);
         PromosExtracted event = new PromosExtracted(flyer.weekId(), flyer.store(), items, Instant.now());
 
         // Publier et attendre l'accusé avant de rendre la main : Spring commite l'offset d'entrée juste après.

@@ -66,9 +66,9 @@
           <TextBlock Text="Semaine" Foreground="#A9A3C7" VerticalAlignment="Center" Margin="0,0,8,0"/>
           <TextBox Text="{Binding Week, UpdateSourceTrigger=PropertyChanged}" Width="80" Padding="4,3" Background="#14121F"
                    Foreground="#F3F1FF" CaretBrush="#F3F1FF" BorderBrush="#453F66" AutomationProperties.Name="Semaine"/>
-          <CheckBox IsChecked="{Binding UsePdf}" Margin="14,0,0,0" VerticalAlignment="Center" VerticalContentAlignment="Center"
-                    Foreground="#F3F1FF" Content="Vrai PDF"
-                    ToolTip="Coché : FLYER_FILE, sinon le PDF le plus récent de back/flyers. Décoché : le prospectus d'exemple."/>
+          <CheckBox IsChecked="{Binding UseRealFlyer}" Margin="14,0,0,0" VerticalAlignment="Center" VerticalContentAlignment="Center"
+                    Foreground="#F3F1FF" Content="Vrai catalogue"
+                    ToolTip="Coché : la source choisie dans FLYER_SOURCE (le catalogue en ligne de Lidl par défaut). Décoché : le prospectus d'exemple."/>
         </StackPanel>
       </StackPanel>
     </DataTemplate>

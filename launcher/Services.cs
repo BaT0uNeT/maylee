@@ -338,13 +338,13 @@ class JavaService : ProgramService
 class FetcherService : JavaService
 {
     public string Week { get; set; }
-    public bool UsePdf { get; set; }
+    public bool UseRealFlyer { get; set; }
     public override Visibility OptionsVisibility { get { return Visibility.Visible; } }
 
     public FetcherService(DockerService docker) : base("Fetcher", "worker-fetcher", docker)
     {
         oneShot = true;
-        UsePdf = true;
+        UseRealFlyer = true;
         // Semaine ISO : celle du jeudi
         DateTime today = DateTime.Today;
         DateTime thursday = today.AddDays(3 - ((int)today.DayOfWeek + 6) % 7);
@@ -355,17 +355,7 @@ class FetcherService : JavaService
     {
         if (!Regex.IsMatch(Week, @"^\d{4}-W\d{2}$")) throw new Exception("Semaine attendue au format 2026-W46.");
         env["FLYER_WEEK"] = Week;
-        if (!UsePdf)
-        {
-            env["FLYER_FILE"] = "";
-            return;
-        }
-        if (EnvVariable.Get(env, "FLYER_FILE", "") != "") return;
-
-        var folder = new DirectoryInfo(Path.Combine(Paths.Back, "flyers"));
-        var pdf = folder.Exists ? folder.GetFiles("*.pdf").OrderByDescending(f => f.LastWriteTimeUtc).FirstOrDefault() : null;
-        if (pdf == null) throw new Exception("Aucun PDF dans back/flyers.");
-        env["FLYER_FILE"] = pdf.FullName;
+        if (!UseRealFlyer) env["FLYER_SOURCE"] = "sample";
     }
 }
 

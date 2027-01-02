@@ -1,3 +1,8 @@
+maylee:
+  lidl:
+    # Liste des catalogues en ligne de Lidl France (API non documentée)
+    overview-url: ${LIDL_OVERVIEW_URL:https://endpoints.leaflets.schwarz/v4/overview?region_id=0&client_locale=lidl/fr-FR}
+
 spring:
   application:
     name: worker-fetcher

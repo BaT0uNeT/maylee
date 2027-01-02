@@ -4,7 +4,7 @@ Le back des recettes du module Courses : programmes, contrat Kafka, conventions,
 
 ## Ce qu'on construit
 
-Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md](../shopping/ETAPES.md)). Chaque lundi, le fetcher publie le prospectus Lidl ; l'extractor en tire les promos ; le generator écrit avec l'IA une liste de recettes commune à la semaine ; l'API la range dans Postgres (une ligne par recette) et la sert au front ; plus tard, filtrée et triée selon le profil de chacun (K10). En parallèle, price-history tient l'historique des prix de chaque produit. Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
+Les recettes de la semaine du module Courses (côté front : [shopping/ETAPES.md](../shopping/ETAPES.md)). Chaque jeudi, le fetcher télécharge le catalogue Lidl en ligne, qui va en général du jeudi au mercredi (K11), et publie son texte ; l'extractor en tire les promos ; le generator écrit avec l'IA une liste de recettes commune à la semaine ; l'API la range dans Postgres (une ligne par recette) et la sert au front ; plus tard, filtrée et triée selon le profil de chacun (K10). En parallèle, price-history tient l'historique des prix de chaque produit. Si l'IA tombe en panne, le travail attend dans les topics et l'API sert les recettes déjà calculées. Le front ne parle qu'à l'API, jamais à Kafka.
 
 ```
 back/                            Maven multi-module (maylee-parent)
@@ -12,7 +12,7 @@ back/                            Maven multi-module (maylee-parent)
 ├─ prod/                         mise en ligne seulement : Dockerfile
 ├─ maylee-common/                événements (records), noms des topics, config Kafka commune
 ├─ maylee-llm/                   IA factice (étape 3), vraie IA (étape 8)
-├─ worker-fetcher/               tâche du lundi → recipes.promos.raw
+├─ worker-fetcher/               tâche du jeudi → recipes.promos.raw
 ├─ worker-extractor/             promo-extractor : raw → recipes.promos.items
 ├─ worker-recipe-generator/      recipe-generator : items → recipes.generated
 ├─ maylee-api/                   maylee-api : recipes.generated → Postgres → REST
@@ -34,7 +34,7 @@ Dans `maylee-common` (`dev.maylee.common`) : `kafka/Topics`, `week/WeekIds`, `pr
 | `recipes.prices.history` (compacté) | produit normalisé | `PriceStats` | worker-price-history | — |
 
 ```
-FlyerFetched(weekId, store, source, content, fetchedAt)
+FlyerFetched(weekId, store, source, content, fetchedAt, validFrom, validUntil)
 PromosExtracted(weekId, store, items: List<PromoItem>, extractedAt)
   PromoItem(name, category, price, unit, validFrom, validUntil, requiresLidlPlus)
 RecipesGenerated(weekId, recipes: List<Recipe>, generatedAt)
@@ -148,5 +148,5 @@ Applis : Spring Initializr, Maven, Java 21, Jar, configuration YAML, groupe `dev
 - `docker compose up -d` dans `back/` : Kafka, Kafbat UI (http://localhost:8090) et Postgres (`localhost:5433`, base, utilisateur et mot de passe `maylee`). `stop` garde les topics, `down` supprime les conteneurs et leurs données.
 - JDK 25 (compile pour Java 21), Maven 3.9.9, Docker 27.1 et Compose 2.29.
 - Acquis du tuto `C:\Dev\tutos\kafka` : compose KRaft, topic déclaré, producer JSON avec callback. Pas encore fait : un listener. L'étape 1 est en partie une révision.
-- Lancer un service : une configuration VS Code par service, ou en PowerShell `$env:FLYER_WEEK="2026-W46"; mvn -pl worker-fetcher spring-boot:run` après `mvn -q install` dans `back/` (sinon `maylee-common` est introuvable).
+- Lancer un service : une configuration VS Code par service, ou en PowerShell `mvn -pl worker-fetcher spring-boot:run` après `mvn -q install` dans `back/` (sinon `maylee-common` est introuvable).
 - Arrêt brutal (équivalent de `kill -9`) : Gestionnaire des tâches, ou `Stop-Process -Id <pid> -Force` (PID affiché au démarrage de Spring Boot). Ctrl+C fait un arrêt propre.

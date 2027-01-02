@@ -48,11 +48,7 @@
             "mainClass": "dev.maylee.fetcher.WorkerFetcherApplication",
             "projectName": "worker-fetcher",
             "args": "",
-            "envFile": "${workspaceFolder}/back/.env",
-            "env": {
-                "FLYER_WEEK": "2026-W49",
-                "FLYER_FILE": "${workspaceFolder}/back/flyers/flyer-lidl.pdf"
-            }
+            "envFile": "${workspaceFolder}/back/.env"
         },
         {
             "type": "java",
