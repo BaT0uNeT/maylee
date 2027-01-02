@@ -1,0 +1,68 @@
+<form class="ion-content-scroll-host flex max-h-sheet flex-col gap-5 px-screen pt-6 pb-safe-6 overflow-y-auto" [formGroup]="form" (ngSubmit)="save()">
+  <app-sheet-header [heading]="item().name" />
+
+  <div class="flex flex-col gap-1.5">
+    <label for="quantity" class="text-label font-bold">Quantité</label>
+    <div class="relative flex items-center">
+      <input
+        #quantity
+        id="quantity"
+        type="text"
+        formControlName="quantity"
+        maxlength="30"
+        autocomplete="off"
+        enterkeyhint="done"
+        placeholder="Aucune"
+        class="input-field min-w-0 flex-1 pr-13"
+      />
+      @if (form.controls.quantity.value) {
+        <button
+          type="button"
+          aria-label="Effacer la quantité"
+          class="absolute top-0.5 right-0.5 flex size-touch items-center justify-center bg-transparent text-muted transition active:scale-75"
+          (click)="clearQuantity(quantity)"
+        >
+          <ion-icon name="close-outline" aria-hidden="true" class="text-close"></ion-icon>
+        </button>
+      }
+    </div>
+    <span class="text-meta font-semibold text-muted">Ex. 3, 500 g, 1,5 kg, 2 boîtes</span>
+  </div>
+
+  <div class="flex flex-col gap-1.5">
+    <span class="text-label font-bold">Catégorie</span>
+    @if (item().categoryEditable) {
+      <div role="group" aria-label="Catégorie" class="flex flex-wrap gap-1.5">
+        @for (chip of chips(); track chip.category) {
+          <button
+            type="button"
+            class="flex h-10 items-center gap-1.5 rounded-full border border-solid pr-3 pl-2.5 text-label font-bold whitespace-nowrap transition active:scale-95"
+            [class]="chip.classes"
+            [attr.aria-pressed]="chip.selected"
+            (click)="selectCategory(chip.category)"
+          >
+            <app-category-badge [category]="chip.category" plain />
+            {{ chip.label }}
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="flex min-h-touch items-center gap-3">
+        <app-category-badge [category]="category()" />
+        <span class="flex flex-col">
+          <span class="text-body font-semibold">{{ categoryLabel() }}</span>
+          <span class="text-meta font-semibold text-muted">Produit courant : sa catégorie ne change pas</span>
+        </span>
+      </div>
+    }
+  </div>
+
+  <button type="submit" class="btn-primary flex flex-none items-center justify-center" aria-label="Enregistrer" [disabled]="form.invalid">
+    @if (saving()) {
+      <ion-spinner name="crescent" aria-hidden="true" class="text-on-primary"></ion-spinner>
+    } @else {
+      Enregistrer
+    }
+  </button>
+  <button type="button" class="btn-danger -mt-2 flex-none" (click)="remove()">Supprimer l'article</button>
+</form>

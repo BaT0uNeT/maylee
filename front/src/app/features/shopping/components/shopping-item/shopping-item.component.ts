@@ -17,6 +17,7 @@ import { ShoppingItem } from '../../model/shopping-item.model';
 export class ShoppingItemComponent {
   readonly item = input.required<ShoppingItem>();
   readonly toggleCheck = output();
+  readonly edit = output();
   readonly remove = output();
 
   protected readonly color = computed(() => PRODUCT_CATEGORIES[this.item().category].color);

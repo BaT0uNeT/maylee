@@ -57,7 +57,7 @@ class ShoppingItemEntity {
     }
 
     ShoppingItemResponse toResponse() {
-        return new ShoppingItemResponse(id, product.getName(), product.getCategory(), quantity, unit, checked);
+        return new ShoppingItemResponse(id, product.getName(), product.getCategory(), product.isOwned(), quantity, unit, checked);
     }
 
     // Total dans la plus grande des deux unités ; faux si elles ne s'additionnent pas : l'article ne change pas
@@ -83,6 +83,15 @@ class ShoppingItemEntity {
             }
         }
         return false;
+    }
+
+    void setQuantity(BigDecimal quantity, String unit) {
+        this.quantity = quantity;
+        this.unit = unit;
+    }
+
+    ProductEntity getProduct() {
+        return product;
     }
 
     void setChecked(boolean checked) {

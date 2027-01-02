@@ -78,7 +78,7 @@
     </h3>
     <ul class="m-0 mb-4.5 flex list-none flex-col gap-1.5 p-0">
       @for (item of group.items; track item.id) {
-        <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (remove)="removeItem(item)" /></li>
+        <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (edit)="openItem(item)" (remove)="removeItem(item)" /></li>
       }
     </ul>
   }
@@ -86,7 +86,7 @@
     <h2 class="m-0 mb-2.5 text-section font-extrabold">Dans le panier · {{ inBasket().length }}</h2>
     <ul class="m-0 mb-4.5 flex list-none flex-col gap-1.5 p-0">
       @for (item of inBasket(); track item.id) {
-        <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (remove)="removeItem(item)" /></li>
+        <li><app-shopping-item [item]="item" (toggleCheck)="toggleItem(item)" (edit)="openItem(item)" (remove)="removeItem(item)" /></li>
       }
     </ul>
   }

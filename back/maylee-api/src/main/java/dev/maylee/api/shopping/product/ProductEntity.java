@@ -47,4 +47,13 @@ public class ProductEntity {
     public ProductCategory getCategory() {
         return category;
     }
+
+    public void setCategory(ProductCategory category) {
+        this.category = category;
+    }
+
+    // Saisi par un compte, et non commun à tous
+    public boolean isOwned() {
+        return userId != null;
+    }
 }

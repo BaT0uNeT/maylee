@@ -27,11 +27,13 @@ import { ProductCategory } from '../../model/product.model';
 export class CategoryBadgeComponent {
   readonly category = input.required<ProductCategory>();
   readonly small = input(false, { transform: booleanAttribute });
+  // Icône seule, sans fond
+  readonly plain = input(false, { transform: booleanAttribute });
 
   protected readonly icon = computed(() => PRODUCT_CATEGORIES[this.category()].icon);
   protected readonly classes = computed(() => {
     const { bg, fg } = CATEGORY_COLOR_CLASSES[PRODUCT_CATEGORIES[this.category()].color];
-    return `${bg} ${fg} ${this.small() ? 'size-7' : 'size-9'}`;
+    return this.plain() ? fg : `${bg} ${fg} ${this.small() ? 'size-7' : 'size-9'}`;
   });
 
   constructor() {

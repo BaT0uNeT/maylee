@@ -60,7 +60,7 @@ front/src/app/
    ├─ shopping.routes.ts      /shopping, /shopping/recipes/:id
    ├─ pages/                  shopping ; recipe-detail
    ├─ tabs/                   list-tab, recipes-tab : contenu de chaque onglet
-   ├─ sheets/                 lists (choisir ou supprimer une liste), list (en créer ou renommer une)
+   ├─ sheets/                 lists (choisir ou supprimer une liste), list (en créer ou renommer une), item (quantité et catégorie d'un article)
    ├─ components/             shopping-item, category-badge, recipe-card, recipe-hero…
    ├─ model/                  article, produit, types de l'API
    ├─ constants/              catégories de produits, types de plat, recettes d'exemple

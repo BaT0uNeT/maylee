@@ -44,7 +44,7 @@ Détail : [front/ETAPES.md](front/ETAPES.md).
 Détail : [shopping/ETAPES.md](shopping/ETAPES.md).
 
 - [ ] **C1 — Navigation et thème** : maquette reportée ; page Courses, menu Tâches / Courses, onglets Liste / Recettes.
-- [ ] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités (dans l'API, D36).
+- [x] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités (dans l'API, D36), plusieurs listes, catégories, modification d'un article.
 - [ ] **C3 — Recettes (données d'exemple)** : cartes, états de l'onglet, détail d'une recette, « Ajouter à la liste ».
 
 ## Back des recettes (Kafka)

@@ -17,6 +17,7 @@ import { ShoppingList } from '../../model/shopping-list.model';
 import { ProductService } from '../../services/product.service';
 import { ShoppingItemService } from '../../services/shopping-item.service';
 import { ShoppingListService } from '../../services/shopping-list.service';
+import { ItemSheetComponent } from '../../sheets/item/item-sheet.component';
 import { ListSheetComponent } from '../../sheets/list/list-sheet.component';
 import { ListsSheetComponent } from '../../sheets/lists/lists-sheet.component';
 import { searchProducts } from '../../utils/product-search.utils';
@@ -67,6 +68,10 @@ export class ListTabComponent {
 
   protected readonly form = inject(NonNullableFormBuilder).group({ name: '' });
   private readonly reloadLists = () => this.savedLists.reload();
+  private readonly reloadItems = () => {
+    this.savedItems.reload();
+    this.savedProducts.reload();
+  };
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
   private readonly name = toSignal(this.form.controls.name.valueChanges, { initialValue: '' });
@@ -96,8 +101,7 @@ export class ListTabComponent {
     this.adding.update((count) => count + 1);
     try {
       await this.itemService.create(list.id, item);
-      this.savedItems.reload();
-      this.savedProducts.reload();
+      this.reloadItems();
     } catch {
       // Déjà signalé par un toast
     } finally {
@@ -149,9 +153,15 @@ export class ListTabComponent {
   }
 
   protected reload(): void {
-    this.savedLists.reload();
-    this.savedItems.reload();
-    this.savedProducts.reload();
+    this.reloadLists();
+    this.reloadItems();
+  }
+
+  protected async openItem(item: ShoppingItem): Promise<void> {
+    const { role } = await this.sheets.open(ItemSheetComponent, { item, savedLate: this.reloadItems });
+    if (role === SHEET_ROLES.remove) await this.removeItem(item);
+    // Tout est rechargé : une catégorie vaut pour tous les articles du même produit
+    else if (role === SHEET_ROLES.confirm) this.reloadItems();
   }
 
   // Changement immédiat à l'écran, annulé si l'enregistrement échoue

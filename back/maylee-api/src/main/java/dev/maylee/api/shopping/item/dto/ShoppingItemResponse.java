@@ -11,6 +11,7 @@ public record ShoppingItemResponse(
         UUID id,
         String name,
         ProductCategory category,
+        boolean categoryEditable,
         BigDecimal quantity,
         String unit,
         boolean checked) {

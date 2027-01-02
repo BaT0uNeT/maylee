@@ -1,13 +1,20 @@
 <div class="flex items-center gap-1 rounded-card px-1" [class]="item().checked ? 'bg-done-bg' : 'bg-surface py-1.5'">
   <app-check-button [checked]="item().checked" [color]="color()" [label]="checkLabel()" (toggleCheck)="toggleCheck.emit()" />
-  <span class="min-w-0 flex-1 text-task wrap-anywhere" [class]="item().checked ? 'font-semibold text-done-text line-through' : 'font-bold'">
-    {{ item().name }}
-  </span>
-  @if (item().quantity; as quantity) {
-    <span class="flex-none pl-2 text-task font-semibold" [class]="item().checked ? 'text-done-text line-through' : 'text-on-tint'">
-      {{ quantity | number }} {{ item().unit }}
+  <button
+    type="button"
+    class="flex min-h-touch min-w-0 flex-1 items-center bg-transparent p-0 text-left text-task transition active:opacity-60"
+    aria-haspopup="dialog"
+    (click)="edit.emit()"
+  >
+    <span class="min-w-0 flex-1 wrap-anywhere" [class]="item().checked ? 'font-semibold text-done-text line-through' : 'font-bold text-ink'">
+      {{ item().name }}
     </span>
-  }
+    @if (item().quantity; as quantity) {
+      <span class="max-w-1/2 flex-none pl-2 font-semibold wrap-anywhere" [class]="item().checked ? 'text-done-text line-through' : 'text-on-tint'">
+        {{ quantity | number }} {{ item().unit }}
+      </span>
+    }
+  </button>
   <button
     type="button"
     class="flex size-touch flex-none items-center justify-center bg-transparent transition active:scale-75"

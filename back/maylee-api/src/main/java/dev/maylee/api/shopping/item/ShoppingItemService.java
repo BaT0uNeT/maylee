@@ -2,6 +2,7 @@ package dev.maylee.api.shopping.item;
 
 import dev.maylee.api.shopping.item.dto.ShoppingItemRequest;
 import dev.maylee.api.shopping.item.dto.ShoppingItemResponse;
+import dev.maylee.api.shopping.item.dto.ShoppingItemUpdateRequest;
 import dev.maylee.api.shopping.list.ShoppingListEntity;
 import dev.maylee.api.shopping.list.ShoppingListService;
 import dev.maylee.api.shopping.product.ProductEntity;
@@ -43,6 +44,12 @@ class ShoppingItemService {
             }
         }
         return items.save(new ShoppingItemEntity(list, product, request)).toResponse();
+    }
+
+    void update(UUID userId, UUID id, ShoppingItemUpdateRequest request) {
+        ShoppingItemEntity item = find(userId, id);
+        item.setQuantity(request.quantity(), request.unit());
+        products.setCategory(item.getProduct(), request.category());
     }
 
     void setChecked(UUID userId, UUID id, boolean checked) {

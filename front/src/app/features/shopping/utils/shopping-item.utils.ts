@@ -13,6 +13,17 @@ export function parseItem(text: string): NewShoppingItem {
   return { name, quantity: Number(quantity.replace(',', '.')), unit: unit?.toLowerCase() };
 }
 
+// Un nombre et une unité libre facultative
+const QUANTITY_INPUT = /^(\d+(?:[.,]\d+)?)\s*(\p{L}.*)?$/u;
+
+// « 2 boîtes » → 2, boîtes ; vide si le texte l'est ; `undefined` si ce n'est pas une quantité
+export function parseQuantity(text: string): Pick<ShoppingItem, 'quantity' | 'unit'> | undefined {
+  if (!text.trim()) return {};
+  const [, number, unit] = QUANTITY_INPUT.exec(text.trim()) ?? [];
+  const quantity = Number(number?.replace(',', '.'));
+  return quantity > 0 ? { quantity, unit: unit?.toLowerCase() } : undefined;
+}
+
 // Un groupe par catégorie présente, dans l'ordre du magasin
 export function groupByCategory(items: ShoppingItem[]): { category: ProductCategory; label: string; items: ShoppingItem[] }[] {
   return (Object.keys(PRODUCT_CATEGORIES) as ProductCategory[])
