@@ -3,6 +3,8 @@ import { ProductCategory } from './product.model';
 export interface ShoppingItem {
   id: string;
   name: string;
+  // Numéro de la fiche sur lidl.fr
+  reference?: string;
   category: ProductCategory;
   // Faux pour un produit commun à tous les comptes
   categoryEditable: boolean;

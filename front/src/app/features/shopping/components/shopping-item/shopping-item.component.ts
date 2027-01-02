@@ -22,6 +22,8 @@ export class ShoppingItemComponent {
   readonly remove = output();
 
   protected readonly color = computed(() => PRODUCT_CATEGORIES[this.item().category].color);
+  // Seulement dans une liste de courses, pas dans les articles par défaut
+  protected readonly reference = computed(() => (this.checkable() ? this.item().reference : undefined));
   protected readonly checkLabel = computed(() => {
     const { name, checked } = this.item();
     return checked ? `Retirer « ${name} » du panier` : `Mettre « ${name} » dans le panier`;

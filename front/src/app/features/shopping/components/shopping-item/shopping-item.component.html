@@ -9,8 +9,13 @@
     aria-haspopup="dialog"
     (click)="edit.emit()"
   >
-    <span class="min-w-0 flex-1 wrap-anywhere" [class]="item().checked ? 'font-semibold text-done-text line-through' : 'font-bold text-ink'">
-      {{ item().name }}
+    <span class="flex min-w-0 flex-1 flex-col" [class]="item().checked ? 'py-1' : 'gap-0.5'">
+      <span class="wrap-anywhere" [class]="item().checked ? 'font-semibold text-done-text line-through' : 'font-bold text-ink'">
+        {{ item().name }}
+      </span>
+      @if (reference(); as reference) {
+        <span class="text-meta font-semibold" [class]="item().checked ? 'text-done-text' : 'text-muted'">Réf. {{ reference }}</span>
+      }
     </span>
     @if (item().quantity; as quantity) {
       <span class="max-w-1/2 flex-none pl-2 font-semibold wrap-anywhere" [class]="item().checked ? 'text-done-text line-through' : 'text-on-tint'">
