@@ -226,11 +226,7 @@ class JavaService : ProgramService
 
     public override Visibility RebuildVisibility { get { return Visibility.Visible; } }
 
-    // Un fetcher en marche finit d'abord de publier
-    public override bool CanRebuild
-    {
-        get { return State != State.Starting && State != State.Stopping && !(oneShot && State == State.Running); }
-    }
+    public override bool CanRebuild { get { return State != State.Starting && State != State.Stopping; } }
 
     // Pendant une compilation seule, demande aussi le lancement qui suit
     public override Task<bool> StartAsync()
@@ -337,24 +333,16 @@ class JavaService : ProgramService
 
 class FetcherService : JavaService
 {
-    public string Week { get; set; }
     public bool UseRealFlyer { get; set; }
     public override Visibility OptionsVisibility { get { return Visibility.Visible; } }
 
     public FetcherService(DockerService docker) : base("Fetcher", "worker-fetcher", docker)
     {
-        oneShot = true;
         UseRealFlyer = true;
-        // Semaine ISO : celle du jeudi
-        DateTime today = DateTime.Today;
-        DateTime thursday = today.AddDays(3 - ((int)today.DayOfWeek + 6) % 7);
-        Week = thursday.Year + "-W" + ((thursday.DayOfYear - 1) / 7 + 1).ToString("00");
     }
 
     protected override void AddOptions(Dictionary<string, string> env)
     {
-        if (!Regex.IsMatch(Week, @"^\d{4}-W\d{2}$")) throw new Exception("Semaine attendue au format 2026-W46.");
-        env["FLYER_WEEK"] = Week;
         if (!UseRealFlyer) env["FLYER_SOURCE"] = "sample";
     }
 }
@@ -379,8 +367,7 @@ class BackBuildService : ProgramService
         Set(State.Starting, "Attend la compilation en cours…");
         if (!await TakeBuildLockAsync()) return;
         var stopped = javaServices.Where(s => s.IsActive).ToList();
-        // Pas le fetcher : le relancer republierait le prospectus
-        var relaunched = stopped.Where(s => s.IsLongRunning && !s.IsCompileOnly).ToList();
+        var relaunched = stopped.Where(s => !s.IsCompileOnly).ToList();
         try
         {
             if (stopped.Count > 0)

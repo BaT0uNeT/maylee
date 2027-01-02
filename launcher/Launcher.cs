@@ -181,8 +181,7 @@ class Launcher
             return;
         }
         Find<TextBlock>("PanelTitle").Text = "Variables d'environnement";
-        // FLYER_WEEK se choisit sur la ligne du fetcher
-        var variables = new ListCollectionView(EnvVariable.ReadAll().Where(v => v.Name != "FLYER_WEEK").ToList());
+        var variables = new ListCollectionView(EnvVariable.ReadAll());
         variables.GroupDescriptions.Add(new PropertyGroupDescription("Section"));
         Find<ItemsControl>("Variables").ItemsSource = variables;
     }

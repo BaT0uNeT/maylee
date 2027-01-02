@@ -1,4 +1,7 @@
 maylee:
+  fetcher:
+    # Demande de la semaine, le jeudi à 6 h (heure de Paris) : seconde minute heure jour mois jour-de-semaine ; « - » : jamais
+    cron: ${FETCH_CRON:0 0 6 * * THU}
   lidl:
     # Liste des catalogues en ligne de Lidl France (API non documentée)
     overview-url: ${LIDL_OVERVIEW_URL:https://endpoints.leaflets.schwarz/v4/overview?region_id=0&client_locale=lidl/fr-FR}
@@ -8,3 +11,9 @@ spring:
     name: worker-fetcher
   config:
     import: classpath:maylee-kafka.yml
+  kafka:
+    consumer:
+      # Télécharger un catalogue peut prendre des minutes : une demande par poll(), 15 min au plus entre deux
+      max-poll-records: 1
+      properties:
+        max.poll.interval.ms: 900000

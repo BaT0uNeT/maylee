@@ -63,12 +63,9 @@
           </StackPanel>
         </DockPanel>
         <StackPanel Orientation="Horizontal" Margin="22,8,0,0" Visibility="{Binding OptionsVisibility}">
-          <TextBlock Text="Semaine" Foreground="#A9A3C7" VerticalAlignment="Center" Margin="0,0,8,0"/>
-          <TextBox Text="{Binding Week, UpdateSourceTrigger=PropertyChanged}" Width="80" Padding="4,3" Background="#14121F"
-                   Foreground="#F3F1FF" CaretBrush="#F3F1FF" BorderBrush="#453F66" AutomationProperties.Name="Semaine"/>
-          <CheckBox IsChecked="{Binding UseRealFlyer}" Margin="14,0,0,0" VerticalAlignment="Center" VerticalContentAlignment="Center"
+          <CheckBox IsChecked="{Binding UseRealFlyer}" VerticalAlignment="Center" VerticalContentAlignment="Center"
                     Foreground="#F3F1FF" Content="Vrai catalogue"
-                    ToolTip="Coché : la source choisie dans FLYER_SOURCE (le catalogue en ligne de Lidl par défaut). Décoché : le prospectus d'exemple."/>
+                    ToolTip="Coché : la source choisie dans FLYER_SOURCE (le catalogue en ligne de Lidl par défaut). Décoché : le prospectus d'exemple. Pris en compte au lancement du fetcher."/>
         </StackPanel>
       </StackPanel>
     </DataTemplate>
@@ -89,7 +86,7 @@
           <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Button x:Name="StartAll" Content="Tout lancer" Background="#5B3FE8" Padding="12,9"
-                ToolTip="Docker, l'API, les workers et le front (ni le fetcher, ni les compilations)"/>
+                ToolTip="Docker, l'API, les workers et le front (pas les compilations)"/>
         <Button x:Name="StopAll" Grid.Column="2" Content="Tout arrêter" Padding="12,9"/>
       </Grid>
       <ListBox x:Name="Services" ItemTemplate="{StaticResource Row}" Background="Transparent" BorderThickness="0"

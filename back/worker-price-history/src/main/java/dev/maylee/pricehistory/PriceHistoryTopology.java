@@ -4,8 +4,6 @@ import dev.maylee.common.events.price.PriceStats;
 import dev.maylee.common.events.promo.PromosExtracted;
 import dev.maylee.common.kafka.Topics;
 import dev.maylee.common.product.ProductKeys;
-import org.apache.kafka.clients.admin.NewTopic;
-import org.apache.kafka.common.config.TopicConfig;
 import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.common.utils.Bytes;
 import org.apache.kafka.streams.StreamsBuilder;
@@ -17,10 +15,8 @@ import org.apache.kafka.streams.kstream.Produced;
 import org.apache.kafka.streams.state.KeyValueStore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.kafka.config.TopicBuilder;
 import org.springframework.kafka.support.serializer.JacksonJsonSerde;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -32,16 +28,6 @@ import tools.jackson.databind.json.JsonMapper;
 class PriceHistoryTopology {
 
     private static final Logger log = LoggerFactory.getLogger(PriceHistoryTopology.class);
-
-    @Bean
-    NewTopic pricesHistoryTopic(@Value("${maylee.kafka.topic-partitions}") int partitions,
-                                @Value("${maylee.kafka.topic-replicas}") int replicas) {
-        return TopicBuilder.name(Topics.PRICES_HISTORY)
-                .partitions(partitions)
-                .replicas(replicas)
-                .config(TopicConfig.CLEANUP_POLICY_CONFIG, TopicConfig.CLEANUP_POLICY_COMPACT)
-                .build();
-    }
 
     @Bean
     KStream<String, PriceStats> priceHistory(StreamsBuilder builder, JsonMapper jsonMapper) {

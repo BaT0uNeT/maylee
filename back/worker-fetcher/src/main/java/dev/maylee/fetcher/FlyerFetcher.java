@@ -8,49 +8,49 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.concurrent.TimeUnit;
 
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 import dev.maylee.common.kafka.Topics;
-import dev.maylee.common.week.WeekIds;
+import dev.maylee.common.events.promo.FetchRequested;
 import dev.maylee.common.events.promo.FlyerFetched;
 
 /**
- * Publie le prospectus de la semaine dans {@code recipes.promos.raw}, puis le programme s'arrête.
- * Semaine : variable {@code FLYER_WEEK} (ex. {@code 2026-W46}), sinon la semaine en cours.
+ * Pour chaque demande, récupère le prospectus de la semaine et le publie dans {@code recipes.promos.raw}.
  * Prospectus : variable {@code FLYER_SOURCE} ({@code online} par défaut, {@code sample} ou {@code file}).
  */
 @Component
-class FlyerFetchJob implements ApplicationRunner {
+class FlyerFetcher {
 
-    private static final Logger log = LoggerFactory.getLogger(FlyerFetchJob.class);
+    private static final Logger log = LoggerFactory.getLogger(FlyerFetcher.class);
 
     private final KafkaTemplate<String, FlyerFetched> kafkaTemplate;
     private final LidlFlyerClient lidlFlyerClient;
-    private final String week;
     private final FlyerSource source;
     private final String file;
 
-    FlyerFetchJob(KafkaTemplate<String, FlyerFetched> kafkaTemplate, LidlFlyerClient lidlFlyerClient,
-                  @Value("${FLYER_WEEK:}") String week,
-                  @Value("${FLYER_SOURCE:online}") FlyerSource source, @Value("${FLYER_FILE:}") String file) {
+    FlyerFetcher(KafkaTemplate<String, FlyerFetched> kafkaTemplate, LidlFlyerClient lidlFlyerClient,
+                 @Value("${FLYER_SOURCE:online}") FlyerSource source, @Value("${FLYER_FILE:}") String file) {
         this.kafkaTemplate = kafkaTemplate;
         this.lidlFlyerClient = lidlFlyerClient;
-        this.week = week;
         this.source = source;
         this.file = file;
     }
 
-    @Override
-    public void run(ApplicationArguments args) throws Exception {
-        String weekId = week.isBlank() ? WeekIds.current() : week;
+    @KafkaListener(
+            topics = Topics.FETCH_REQUESTED,
+            groupId = "flyer-fetcher",
+            properties = "spring.json.value.default.type=dev.maylee.common.events.promo.FetchRequested")
+    void onFetchRequested(ConsumerRecord<String, FetchRequested> record) throws Exception {
+        String weekId = record.value().weekId();
+        log.info("Prospectus {} demandé (partition {}, offset {})", weekId, record.partition(), record.offset());
         FlyerFetched event = switch (source) {
             case ONLINE -> fetchOnline(weekId);
             case SAMPLE -> event(weekId, "flyer-sample.txt",
@@ -60,8 +60,8 @@ class FlyerFetchJob implements ApplicationRunner {
         };
         log.info("Prospectus {} lu : {} caractères", event.source(), event.content().length());
 
-        // On attend l'accusé de réception : en cas d'échec, l'exception fait finir le programme en erreur.
-        // le 2e argument est la clé. Une même semaine tombe donc toujours dans la même partition
+        // On attend l'accusé de réception : en cas d'échec, l'exception fait retenter la demande.
+        // Le 2e argument est la clé : une même semaine tombe toujours dans la même partition.
         RecordMetadata metadata = kafkaTemplate.send(Topics.PROMOS_RAW, weekId, event)
                 .get(30, TimeUnit.SECONDS)
                 .getRecordMetadata();
