@@ -61,6 +61,9 @@ Seule exception : Liam le demande explicitement. Dans ce cas, **aucune mention d
 ## Dépendances et README
 - Demander avant d'ajouter une dépendance (date-fns… est encore à valider, cf. Q10 dans docs/ROADMAP.md).
 - Mettre à jour `docs/README.md` quand une technologie ou une librairie est ajoutée.
+- **Tableau « Versions » de `docs/README.md`** : une ligne par version publiée, la plus récente en haut, avec ses nouveautés visibles dans l'appli, en quelques mots.
+  - Le mettre à jour, sans attendre qu'on le demande, quand Liam fait faire un nouveau build, ou dès que `versionName` (`front/android/app/build.gradle`) est plus récent que la première ligne : Liam a alors publié lui-même. Vérifier ce numéro à chaque nouvelle demande.
+  - Nouveautés : d'après les commits et les modifications depuis la version précédente ; version sans nouveauté visible : « Corrections ».
 
 ## Façon de travailler
 - **Ne pas hésiter à poser des questions** : si une demande n'est pas claire ou qu'un choix est à faire, demander à Liam plutôt que deviner.

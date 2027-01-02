@@ -12,6 +12,12 @@ Application mobile personnelle, en français, qui réunit une **todolist** et le
 
 L'appli propose elle-même ses mises à jour, le plus souvent sans réinstallation. Prévu ensuite : tâches hebdomadaires, réutilisation d'une tâche, PWA ([ROADMAP.md](ROADMAP.md)).
 
+## Versions
+
+| Version | Date | Fonctionnalités |
+|---|---|---|
+| **1.6.3** | 02/01/2027 | Connexion, todolist, courses (listes uniquement) |
+
 ## Stacks
 
 | Partie | Technologies |
