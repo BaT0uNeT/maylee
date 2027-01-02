@@ -23,13 +23,17 @@ public class ShoppingListEntity {
 
     private Instant createdAt;
 
+    // Contient les articles par défaut du compte ; cachée de « Mes listes »
+    private boolean isDefault;
+
     protected ShoppingListEntity() {
     }
 
-    ShoppingListEntity(UUID userId, String name) {
+    ShoppingListEntity(UUID userId, String name, boolean isDefault) {
         this.userId = userId;
         this.name = name;
         this.createdAt = Instant.now();
+        this.isDefault = isDefault;
     }
 
     ShoppingListResponse toResponse() {

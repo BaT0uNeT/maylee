@@ -33,6 +33,12 @@ class ShoppingListController {
         return service.list(user.id());
     }
 
+    // Ses articles passent par les routes des articles, avec son id
+    @GetMapping("/default")
+    ShoppingListResponse findDefault(@AuthenticationPrincipal CurrentUser user) {
+        return service.findDefault(user.id());
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     ShoppingListResponse create(@AuthenticationPrincipal CurrentUser user, @Valid @RequestBody ShoppingListRequest request) {

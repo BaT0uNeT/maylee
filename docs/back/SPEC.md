@@ -99,13 +99,14 @@ Catégories de départ (Santé, Travail, Sport) : créées par `CategoryService`
 
 ## API : liste de courses (module `shopping`)
 
-Sous-packages `list` (listes du compte), `item` (articles d'une liste) et `product` (produits à suggérer) ; `item` appelle `ShoppingListService` et `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a ni nom ni catégorie à lui : « pates » s'affiche « Pâtes ». Un article appartient à une liste, qui appartient à un compte ; un nouveau compte a une liste « Courses ». Listes et articles dans l'ordre d'ajout.
+Sous-packages `list` (listes du compte), `item` (articles d'une liste) et `product` (produits à suggérer) ; `item` appelle `ShoppingListService` et `ProductService`, jamais l'inverse. Un article pointe vers son produit (`product_id`) et n'a ni nom ni catégorie à lui : « pates » s'affiche « Pâtes ». Un article appartient à une liste, qui appartient à un compte ; un nouveau compte a une liste « Courses ». Ses articles par défaut sont dans une liste à part (`is_default`), cachée, ni renommable ni supprimable. Listes et articles dans l'ordre d'ajout.
 
 Les routes `GET` et `POST` des articles prennent `?listId=` ; sans lui, la première liste du compte (applis pas encore à jour).
 
 | Requête | Rôle |
 |---|---|
 | `GET /api/shopping-lists` | Listes du compte : `{ id, name }` |
+| `GET /api/shopping-lists/default` | Liste des articles par défaut : `{ id, name }` ; ses articles se lisent et se modifient par les routes ci-dessous, avec son `listId` |
 | `POST /api/shopping-lists` | Créer : `{ name }`, 30 caractères au plus |
 | `PUT /api/shopping-lists/{id}` | Renommer : `{ name }` |
 | `DELETE /api/shopping-lists/{id}` | Supprimer avec ses articles ; 409 si c'est la dernière du compte |

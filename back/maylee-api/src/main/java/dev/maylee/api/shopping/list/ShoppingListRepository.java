@@ -7,11 +7,15 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 interface ShoppingListRepository extends JpaRepository<ShoppingListEntity, UUID> {
 
-    List<ShoppingListEntity> findByUserIdOrderByCreatedAt(UUID userId);
+    List<ShoppingListEntity> findByUserIdAndIsDefaultFalseOrderByCreatedAt(UUID userId);
 
-    Optional<ShoppingListEntity> findFirstByUserIdOrderByCreatedAt(UUID userId);
+    Optional<ShoppingListEntity> findFirstByUserIdAndIsDefaultFalseOrderByCreatedAt(UUID userId);
 
     Optional<ShoppingListEntity> findByIdAndUserId(UUID id, UUID userId);
 
-    long countByUserId(UUID userId);
+    Optional<ShoppingListEntity> findByIdAndUserIdAndIsDefaultFalse(UUID id, UUID userId);
+
+    Optional<ShoppingListEntity> findByUserIdAndIsDefaultTrue(UUID userId);
+
+    long countByUserIdAndIsDefaultFalse(UUID userId);
 }
