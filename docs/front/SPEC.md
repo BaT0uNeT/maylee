@@ -46,7 +46,7 @@ front/src/
 ├─ theme/variables.scss       valeurs du thème (couleurs, rayons, tailles)
 ├─ global.css                 Ionic + Tailwind ; expose le thème en classes (@theme)
 └─ app/
-   ├─ app.routes.ts           / → /tasks (lazy)
+   ├─ app.routes.ts           / → /shopping (lazy)
    ├─ core/                   transverse, importé par `@core/…` : constants/ (palette de catégories…), model/, utils/, services/ (SheetService, AlertService, ToastService, NotificationService), components/ (load-error, sheet-header, time-sheet, field-row, collapsible-section, menu-button, check-button)
    └─ features/tasks/         tout ce qui est propre à la todolist
       ├─ tasks.routes.ts      /tasks/day

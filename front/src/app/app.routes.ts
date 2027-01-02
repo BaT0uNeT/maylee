@@ -18,6 +18,6 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadChildren: () => import('./features/shopping/shopping.routes').then((m) => m.SHOPPING_ROUTES),
   },
-  { path: '', redirectTo: 'tasks', pathMatch: 'full' },
-  { path: '**', redirectTo: 'tasks' },
+  { path: '', redirectTo: 'shopping', pathMatch: 'full' },
+  { path: '**', redirectTo: 'shopping' },
 ];

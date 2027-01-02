@@ -11,11 +11,23 @@ function normalize(text: string): string {
     .trim();
 }
 
-// Produits dont un mot commence par le texte ; d'abord ceux dont c'est le premier mot
+// Place, dans le nom, des mots saisis ; un début de mot ou un pluriel suffit : « pomme de t » → « Pommes de terre »
+function findWords(name: string, typed: string[]): number {
+  const words = normalize(name).split(' ');
+  return words.findIndex((_, start) =>
+    typed.every((text, index) => {
+      const word = words.at(start + index);
+      return word?.startsWith(text) || word === text.replace(/[sx]$/, '');
+    }),
+  );
+}
+
+// Produits qui contiennent les mots saisis ; d'abord ceux qui commencent par eux
 export function searchProducts(products: Product[], text: string): Product[] {
   const query = normalize(text);
   if (!query) return [];
-  const matches = products.filter(({ name }) => ` ${normalize(name)}`.includes(` ${query}`));
-  const first = matches.filter(({ name }) => normalize(name).startsWith(query));
+  const typed = query.split(' ');
+  const matches = products.filter(({ name }) => findWords(name, typed) >= 0);
+  const first = matches.filter(({ name }) => findWords(name, typed) === 0);
   return [...first, ...matches.filter((product) => !first.includes(product))];
 }

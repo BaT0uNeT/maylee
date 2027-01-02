@@ -45,7 +45,9 @@ Détail : [shopping/ETAPES.md](shopping/ETAPES.md).
 
 - [ ] **C1 — Navigation et thème** : maquette reportée ; page Courses, menu Tâches / Courses, onglets Liste / Recettes.
 - [x] **C2 — Liste de courses** : saisie, panier, saisie libre et fusion des quantités (dans l'API, D36), plusieurs listes, catégories, modification d'un article.
-- [ ] **C3 — Recettes (données d'exemple)** : cartes, états de l'onglet, détail d'une recette, « Ajouter à la liste ».
+- [ ] **C2 bis — Liste de la semaine et articles par défaut** : page « Réglages » de Courses, liste créée chaque semaine quand les recettes arrivent (S21, S22).
+- [ ] **C3 — Recettes (données d'exemple)** : cartes, états de l'onglet, détail d'une recette, portions, « Ajouter à la liste ».
+- [ ] **C4 — Recettes choisies et recherche** : onglet « À cuisiner » (S18), page « Toutes les recettes » (S19). Après le branchement des recettes sur l'API.
 
 ## Back des recettes (Kafka)
 
@@ -74,12 +76,14 @@ Ce que chaque étape du back débloque côté Courses :
 | aucune | C1 navigation, C2 liste de courses, C3 recettes d'exemple |
 | 5 | Branchement de l'API (semaine courante, liste des semaines) |
 | Profils dans l'API (K10) | Écran Profil |
-| 11 | Recettes sur le téléphone, API en HTTPS |
+| 11 | Recettes et liste de la semaine (S22) sur le téléphone, API en HTTPS |
 
 À prévoir pour « Ajouter à la liste » avec les vraies recettes (C3 étape 4) :
 
 - **Catégorie donnée par l'IA** : champ `category` dans `Ingredient`, choisi parmi les dix de S15 (`ProductCategory` déplacé dans `maylee-common`), « autre » si la réponse est hors liste ; utilisée seulement pour créer un produit inconnu, un produit connu garde la sienne.
-- **Singulier et pluriel** : « Oignon » et « Oignons » doivent donner le même produit, sinon doublon en « Autre » et quantités non additionnées ; demander aussi à l'IA des noms courants, sans « émincé » ni « bien mûr ».
+- **Noms courants** : en demander à l'IA, sans « émincé » ni « bien mûr », sinon doublon en « Autre » et quantités non additionnées.
+- **Ingrédients sans quantité** : un article sans quantité compte pour un (S11), donc « sel » dans deux recettes donnerait « Sel 2 » ; à trancher.
+- **Étapes sans quantités** : le demander à l'IA, car le texte des étapes ne suit pas les portions (S20).
 
 ---
 

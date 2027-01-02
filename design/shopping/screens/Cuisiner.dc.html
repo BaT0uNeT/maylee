@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Courses › À cuisiner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Figtree',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1712px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">9 · Courses › À cuisiner <span style="font-weight: 600; color: #5D5878">— les recettes choisies, gardées tant qu’elles ne sont ni cochées ni retirées</span></h1>
+<div style="display: flex; gap: 24px">
+<sc-for list="{{phones}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">{{p.title}} <span style="font-weight: 500; color: #5D5878">— {{p.caption}}</span></p>
+<div style="position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: 0 24px 60px rgba(16,25,34,.4); display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; border-radius: 999px; border: none; background: {{t.primaryTint}}; color: {{t.primaryDark}}; display: grid; place-items: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<span style="font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Courses</span>
+</div>
+<div role="tablist" aria-label="Onglets Courses" style="display: flex; padding: 4px; border-radius: 16px; background: {{t.surface}}">
+<sc-for list="{{p.tabs}}" as="s" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{s.on}}" style="flex: 1; height: 40px; padding: 0; border: none; border-radius: 12px; background: {{s.bg}}; color: {{s.ink}}; font-size: 15px; font-weight: {{s.weight}}">{{s.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{p.recipes}}" hint-placeholder-val="{{false}}"><button style="width: 100%; height: 56px; padding: 0 14px 0 10px; border: none; border-radius: 20px; background: {{t.surface}}; color: {{t.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: {{t.primaryTint}}; color: {{t.primaryDark}}; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 20px; font-weight: 800">Toutes les recettes</span><span style="font-size: 13px; line-height: 16px; font-weight: 600; color: {{t.text2}}">Chercher un plat ou un ingrédient</span></span>
+<svg style="flex: none; color: {{t.text2}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</button></sc-if>
+<div style="min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="min-width: 0">
+<h2 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap">{{p.heading}}</h2>
+<sc-if value="{{p.sub}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: {{t.text2}}">{{p.sub}}</p></sc-if>
+</div>
+<sc-if value="{{p.recipes}}" hint-placeholder-val="{{false}}"><button style="height: 44px; flex: none; padding: 0 14px; border: none; border-radius: 16px; background: {{t.coral}}; color: #1B1535; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semaines</button></sc-if>
+</div>
+</div>
+
+<sc-if value="{{p.filled}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 0 20px">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{toCook}}" as="r" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 4px; padding: 14px 4px; border-radius: 20px; background: {{r.c.bg}}">
+<button role="checkbox" aria-checked="false" aria-label="Marquer « {{r.title}} » comme cuisinée" style="width: 44px; height: 44px; flex: none; border: none; background: transparent; display: grid; place-items: center; padding: 0"><span style="width: 26px; height: 26px; border-radius: 999px; border: 2px solid {{r.c.ink}}; background: {{t.surface}}; box-sizing: border-box"></span></button>
+<button style="flex: 1; min-width: 0; padding: 0; border: none; background: transparent; color: {{t.text}}; display: flex; flex-direction: column; gap: 8px; text-align: left">
+<span style="font-size: 18px; line-height: 23px; font-weight: 800; letter-spacing: -0.01em">{{r.title}}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; line-height: 16px; font-weight: 600; color: {{t.text3}}">
+<span style="height: 24px; padding: 0 10px; border-radius: 999px; background: {{t.surface}}; color: {{r.c.ink}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">{{r.c.label}}</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: {{r.c.ink}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{r.time}} min</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 14.3c1.8.7 3 2.3 3.5 4.7"/></svg>{{r.servings}} portions</span>
+</span>
+<sc-if value="{{r.late}}" hint-placeholder-val="{{false}}"><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; font-weight: 600; color: {{t.text3}}"><svg style="flex: none" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Choisie la semaine dernière</span></sc-if>
+</button>
+<button aria-label="Retirer « {{r.title}} »" style="width: 44px; height: 44px; flex: none; border: none; background: transparent; color: {{t.text3}}; display: grid; place-items: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg></button>
+</li>
+</sc-for>
+</ul>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 800">Cuisinées · 1</h3>
+<div style="display: flex; align-items: center; gap: 4px; padding: 6px 14px 6px 4px; border-radius: 20px; background: {{t.doneBg}}">
+<button role="checkbox" aria-checked="true" aria-label="Remettre « Poulet rôti, pommes de terre au thym » à cuisiner" style="width: 44px; height: 44px; flex: none; border: none; background: transparent; display: grid; place-items: center; padding: 0"><span style="width: 26px; height: 26px; border-radius: 999px; background: {{t.primary}}; color: {{t.onPrimary}}; display: grid; place-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+<span style="flex: 1; min-width: 0; font-size: 16px; line-height: 20px; font-weight: 600; color: {{t.doneText}}; text-decoration: line-through">Poulet rôti, pommes de terre au thym</span>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{p.empty}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 36px 80px; text-align: center">
+<div aria-hidden="true" style="position: relative; width: 120px; height: 90px">
+<span style="position: absolute; left: 51px; top: 2px; width: 18px; height: 18px; border-radius: 999px; background: {{t.coral}}"></span>
+<span style="position: absolute; left: 18px; top: 22px; width: 84px; height: 10px; border-radius: 999px; background: {{t.primaryTint}}"></span>
+<span style="position: absolute; left: 2px; top: 46px; width: 116px; height: 12px; border-radius: 999px; background: {{t.primaryTint}}"></span>
+<span style="position: absolute; left: 14px; top: 36px; width: 92px; height: 50px; border-radius: 6px 6px 24px 24px; background: {{t.primaryTint}}"></span>
+</div>
+<h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em">Aucune recette choisie</h2>
+<p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: {{t.text2}}">Ouvre une recette de la semaine et ajoute-la à ta liste : elle t’attendra ici, avec ses étapes.</p>
+<a href="#" style="height: 44px; padding: 0 18px; border-radius: 14px; background: {{t.primaryTint}}; color: {{t.primaryDark}}; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; text-decoration: none">Voir les recettes</a>
+</div>
+</sc-if>
+
+<sc-if value="{{p.recipes}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 0 20px">
+<div style="border-radius: 24px; background: {{t.heroBg}}; color: #FFFFFF; padding: 16px 20px; display: flex; align-items: center; gap: 18px">
+<span style="font-size: 84px; line-height: 80px; font-weight: 800; letter-spacing: -0.06em; color: {{t.yellow}}">5</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: -0.01em">recettes de saison</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: {{t.heroSub}}">12 promos utilisées · 3 coupons Lidl Plus à activer</span>
+</div>
+</div>
+<sc-for list="{{week}}" as="r" hint-placeholder-count="3">
+<article style="border-radius: 20px; background: {{r.c.bg}}; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="height: 24px; padding: 0 10px; border-radius: 999px; background: {{t.surface}}; color: {{r.c.ink}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">{{r.c.label}}</span>
+<sc-if value="{{r.lp}}" hint-placeholder-val="{{true}}"><span style="height: 24px; padding: 0 10px; border-radius: 999px; background: {{t.surface}}; color: {{t.lidl}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg>Lidl Plus</span></sc-if>
+</div>
+<h4 style="margin: 0; font-size: 18px; line-height: 23px; font-weight: 800; letter-spacing: -0.01em">{{r.title}}</h4>
+<div style="min-height: 24px; display: flex; align-items: center; gap: 12px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{t.text3}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 14.3c1.8.7 3 2.3 3.5 4.7"/></svg>4 portions</span>
+<sc-if value="{{r.chosen}}" hint-placeholder-val="{{true}}"><span style="height: 24px; padding: 0 10px 0 8px; border-radius: 999px; background: {{t.primary}}; color: {{t.onPrimary}}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Choisie</span></sc-if>
+</div>
+</div>
+<div aria-label="{{r.time}} minutes de préparation" style="display: flex; flex-direction: column; align-items: flex-end; color: {{r.c.ink}}; padding-right: 2px">
+<span style="font-size: 50px; line-height: .9; font-weight: 800; letter-spacing: -0.05em">{{r.time}}</span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: .04em">MIN</span>
+</div>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{r.promos}}" as="o" hint-placeholder-count="2">
+<span style="height: 28px; padding: 0 10px; border-radius: 999px; background: {{t.surface}}; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px">{{o.name}} <b style="font-weight: 800; color: {{r.c.ink}}">{{o.price}}</b></span>
+</sc-for>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{p.removing}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,.32)"></div>
+<div role="alertdialog" aria-label="Retirer une recette" style="position: absolute; left: 55px; top: 326px; width: 280px; border-radius: 4px; background: {{t.surface}}; box-shadow: 0 11px 15px -7px rgba(0,0,0,.2), 0 24px 38px 3px rgba(0,0,0,.14), 0 9px 46px 8px rgba(0,0,0,.12)">
+<h2 style="margin: 0; padding: 20px 24px 15px; font-size: 20px; line-height: 24px; font-weight: 500">Retirer « Gratin de butternut au chèvre » ?</h2>
+<p style="margin: 0; padding: 0 24px 20px; font-size: 16px; line-height: 20px; color: {{t.text2}}">Ses ingrédients restent dans ta liste de courses.</p>
+<div style="display: flex; justify-content: flex-end; padding: 8px">
+<button style="margin-right: 8px; padding: 10px; border: none; background: transparent; color: {{t.primary}}; font-size: 14px; line-height: 20px; font-weight: 500; text-transform: uppercase">Annuler</button>
+<button style="margin-right: 8px; padding: 10px; border: none; background: transparent; color: {{t.danger}}; font-size: 14px; line-height: 20px; font-weight: 500; text-transform: uppercase">Retirer</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1712,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = { bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3',
+      primary: '#F4F4F5', onPrimary: '#121214', primaryTint: '#293847', primaryDark: '#DCE5EE', coral: '#FF7D5E', danger: '#FF8B7B',
+      heroBg: '#5B3FE8', heroSub: '#E4DEFF', yellow: '#FFD24A', lidl: '#FFE08A', doneBg: '#15202A', doneText: '#8C9CAF' };
+    const types = {
+      veggie: { label: 'Végétarien', bg: '#12573F', ink: '#8FF0C0' },
+      fish: { label: 'Poisson', bg: '#154C86', ink: '#A8D5FF' },
+      oven: { label: 'Au four', bg: '#73400F', ink: '#FFC894' },
+      meat: { label: 'Viande', bg: '#7A2549', ink: '#FFB8D2' }
+    };
+    const toCook = [
+      { title: 'Soupe de lentilles et carottes', c: types.veggie, time: 35, servings: 4, late: true },
+      { title: 'Gratin de butternut au chèvre', c: types.oven, time: 50, servings: 6, late: false },
+      { title: 'Saumon, riz et brocolis', c: types.fish, time: 25, servings: 2, late: false }
+    ];
+    const week = [
+      { title: 'Gratin de butternut au chèvre', c: types.oven, time: 50, lp: true, chosen: true,
+        promos: [{ name: 'Butternut', price: '1,49 €' }, { name: 'Bûche de chèvre', price: '1,99 €' }, { name: 'Crème fraîche', price: '0,89 €' }] },
+      { title: 'Poulet rôti, pommes de terre au thym', c: types.meat, time: 75, lp: true, chosen: true,
+        promos: [{ name: 'Poulet fermier', price: '6,99 €' }, { name: 'Pommes de terre', price: '1,79 €' }] },
+      { title: 'Curry de pois chiches et épinards', c: types.veggie, time: 30, lp: false, chosen: false,
+        promos: [{ name: 'Pois chiches', price: '0,69 €' }, { name: 'Lait de coco', price: '0,99 €' }, { name: 'Épinards', price: '1,29 €' }] }
+    ];
+    const tabs = (active) => ['Liste', 'Recettes', 'À cuisiner'].map((label) => label === active
+      ? { label, on: 'true', bg: t.primary, ink: t.onPrimary, weight: 800 }
+      : { label, on: 'false', bg: 'transparent', ink: t.text2, weight: 700 });
+    const phone = (title, caption, state) => ({ title, caption, tabs: tabs('À cuisiner'), heading: 'Cette semaine', sub: '',
+      filled: false, empty: false, removing: false, recipes: false, ...state });
+    const phones = [
+      phone('Recettes choisies', 'à cocher une fois cuisinées', { filled: true, sub: '3 recettes à cuisiner' }),
+      phone('Aucune recette', 'avant le premier choix', { empty: true }),
+      phone('Retirer une recette', 'la liste de courses ne change pas', { filled: true, removing: true, sub: '3 recettes à cuisiner' }),
+      phone('Onglet Recettes', 'les recettes choisies sont marquées', { recipes: true, tabs: tabs('Recettes'), heading: '9 – 15 novembre', sub: 'Cette semaine' })
+    ];
+    return { t, phones, toCook, week };
+  }
+}
+</script>
+</body>
+</html>

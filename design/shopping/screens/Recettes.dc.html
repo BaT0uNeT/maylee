@@ -14,15 +14,15 @@ body{margin:0;font-family:'Figtree',system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
 </style>
 </helmet>
-<div style="width: 470px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
-<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">2 · Courses › Recettes</h1>
-<div style="display: flex; gap: 50px">
+<div style="width: 890px; height: 1010px; box-sizing: border-box; padding: 40px; background: #E9E9EC; display: flex; flex-direction: column; gap: 24px; font-family: 'Figtree', system-ui, sans-serif">
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; color: #1B1535">2 · Courses › Recettes <span style="font-weight: 600; color: #5D5878">— la semaine affichée, puis le choix de la semaine</span></h1>
+<div style="display: flex; gap: 30px">
 <sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 800; color: #1B1535">{{t.label}} <span style="font-weight: 500; color: #5D5878">— {{t.sub}}</span></p>
-<div style="width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; box-sizing: border-box">
+<div style="position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; box-sizing: border-box">
 
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 10px">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 16px">
 <div style="display: flex; align-items: center; gap: 12px">
 <button aria-label="Ouvrir le menu des modules" style="width: 44px; height: 44px; border-radius: 999px; border: none; background: {{t.primaryTint}}; color: {{t.primaryDark}}; display: grid; place-items: center; padding: 0">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -30,26 +30,34 @@ button{font-family:inherit;cursor:pointer}
 <h2 style="margin: 0; flex: 1; font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em">Courses</h2>
 </div>
 <div role="tablist" aria-label="Onglets Courses" style="display: flex; padding: 4px; border-radius: 16px; background: {{t.segBg}}">
-<button role="tab" aria-selected="false" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: transparent; color: {{t.segOffText}}; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg>Liste</button>
-<button role="tab" aria-selected="true" style="flex: 1; height: 40px; border: none; border-radius: 12px; background: {{t.segOn}}; color: {{t.segOnText}}; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 8px rgba(27,21,53,.08)">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1.3-3 4-3 8h3"/></svg>Recettes</button>
+<button role="tab" aria-selected="false" style="flex: 1; height: 40px; padding: 0; border: none; border-radius: 12px; background: transparent; color: {{t.segOffText}}; font-size: 15px; font-weight: 700">Liste</button>
+<button role="tab" aria-selected="true" style="flex: 1; height: 40px; padding: 0; border: none; border-radius: 12px; background: {{t.segOn}}; color: {{t.segOnText}}; font-size: 15px; font-weight: 800">Recettes</button>
+<button role="tab" aria-selected="false" style="flex: 1; height: 40px; padding: 0; border: none; border-radius: 12px; background: transparent; color: {{t.segOffText}}; font-size: 15px; font-weight: 700">À cuisiner</button>
+</div>
+<button style="width: 100%; height: 56px; padding: 0 14px 0 10px; border: none; border-radius: 20px; background: {{t.surface}}; color: {{t.text}}; display: flex; align-items: center; gap: 12px; text-align: left">
+<span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: {{t.primaryTint}}; color: {{t.primaryDark}}; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 20px; font-weight: 800">Toutes les recettes</span><span style="font-size: 13px; line-height: 16px; font-weight: 600; color: {{t.text2}}">Chercher un plat ou un ingrédient</span></span>
+<svg style="flex: none; color: {{t.text2}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="min-width: 0">
+<h3 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap">9 – 15 novembre</h3>
+<p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: {{t.text2}}">Cette semaine</p>
+</div>
+<button style="height: 44px; flex: none; padding: 0 14px; border: none; border-radius: 16px; background: {{t.coral}}; color: #1B1535; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semaines</button>
 </div>
 </div>
 
+<sc-if value="{{t.pulling}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex: none; height: 52px">
 <span role="progressbar" aria-label="Actualisation des recettes" style="width: 36px; height: 36px; border-radius: 999px; background: {{t.surface}}; border: 1px solid {{t.border}}; display: grid; place-items: center; color: {{t.primaryInk}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
 </span>
 <span style="font-size: 12px; font-weight: 700; color: {{t.text2}}">Relâcher pour actualiser</span>
 </div>
+</sc-if>
 
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 0 20px">
-<div style="display: flex; flex-direction: column">
-<span style="font-size: 12px; line-height: 16px; font-weight: 700; color: {{t.text2}}; letter-spacing: .04em">2026-W46</span>
-<h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -0.01em">Semaine du 9 novembre</h3>
-</div>
-
 <sc-if value="{{t.light}}" hint-placeholder-val="{{true}}">
 <div style="position: relative; overflow: hidden; border-radius: 24px; background: {{t.heroBg}}; color: {{t.heroText}}; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <span style="position: absolute; width: 150px; height: 150px; border-radius: 999px; background: {{t.heroDeco}}; right: -40px; top: -60px"></span>
@@ -66,7 +74,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="position: relative; overflow: hidden; border-radius: 24px; background: {{t.heroBg}}; color: {{t.heroText}}; padding: 16px 20px; display: flex; align-items: center; gap: 18px">
 <span style="position: relative; font-size: 84px; line-height: 80px; font-weight: 800; letter-spacing: -0.06em; color: {{t.yellow}}">5</span>
 <div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: -0.01em">recettes de saison, cette semaine</span>
+<span style="font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: -0.01em">recettes de saison</span>
 <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: {{t.heroSub}}">12 promos utilisées · 3 coupons Lidl Plus à activer</span>
 </div>
 </div>
@@ -96,13 +104,26 @@ button{font-family:inherit;cursor:pointer}
 </article>
 </sc-for>
 </div>
+
+<sc-if value="{{t.sheet}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: rgba(5,9,13,.6)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 20px; border-radius: 28px 28px 0 0; background: {{t.surface}}; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 20px; line-height: 26px; font-weight: 800">Semaines</span>
+<button aria-label="Fermer" style="width: 44px; height: 44px; margin-right: -10px; border: none; background: transparent; color: {{t.text}}; display: grid; place-items: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="4">
+<li><button style="width: 100%; height: 56px; padding: 0 16px; border: none; border-radius: 20px; background: {{w.bg}}; color: {{t.text}}; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 16px; font-weight: 700"><svg style="flex: none; visibility: {{w.check}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span style="flex: 1">{{w.name}}</span><span style="font-size: 13px; font-weight: 600; color: {{t.text3}}">{{w.ago}}</span></button></li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
 </div>
 </div>
 </sc-for>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":470,"height":1010}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":890,"height":1010}}'>
 class Component extends DCLogic {
   renderVals() {
     const C = (bg, ink) => ({ bg, ink });
@@ -110,14 +131,14 @@ class Component extends DCLogic {
       bg: '#F6F4FF', surface: '#FFFFFF', text: '#1B1535', text2: '#5D5878', text3: '#4A4568', border: '#E4DFF5',
       primaryInk: '#4A2FC4', primaryTint: '#E9E4FF', primaryDark: '#4A2FC4', heroBg: '#5B3FE8', heroDeco: '#7058F0', heroText: '#FFFFFF', heroSub: '#E4DEFF',
       yellow: '#FFD24A', onYellow: '#1B1535', lidl: '#745400', chip: '#FFFFFF', chipText: '#1B1535',
-      segBg: '#E9E4FF', segOn: '#FFFFFF', segOnText: '#4A2FC4', segOffText: '#4A4568', numSize: '38px',
+      coral: '#FF6B4A', segBg: '#E9E4FF', segOn: '#FFFFFF', segOnText: '#4A2FC4', segOffText: '#4A4568', numSize: '38px',
       shadow: '0 24px 60px rgba(27,21,53,.16)',
       cats: { violet: C('#E7E0FF', '#4A2FC4'), green: C('#CFF5E1', '#0E6B45'), blue: C('#D3E8FF', '#0F4C9A'), orange: C('#FFE0C7', '#8F3F00'), pink: C('#FFD9E6', '#9C1F4F') } };
     const dark = { light: false, dark: true, label: 'B · Sombre', sub: 'couleurs de la todolist',
       bg: '#101922', surface: '#1B2733', text: '#F4F4F5', text2: '#A3B2C2', text3: '#CFD9E3', border: '#34465A',
       primaryInk: '#DCE5EE', primaryTint: '#293847', primaryDark: '#DCE5EE', heroBg: '#5B3FE8', heroDeco: '#7058F0', heroText: '#FFFFFF', heroSub: '#E4DEFF',
       yellow: '#FFD24A', onYellow: '#1B1535', lidl: '#FFE08A', chip: '#1B2733', chipText: '#F4F4F5',
-      segBg: '#1B2733', segOn: '#F4F4F5', segOnText: '#121214', segOffText: '#A3B2C2', numSize: '50px',
+      coral: '#FF7D5E', segBg: '#1B2733', segOn: '#F4F4F5', segOnText: '#121214', segOffText: '#A3B2C2', numSize: '50px',
       shadow: '0 24px 60px rgba(16,25,34,.4)',
       cats: { violet: C('#40338A', '#D3C9FF'), green: C('#12573F', '#8FF0C0'), blue: C('#154C86', '#A8D5FF'), orange: C('#73400F', '#FFC894'), pink: C('#7A2549', '#FFB8D2') } };
     const recipes = [
@@ -128,8 +149,14 @@ class Component extends DCLogic {
       { title: 'Curry de pois chiches et épinards', type: 'Végétarien', cat: 'green', time: 30, servings: 4, lp: false,
         promos: [{ name: 'Pois chiches', price: '0,69 €' }, { name: 'Lait de coco', price: '0,99 €' }, { name: 'Épinards', price: '1,29 €' }] }
     ];
-    const themes = [dark].map((t) => ({ ...t, recipes: recipes.map((r) => ({ ...r, c: t.cats[r.cat] })) }));
-    return { themes };
+    const weeks = [
+      { name: '9 – 15 novembre', ago: 'Cette semaine', check: 'visible', bg: '#3F4C63' },
+      { name: '2 – 8 novembre', ago: 'Semaine dernière', check: 'hidden', bg: dark.primaryTint },
+      { name: '26 oct. – 1er nov.', ago: 'Il y a 2 semaines', check: 'hidden', bg: dark.primaryTint },
+      { name: '19 – 25 octobre', ago: 'Il y a 3 semaines', check: 'hidden', bg: dark.primaryTint }
+    ];
+    const themes = [{ ...dark, sub: 'semaine affichée', pulling: true, sheet: false }, { ...dark, sub: 'choix de la semaine', pulling: false, sheet: true }].map((t) => ({ ...t, recipes: recipes.map((r) => ({ ...r, c: t.cats[r.cat] })) }));
+    return { themes, weeks };
   }
 }
 </script>

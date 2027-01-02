@@ -62,11 +62,8 @@ class ShoppingItemEntity {
 
     // Total dans la plus grande des deux unités ; faux si elles ne s'additionnent pas : l'article ne change pas
     boolean add(BigDecimal addedQuantity, String addedUnit) {
-        if (quantity == null || addedQuantity == null) {
-            return quantity == addedQuantity;
-        }
         if (Objects.equals(unit, addedUnit)) {
-            quantity = quantity.add(addedQuantity);
+            quantity = orOne(quantity).add(orOne(addedQuantity));
             return true;
         }
         if (unit == null || addedUnit == null) {
@@ -83,6 +80,11 @@ class ShoppingItemEntity {
             }
         }
         return false;
+    }
+
+    // Sans quantité, un article compte pour un
+    private static BigDecimal orOne(BigDecimal quantity) {
+        return quantity == null ? BigDecimal.ONE : quantity;
     }
 
     void setQuantity(BigDecimal quantity, String unit) {

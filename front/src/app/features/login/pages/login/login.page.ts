@@ -111,6 +111,6 @@ export class LoginPage {
   private async leave(): Promise<void> {
     this.status.set('done');
     await new Promise((resolve) => setTimeout(resolve, LEAVE_DURATION));
-    await this.nav.navigateRoot('/tasks', { animated: true, animation: fadeIn });
+    await this.nav.navigateRoot('/shopping', { animated: true, animation: fadeIn });
   }
 }

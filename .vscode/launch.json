@@ -53,6 +53,16 @@
                 "FLYER_WEEK": "2026-W49",
                 "FLYER_FILE": "${workspaceFolder}/back/flyers/flyer-lidl.pdf"
             }
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-MayleeApiApplication<dev.maylee-maylee-api>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "dev.maylee.api.MayleeApiApplication",
+            "projectName": "dev.maylee-maylee-api",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

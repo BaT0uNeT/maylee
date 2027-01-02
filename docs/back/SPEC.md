@@ -110,7 +110,7 @@ Les routes `GET` et `POST` des articles prennent `?listId=` ; sans lui, la premi
 | `PUT /api/shopping-lists/{id}` | Renommer : `{ name }` |
 | `DELETE /api/shopping-lists/{id}` | Supprimer avec ses articles ; 409 si c'est la dernière du compte |
 | `GET /api/shopping-items` | Articles de la liste, avec la catégorie de leur produit (`category`) ; `categoryEditable` : faux pour un produit commun |
-| `POST /api/shopping-items` | Ajouter : `{ name, quantity?, unit? }` ; un nom inconnu devient un produit du compte ; même produit déjà à acheter et unités compatibles : quantités additionnées, dans la plus grande unité |
+| `POST /api/shopping-items` | Ajouter : `{ name, quantity?, unit? }` ; un nom inconnu, au singulier comme au pluriel, devient un produit du compte ; même produit déjà à acheter et unités compatibles : quantités additionnées, dans la plus grande unité ; sans quantité, compte pour un |
 | `PUT /api/shopping-items/{id}` | Modifier : `{ quantity?, unit?, category }` ; la catégorie change pour le produit, donc dans toutes les listes ; 409 pour celle d'un produit commun |
 | `PUT /api/shopping-items/{id}/checked` | Mettre dans le panier ou l'en retirer : `{ checked }` |
 | `DELETE /api/shopping-items/{id}` | Supprimer un article ; son produit reste |

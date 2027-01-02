@@ -11,8 +11,9 @@ Un second module, `/shopping` : une **liste de courses** et les **recettes de la
 ## Les couches
 
 ```
-Pages (routées)          shopping.page        en-tête, onglets Liste / Recettes
-                         recipe-detail.page   détail d'une recette
+Pages (routées)          shopping.page        en-tête, onglets Liste / Recettes / À cuisiner (C4)
+                         recipe-detail.page   détail d'une recette, portions
+                         all-recipes.page     toutes les recettes, recherche (C4)
    │
 Onglets                  list-tab, recipes-tab : chacun charge ses données
    │
@@ -46,7 +47,7 @@ Données                  listes : API Maylee, propres à chaque compte
 
 ## Flux : ajouter une recette à la liste
 
-« Ajouter à la liste » sur le détail → la page envoie les ingrédients à l'API, qui les fusionne avec les articles existants, chacun garde ses recettes d'origine → la page Courses fait recharger l'onglet Liste à son retour à l'écran → toast « N ingrédients ajoutés à la liste », « Voir » ouvre l'onglet Liste.
+« Ajouter à la liste » sur le détail → choix de la liste → la page envoie les ingrédients, aux portions choisies (S20), à l'API, qui les fusionne avec les articles existants, chacun garde ses recettes d'origine → la page Courses fait recharger l'onglet Liste à son retour à l'écran → toast « N ingrédients ajoutés à la liste », « Voir » ouvre l'onglet Liste. En C4, la recette est aussi copiée dans « À cuisiner » avec ses portions (S18).
 
 ## Dossiers
 
